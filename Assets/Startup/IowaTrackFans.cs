@@ -12,7 +12,8 @@ public sealed partial class TrackPreview
 
     private void QueueIowaStandingFan(Vector3 position, Vector3 facing, int seed, int teamIndex = -1)
     {
-        if (soloTestSession && IsInfieldPosition(position))
+        if ((soloTestSession && IsInfieldPosition(position)) ||
+            (UsesWatkinsGlenGeometry && WatkinsBetweenPitExitAndTrack(position)))
             return;
         facing.y = 0f;
         if (facing.sqrMagnitude < .001f)
@@ -24,11 +25,17 @@ public sealed partial class TrackPreview
     private void QueueIowaWalkingFan(Vector3 start, Vector3 end, int seed, int teamIndex = -1,
         float[] groundHeights = null)
     {
-        if (soloTestSession)
+        if (soloTestSession || UsesWatkinsGlenGeometry)
         {
-            int segments = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(start, end) / 2f));
+            float step = UsesWatkinsGlenGeometry ? 1.5f : 2f;
+            int segments = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(start, end) / step));
             for (int i = 0; i <= segments; i++)
-                if (IsInfieldPosition(Vector3.Lerp(start, end, i / (float)segments))) return;
+            {
+                Vector3 point = Vector3.Lerp(start, end, i / (float)segments);
+                if ((soloTestSession && IsInfieldPosition(point)) ||
+                    (UsesWatkinsGlenGeometry && WatkinsBetweenPitExitAndTrack(point)))
+                    return;
+            }
         }
         Vector3 facing = end - start;
         facing.y = 0f;

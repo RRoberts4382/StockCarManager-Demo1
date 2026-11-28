@@ -792,6 +792,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         definition = track;
+        watkinsDustPavement = null;
         collectTrackGrass = track.id != LasVegasTrackId;
         this.soloTestSession = soloTestSession;
         testInfieldOutline = null;
@@ -851,7 +852,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             EnableBristolLighting();
         }
 
-        var grass = MakeMaterial(new Color32(69, 108, 72, 255));
+        var grass = MakeMaterial(track.id == WatkinsGlenTrackId
+            ? new Color32(49, 82, 48, 255) : new Color32(69, 108, 72, 255));
         var roadColor = track.surface == "Dirt" ? new Color32(145, 92, 58, 255)
             : track.surface == "Concrete" ? new Color32(139, 145, 148, 255)
             : track.id == OrangeCountyTrackId ? new Color32(105, 109, 111, 255)
@@ -1925,6 +1927,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             engineAudio?.Stop();
             tireSmoke?.Clear();
+            watkinsGrassDust?.Clear();
             engineSmoke?.Clear();
             playerFire?.Clear();
             underbodySparks?.Clear(false);
@@ -1983,6 +1986,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (sessionSpeed == 0)
             return;
         tireSmoke?.Simulate(Time.deltaTime, false, false, false);
+        watkinsGrassDust?.Simulate(Time.deltaTime, false, false, false);
         engineSmoke?.Simulate(Time.deltaTime, false, false, false);
         AdvanceBodyContactEffects(Time.deltaTime);
         AdvancePlayerFire(Time.deltaTime);
@@ -3423,13 +3427,21 @@ public sealed partial class TrackPreview : MonoBehaviour
         var runoffProfile = UsesWatkinsGlenGeometry ? WatkinsRunoff(after) : (Width: 0f, Side: 0f);
         float runoff = runoffProfile.Width;
         float runoffSide = runoff > 0f ? runoffProfile.Side : 0f;
-        if (definition.id == BristolTrackId && customLayout != null || runoff > 0f)
+        const float spinningCarRadius = 1.75f;
+        float insideWallLimit = 0f;
+        bool hasInsideWall = UsesWatkinsGlenGeometry &&
+            TryWatkinsInsideWallLane(after, out insideWallLimit);
+        insideWallLimit = Mathf.Max(0f, insideWallLimit - spinningCarRadius);
+        bool hitsInsideWall = hasInsideWall && nextLane * customLayout.InsideSign >= insideWallLimit;
+        bool useLegacyBoundary = (definition.id == BristolTrackId && customLayout != null || runoff > 0f) &&
+            !(hasInsideWall && runoffSide == customLayout.InsideSign);
+        if (hitsInsideWall || useLegacyBoundary)
         {
             // Clear the wall with the whole car, including when it rotates broadside.
-            const float spinningCarRadius = 1.75f;
-            float outerSide = runoff > 0f ? runoffSide : -customLayout.InsideSign;
-            float wallLimit = RoadWidths(after).x * 0.5f - spinningCarRadius;
-            if (runoff > 0f)
+            float outerSide = hitsInsideWall ? customLayout.InsideSign :
+                runoff > 0f ? runoffSide : -customLayout.InsideSign;
+            float wallLimit = hitsInsideWall ? insideWallLimit : RoadWidths(after).x * 0.5f - spinningCarRadius;
+            if (!hitsInsideWall && runoff > 0f)
                 wallLimit += runoff + WatkinsTrackBarrierOffset - WatkinsSteelHalfWidth;
             if (nextLane * outerSide >= wallLimit)
             {
@@ -3445,8 +3457,11 @@ public sealed partial class TrackPreview : MonoBehaviour
                 }
             }
         }
-        crash.Lane = Mathf.Clamp(nextLane, -edge - (runoffSide < 0f ? runoff : 0f),
-            edge + (runoffSide > 0f ? runoff : 0f));
+        float leftEdge = hasInsideWall && customLayout.InsideSign < 0f ? insideWallLimit :
+            edge + (runoffSide < 0f ? runoff : 0f);
+        float rightEdge = hasInsideWall && customLayout.InsideSign > 0f ? insideWallLimit :
+            edge + (runoffSide > 0f ? runoff : 0f);
+        crash.Lane = Mathf.Clamp(nextLane, -leftEdge, rightEdge);
         crash.Yaw += crash.Spin * seconds;
         crash.ForwardSpeed = Mathf.MoveTowards(crash.ForwardSpeed, 0f, 7f * seconds);
         crash.SideSpeed = Mathf.MoveTowards(crash.SideSpeed, 0f, 6f * seconds);
@@ -6905,7 +6920,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                 : TrackPoint(exitDistance, 0f, out _, out _).y;
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight, underMainTrack: true,
-                    startTangent: definition.id == BristolTrackId ? PitTangent(spline, 1f, roadStart, roadEnd) : null);
+                    startTangent: definition.id == BristolTrackId || UsesWatkinsGlenGeometry
+                        ? PitTangent(spline, 1f, roadStart, roadEnd) : null);
         }
         if (entrance != null && exit != null)
         {
@@ -7369,6 +7385,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         const int segments = PitRibbonSegments;
         int strips = underMainTrack || useDrivingPath ? PitConnectorStrips : 1;
+        float tangentBlend = UsesWatkinsGlenGeometry ? .035f : .125f;
         bool bristolConnector = underMainTrack && !useDrivingPath && !UsesAuthoredApronHandoffs && UsesDetailedPavement(definition.id);
         int stride = strips + 1;
         var vertices = new Vector3[(segments + 1) * stride];
@@ -7390,8 +7407,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             Vector3 center = PitPosition(spline, fraction, startHeight, endHeight);
             Vector3 tangent = PitTangent(spline, fraction, startHeight, endHeight);
-            if (startTangent.HasValue && fraction < .125f)
-                tangent = Vector3.Slerp(startTangent.Value, tangent, Mathf.SmoothStep(0f, 1f, fraction / .125f));
+            // Use the through lane's exact cross-section at the shared seam.
+            if (startTangent.HasValue && fraction < tangentBlend)
+                tangent = Vector3.Slerp(startTangent.Value, tangent, Mathf.SmoothStep(0f, 1f, fraction / tangentBlend));
             Vector3 across = Vector3.Cross(Vector3.up, tangent).normalized;
             for (int j = 0; j <= strips; j++)
             {

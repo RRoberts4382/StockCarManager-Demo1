@@ -4,6 +4,7 @@ Shader "StockCarManager/Las Vegas Grass"
     {
         [NoScaleOffset] _GroundMask("Mowing and pavement shoulders", 2D) = "black" {}
         [NoScaleOffset] _ExtraWearMask("Additional paved shoulders", 2D) = "black" {}
+        [HideInInspector] _TurfTint("Turf tint", Vector) = (1, 1, 1, 1)
         [HideInInspector] _UseLayoutMask("Layout mask", Float) = 0
         [HideInInspector] _UseExtraWear("Additional wear", Float) = 0
         [HideInInspector] _GroundMaskBounds("Layout mask bounds", Vector) = (0, 0, 1, 1)
@@ -44,6 +45,7 @@ Shader "StockCarManager/Las Vegas Grass"
                 float4x4 _WorldToTrackGrass;
                 float4 _GroundMaskBounds;
                 float4 _ExtraWearBounds;
+                float4 _TurfTint;
                 float _UseLayoutMask;
                 float _UseExtraWear;
             CBUFFER_END
@@ -132,7 +134,7 @@ Shader "StockCarManager/Las Vegas Grass"
                     wear = max(wear, SAMPLE_TEXTURE2D(_ExtraWearMask, sampler_ExtraWearMask, extraUV).g);
                 }
                 float shoulder = wear * lerp(0.20, 0.95, GrassNoise(sourceXZ * 0.76 + 19.6));
-                return lerp(turf, half3(0.30, 0.262, 0.122), shoulder * 0.68);
+                return lerp(turf * _TurfTint.rgb, half3(0.30, 0.262, 0.122), shoulder * 0.68);
             }
 
             half4 GrassFragment(Varyings input) : SV_Target

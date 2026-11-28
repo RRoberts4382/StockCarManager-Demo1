@@ -105,6 +105,8 @@ public sealed partial class TrackPreview
 
             var material = new Material(shader) { name = definition.name + " turf" };
             material.SetFloat("_UseLayoutMask", 1f);
+            if (UsesWatkinsGlenGeometry)
+                material.SetVector("_TurfTint", new Vector4(.61f, .80f, .65f, 1f));
             material.SetMatrix("_WorldToTrackSource", worldToSource);
             material.SetTexture("_GroundMask", mask);
             material.SetVector("_GroundMaskBounds", bounds);

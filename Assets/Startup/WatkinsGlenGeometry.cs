@@ -15,7 +15,12 @@ public sealed partial class TrackPreview
     private Material watkinsFencePostSteel;
     private Vector2[] watkinsFenceRacePath;
     private Vector3[] watkinsBypassCenters = System.Array.Empty<Vector3>();
+    private Vector3[] watkinsInsideFenceCenters, watkinsInsideFenceAcross;
+    private bool[] watkinsInsideFencePanels;
     private const float WatkinsTrackBarrierOffset = 1.6f;
+    private const float WatkinsInfieldWallMove = 40f * TrackDefinition.MetersPerFoot;
+    private Bounds watkinsPitExitFanBounds;
+    private Vector2[] watkinsPitExitFanExclusion;
     private const float WatkinsSteelHalfWidth = .10f;
     private const float WatkinsExitHoldSetback = 48f;
     private const float WatkinsRailHeight = .805f;
@@ -205,7 +210,9 @@ public sealed partial class TrackPreview
             for (int i = 0; i < count; i++)
             {
                 float station = i * lapLength / (count - 1);
-                center[i] = TrackPoint(station, side * (RoadWidths(station).x * .5f + WatkinsTrackBarrierOffset), out var forward, out _);
+                bool insideWall = side == customLayout.InsideSign;
+                float setback = WatkinsTrackBarrierOffset + (insideWall ? WatkinsInfieldWallMove : 0f);
+                center[i] = TrackPoint(station, side * (RoadWidths(station).x * .5f + setback), out var forward, out _);
                 right[i] = Vector3.Cross(Vector3.up, forward).normalized;
                 var runoff = WatkinsRunoff(station);
                 if (side == runoff.Side)
@@ -216,6 +223,8 @@ public sealed partial class TrackPreview
                     center[i] = fence.Position;
                     right[i] = fence.Outward * side;
                 }
+                if (insideWall)
+                    center[i].y = WatkinsInfieldTerrainHeight(center[i]);
                 Vector3 source = customLayout.ToSourceSpace(center[i]);
                 source.y = 0f;
                 clear[i] = true;
@@ -234,7 +243,8 @@ public sealed partial class TrackPreview
             for (int i = 1; i < count; i++)
                 if (clear[i - 1] && clear[i] && WatkinsBypassFenceCrossesPavement(center[i - 1], center[i]))
                     clear[i] = false;
-            DrawWatkinsSteel("Short course steel barrier", steel, center, right, clear, 0f, catchFence: true);
+            DrawWatkinsSteel("Short course steel barrier", steel, center, right, clear, 0f, catchFence: true,
+                recordInside: side == customLayout.InsideSign);
         }
 
         var pitRoad = pitRoute[1];
@@ -268,6 +278,7 @@ public sealed partial class TrackPreview
 
         var exit = pitRoute[2];
         const int exitSamples = 97;
+        BuildWatkinsPitExitFanExclusion(pitRoute[1], exit);
         var exitCenter = new Vector3[exitSamples];
         var exitRight = new Vector3[exitSamples];
         var exitClear = new bool[exitSamples];
@@ -283,6 +294,56 @@ public sealed partial class TrackPreview
             DrawWatkinsSteel("Pit exit steel barrier", steel, exitCenter, exitRight, exitClear, 0f);
         }
     }
+
+    private bool TryWatkinsInsideWallLane(float station, out float lane)
+    {
+        lane = 0f;
+        if (watkinsInsideFencePanels == null || watkinsInsideFenceCenters == null)
+            return false;
+        var centers = watkinsInsideFenceCenters;
+        float panel = Mathf.Repeat(station, lapLength) / lapLength * (centers.Length - 1);
+        int i = Mathf.Min((int)panel, centers.Length - 2);
+        if (!watkinsInsideFencePanels[i])
+            return false;
+        Vector3 fence = Vector3.Lerp(centers[i], centers[i + 1], panel - i);
+        Vector3 center = TrackPoint(station, 0f, out var forward, out _);
+        var right = Vector3.Cross(Vector3.up, forward).normalized;
+        lane = Vector3.Dot(fence - center, right) * customLayout.InsideSign - WatkinsSteelHalfWidth;
+        return lane > 0f;
+    }
+
+    private void BuildWatkinsPitExitFanExclusion(TrackPitSpline road, TrackPitSpline exit)
+    {
+        // Trace the enclosed strip once. Nearest-point tests can jump around
+        // Turn 1 and leave pockets of spectators on the wrong side of the exit.
+        const float leadInMetres = 12f;
+        const int samples = 128;
+        float roadStart = Mathf.Max(0f, 1f - leadInMetres / road.Length);
+        float courseStart = PitAttachment(road.Sample(roadStart));
+        float courseEnd = PitAttachment(exit.Sample(1f));
+        float length = Mathf.Repeat(courseEnd - courseStart, lapLength);
+        var polygon = new List<Vector2>(2 * samples + 12);
+        Vector3 first = TrackPoint(courseStart, 0f, out _, out _);
+        watkinsPitExitFanBounds = new Bounds(first, Vector3.zero);
+        for (int i = 0; i <= samples; i++)
+            Add(TrackPoint(courseStart + length * i / samples, 0f, out _, out _));
+        for (int i = samples; i >= 0; i--)
+            Add(PitPosition(exit, i / (float)samples, 0f, 0f));
+        for (int i = 7; i >= 0; i--)
+            Add(PitPosition(road, Mathf.Lerp(roadStart, 1f, i / 8f), 0f, 0f));
+        watkinsPitExitFanExclusion = polygon.ToArray();
+        watkinsPitExitFanBounds.Expand(new Vector3(3f, 60f, 3f));
+
+        void Add(Vector3 p)
+        {
+            polygon.Add(new Vector2(p.x, p.z));
+            watkinsPitExitFanBounds.Encapsulate(p);
+        }
+    }
+
+    private bool WatkinsBetweenPitExitAndTrack(Vector3 point) =>
+        watkinsPitExitFanExclusion != null && watkinsPitExitFanBounds.Contains(point) &&
+        PolygonDistance(new Vector2(point.x, point.z), watkinsPitExitFanExclusion) >= -1.25f;
 
     private void DrawWatkinsKerbs()
     {
@@ -750,7 +811,7 @@ public sealed partial class TrackPreview
     }
 
     private void DrawWatkinsSteel(string name, Material steel, Vector3[] centers, Vector3[] across, bool[] clear,
-        float offset, bool catchFence = false)
+        float offset, bool catchFence = false, bool recordInside = false)
     {
         bool[] spans = null;
         if (catchFence)
@@ -764,6 +825,13 @@ public sealed partial class TrackPreview
                 Vector3 to = centers[i + 1] + across[i + 1] * offset;
                 spans[i] = Vector3.Distance(from, to) <= 12f && !WatkinsFencePanelOverRoad(from, to);
             }
+        }
+
+        if (recordInside && spans != null)
+        {
+            watkinsInsideFenceCenters = (Vector3[])centers.Clone();
+            watkinsInsideFenceAcross = (Vector3[])across.Clone();
+            watkinsInsideFencePanels = spans;
         }
 
         for (int i = 0; i < 3; i++)

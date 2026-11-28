@@ -25,8 +25,12 @@ public sealed partial class TrackPreview
         if (asset == null || watkinsTerrain == null || pitRoute == null)
             return;
         var plan = JsonUtility.FromJson<WatkinsInfieldPlan>(asset.text);
-        var roads = plan.roads.Select(area => (area.width, Points(area))).ToArray();
-        var lots = plan.parking.Select(Points).ToArray();
+        var featuresAsset = Resources.Load<TextAsset>("Startup/WatkinsGlenVenueFeatures");
+        var features = featuresAsset != null ? JsonUtility.FromJson<WatkinsVenueFeatures>(featuresAsset.text) : null;
+        var roads = plan.roads.Concat(features?.roads ?? Array.Empty<WatkinsInfieldArea>())
+            .Select(area => (area.width, Points(area))).ToArray();
+        var lots = plan.parking.Concat(features?.carParking ?? Array.Empty<WatkinsInfieldArea>())
+            .Concat(features?.haulerParking ?? Array.Empty<WatkinsInfieldArea>()).Select(Points).ToArray();
         var protectedRoute = new List<(Vector2 Point, float Radius)>();
         for (float s = 0f; s < lapLength; s += 5f)
         {
@@ -37,6 +41,17 @@ public sealed partial class TrackPreview
             {
                 var runoffCenter = TrackPoint(s, runoff.Side * (RoadWidths(s).x * .5f + runoff.Width * .5f), out _, out _);
                 protectedRoute.Add((Flat(runoffCenter), runoff.Width * .5f + 2.5f));
+            }
+        }
+        if (watkinsInsideFencePanels != null && watkinsInsideFenceCenters != null)
+        {
+            for (int i = 0; i < watkinsInsideFenceCenters.Length - 1; i++)
+            {
+                if (!watkinsInsideFencePanels[i])
+                    continue;
+                Vector3 a = watkinsInsideFenceCenters[i], b = watkinsInsideFenceCenters[i + 1];
+                protectedRoute.Add((Flat(a), 2f));
+                protectedRoute.Add((Flat(Vector3.Lerp(a, b, .5f)), 2f));
             }
         }
         foreach (var route in pitRoute)
@@ -114,17 +129,60 @@ public sealed partial class TrackPreview
         }
 
         var site = new IowaVehicleSite(transform);
+        var parkedCars = new IowaRvMesh();
+        if (features != null)
+            DrawWatkinsVenueFeatures(features, site, Points, Ground, RouteClearance, RoadDistance, parkedCars);
         var campers = new IowaRvMesh();
         var carts = new IowaRvMesh();
         var grills = new IowaRvMesh();
         var occupied = new List<Vector2>();
         int campsiteIndex = 0;
         int seed = 22051;
+
+        // Put the inside-wall row first so the camping grids cannot displace it.
+        // Where a service lane, runoff, or the alternate course is close,
+        // move the campsite farther into the infield or leave the opening clear.
+        const float turnFour = .310f;
+        const float carouselExit = .654f;
+        const float wallRowPitch = 4.4f;
+        float inside = customLayout.InsideSign;
+        var wallSetbacks = new[] { 15f, 20f, 25f };
+        int wallRowCount = 0;
+        Vector2 firstWallSite = default, firstWallAlong = default, firstWallInward = default;
+        for (float station = turnFour * lapLength; station <= carouselExit * lapLength; station += wallRowPitch)
+        {
+            Vector3 center = TrackPoint(station, 0f, out var tangent, out _);
+            Vector2 along = Flat(tangent).normalized;
+            Vector2 inward = new Vector2(along.y, -along.x) * inside;
+            foreach (float setback in wallSetbacks)
+            {
+                Vector2 p = Flat(center) + inward * (RoadWidths(station).x * .5f + setback + WatkinsInfieldWallMove);
+                if (!ClearCampsite(p, 5f, 3.6f) || !PlaceCampsite(p, along, inward, null, true))
+                    continue;
+                if (wallRowCount == 0)
+                    (firstWallSite, firstWallAlong, firstWallInward) = (p, along, inward);
+                wallRowCount++;
+                break;
+            }
+        }
+
+        // Continue the first Esses row into the infield so the fronts and
+        // broad sides of the RVs interrupt the on-board sightline.
+        int inwardRowCount = 0;
+        if (wallRowCount > 0)
+        {
+            for (int slot = 1; slot <= 11; slot++)
+            {
+                Vector2 p = firstWallSite + firstWallInward * (slot * 15f);
+                if (ClearCampsite(p, 5f) && PlaceCampsite(p, firstWallAlong, firstWallInward, null, true))
+                    inwardRowCount++;
+            }
+        }
+
         foreach (var zone in plan.camping)
         {
             var points = Points(zone);
             Vector2 start = points[0], along = (points[1] - start).normalized;
-            var heading = Quaternion.LookRotation(new Vector3(along.x, 0f, along.y));
             float left = points.Min(p => p.x), right = points.Max(p => p.x);
             float bottom = points.Min(p => p.y), top = points.Max(p => p.y);
             int placed = 0;
@@ -134,23 +192,8 @@ public sealed partial class TrackPreview
                 var p = new Vector2(x, z);
                 if (PolygonDistance(p, points) < 7f || !ClearCampsite(p, 7f))
                     continue;
-                var camper = campers.AddRv(site, Ground(p), heading, 2f);
-                if (!camper.HasValue)
-                    continue;
-                occupied.Add(p);
-                placed++;
-                campsiteIndex++;
-
-                var across = new Vector2(-along.y, along.x);
-                var cart = p + along * 7.2f + across * 2.5f;
-                var grill = p - along * 3f + across * 3.6f;
-                var fan = grill + across * 1.2f;
-                if (campsiteIndex % 3 == 0 && ClearProp(cart, points))
-                    carts.AddGolfCart(Ground(cart), heading, campsiteIndex % 8);
-                if (campsiteIndex % 2 == 0 && ClearProp(grill, points))
-                    grills.AddGrill(Ground(grill), heading, campsiteIndex % 4 == 0);
-                if (ClearProp(fan, points))
-                    QueueIowaStandingFan(Ground(fan), new Vector3(-across.x, 0f, -across.y), seed++);
+                if (PlaceCampsite(p, along, new Vector2(-along.y, along.x), points, false))
+                    placed++;
             }
         }
 
@@ -164,11 +207,15 @@ public sealed partial class TrackPreview
             new Color32(173, 175, 169, 255), new Color32(137, 49, 43, 255)
         };
         var palette = colors.Select(color => MakeMaterial(color)).ToArray();
+        AddIowaVehicleMesh("Watkins Glen Esses parked cars", parkedCars, palette);
         AddIowaVehicleMesh("Watkins Glen camping RVs", campers, palette);
         AddIowaVehicleMesh("Watkins Glen camping golf carts", carts, palette);
         AddIowaVehicleMesh("Watkins Glen camping grills", grills, palette);
+        DrawWatkinsTrees(ClearTree, Ground);
+        int fenceFans = AddFenceFans();
 #if UNITY_EDITOR
-        Debug.Log($"WATKINS GLEN CAMPSITES: {campsiteIndex} RV placements and {seed - 22051} fan sites.");
+        Debug.Log($"WATKINS GLEN CAMPSITES: {campsiteIndex} RV placements, including {wallRowCount} inside-wall sites " +
+            $"and {inwardRowCount} inward-row sites. {fenceFans} fence fans.");
 #endif
 
         Vector2 Grid(int x, int z) => new Vector2(xmin + x * step, zmin + z * step);
@@ -195,7 +242,7 @@ public sealed partial class TrackPreview
             return clearance;
         }
 
-        float PavementDistance(Vector2 p)
+        float RoadDistance(Vector2 p)
         {
             float distance = float.NegativeInfinity;
             foreach (var road in roads)
@@ -204,17 +251,105 @@ public sealed partial class TrackPreview
                 for (int i = 1; i < points.Length; i++)
                     distance = Mathf.Max(distance, road.width * .5f - SegmentDistance(p, points[i - 1], points[i]));
             }
+            return distance;
+        }
+
+        float PavementDistance(Vector2 p)
+        {
+            float distance = RoadDistance(p);
             foreach (var lot in lots)
                 distance = Mathf.Max(distance, PolygonDistance(p, lot));
             return distance;
         }
 
-        bool ClearCampsite(Vector2 p, float margin) =>
+        bool ClearCampsite(Vector2 p, float margin, float spacing = 11.4f) =>
             RouteClearance(p) > margin + 6f && PavementDistance(p) < -margin &&
-            !occupied.Any(other => (p - other).sqrMagnitude < 130f);
-        bool ClearProp(Vector2 p, Vector2[] zone) => PolygonDistance(p, zone) > 1.5f &&
+            !occupied.Any(other => (p - other).sqrMagnitude < spacing * spacing);
+        bool ClearTree(Vector2 p, float crown) => RouteClearance(p) > crown + 1.5f &&
+            PavementDistance(p) < -crown - .8f &&
+            site.IsClear(new IowaParkingSpace(Ground(p), Quaternion.identity, crown, crown)) &&
+            !occupied.Any(other => (p - other).sqrMagnitude < (crown + 9f) * (crown + 9f));
+        bool ClearProp(Vector2 p, Vector2[] zone) => (zone == null || PolygonDistance(p, zone) > 1.5f) &&
             RouteClearance(p) > 7f && PavementDistance(p) < -1.8f &&
+            site.IsClear(new IowaParkingSpace(Ground(p), Quaternion.identity, .75f, 1.1f)) &&
             !occupied.Take(occupied.Count - 1).Any(other => (p - other).sqrMagnitude < 48f);
+
+        int AddFenceFans()
+        {
+            var panels = watkinsInsideFencePanels;
+            var centers = watkinsInsideFenceCenters;
+            var across = watkinsInsideFenceAcross;
+            if (soloTestSession || panels == null || centers == null || across == null)
+                return 0;
+
+            const int rows = 4;
+            const float spacing = 1.18f;
+            float toPanel = (centers.Length - 1) / lapLength;
+            int count = 0;
+            for (int row = 0; row < rows; row++)
+            for (float station = 4f + (row % 2) * spacing * .5f; station < lapLength - 4f; station += spacing)
+            {
+                int index = Mathf.FloorToInt(station * toPanel);
+                int before = Mathf.Max(0, Mathf.FloorToInt((station - 3.25f) * toPanel));
+                int after = Mathf.Min(panels.Length - 2, Mathf.FloorToInt((station + 3.25f) * toPanel));
+                bool continuous = true;
+                for (int i = before; i <= after; i++)
+                    continuous &= panels[i];
+                if (!continuous)
+                    continue;
+
+                float t = station * toPanel - index;
+                Vector3 direction = Vector3.Lerp(across[index], across[index + 1], t).normalized * inside;
+                Vector3 fence = Vector3.Lerp(centers[index], centers[index + 1], t);
+                Vector2 p = Flat(fence + direction * (.85f + row * .91f));
+                if (PavementDistance(p) > -.5f || RoadDistance(p) > -1.2f)
+                    continue;
+                Vector3 position = Ground(p);
+                if (!site.IsClear(new IowaParkingSpace(position, Quaternion.identity, .46f, .46f)))
+                    continue;
+                Vector3 source = customLayout.ToSourceSpace(position);
+                source.y = 0f;
+                float pitBuffer = definition.pitRoad.widthMeters * .5f + 1.3f;
+                if (pitRoute.Any(route => (route.Sample(route.ClosestFraction(source)) - source).sqrMagnitude <
+                    pitBuffer * pitBuffer))
+                    continue;
+                QueueIowaStandingFan(position, -direction, seed++);
+                count++;
+            }
+            return count;
+        }
+
+        bool PlaceCampsite(Vector2 p, Vector2 along, Vector2 awayFromTrack, Vector2[] zone, bool wallRow)
+        {
+            var heading = Quaternion.LookRotation(new Vector3(along.x, 0f, along.y));
+            var rvHeading = heading;
+            if (wallRow)
+            {
+                // The RV model's windshield faces local +Z.
+                Vector2 front = p - awayFromTrack * 6f;
+                Vector2 rear = p + awayFromTrack * 6f;
+                if (PavementDistance(front) >= -1.6f || PavementDistance(rear) >= -1.6f ||
+                    RouteClearance(front) <= 2f || RouteClearance(rear) <= 2f)
+                    return false;
+                rvHeading = Quaternion.LookRotation(new Vector3(-awayFromTrack.x, 0f, -awayFromTrack.y));
+            }
+            if (!campers.AddRv(site, Ground(p), rvHeading, wallRow ? 0f : 2f).HasValue)
+                return false;
+            occupied.Add(p);
+            campsiteIndex++;
+
+            // Keep people and campsite equipment on the infield side of the RV.
+            var cart = p + along * (wallRow ? 1.4f : 7.2f) + awayFromTrack * (wallRow ? 9.4f : 3.7f);
+            var grill = p - along * (wallRow ? 1.4f : 3f) + awayFromTrack * (wallRow ? 6.8f : 3.6f);
+            var fan = grill + awayFromTrack * 1.2f;
+            if (campsiteIndex % 3 == 0 && ClearProp(cart, zone))
+                carts.AddGolfCart(Ground(cart), heading, campsiteIndex % 8);
+            if ((wallRow || campsiteIndex % 2 == 0) && ClearProp(grill, zone))
+                grills.AddGrill(Ground(grill), heading, campsiteIndex % 4 == 0);
+            if (ClearProp(fan, zone))
+                QueueIowaStandingFan(Ground(fan), new Vector3(-awayFromTrack.x, 0f, -awayFromTrack.y), seed++);
+            return true;
+        }
 
         void FillTriangle(Vector2 a, float da, Vector2 b, float db, Vector2 c, float dc)
         {

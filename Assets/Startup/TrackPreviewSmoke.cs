@@ -86,6 +86,7 @@ public sealed partial class TrackPreview
     private void ResetTrackSmoke()
     {
         tireSmoke?.Clear();
+        watkinsGrassDust?.Clear();
         engineSmoke?.Clear();
         playerFire?.Clear();
         playerFireRemaining = 0f;
@@ -111,6 +112,9 @@ public sealed partial class TrackPreview
         if (raceCamera == null || !raceCamera.enabled || !car.gameObject.activeSelf || traffic?.InGarage == true ||
             (isQualifying && index != 0) || (index == 0 && NorthWilkesboroGarageOffPitRoute))
             return;
+
+        if (emit)
+            EmitWatkinsGrassDust(index, traffic);
 
         bool onFire = index == 0 && playerFireRemaining > 0f;
         if (emit && (onFire || engineFailure && engineSmokeAge[index] < (blownEngine ? 9f : 6f)))

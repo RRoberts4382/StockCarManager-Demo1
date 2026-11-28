@@ -18,7 +18,7 @@ public sealed partial class TrackPreview
         const float rowSpacing = .87f;
         const float firstRowDepth = .62f;
         const float groupSpacing = 4.6f;
-        const int rowCount = 3;
+        int rowCount = UsesWatkinsGlenGeometry ? 4 : 3;
         var random = new System.Random(18379 + definition.id * 839);
         var temporary = new List<MeshCollider>();
         var innerWalls = new List<MeshCollider>();
