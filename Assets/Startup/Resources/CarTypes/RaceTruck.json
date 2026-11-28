@@ -1,5 +1,6 @@
 {
   "displayName": "Race Truck",
+  "randomYawEngineRpmBoost": 400,
   "inCarCamera": {
     "anchor": "DriverEye",
     "position": {

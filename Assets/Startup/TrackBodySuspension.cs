@@ -83,6 +83,7 @@ public sealed partial class TrackPreview
         private const float EntryThreshold = .12f;
         private const float ExitThreshold = .055f;
         private const float ChancePerPhase = .35f;
+        internal const float MaximumDegrees = 5f;
         private const float MinimumDuration = .46f;
         private const float MaximumDuration = 3.04f;
         private const float MaximumStartDelay = .08f;
@@ -90,7 +91,7 @@ public sealed partial class TrackPreview
 
         private int turnDirection;
         private bool exitConsidered;
-        private float amplitude, elapsed, duration;
+        private float amplitude, elapsed, duration, roadYawScale;
 
         private bool Active => elapsed < duration;
         public float Degrees
@@ -100,12 +101,24 @@ public sealed partial class TrackPreview
                 if (!Active || elapsed <= 0f)
                     return 0f;
                 float envelope = Mathf.Sin(Mathf.PI * elapsed / duration);
-                return amplitude * envelope * envelope;
+                return amplitude * envelope * envelope * roadYawScale;
             }
         }
 
-        public void Advance(float currentTurn, float turnAhead, float seconds, System.Random random)
+        public void Advance(float currentTurn, float turnAhead, float seconds, System.Random random,
+            bool roadCourse, float signedCurvature)
         {
+            // A pulse can outlast a bend. End it on a reversal so its old sign
+            // cannot swing the rear toward the apex of the next bend.
+            if (roadCourse && Active && amplitude * signedCurvature < 0f)
+                elapsed = duration;
+
+            // Ramp out through zero curvature. Unity's signed yaw turns the
+            // nose toward the corner and moves the rear in the opposite direction.
+            const float fullYawCurvature = .00015f;
+            roadYawScale = roadCourse
+                ? Mathf.SmoothStep(0f, 1f, Mathf.Abs(signedCurvature) / fullYawCurvature)
+                : 1f;
             if (Active)
                 elapsed = Mathf.Min(duration, elapsed + seconds);
 
@@ -118,7 +131,7 @@ public sealed partial class TrackPreview
                     turnDirection = nextDirection;
                     exitConsidered = false;
                     if (turnDirection != 0 && !Active)
-                        TryStart(random);
+                        TryStart(random, roadCourse, signedCurvature);
                 }
                 return;
             }
@@ -126,17 +139,17 @@ public sealed partial class TrackPreview
             if (!exitConsidered && !Active && turnDirection * turnAhead <= ExitThreshold)
             {
                 exitConsidered = true;
-                TryStart(random);
+                TryStart(random, roadCourse, signedCurvature);
             }
         }
 
-        private void TryStart(System.Random random)
+        private void TryStart(System.Random random, bool roadCourse, float signedCurvature)
         {
-            if (random.NextDouble() >= ChancePerPhase)
+            if ((roadCourse && turnDirection * signedCurvature <= 0f) || random.NextDouble() >= ChancePerPhase)
                 return;
 
             // Left turns are negative, so the rear swings right around the front axle.
-            amplitude = turnDirection * Mathf.Lerp(1f, 5f, (float)random.NextDouble());
+            amplitude = turnDirection * Mathf.Lerp(1f, MaximumDegrees, (float)random.NextDouble());
             duration = Mathf.Lerp(MinimumDuration, MaximumDuration, (float)random.NextDouble());
             elapsed = -MaximumStartDelay * (float)random.NextDouble();
         }
@@ -147,6 +160,13 @@ public sealed partial class TrackPreview
     // Keep the yaw timing on its own random sequence.
     private readonly System.Random bodyYawRandom = new System.Random(Guid.NewGuid().GetHashCode());
     private ParticleSystem underbodySparks;
+
+    private float RandomYawEngineRpmBoost(int index)
+    {
+        float maximumBoost = carTypes[index]?.randomYawEngineRpmBoost ?? 0f;
+        float yaw = bodySuspensions[index].BodyYaw.Degrees;
+        return maximumBoost * Mathf.Clamp01(Mathf.Abs(yaw) / CornerYaw.MaximumDegrees);
+    }
 
     private void ResetBodySuspension()
     {
@@ -172,7 +192,11 @@ public sealed partial class TrackPreview
             float turnAhead = canStartYaw ? SessionRun.TireHandlingTurnAt(distance + speed * CornerYaw.ExitLookAhead) : 0f;
             ref var yaw = ref bodySuspensions[i].BodyYaw;
             float startYaw = yaw.Degrees;
-            yaw.Advance(turn, turnAhead, seconds, bodyYawRandom);
+            bool roadCourse = definition.majorStyle == "Road";
+            float signedCurvature = roadCourse && canStartYaw ? SessionRun.SignedTrackCurvatureAt(distance) : 0f;
+            yaw.Advance(turn, turnAhead, seconds, bodyYawRandom, roadCourse, signedCurvature);
+            if (roadCourse && startYaw * signedCurvature <= 0f)
+                startYaw = 0f;
             var visuals = carVisualLods[i];
             bool bodyYaws = onTrack && visuals?.Current?.SupportsBodyTravel == true;
             var pivot = visuals?.BodyYawPivot ?? Vector3.zero;
@@ -321,6 +345,9 @@ public sealed partial class TrackPreview
         for (int i = 0; i < cars.Length; i++)
             if (cars[i] != null && cars[i].gameObject.activeSelf && carVisualLods[i]?.Current is CarVisual visual)
                 PresentBodySuspension(i, visual);
+
+        if (UsesWatkinsGlenGeometry)
+            PresentWatkinsKerbContacts();
 
         if (raceCamera != null && raceCamera.enabled && ViewAngle is (CameraAngle.Hood or CameraAngle.InCar))
             ApplyCameraPose();

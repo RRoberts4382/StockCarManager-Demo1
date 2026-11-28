@@ -11,9 +11,11 @@ internal sealed class TrackEngineAudio
     private readonly EngineVoice[] voices;
     private readonly int loopSamples;
     private readonly bool useCharlotteLoop;
+    private readonly System.Func<int, float> randomYawRpmBoost;
 
-    internal TrackEngineAudio(Transform[] cars)
+    internal TrackEngineAudio(Transform[] cars, System.Func<int, float> randomYawRpmBoost)
     {
+        this.randomYawRpmBoost = randomYawRpmBoost;
         AudioClip onThrottle = Resources.Load<AudioClip>("Startup/CupCharlotteContinuous");
         AudioClip offThrottle = null;
         useCharlotteLoop = onThrottle != null;
@@ -48,7 +50,8 @@ internal sealed class TrackEngineAudio
             float distance = direction.magnitude;
             float distanceGain = DistanceGain(distance);
             float pan = 0.75f * Vector3.Dot(direction, camera.right) / Mathf.Max(3f, distance);
-            float pitch = useCharlotteLoop ? (float)(rpm / CharlotteReferenceRpm) : PitchForRpm(rpm);
+            double audibleRpm = rpm + randomYawRpmBoost(i);
+            float pitch = useCharlotteLoop ? (float)(audibleRpm / CharlotteReferenceRpm) : PitchForRpm(audibleRpm);
             voice.Update(run.TransmissionGear(i), run.ThrottleInput(i), elapsed, pitch, pan, distanceGain);
             totalGain += voice.Gain;
         }

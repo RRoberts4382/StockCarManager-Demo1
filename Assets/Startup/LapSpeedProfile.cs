@@ -213,6 +213,9 @@ internal sealed class LapSpeedProfile
                 factors[i] = Mathf.Min(normalization,
                     factors[i] * Mathf.Lerp(1f, track.cornerSpeedCalibration, turnWeights[i]));
 
+        if (roadCourse && track.qualifyingReferenceMph > 0f)
+            ApplyRoadSpeedTargets(track.roadSpeedTargets, track.qualifyingReferenceMph, spacing);
+
         if (smoothBankedEntry && boundary < count)
         {
             float reference = Mathf.Max(1f, track.qualifyingReferenceMph * TrackDefinition.MetersPerMile / 3600f);
@@ -241,6 +244,63 @@ internal sealed class LapSpeedProfile
                 }
                 start = end;
             }
+        }
+    }
+
+    private void ApplyRoadSpeedTargets(RoadSpeedTarget[] targets, float referenceMph, float spacing)
+    {
+        if (targets == null || targets.Length < 2 || !float.IsFinite(referenceMph))
+            return;
+
+        float previousFraction = -1f;
+        foreach (var target in targets)
+        {
+            if (target == null || !float.IsFinite(target.lapFraction) || !float.IsFinite(target.mph) ||
+                target.lapFraction < 0f || target.lapFraction >= 1f || target.lapFraction <= previousFraction ||
+                target.mph <= 0f)
+                return;
+            previousFraction = target.lapFraction;
+        }
+
+        int count = factors.Length;
+        int beforeIndex = targets.Length - 1;
+        for (int i = 0; i < count; i++)
+        {
+            float fraction = i / (float)count;
+            int nextIndex = (beforeIndex + 1) % targets.Length;
+            if (nextIndex != 0 || fraction < targets[beforeIndex].lapFraction)
+            {
+                while (nextIndex < targets.Length && fraction >= targets[nextIndex].lapFraction)
+                {
+                    beforeIndex = nextIndex;
+                    nextIndex++;
+                }
+                nextIndex %= targets.Length;
+            }
+            var before = targets[beforeIndex];
+            var next = targets[nextIndex];
+            float progress = Mathf.Repeat(fraction - before.lapFraction, 1f) /
+                Mathf.Repeat(next.lapFraction - before.lapFraction, 1f);
+            factors[i] = Mathf.SmoothStep(before.mph, next.mph, progress) / referenceMph;
+        }
+
+        // Limit entry speed by the space required to reach the next target.
+        // The normal vehicle model still controls achievable braking and drive force.
+        float reference = referenceMph * TrackDefinition.MetersPerMile / 3600f;
+        const float plannedDeceleration = 1.65f * 9.80665f;
+        for (int sample = 2 * count - 1; sample >= 0; sample--)
+        {
+            int i = sample % count;
+            float next = factors[(i + 1) % count] * reference;
+            float allowed = Mathf.Sqrt(next * next + 2f * plannedDeceleration * spacing) / reference;
+            factors[i] = Mathf.Min(factors[i], allowed);
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            bool braking = factors[i] > factors[(i + 1) % count] + .00001f;
+            brakingZones[i] = braking;
+            powerZones[i] = !braking && factors[i] * referenceMph >= 150f;
         }
     }
 

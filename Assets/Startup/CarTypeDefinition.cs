@@ -8,6 +8,8 @@ internal sealed class CarTypeDefinition
 {
     internal static readonly string[] GaugeSources = { "Rpm", "Fuel", "Throttle", "Brake" };
     public string displayName;
+    // Audio-only RPM flare at the maximum random body-yaw angle.
+    public float randomYawEngineRpmBoost;
     // Model resources ordered from lowest to highest detail. An empty list uses this car type's own model.
     public string[] lodModels = Array.Empty<string>();
     public string superspeedwayModel;

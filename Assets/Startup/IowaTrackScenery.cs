@@ -6,7 +6,7 @@ public sealed partial class TrackPreview
     internal const int IowaTrackId = 35;
     private const float IowaMetersPerPixel = 1.2584012899481174f;
     private Vector3? iowaSpotterPosition;
-    private Texture2D iowaFenceTexture;
+    private Texture2D trackFenceTexture;
 
     private Vector3 IowaLayoutPoint(float pixelX, float pixelY, float height = 0.02f) =>
         customLayout.ToTrackSpace(new Vector3((pixelX - 374.5f) * IowaMetersPerPixel,
@@ -87,39 +87,7 @@ public sealed partial class TrackPreview
         const float panelBottom = 1.06f;
         const float panelHeight = 2.62f;
         const float tile = .52f;
-        const int textureSize = 128;
-
-        iowaFenceTexture = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, true)
-        {
-            name = "Iowa chain-link opacity",
-            wrapMode = TextureWrapMode.Repeat,
-            filterMode = FilterMode.Trilinear,
-            anisoLevel = 8
-        };
-        var pixels = new Color32[textureSize * textureSize];
-        for (int y = 0; y < textureSize; y++)
-        for (int x = 0; x < textureSize; x++)
-        {
-            float u = x / (float)textureSize;
-            float v = y / (float)textureSize;
-            float wire = Mathf.Min(Mathf.Abs(Mathf.Repeat(u + v + .5f, 1f) - .5f),
-                Mathf.Abs(Mathf.Repeat(u - v + .5f, 1f) - .5f));
-            float edge = Mathf.InverseLerp(.021f, .052f, wire);
-            byte alpha = (byte)Mathf.RoundToInt(255f * (1f - Mathf.SmoothStep(0f, 1f, edge)));
-            pixels[y * textureSize + x] = new Color32(255, 255, 255, alpha);
-        }
-        iowaFenceTexture.SetPixels32(pixels);
-        iowaFenceTexture.Apply(true, true);
-        var links = MakeMaterial(new Color32(137, 146, 153, 255));
-        links.SetTexture("_BaseMap", iowaFenceTexture);
-        links.SetFloat("_AlphaClip", 1f);
-        links.SetFloat("_Cutoff", .34f);
-        links.SetFloat("_Cull", (float)CullMode.Off);
-        links.SetFloat("_AlphaToMask", 1f);
-        links.SetFloat("_Smoothness", .22f);
-        links.EnableKeyword("_ALPHATEST_ON");
-        links.SetOverrideTag("RenderType", "TransparentCutout");
-        links.renderQueue = (int)RenderQueue.AlphaTest;
+        var links = MakeTrackFenceMaterial("Iowa chain-link opacity");
 
         int sections = Mathf.CeilToInt(lapLength / 2f);
         var vertices = new Vector3[2 * (sections + 1)];
@@ -214,5 +182,43 @@ public sealed partial class TrackPreview
                 new Vector3(1.8f, 2.7f, .08f), doors);
             Box("Utility building roof vent", root, new Vector3(2f, height + .75f, 1.8f), new Vector3(2.9f, .82f, 1.65f), doors);
         }
+    }
+
+    private Material MakeTrackFenceMaterial(string textureName)
+    {
+        const int textureSize = 128;
+
+        trackFenceTexture = new Texture2D(textureSize, textureSize, TextureFormat.RGBA32, true)
+        {
+            name = textureName,
+            wrapMode = TextureWrapMode.Repeat,
+            filterMode = FilterMode.Trilinear,
+            anisoLevel = 8
+        };
+        var pixels = new Color32[textureSize * textureSize];
+        for (int y = 0; y < textureSize; y++)
+        for (int x = 0; x < textureSize; x++)
+        {
+            float u = x / (float)textureSize;
+            float v = y / (float)textureSize;
+            float wire = Mathf.Min(Mathf.Abs(Mathf.Repeat(u + v + .5f, 1f) - .5f),
+                Mathf.Abs(Mathf.Repeat(u - v + .5f, 1f) - .5f));
+            float edge = Mathf.InverseLerp(.021f, .052f, wire);
+            byte alpha = (byte)Mathf.RoundToInt(255f * (1f - Mathf.SmoothStep(0f, 1f, edge)));
+            pixels[y * textureSize + x] = new Color32(255, 255, 255, alpha);
+        }
+        trackFenceTexture.SetPixels32(pixels);
+        trackFenceTexture.Apply(true, true);
+        var links = MakeMaterial(new Color32(137, 146, 153, 255));
+        links.SetTexture("_BaseMap", trackFenceTexture);
+        links.SetFloat("_AlphaClip", 1f);
+        links.SetFloat("_Cutoff", .34f);
+        links.SetFloat("_Cull", (float)CullMode.Off);
+        links.SetFloat("_AlphaToMask", 1f);
+        links.SetFloat("_Smoothness", .22f);
+        links.EnableKeyword("_ALPHATEST_ON");
+        links.SetOverrideTag("RenderType", "TransparentCutout");
+        links.renderQueue = (int)RenderQueue.AlphaTest;
+        return links;
     }
 }

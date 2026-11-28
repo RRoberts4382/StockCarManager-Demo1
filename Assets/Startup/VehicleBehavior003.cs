@@ -16,6 +16,7 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
     internal float OvalPassingEase { get; set; }
     internal float[] TrackContactHalfWidths { get; set; }
     internal bool[] Obstructions { get; set; }
+    internal bool UseRoadPreferredLineEdges { get; set; }
     internal static float CombinedAggression(float driver, float race)
     {
         driver = float.IsNaN(driver) || float.IsInfinity(driver) ? .5f : Mathf.Clamp01(driver);
@@ -649,8 +650,9 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
             }
 
             bool followingPreferred = !directedDraftPass && target == targets[i] && !holdingPass && !followingLeader && !holdLaneAlongside;
+            bool useRoadPreferredEdge = UseRoadPreferredLineEdges && followingPreferred;
             float insideLimit = Mathf.Max(0f, widths[i] * .5f - PreferredLaneEdgeClearance(i, lane, inside));
-            bool recoveringInsideEdge = stabilize && lane * inside > insideLimit;
+            bool recoveringInsideEdge = stabilize && !useRoadPreferredEdge && lane * inside > insideLimit;
             float fittedAdvance = fittedAdvances?[i] ?? 0f;
             bool outwardArc = followingPreferred && fittedAdvance * inside < 0f;
             bool allowVariation = canVaryLane && !directedDraftPass && !holdingPass &&
@@ -920,6 +922,15 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
             {
                 float clearance = followingPreferred ? PreferredLaneEdgeClearance(i, candidate, inside) : PassEdgeClearance;
                 float edge = Mathf.Max(0f, widths[i] * .5f - clearance);
+                if (UseRoadPreferredLineEdges && followingPreferred)
+                {
+                    // Follow the authored SR verge excursion without giving passing
+                    // or lane variation the same extra pavement allowance.
+                    float side = Mathf.Sign(candidate);
+                    edge = Mathf.Max(widths[i] * .5f, targets[i] * side);
+                    if (candidate * side < lane * side && targets[i] * side < lane * side)
+                        edge = Mathf.Max(edge, lane * side);
+                }
                 // An inside lane can move out of bounds when the track narrows.
                 // Allow a partial return and still check the entire move against traffic.
                 bool reducesInsideOverlap = recoveringInsideEdge && candidate * inside < lane * inside;

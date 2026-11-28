@@ -7,13 +7,13 @@ public sealed partial class TrackPreview
     private const float IowaFlagStandSetback = 1.90f;
     private const float IowaFlagStandDeckHeight = 4.12f;
 
-    private Transform AddIowaFlagStandScenery()
+    private Transform AddIowaFlagStandScenery(float setback = IowaFlagStandSetback)
     {
         float station = definition.StartFinishFraction * lapLength;
         var edge = SampleOutsideEdge(station);
         string venue = VenueSceneryName;
         var stand = CreateObject(venue + " flag stand", transform).transform;
-        stand.SetLocalPositionAndRotation(edge.Position + edge.Outward * IowaFlagStandSetback,
+        stand.SetLocalPositionAndRotation(edge.Position + edge.Outward * setback,
             Quaternion.LookRotation(-edge.Outward, Vector3.up));
 
         var bridge = new IowaPitWorkMesh();
@@ -54,7 +54,7 @@ public sealed partial class TrackPreview
         Rail(new Vector3(-1.31f, deck - .25f, .48f), new Vector3(1.31f, deck - .25f, .48f), .046f, Part.DarkMetal);
         // The ladder is at the back. A gap in the rear guardrail lines up with its rungs.
         const float ladderCenter = .79f;
-        const float ladderBack = -1.38f;
+        float ladderBack = UsesWatkinsGlenGeometry ? -1.14f : -1.38f;
         float ladderBase = WalkwayHeight(ladderBack);
         foreach (float y in new[] { deck + .53f, railTop })
         {
@@ -86,8 +86,8 @@ public sealed partial class TrackPreview
         AddIowaFlagOfficial(venue + " assistant flag official", new Vector3(.80f, deck, -.34f), false);
         return official;
 
-        float WalkwayHeight(float z) => Mathf.Lerp(innerWalkway, outerWalkway,
-            Mathf.InverseLerp(.23f, 8.6f, IowaFlagStandSetback - z)) - edge.Position.y;
+        float WalkwayHeight(float z) => UsesWatkinsGlenGeometry ? .02f :
+            Mathf.Lerp(innerWalkway, outerWalkway, Mathf.InverseLerp(.23f, 8.6f, setback - z)) - edge.Position.y;
 
         void Rail(Vector3 start, Vector3 end, float radius, Part part) =>
             bridge.Cylinder(start, end, radius, radius, part);
@@ -146,21 +146,46 @@ public sealed partial class TrackPreview
             fascia.Box(new Vector3(0f, y, front + .017f), new Vector3(3.19f, .022f, .018f), Quaternion.identity, Part.Metal);
         IowaFlagStandMesh("Iowa flag stand fascia", stand, fascia, paint);
 
-        var emblem = new IowaPitWorkMesh();
-        var badge = CreateObject(venue + " flag stand emblem", stand).transform;
-        badge.localPosition = new Vector3(-1.11f, deck + .40f, front + .025f);
-        badge.localScale = new Vector3(1.34f, 1f, 1f);
-        emblem.Cylinder(Vector3.zero, new Vector3(0f, 0f, .026f), .296f, .296f, Part.Light, 32);
-        emblem.Cylinder(new Vector3(0f, 0f, .025f), new Vector3(0f, 0f, .037f), .267f, .267f, Part.Primary, 32);
-        for (int lane = -1; lane <= 1; lane++)
-            emblem.Box(new Vector3(-.018f, lane * .068f, .045f), new Vector3(.33f, .025f, .019f),
-                Quaternion.Euler(0f, 0f, 24f), lane == 1 ? Part.Accent : Part.Secondary);
-        for (int row = 0; row < 2; row++)
-        for (int column = 0; column < 3; column++)
-            if ((row + column) % 2 == 0)
-                emblem.Box(new Vector3(.074f + column * .046f, .125f - row * .046f, .052f),
-                    new Vector3(.044f, .044f, .014f), Quaternion.identity, Part.Light);
-        IowaFlagStandMesh("Iowa speedway emblem mesh", badge, emblem, paint);
+        var trackLogo = UsesWatkinsGlenGeometry ? Resources.Load<Texture2D>("Startup/WatkinsGlenFlagStandLogo") : null;
+        if (trackLogo != null)
+        {
+            var logo = CreateObject(venue + " flag stand logo", stand);
+            logo.transform.localPosition = new Vector3(-1.11f, deck + .40f, front + .026f);
+            float width = .91f;
+            float height = width * trackLogo.height / trackLogo.width;
+            var mesh = new Mesh { name = venue + " logo plaque" };
+            mesh.vertices = new[]
+            {
+                new Vector3(-width * .5f, -height * .5f, 0f), new Vector3(width * .5f, -height * .5f, 0f),
+                new Vector3(width * .5f, height * .5f, 0f), new Vector3(-width * .5f, height * .5f, 0f)
+            };
+            mesh.uv = new[] { Vector2.zero, Vector2.right, Vector2.one, Vector2.up };
+            mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            mesh.RecalculateNormals();
+            roadMeshes.Add(mesh);
+            var logoMaterial = MakeMaterial(Color.white);
+            logoMaterial.SetTexture("_BaseMap", trackLogo);
+            logo.AddComponent<MeshFilter>().sharedMesh = mesh;
+            logo.AddComponent<MeshRenderer>().sharedMaterial = logoMaterial;
+        }
+        else
+        {
+            var emblem = new IowaPitWorkMesh();
+            var badge = CreateObject(venue + " flag stand emblem", stand).transform;
+            badge.localPosition = new Vector3(-1.11f, deck + .40f, front + .025f);
+            badge.localScale = new Vector3(1.34f, 1f, 1f);
+            emblem.Cylinder(Vector3.zero, new Vector3(0f, 0f, .026f), .296f, .296f, Part.Light, 32);
+            emblem.Cylinder(new Vector3(0f, 0f, .025f), new Vector3(0f, 0f, .037f), .267f, .267f, Part.Primary, 32);
+            for (int lane = -1; lane <= 1; lane++)
+                emblem.Box(new Vector3(-.018f, lane * .068f, .045f), new Vector3(.33f, .025f, .019f),
+                    Quaternion.Euler(0f, 0f, 24f), lane == 1 ? Part.Accent : Part.Secondary);
+            for (int row = 0; row < 2; row++)
+            for (int column = 0; column < 3; column++)
+                if ((row + column) % 2 == 0)
+                    emblem.Box(new Vector3(.074f + column * .046f, .125f - row * .046f, .052f),
+                        new Vector3(.044f, .044f, .014f), Quaternion.identity, Part.Light);
+            IowaFlagStandMesh("Iowa speedway emblem mesh", badge, emblem, paint);
+        }
 
         var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         if (font == null)

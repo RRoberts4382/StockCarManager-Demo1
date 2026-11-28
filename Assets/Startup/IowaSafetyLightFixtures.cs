@@ -18,10 +18,10 @@ public sealed partial class TrackPreview
         ("Front straight entrance", .943915530f)
     };
 
-    private void AddIowaSafetyLightFixtures((string Name, float Station)[] sites = null)
+    private void AddIowaSafetyLightFixtures((string Name, float Station)[] sites = null,
+        System.Func<float, (Vector3 Position, Vector3 Outward)> fenceLine = null, float wallHeight = 1.067f)
     {
-        const float wallHeight = 1.067f;
-        const float lampHeight = wallHeight + 1.524f;
+        float lampHeight = wallHeight + 1.524f;
         var parent = CreateObject(VenueSceneryName + " safety light fixtures", transform).transform;
         var housing = new IowaPitWorkMesh();
         var leftAmber = new IowaPitWorkMesh();
@@ -43,8 +43,8 @@ public sealed partial class TrackPreview
 
         void AddFixture(string name, float station)
         {
-            var edge = SampleOutsideEdge(station);
-            Vector3 mount = edge.Position + edge.Outward * .275f;
+            var edge = fenceLine == null ? SampleOutsideEdge(station) : fenceLine(station);
+            Vector3 mount = edge.Position + edge.Outward * (fenceLine == null ? .275f : 0f);
             Vector3 faceCenter = edge.Position - edge.Outward * .72f + Vector3.up * lampHeight;
             Vector3 driver = TrackPoint(station - 60f, 0f, out _, out _) + Vector3.up;
             Quaternion facing = Quaternion.LookRotation(driver - faceCenter, Vector3.up);

@@ -134,8 +134,8 @@ internal static class TrackGrandstandScenery
             }),
             [22] = ("Watkins Glen", new[]
             {
-                Run("Frontstretch Grandstand", -.045f, .052f, 22, 14f, Blue, Aluminum, suites: 1),
-                Run("Frontstretch Approach Bleachers", -.106f, -.071f, 13, 13f, Aluminum, Aluminum,
+                Run("Frontstretch Grandstand", -.045f, .052f, 22, 2.44f, Blue, Aluminum, suites: 1),
+                Run("Frontstretch Approach Bleachers", -.106f, -.071f, 13, 2.44f, Aluminum, Aluminum,
                     bayLength: 22f)
             }),
             [23] = ("Sonoma", new[]
@@ -340,7 +340,7 @@ internal static class TrackGrandstandScenery
                 float station = Mathf.Lerp(start, end, point / 8f);
                 foundation = Mathf.Max(foundation, sampleEdge(station).Position.y + .02f);
             }
-            if (run.HasWalkway)
+            if (run.HasWalkway || trackId == 22)
                 AddTrackWalkway(section.transform, run.Start, run.End, run.Setback, foundation);
 
             var nearBatch = new StandMeshBatch();
@@ -352,7 +352,13 @@ internal static class TrackGrandstandScenery
                 var last = sampleEdge(Mathf.Lerp(start, end, (float)(bay + 1) / bays));
                 Vector3 a = first.Position + first.Outward * run.Setback;
                 Vector3 b = last.Position + last.Outward * run.Setback;
-                a.y = b.y = foundation;
+                if (trackId == 22)
+                {
+                    a.y = first.Position.y + .02f;
+                    b.y = last.Position.y + .02f;
+                }
+                else
+                    a.y = b.y = foundation;
                 if (Vector3.Dot(b - a, Vector3.Cross(Vector3.up, first.Outward)) < 0f)
                 {
                     (a, b) = (b, a);
@@ -392,7 +398,7 @@ internal static class TrackGrandstandScenery
             float innerOffset = trackId is 4 or 21 or 30 or 31 or 32 or 34 or TrackPreview.IowaTrackId ? ConcreteInsideWall : .015f;
             AddWalkway(walkwayParent, layer, (finishFraction + start) * lapLength,
                 (finishFraction + end) * lapLength, setback, foundation, ground, sampleEdge,
-                material, ownedMeshes, innerOffset, .02f);
+                material, ownedMeshes, innerOffset, .02f, followTrackGrade: trackId == 22);
         }
     }
 
@@ -517,7 +523,8 @@ internal static class TrackGrandstandScenery
 
     private static void AddWalkway(Transform parent, int layer, float start, float end, float setback,
         float foundation, float ground, Func<float, (Vector3 Position, Vector3 Outward)> sampleEdge,
-        Material material, ICollection<Mesh> ownedMeshes, float innerOffset = ConcreteInsideWall, float innerLift = -.04f)
+        Material material, ICollection<Mesh> ownedMeshes, float innerOffset = ConcreteInsideWall, float innerLift = -.04f,
+        bool followTrackGrade = false)
     {
         // Wedge sections share the bay-front chord. Paving continues under the first row.
         int steps = Mathf.CeilToInt((end - start) / 1.35f);
@@ -548,10 +555,10 @@ internal static class TrackGrandstandScenery
         (Vector3 Inner, Vector3 Outer) WalkwayRow(float station)
         {
             var edge = sampleEdge(station);
-            Vector3 inner = edge.Position + edge.Outward * innerOffset;
+            Vector3 inner = edge.Position + edge.Outward * (followTrackGrade ? 0f : innerOffset);
             inner.y = Mathf.Max(ground + .025f, edge.Position.y + innerLift);
             Vector3 outer = edge.Position + edge.Outward * (setback + 1.2f);
-            outer.y = foundation;
+            outer.y = followTrackGrade ? inner.y : foundation;
             return (inner, outer);
         }
 

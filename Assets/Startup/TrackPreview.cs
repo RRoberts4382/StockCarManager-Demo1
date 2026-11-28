@@ -877,7 +877,12 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         float groundSpan = Mathf.Max(2048f, raceCamera.farClipPlane * 3.5f);
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
-        grassGround = Box("Grass", transform, new Vector3(0f, groundHeight - 0.45f, 0f),
+        if (customLayout != null && track.visualCoursePoints?.Length >= 2)
+            groundHeight = Mathf.Min(groundHeight, track.visualCoursePoints.Min(point => point.elevationMeters));
+        if (UsesWatkinsGlenGeometry)
+            DrawWatkinsTerrain(grass);
+        float grassBase = watkinsTerrain != null ? watkinsTerrainBase - .005f : groundHeight - .05f;
+        grassGround = Box("Grass", transform, new Vector3(0f, grassBase - 0.4f, 0f),
             new Vector3(groundSpan, 0.8f, groundSpan), grass).transform;
         ApplyCameraPose();
         importedTrackGeometry = customLayout != null && (track.id switch
@@ -937,6 +942,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         AddDashedLaneMarkings(finishDistance, curb);
         if (track.pitRoad?.enabled == true && customLayout != null)
             DrawPitRoad(track.pitRoad, road, curb);
+        if (customLayout != null && track.visualCoursePoints?.Length >= 2)
+            DrawVisualCourse(track.visualCoursePoints, road, curb, grass);
+        if (UsesWatkinsGlenGeometry && track.pitRoad?.enabled == true)
+            DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
         AddTrackScenery(track.id);
         AddSpecialtyGarageSite();
         if (track.id == BristolTrackId)
@@ -983,6 +992,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         carGlass = glass;
         for (int i = 0; i < cars.Length; i++)
             ConfigureOnboardCamera(i);
+        if (UsesWatkinsGlenGeometry)
+        {
+            AddWatkinsRaceSignals();
+            DrawWatkinsInfield(road);
+            BuildIowaFans();
+        }
         if (track.id == IowaTrackId && importedTrackGeometry && pitRoute != null)
         {
             AddIowaScoringPylon();
@@ -1954,7 +1969,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
         }
 
-        engineAudio ??= new TrackEngineAudio(cars);
+        engineAudio ??= new TrackEngineAudio(cars, RandomYawEngineRpmBoost);
         engineAudio.Update(cars, SessionRun, raceCamera.transform);
     }
 
@@ -3191,6 +3206,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             trafficBehavior.OvalPassingEase = forecastOvalPassing ? OvalPassingEase : 0f;
             trafficBehavior.TrackContactHalfWidths = ovalTraffic ? raceCarHalfWidths : null;
             trafficBehavior.Obstructions = hasObstruction && canRouteObstructions ? trafficObstructions : null;
+            trafficBehavior.UseRoadPreferredLineEdges = definition.majorStyle == "Road" && !IgnorePreferredDrivingLine;
             try
             {
                 trafficBehavior.AvoidTraffic(trafficLaneControl, stabilizeTrafficLane, lapLength, inside, seconds, allowPassing,
@@ -3208,6 +3224,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 trafficBehavior.OvalPassingEase = 0f;
                 trafficBehavior.TrackContactHalfWidths = null;
                 trafficBehavior.Obstructions = null;
+                trafficBehavior.UseRoadPreferredLineEdges = false;
             }
         }
         else
@@ -3403,12 +3420,17 @@ public sealed partial class TrackPreview : MonoBehaviour
         float after = before + forward;
         float edge = RoadWidths(after).x * 0.5f + 2f;
         float nextLane = oldLane + crash.SideSpeed * seconds;
-        if (definition.id == BristolTrackId && customLayout != null)
+        var runoffProfile = UsesWatkinsGlenGeometry ? WatkinsRunoff(after) : (Width: 0f, Side: 0f);
+        float runoff = runoffProfile.Width;
+        float runoffSide = runoff > 0f ? runoffProfile.Side : 0f;
+        if (definition.id == BristolTrackId && customLayout != null || runoff > 0f)
         {
             // Clear the wall with the whole car, including when it rotates broadside.
             const float spinningCarRadius = 1.75f;
-            float outerSide = -customLayout.InsideSign;
+            float outerSide = runoff > 0f ? runoffSide : -customLayout.InsideSign;
             float wallLimit = RoadWidths(after).x * 0.5f - spinningCarRadius;
+            if (runoff > 0f)
+                wallLimit += runoff + WatkinsTrackBarrierOffset - WatkinsSteelHalfWidth;
             if (nextLane * outerSide >= wallLimit)
             {
                 nextLane = wallLimit * outerSide;
@@ -3423,7 +3445,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                 }
             }
         }
-        crash.Lane = Mathf.Clamp(nextLane, -edge, edge);
+        crash.Lane = Mathf.Clamp(nextLane, -edge - (runoffSide < 0f ? runoff : 0f),
+            edge + (runoffSide > 0f ? runoff : 0f));
         crash.Yaw += crash.Spin * seconds;
         crash.ForwardSpeed = Mathf.MoveTowards(crash.ForwardSpeed, 0f, 7f * seconds);
         crash.SideSpeed = Mathf.MoveTowards(crash.SideSpeed, 0f, 6f * seconds);
@@ -4152,7 +4175,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
         (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
     private bool UsesKansasLowLanePitRoute => definition.id == KansasTrackId && importedTrackGeometry;
-    private bool UsesAuthoredLowLanePitRoute => UsesKansasLowLanePitRoute || definition.id is DarlingtonTrackId or CoronadoTrackId;
+    private bool UsesAuthoredLowLanePitRoute => UsesKansasLowLanePitRoute || definition.id is DarlingtonTrackId or CoronadoTrackId || UsesWatkinsGlenGeometry;
     private bool UsesEarlyLowLanePitApproach => UsesAuthoredLowLanePitRoute || definition.id == GatewayTrackId;
     private bool UsesEarlyApronPitApproach => definition.id is MichiganTrackId or PoconoTrackId or LasVegasTrackId;
     private bool UsesSettledPlayerPitApproach => UsesAuthoredApronHandoffs ||
@@ -4268,7 +4291,10 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private float LimitApronExitSpeed(TrackPitTraffic.Car car, float speed)
     {
-        if (definition.id == LasVegasTrackId && !car.InPit)
+        if (car.InPit)
+            return pitTraffic?.HoldsPitSpeed(car) == true ? Mathf.Min(speed, pitTraffic.SpeedLimit) : speed;
+
+        if (definition.id == LasVegasTrackId)
         {
             PrepareApronExit(car);
             // At full speed the wide apron crossing cannot fit on the backstretch.
@@ -4279,15 +4305,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (definition.id != NorthWilkesboroTrackId)
             return speed;
 
-        // Continue the limit from the pit speed line through the exit connector.
-        // The short straights cannot fit the lateral crossing at racing speed.
-        if (car.InPit)
-        {
-            float limitEnd = pitTraffic.RoadStart + pitTraffic.RoadLength * definition.pitRoad.speedLimitEnd;
-            return car.PitDistance >= limitEnd && ApronExitAvailable(pitTraffic.ExitDistance)
-                ? Mathf.Min(speed, pitTraffic.SpeedLimit) : speed;
-        }
-
+        // The apron crossing also needs a low-speed merge on these short straights.
         PrepareApronExit(car);
         return car.ApronExitActive ? Mathf.Min(speed, pitTraffic.SpeedLimit) : speed;
     }
@@ -6138,11 +6156,11 @@ public sealed partial class TrackPreview : MonoBehaviour
                 float widthOffset = halfWidth - roadHalfWidth;
                 Vector3 innerPoint = TrackPoint(distance, inner + Mathf.Sign(inner) * widthOffset, out _, out var up) + up * height;
                 if (innerEdgeAtGround)
-                    innerPoint.y = groundHeight - 0.06f;
+                    innerPoint.y = watkinsTerrain != null ? WatkinsTerrainHeight(innerPoint) - .025f : groundHeight - 0.06f;
                 vertices[current] = innerPoint;
                 Vector3 outerPoint = TrackPoint(distance, outer + Mathf.Sign(outer) * widthOffset, out _, out _) + up * height;
                 if (outerEdgeAtGround)
-                    outerPoint.y = groundHeight - 0.06f;
+                    outerPoint.y = watkinsTerrain != null ? WatkinsTerrainHeight(outerPoint) - .025f : groundHeight - 0.06f;
                 vertices[current + 1] = outerPoint;
             }
 
@@ -6228,6 +6246,86 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
 
             AddRoadMesh(name, material, vertices, triangles);
+        }
+    }
+
+    private void DrawVisualCourse(TrackLayoutPoint[] points, Material pavement, Material paint, Material grass)
+    {
+        const float pavingBias = -0.10f;
+        const float wallClearance = 2f;
+        const float wallThickness = 0.35f;
+        const float wallHeight = 1.05f;
+        var center = new Vector3[points.Length];
+        var right = new Vector3[points.Length];
+        var hasClearance = new bool[points.Length];
+        for (int i = 0; i < points.Length; i++)
+        {
+            var source = points[i];
+            center[i] = customLayout.ToTrackSpace(new Vector3(source.x, source.elevationMeters, source.z));
+            center[i].y += pavingBias;
+        }
+        for (int i = 0; i < center.Length; i++)
+        {
+            Vector3 tangent = center[Mathf.Min(i + 1, center.Length - 1)] - center[Mathf.Max(i - 1, 0)];
+            right[i] = Vector3.Cross(Vector3.up, tangent).normalized;
+            float mainDistance = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, center[i]);
+            Vector3 separation = center[i] - customLayout.Sample(mainDistance, out _, out _);
+            separation.y = 0f;
+            float minimum = roadHalfWidth + RoadWidths(mainDistance).x * 0.5f + wallClearance + wallThickness + 1.5f;
+            hasClearance[i] = separation.sqrMagnitude > minimum * minimum;
+        }
+
+        AddStrip("Alternate course asphalt", pavement, -roadHalfWidth, 0f, roadHalfWidth, 0f, false);
+        AddStrip("Alternate course left edge stripe", paint,
+            -roadHalfWidth + 0.12f, 0.015f, -roadHalfWidth + 0.27f, 0.015f, true);
+        AddStrip("Alternate course right edge stripe", paint,
+            roadHalfWidth - 0.27f, 0.015f, roadHalfWidth - 0.12f, 0.015f, true);
+        if (UsesWatkinsGlenGeometry)
+        {
+            var steel = MakeWatkinsBarrierSteel();
+            DrawWatkinsVerge("Boot verge", grass, center, right, hasClearance, roadHalfWidth);
+            DrawWatkinsBootCones(center, right);
+            DrawWatkinsSteel("Boot left steel barrier", steel, center, right, hasClearance, -roadHalfWidth - wallClearance, catchFence: true);
+            DrawWatkinsSteel("Boot right steel barrier", steel, center, right, hasClearance, roadHalfWidth + wallClearance, catchFence: true);
+            return;
+        }
+        var concrete = MakeMaterial(new Color32(168, 171, 172, 255));
+        for (int side = -1; side <= 1; side += 2)
+        {
+            float inner = side * (roadHalfWidth + wallClearance);
+            float outer = inner + side * wallThickness;
+            float left = Mathf.Min(inner, outer);
+            float rightEdge = Mathf.Max(inner, outer);
+            float pavementEdge = side * roadHalfWidth;
+            AddStrip(side < 0 ? "Alternate course left shoulder" : "Alternate course right shoulder",
+                grass, Mathf.Min(pavementEdge, left), -0.02f, Mathf.Max(pavementEdge, rightEdge), -0.02f, true);
+            string wall = side < 0 ? "Alternate course left wall" : "Alternate course right wall";
+            AddStrip(wall + " cap", concrete, left, wallHeight, rightEdge, wallHeight, true);
+            AddStrip(wall + " left face", concrete, left, 0f, left, wallHeight, true);
+            AddStrip(wall + " right face", concrete, rightEdge, wallHeight, rightEdge, 0f, true);
+        }
+
+        void AddStrip(string name, Material material, float left, float leftHeight,
+            float rightEdge, float rightHeight, bool clearOfRaceCourse)
+        {
+            var vertices = new Vector3[center.Length * 2];
+            var triangles = new List<int>((center.Length - 1) * 6);
+            for (int i = 0; i < center.Length; i++)
+            {
+                int row = i * 2;
+                vertices[row] = center[i] + right[i] * left + Vector3.up * leftHeight;
+                vertices[row + 1] = center[i] + right[i] * rightEdge + Vector3.up * rightHeight;
+                if (i == 0 || (clearOfRaceCourse && (!hasClearance[i - 1] || !hasClearance[i])))
+                    continue;
+                triangles.Add(row - 2);
+                triangles.Add(row);
+                triangles.Add(row + 1);
+                triangles.Add(row - 2);
+                triangles.Add(row + 1);
+                triangles.Add(row - 1);
+            }
+            if (triangles.Count > 0)
+                AddRoadMesh(name, material, vertices, triangles.ToArray());
         }
     }
 
@@ -6486,7 +6584,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
 
         grandstandScenery = TrackGrandstandScenery.AddLargeTrack(definition.id, transform, PreviewLayer,
-            lapLength, definition.StartFinishFraction, groundHeight, SampleOutsideEdge, MakeMaterial, roadMeshes,
+            lapLength, definition.StartFinishFraction, groundHeight,
+            UsesWatkinsGlenGeometry ? SampleWatkinsStandWall : SampleOutsideEdge, MakeMaterial, roadMeshes,
             importedScenery, importedGrandstandRenderers);
     }
 
@@ -6830,7 +6929,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 pitLengths[0] = apronConnectors[entrance].length[128];
                 pitLengths[2] = apronConnectors[exit].length[128];
             }
-            if (UsesBottomLanePitMerge(definition.id) || UsesAuthoredApronHandoffs)
+            if (UsesBottomLanePitMerge(definition.id) || UsesAuthoredApronHandoffs || UsesWatkinsGlenGeometry)
             {
                 pitEntryTrackLane = PitAttachmentLane(entrance.Sample(0f), entryDistance);
                 pitExitTrackLane = PitAttachmentLane(exit.Sample(1f), exitDistance);
@@ -6889,15 +6988,15 @@ public sealed partial class TrackPreview : MonoBehaviour
             Vector3 position = customLayout.ToTrackSpace(source);
             float fraction = spline.ClosestFraction(source);
             if (customLayout.HasElevation)
-                position.y = PitHeight(roadStart, roadEnd, fraction);
+                position.y = PitPosition(spline, fraction, roadStart, roadEnd).y;
 
             if (practiceStallDistances != null && i < cars.Length)
             {
                 practiceStallDistances[i] = pitLengths[0] + fraction * pitLengths[1];
-                position.y = PitHeight(roadStart, roadEnd, fraction);
+                position.y = PitPosition(spline, fraction, roadStart, roadEnd).y;
                 practiceStallPositions[i] = position;
             }
-            if (!importedTrackGeometry)
+            if (!importedTrackGeometry && !UsesWatkinsGlenGeometry)
                 Box("Pit stall", transform, position + Vector3.up * 0.055f, new Vector3(0.6f, 0.025f, 0.6f), markings);
         }
 
@@ -6920,7 +7019,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
             AddInfieldGarageSite(spline, pit.widthMeters, roadStart, roadEnd);
-        else if (definition.id != BristolTrackId && !importedTrackGeometry &&
+        else if (definition.id != BristolTrackId && !importedTrackGeometry && !UsesWatkinsGlenGeometry &&
             (pitTraffic == null || !TryAddLargeTrackGarage(spline, pit.widthMeters, roadStart, roadEnd)))
             DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd);
     }
@@ -7121,7 +7220,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         pitTraffic.ConfigureField(isQualifying ? new[] { qualifying.Car } : trafficCars,
             practiceStallDistances, stallLanes, customLayout.InsideSign);
         pitTraffic.EntryReady = !isQualifying || definition.id == PhoenixTrackId || UsesEarlyLowLanePitApproach ? PitEntryReady : null;
-        if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
+        if (UsesWatkinsGlenGeometry)
+        {
+            pitTraffic.ExitMergeSetback = WatkinsExitHoldSetback;
+            pitTraffic.ExitGapClear = isQualifying ? null : WatkinsExitGapClear;
+        }
+        else if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
             definition.id == MichiganTrackId && importedTrackGeometry)
         {
             pitTraffic.ExitGapClear = isQualifying || ApronExitAvailable(pitTraffic.ExitDistance) ? null : PitExitGapClear;
@@ -7296,7 +7400,14 @@ public sealed partial class TrackPreview : MonoBehaviour
                 if (bristolConnector)
                     vertices[index].y = BristolConnectorHeight(vertices[index], out clearance[index]);
                 else if (underMainTrack)
+                {
                     clearance[index] = MainTrackClearance(vertices[index]);
+                    if (UsesWatkinsGlenGeometry && clearance[index] < 0f)
+                    {
+                        float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, vertices[index]);
+                        vertices[index].y = Mathf.Min(vertices[index].y, customLayout.Sample(station, out _, out _).y - .015f);
+                    }
+                }
             }
         }
 
@@ -7336,7 +7447,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 if (Mathf.Abs(normal.y) < .000001f) return;
                 if (normal.y < 0f) (b, c) = (c, b);
             }
-            else if (underMainTrack && (bristolConnector
+            else if (underMainTrack && (bristolConnector || UsesWatkinsGlenGeometry
                 ? clearance[a] < 0f && clearance[b] < 0f && clearance[c] < 0f
                 : clearance[a] < 0f || clearance[b] < 0f || clearance[c] < 0f))
                 return;
@@ -7391,7 +7502,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Vector3 PitPosition(TrackPitSpline spline, float fraction, float startHeight, float endHeight)
     {
         Vector3 position = customLayout.ToTrackSpace(spline.Sample(fraction));
-        position.y = PitHeight(startHeight, endHeight, Mathf.Clamp01(fraction));
+        position.y = UsesWatkinsGlenGeometry ? WatkinsPitHeight(spline, fraction)
+            : PitHeight(startHeight, endHeight, Mathf.Clamp01(fraction));
         return position;
     }
 
@@ -8336,8 +8448,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (generatedTrackGrassMask != null)
             Destroy(generatedTrackGrassMask);
         ReleaseDoverTrackFinish();
-        if (iowaFenceTexture != null)
-            Destroy(iowaFenceTexture);
+        if (trackFenceTexture != null)
+            Destroy(trackFenceTexture);
     }
 }
 

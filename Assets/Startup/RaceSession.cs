@@ -1262,6 +1262,8 @@ internal sealed class RaceSessionRun
         return UnityEngine.Mathf.SmoothStep(0f, 1f, UnityEngine.Mathf.InverseLerp(.25f, 1.4f, lateralG));
     }
 
+    internal float SignedTrackCurvatureAt(float distance) => tireTemperatures.CurvatureAt(distance);
+
     internal float TireHandlingTurnAt(float distance)
     {
         float turnWeight = inputSpeedProfile.TireTurnWeightAt(distance);
@@ -1272,7 +1274,7 @@ internal sealed class RaceSessionRun
         // curvature so quick changes in turn direction stay continuous.
         const float minimumFullDirectionCurvature = 0.00015f;
         float turnDirection = UnityEngine.Mathf.Clamp(
-            tireTemperatures.CurvatureAt(distance) / minimumFullDirectionCurvature, -1f, 1f);
+            SignedTrackCurvatureAt(distance) / minimumFullDirectionCurvature, -1f, 1f);
         return turnWeight * turnDirection;
     }
 

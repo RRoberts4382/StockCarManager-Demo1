@@ -46,7 +46,7 @@ internal sealed class RaceWheelAnimation
         foreach (var wheel in wheels)
         {
             if (wheel.Front != front || wheel.Center.x * side <= 0f) continue;
-            center = wheel.Center + wheel.Steer.localRotation * (Vector3.right * (side * wheel.HalfWidth));
+            center = wheel.Center + wheel.SurfaceOffset + wheel.Steer.localRotation * (Vector3.right * (side * wheel.HalfWidth));
             radius = wheel.Radius;
             rotation = wheel.Angle * Mathf.Deg2Rad * side;
             return true;
@@ -102,6 +102,7 @@ internal sealed class RaceWheelAnimation
     public void Reset()
     {
         initialized = false;
+        PresentSurfaceLift(null);
         foreach (var wheel in wheels)
         {
             wheel.Angle = 0f;
@@ -249,7 +250,46 @@ internal sealed class RaceWheelAnimation
         presentedRearYaw = yaw.rotation;
         foreach (var wheel in wheels)
             if (!wheel.Front)
-                wheel.Steer.SetLocalPositionAndRotation(yaw.position + yaw.rotation * wheel.Center, yaw.rotation);
+                wheel.Steer.SetLocalPositionAndRotation(yaw.position + yaw.rotation * wheel.Center + wheel.SurfaceOffset, yaw.rotation);
+    }
+
+    internal (float FrontLeft, float FrontRight, float RearLeft, float RearRight)
+        PresentSurfaceLift(Func<Vector3, float> heightAtContact)
+    {
+        (float FrontLeft, float FrontRight, float RearLeft, float RearRight) corners = default;
+        foreach (var wheel in wheels)
+        {
+            if (heightAtContact == null && wheel.SurfaceOffset == Vector3.zero)
+                continue;
+
+            var steer = wheel.Steer;
+            var parent = steer.parent;
+            Vector3 basePosition = steer.localPosition - wheel.SurfaceOffset;
+            wheel.SurfaceOffset = Vector3.zero;
+            if (heightAtContact != null)
+            {
+                Vector3 contact = basePosition - steer.localRotation * (Vector3.up * wheel.Radius);
+                // Sample the full contact width so a tire straddling the outer
+                // kerb edge still rests on the raised portion under its tread.
+                Vector3 tread = steer.localRotation * (Vector3.right * wheel.HalfWidth);
+                float lift = 0f;
+                for (int sample = -2; sample <= 2; sample++)
+                    lift = Mathf.Max(lift, heightAtContact(parent.TransformPoint(contact + tread * (sample * .5f))));
+                wheel.SurfaceOffset = parent.InverseTransformVector(Vector3.up * lift);
+                if (wheel.Front)
+                {
+                    if (wheel.Center.x < 0f) corners.FrontLeft = lift;
+                    else corners.FrontRight = lift;
+                }
+                else
+                {
+                    if (wheel.Center.x < 0f) corners.RearLeft = lift;
+                    else corners.RearRight = lift;
+                }
+            }
+            steer.localPosition = basePosition + wheel.SurfaceOffset;
+        }
+        return corners;
     }
 
     private static Bounds BoundsInCar(Transform car, MeshRenderer renderer)
@@ -280,6 +320,7 @@ internal sealed class RaceWheelAnimation
         public float FilteredSteering;
         public float PresentedAngle;
         public float PresentedSteering;
+        public Vector3 SurfaceOffset;
 
         public Wheel(string name, Transform steer, Transform spin, float radius, float halfWidth, bool front)
         {

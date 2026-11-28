@@ -17,6 +17,13 @@ public enum TrackLaneMarkingCoverage
 }
 
 [Serializable]
+public sealed class RoadSpeedTarget
+{
+    public float lapFraction;
+    public float mph;
+}
+
+[Serializable]
 public sealed class TrackDefinition
 {
     public int id;
@@ -62,9 +69,16 @@ public sealed class TrackDefinition
     public int[] raceStageLaps;
     public TrackWeights weights = new TrackWeights();
     public TrackLayoutPoint[] layoutPoints = Array.Empty<TrackLayoutPoint>();
+    // Open strip rendered alongside the circuit. Never used for race or pit paths.
+    public TrackLayoutPoint[] visualCoursePoints = Array.Empty<TrackLayoutPoint>();
+    public TrackLayoutPoint[] visualBypassPoints = Array.Empty<TrackLayoutPoint>();
+    public TrackRunoffPoint[] runoffPoints = Array.Empty<TrackRunoffPoint>();
     // Signed offsets in metres along the banked surface, sampled at uniform
     // lap intervals from layout station zero. The last sample wraps to the first.
     public float[] preferredLineLaneMetres = Array.Empty<float>();
+    // Neutral benchmark targets by layout fraction. Normal vehicle and grip
+    // modifiers still scale the resulting road-course speed profile.
+    public RoadSpeedTarget[] roadSpeedTargets = Array.Empty<RoadSpeedTarget>();
     public TrackBankingTransition[] bankingTransitions;
     // Opt in to continuous interpolation between authored bank values in layoutPoints.
     public bool smoothLayoutBanking;
@@ -299,6 +313,14 @@ public sealed class TrackRaceMarkers
     public bool hasRestartZone;
     public float restartZoneStart = 0.90f;
     public float restartZoneEnd = 0.98f;
+}
+
+[Serializable]
+public sealed class TrackRunoffPoint
+{
+    public float lapFraction;
+    public float widthMeters;
+    public bool inside;
 }
 
 [Serializable]

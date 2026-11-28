@@ -8,6 +8,7 @@ public sealed partial class TrackPreview
     private string VenueSceneryName => definition.id switch
     {
         PhoenixTrackId => "Phoenix",
+        WatkinsGlenTrackId => "Watkins Glen",
         LasVegasTrackId => "Las Vegas",
         DoverTrackId => DoverVenueName,
         RiversideModelledTrackId => "Riverside",

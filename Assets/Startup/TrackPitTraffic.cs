@@ -178,6 +178,7 @@ internal sealed class TrackPitTraffic
     internal System.Func<Car, float, bool> CautionTailExitClear;
     internal System.Func<Car, bool, bool> ExitGapClear;
     internal System.Func<bool> ExitCheckAvailable;
+    internal float ExitMergeSetback;
     internal const float PitApproachDeceleration = 6f;
 
     public float RoadStart { get; }
@@ -187,6 +188,11 @@ internal sealed class TrackPitTraffic
     public float ParkingDistance => PaceBayParkingDistance ?? (RoadEnd - Mathf.Min(4f, RoadLength * 0.1f));
     public float RouteLength => boundaries[2];
     public float SpeedLimit => speedLimit;
+
+    private float PitRoadStart(Car car) => car.FrontEntry ? frontJoin : RoadStart;
+
+    internal bool HoldsPitSpeed(Car car) => car.InPit && !car.BackExit &&
+        car.PitDistance >= PitRoadStart(car) && car.PitDistance < RoadEnd;
 
     internal float ThroughLaneAt(float distance) => TravelLaneAt(distance, false);
 
@@ -701,22 +707,19 @@ internal sealed class TrackPitTraffic
                 freeSpeed = Mathf.Min(freeSpeed, ApproachLimit(0f, remaining, seconds));
             }
         }
-        if (car.BackExit || !car.InPit && float.IsInfinity(car.NextEntry)) return freeSpeed;
+        if (car.BackExit) return freeSpeed;
+        if (!car.InPit && float.IsInfinity(car.NextEntry)) return freeSpeed;
         bool front = car.InPit ? car.FrontEntry : UsesFrontEntry(car);
         float from = car.InPit ? car.PitDistance : 0f;
         float beforeEntry = car.InPit ? 0f : Mathf.Max(0f, car.NextEntry - car.TrackDistance);
         float roadBegin = front ? frontJoin : RoadStart;
         float speed = StallEntryReservationSpeed(car, freeSpeed, seconds);
-        if (InSingleFileApproach(car))
-            speed = Mathf.Min(speed, speedLimit);
         if (car.WaitingForExitMerge)
             speed = Mathf.Min(speed, ApproachLimit(0f, Mathf.Max(0f, car.ExitHoldDistance - from), seconds));
-        if (from < boundaries[1])
-        {
-            float limit = car.InPit && from >= boundaries[0] ? speedLimit :
-                ApproachLimit(speedLimit, beforeEntry + PhysicalDistance(from, roadBegin), seconds);
-            speed = Mathf.Min(speed, limit);
-        }
+        if (HoldsPitSpeed(car))
+            speed = Mathf.Min(speed, speedLimit);
+        else if (!car.InPit || from < roadBegin)
+            speed = Mathf.Min(speed, ApproachLimit(speedLimit, beforeEntry + PhysicalDistance(from, roadBegin), seconds));
         if (!float.IsInfinity(stopAt))
         {
             float distance = beforeEntry + PhysicalDistance(from, stopAt);
@@ -744,7 +747,8 @@ internal sealed class TrackPitTraffic
         car.WaitingForExitMerge = false;
         if (ExitGapClear == null || !car.InPit || car.BackExit || car.ExitMergeGranted) return;
         bool back = CanUseBackExit(car, stopAt);
-        float hold = back ? backLeave : RoadEnd;
+        float hold = back ? backLeave : ExitMergeSetback > 0f
+            ? Mathf.Max(RoadEnd, RouteLength - ExitMergeSetback) : RoadEnd;
         if (stopAt <= hold || car.PitDistance > hold + .02f) return;
         car.ExitHoldDistance = hold;
         // Stall departures are handled by maneuver avoidance, not exit admission.
@@ -1150,7 +1154,7 @@ internal sealed class TrackPitTraffic
             }
 
             int segment = car.PitDistance < boundaries[0] ? 0 : car.PitDistance < boundaries[1] ? 1 : 2;
-            float speed = segment == 1 ? Mathf.Min(trackSpeed, speedLimit) : trackSpeed;
+            float speed = HoldsPitSpeed(car) ? Mathf.Min(trackSpeed, speedLimit) : trackSpeed;
             speed = TrafficSpeed(car, seconds, speed, stopAt);
             if (car.BypassingBlockedStall) stopAt = float.PositiveInfinity;
             bool stopInSegment = stopAt >= car.PitDistance && stopAt <= boundaries[segment];
@@ -1176,6 +1180,15 @@ internal sealed class TrackPitTraffic
                 ? frontEntryLength / frontJoin : 1f;
             if (distanceScale != 1f && target > frontJoin)
                 target = frontJoin;
+
+            // Split a movement step at the physical road boundary so the speed
+            // applied before it is never carried into a different route section.
+            float roadStart = PitRoadStart(car);
+            float nextSpeedBoundary = car.PitDistance < roadStart ? roadStart : RoadEnd;
+            bool crossingSpeedBoundary = car.PitDistance < nextSpeedBoundary && target > nextSpeedBoundary;
+            if (crossingSpeedBoundary)
+                target = nextSpeedBoundary;
+
             float remaining = (target - car.PitDistance) * distanceScale;
             if (remaining > speed * seconds)
             {
@@ -1189,6 +1202,8 @@ internal sealed class TrackPitTraffic
             seconds -= remaining / speed;
             car.Odometer += remaining;
             car.PitDistance = target;
+            if (crossingSpeedBoundary)
+                continue;
             if (waitingForBackExit || waitingForMerge || waitingForCautionTail)
                 return;
             if (takeBackExit)
