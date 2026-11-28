@@ -3,16 +3,21 @@ using UnityEngine;
 internal sealed class TrackEngineAudio
 {
     private const int ReferenceRpm = 4000; // Both recorded loops were pitch-normalized to this speed.
+    private const int CharlotteReferenceRpm = 8230;
     private const float NearDistanceMeters = 18f;
     private const float EngineGain = 0.34f;
     private const float MixGainLimit = 0.9f;
     private const float ShiftCutSeconds = 0.11f;
     private readonly EngineVoice[] voices;
     private readonly int loopSamples;
+    private readonly bool useCharlotteLoop;
 
     internal TrackEngineAudio(Transform[] cars)
     {
-        if (!TryLoadLoops(out var onThrottle, out var offThrottle))
+        AudioClip onThrottle = Resources.Load<AudioClip>("Startup/CupCharlotteContinuous");
+        AudioClip offThrottle = null;
+        useCharlotteLoop = onThrottle != null;
+        if (!useCharlotteLoop && !TryLoadLoops(out onThrottle, out offThrottle))
         {
             Debug.LogWarning("The stock car engine needs a matched pair of on- and off-throttle audio loops.");
             voices = System.Array.Empty<EngineVoice>();
@@ -43,7 +48,8 @@ internal sealed class TrackEngineAudio
             float distance = direction.magnitude;
             float distanceGain = DistanceGain(distance);
             float pan = 0.75f * Vector3.Dot(direction, camera.right) / Mathf.Max(3f, distance);
-            voice.Update(run.TransmissionGear(i), run.ThrottleInput(i), elapsed, PitchForRpm(rpm), pan, distanceGain);
+            float pitch = useCharlotteLoop ? (float)(rpm / CharlotteReferenceRpm) : PitchForRpm(rpm);
+            voice.Update(run.TransmissionGear(i), run.ThrottleInput(i), elapsed, pitch, pan, distanceGain);
             totalGain += voice.Gain;
         }
 
@@ -85,7 +91,7 @@ internal sealed class TrackEngineAudio
         internal EngineVoice(Transform car, AudioClip onThrottle, AudioClip offThrottle)
         {
             loaded = MakeSource(car, onThrottle);
-            coast = MakeSource(car, offThrottle);
+            coast = offThrottle != null ? MakeSource(car, offThrottle) : null;
         }
 
         private static AudioSource MakeSource(Transform car, AudioClip clip)
@@ -102,20 +108,44 @@ internal sealed class TrackEngineAudio
 
         internal void Update(int nextGear, float throttle, float elapsed, float pitch, float pan, float distanceGain)
         {
+            Gain = EngineGain * distanceGain;
+            loaded.panStereo = pan;
+            loaded.priority = Mathf.RoundToInt(Mathf.Lerp(180f, 48f, distanceGain));
+            if (coast == null)
+            {
+                float pitchWeight = 1f - Mathf.Exp(-elapsed / 0.016f);
+                float throttleWeight = 1f - Mathf.Exp(-elapsed / 0.055f);
+                loaded.pitch = playing ? Mathf.Lerp(loaded.pitch, pitch, pitchWeight) : pitch;
+                float target = Mathf.Clamp01(throttle);
+                blend = playing ? Mathf.Lerp(blend, target, throttleWeight) : target;
+                return;
+            }
+
             if (playing && nextGear > gear)
                 shiftCut = ShiftCutSeconds;
             gear = nextGear;
             float targetBlend = shiftCut > 0f ? 0f : Mathf.Clamp01(throttle);
             blend = playing ? Mathf.MoveTowards(blend, targetBlend, elapsed * (targetBlend < blend ? 18f : 10f)) : targetBlend;
             shiftCut = Mathf.Max(0f, shiftCut - elapsed);
-            Gain = EngineGain * distanceGain;
             loaded.pitch = coast.pitch = pitch;
-            loaded.panStereo = coast.panStereo = pan;
-            loaded.priority = coast.priority = Mathf.RoundToInt(Mathf.Lerp(180f, 48f, distanceGain));
+            coast.panStereo = pan;
+            coast.priority = loaded.priority;
         }
 
         internal void Play(float mixGain, int sampleOffset)
         {
+            if (coast == null)
+            {
+                loaded.volume = Gain * mixGain * (0.58f + 0.42f * blend);
+                if (!playing)
+                {
+                    loaded.timeSamples = sampleOffset;
+                    loaded.PlayScheduled(AudioSettings.dspTime + 0.03);
+                    playing = true;
+                }
+                return;
+            }
+
             loaded.volume = Gain * mixGain * blend;
             coast.volume = Gain * mixGain * (1f - blend) * 0.8f;
             if (playing)
