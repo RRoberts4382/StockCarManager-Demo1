@@ -136,3 +136,6 @@
 - [ ] Convert Texas Motor Speedway to imported racing geometry.
 - [ ] Convert Watkins Glen International to imported racing geometry.
 - [ ] Convert World Wide Technology Raceway to imported racing geometry.
+
+- [x] Add Master Volume and Engine Volume sliders to the audio settings, plus separate Driver Voice, Spotter Voice, and Crew Chief Voice sliders. Allow each voice to be turned down independently without lowering engine volume. Rebalance the default mix so voices do not overpower the engine.
+- [ ] Add race audio for the announcer giving the command to start engines and sound effects for bumps, car scrapes, and bottoming out.

@@ -12,6 +12,12 @@ internal sealed class GameSettings
     internal enum SpotterCallFrequency { Low, Medium, High }
 
     private const string Key = "StockCarManager.Settings.";
+    private const string MasterVolumeKey = Key + "MasterVolume";
+    private const string EngineVolumeKey = Key + "EngineVolume";
+    private readonly (SliderInt Slider, Label Value) masterVolume;
+    private readonly (SliderInt Slider, Label Value) engineVolume;
+    private int savedMasterVolume;
+    private int savedEngineVolume;
     private static readonly string[] CrewChiefVoices = { "Roger", "Adam", "Wade" };
     private static readonly string[] SpotterVoices = { "Adam", "Cal", "Roger" };
     private readonly RadioVoiceControls driverRadio;
@@ -251,6 +257,16 @@ internal sealed class GameSettings
         simulation.Add(SettingsFormStyle.Field(equalConditionPractice, equalConditionPractice.value, _ => RefreshRevert()));
 
         var audio = AddTab(SettingsTab.Audio, "Audio");
+        savedMasterVolume = Mathf.Clamp(PlayerPrefs.GetInt(MasterVolumeKey, 100), 0, 100);
+        savedEngineVolume = Mathf.Clamp(PlayerPrefs.GetInt(EngineVolumeKey, 100), 0, 100);
+        ApplyVolume();
+
+        var volumeRow = new VisualElement();
+        volumeRow.AddToClassList("settings-row");
+        masterVolume = AddVolumeSlider(volumeRow, "Master volume", "Adjust the volume of all game audio.");
+        engineVolume = AddVolumeSlider(volumeRow, "Engine volume", "Adjust engine sounds independently of radio voices.");
+        audio.Add(volumeRow);
+
         driverRadio = AddRadioVoiceControls(audio, frame, "Driver", "SpeakDriverMessages", "DriverRadioVolume");
         crewChiefRadio = AddRadioVoiceControls(audio, frame, "Crew chief", "SpeakCrewChiefMessages",
             "CrewChiefRadioVolume", "CrewChiefRadioVoice", CrewChiefVoices);
@@ -524,6 +540,32 @@ internal sealed class GameSettings
         page.Add(row);
         controls.Restore();
         return controls;
+    }
+
+    private (SliderInt Slider, Label Value) AddVolumeSlider(VisualElement parent, string label, string tooltip)
+    {
+        var row = new VisualElement();
+        row.AddToClassList("settings-row");
+        row.style.flexWrap = Wrap.NoWrap;
+        row.style.flexGrow = 1;
+        row.style.minWidth = 220;
+        row.style.maxWidth = 300;
+        var slider = SettingsFormStyle.StyleField(new SliderInt(label, 0, 100));
+        slider.tooltip = tooltip;
+        var value = AddSliderValue(row, slider);
+        slider.RegisterValueChangedCallback(change =>
+        {
+            value.text = change.newValue + "%";
+            RefreshRevert();
+        });
+        parent.Add(row);
+        return (slider, value);
+    }
+
+    private void ApplyVolume()
+    {
+        AudioListener.volume = savedMasterVolume / 100f;
+        TrackEngineAudio.Volume = savedEngineVolume / 100f;
     }
 
     private static Label AddSliderValue(VisualElement row, SliderInt slider)
@@ -891,6 +933,10 @@ internal sealed class GameSettings
 
     private void RestoreSavedValues()
     {
+        masterVolume.Slider.SetValueWithoutNotify(savedMasterVolume);
+        masterVolume.Value.text = savedMasterVolume + "%";
+        engineVolume.Slider.SetValueWithoutNotify(savedEngineVolume);
+        engineVolume.Value.text = savedEngineVolume + "%";
         driverRadio.Restore();
         crewChiefRadio.Restore();
         spotterRadio.Restore();
@@ -973,6 +1019,7 @@ internal sealed class GameSettings
             simulationModel.index != savedSimulationModel || vehicleSpeedModel.index != savedSpeedModel ||
             vehicleBehaviorModel.index != savedBehaviorModel || paceVehicle.index != savedPaceVehicle ||
             equalConditionPractice.value != EqualConditionPractice ||
+            masterVolume.Slider.value != savedMasterVolume || engineVolume.Slider.value != savedEngineVolume ||
             driverRadio.HasChanges || crewChiefRadio.HasChanges || spotterRadio.HasChanges ||
             spotterFrequency.value != (int)SpotterFrequency)
             return true;
@@ -1052,8 +1099,13 @@ internal sealed class GameSettings
         PlayerPrefs.SetInt(Key + "CarLOD", savedCarLod);
         savedTrackMsaaSamples = draftTrackMsaaSamples;
         PlayerPrefs.SetInt(TrackMsaaKey, savedTrackMsaaSamples);
-        bool radioChanged = driverRadio.HasChanges || crewChiefRadio.HasChanges || spotterRadio.HasChanges ||
-            spotterFrequency.value != (int)SpotterFrequency;
+        bool radioChanged = masterVolume.Slider.value != savedMasterVolume || driverRadio.HasChanges ||
+            crewChiefRadio.HasChanges || spotterRadio.HasChanges || spotterFrequency.value != (int)SpotterFrequency;
+        savedMasterVolume = masterVolume.Slider.value;
+        savedEngineVolume = engineVolume.Slider.value;
+        PlayerPrefs.SetInt(MasterVolumeKey, savedMasterVolume);
+        PlayerPrefs.SetInt(EngineVolumeKey, savedEngineVolume);
+        ApplyVolume();
         driverRadio.Save();
         crewChiefRadio.Save();
         spotterRadio.Save();

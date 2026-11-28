@@ -5,9 +5,11 @@ internal sealed class TrackEngineAudio
     private const int ReferenceRpm = 4000; // Both recorded loops were pitch-normalized to this speed.
     private const int CharlotteReferenceRpm = 8230;
     private const float NearDistanceMeters = 18f;
-    private const float EngineGain = 0.34f;
+    private const float EngineGain = 0.52f;
     private const float MixGainLimit = 0.9f;
     private const float ShiftCutSeconds = 0.11f;
+    internal static float Volume { get; set; } = 1f;
+
     private readonly EngineVoice[] voices;
     private readonly int loopSamples;
     private readonly bool useCharlotteLoop;
@@ -137,9 +139,10 @@ internal sealed class TrackEngineAudio
 
         internal void Play(float mixGain, int sampleOffset)
         {
+            float volume = Gain * mixGain * Volume;
             if (coast == null)
             {
-                loaded.volume = Gain * mixGain * (0.58f + 0.42f * blend);
+                loaded.volume = volume * (0.58f + 0.42f * blend);
                 if (!playing)
                 {
                     loaded.timeSamples = sampleOffset;
@@ -149,8 +152,8 @@ internal sealed class TrackEngineAudio
                 return;
             }
 
-            loaded.volume = Gain * mixGain * blend;
-            coast.volume = Gain * mixGain * (1f - blend) * 0.8f;
+            loaded.volume = volume * blend;
+            coast.volume = volume * (1f - blend) * 0.8f;
             if (playing)
                 return;
 

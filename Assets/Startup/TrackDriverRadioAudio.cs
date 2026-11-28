@@ -5,7 +5,7 @@ internal sealed class TrackDriverRadioAudio
 {
     private const string ResourcePath = "Startup/DriverRadio/";
     private const float EngineBedGain = .16f;
-    private const float VoiceGain = .86f;
+    internal const float VoiceGain = .72f;
     private readonly AudioSource voice;
     private readonly AudioSource staticBed;
     private readonly AudioSource squelch;

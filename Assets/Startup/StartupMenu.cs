@@ -8371,11 +8371,13 @@ public sealed class StartupMenu : MonoBehaviour
         }
 
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-        if (playDriver)
+        // Windows speech plays outside Unity's listener mix.
+        int speechVolume = Mathf.RoundToInt(driver.Volume * AudioListener.volume * TrackDriverRadioAudio.VoiceGain);
+        if (playDriver && speechVolume > 0)
         {
             driverRadioAudio?.Stop();
             driverRadioSpeech ??= new DriverRadioSpeech();
-            driverRadioSpeech.Speak(spokenText.Replace("\n", " "), urgent, driver.Volume);
+            driverRadioSpeech.Speak(spokenText.Replace("\n", " "), urgent, speechVolume);
         }
 #endif
     }
