@@ -27,7 +27,20 @@ internal static class SeriesSettingsStore
 
             var saved = Clone(defaults);
             saved.economyVersion = 0;
+            if (defaults.calendarStartYear > 0)
+            {
+                saved.calendarStartYear = 0;
+                saved.calendarRaces = null;
+            }
             JsonUtility.FromJsonOverwrite(File.ReadAllText(path, Encoding.UTF8), saved);
+            if (defaults.calendarStartYear > 0 && saved.calendarStartYear == 0 &&
+                saved.calendarRaces?.Length > 0 != true && !saved.useSelectedTracks &&
+                string.IsNullOrWhiteSpace(saved.scheduleStartDate) && string.IsNullOrWhiteSpace(saved.scheduleEndDate))
+            {
+                // Older settings without a custom schedule inherit the bundled calendar.
+                saved.calendarStartYear = defaults.calendarStartYear;
+                saved.calendarRaces = defaults.calendarRaces;
+            }
             if (saved.economyVersion < defaults.economyVersion)
                 UpdateLegacyEconomyDefaults(saved, defaults);
             // Catalog defaults still apply to manufacturers with no saved override.

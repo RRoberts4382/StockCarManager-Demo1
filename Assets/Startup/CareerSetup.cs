@@ -17,6 +17,7 @@ internal sealed class RacingSeries
     public int[] scheduleTrackIds;
     public string scheduleStartDate;
     public string scheduleEndDate;
+    public int calendarStartYear;
     public SeriesCalendarRace[] calendarRaces;
     public bool useCarsTourArtworkDefaults;
     public SeriesManufacturer[] manufacturers;
@@ -1918,7 +1919,7 @@ internal sealed class CareerSetup
             career.AssignRivalManufacturers(random);
             career.InitializeEmployees(random);
             RivalRosterStore.ApplyToCareer(career);
-            career.schedule = GenerateSeason(career, DateTime.Today.Year);
+            career.schedule = GenerateSeason(career, Math.Max(DateTime.Today.Year, career.SeriesRules.calendarStartYear));
             career.SetSeasonStartDate();
             ScenarioMail.SendCareerStart(career);
             Merchandising.SendOffer(career, new DateTime(career.schedule.season, 1, 1));

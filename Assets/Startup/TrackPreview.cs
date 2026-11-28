@@ -46,6 +46,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal const int MartinsvilleTrackId = 33;
     internal const int GatewayTrackId = 34;
     internal const int CotaTrackId = 21;
+    internal const int CoronadoTrackId = 38;
     private const int BristolBaysPerRow = 20;
     private const float BristolBayPitch = 4f;
     private const float BristolBayCenterX = 9f;
@@ -886,6 +887,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             KansasTrackId => AddImportedTrackGeometry("KansasSpeedway"),
             MartinsvilleTrackId => AddImportedTrackGeometry("MartinsvilleSpeedway"),
             CotaTrackId => AddImportedTrackGeometry("CircuitOfTheAmericas"),
+            CoronadoTrackId => AddImportedTrackGeometry("NavalBaseCoronado"),
             IowaTrackId => AddImportedTrackGeometry("IowaSpeedway"),
             PhoenixTrackId => AddImportedTrackGeometry("PhoenixRaceway"),
             RichmondTrackId => AddImportedTrackGeometry("RichmondRaceway"),
@@ -4119,7 +4121,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
         (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
     private bool UsesKansasLowLanePitRoute => definition.id == KansasTrackId && importedTrackGeometry;
-    private bool UsesAuthoredLowLanePitRoute => UsesKansasLowLanePitRoute || definition.id == DarlingtonTrackId;
+    private bool UsesAuthoredLowLanePitRoute => UsesKansasLowLanePitRoute || definition.id is DarlingtonTrackId or CoronadoTrackId;
     private bool UsesEarlyLowLanePitApproach => UsesAuthoredLowLanePitRoute || definition.id == GatewayTrackId;
     private bool UsesEarlyApronPitApproach => definition.id is MichiganTrackId or PoconoTrackId or LasVegasTrackId;
     private bool UsesSettledPlayerPitApproach => UsesAuthoredApronHandoffs ||
@@ -6253,7 +6255,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private static bool UsesBottomLanePitMerge(int trackId) =>
         trackId == BristolTrackId || trackId == DarlingtonTrackId || trackId == DaytonaTrackId || trackId == TexasTrackId ||
-        trackId == KansasTrackId || trackId == CotaTrackId || trackId == MartinsvilleTrackId ||
+        trackId == KansasTrackId || trackId == CotaTrackId || trackId == CoronadoTrackId || trackId == MartinsvilleTrackId ||
         trackId == GatewayTrackId || trackId == IowaTrackId || trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
     private bool AddImportedTrackGeometry(string resourceName)
@@ -6317,8 +6319,13 @@ public sealed partial class TrackPreview : MonoBehaviour
                 depth = Mathf.Sign(axes.z) * scale;
             }
         }
+        if (definition.id == CoronadoTrackId)
+            horizontal = depth = -scale; // Blender FBX uses the opposite horizontal axes.
         venue.transform.localScale = new Vector3(horizontal, 1f, depth);
         venue.transform.localPosition = customLayout.ToTrackSpace(Vector3.zero);
+        if (definition.id == CoronadoTrackId)
+            foreach (var renderer in venue.GetComponentsInChildren<MeshRenderer>())
+                if (renderer.name == "Coronado_Pit_Road") renderer.enabled = false;
         ApplyMatteTrackScenery(venue, includeGrassPavement: definition.id == RiversideModelledTrackId);
         if (definition.id == RiversideModelledTrackId)
             riversideLayout = venue;
@@ -6757,7 +6764,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 ? TrackPoint(entryDistance, ApronLane(entryDistance), out _, out _).y - .02f
                 : UsesDetailedPavement(definition.id) ? BristolMergeHeight(entrance.Sample(0f), entryDistance)
                 : TrackPoint(entryDistance, 0f, out _, out _).y;
-            if (!sharedConnectorSurface)
+            if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart, underMainTrack: true);
         }
         if (exit != null)
@@ -6766,7 +6773,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 ? TrackPoint(exitDistance, ApronLane(exitDistance), out _, out _).y - .02f
                 : UsesDetailedPavement(definition.id) ? BristolMergeHeight(exit.Sample(1f), exitDistance)
                 : TrackPoint(exitDistance, 0f, out _, out _).y;
-            if (!sharedConnectorSurface)
+            if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight, underMainTrack: true,
                     startTangent: definition.id == BristolTrackId ? PitTangent(spline, 1f, roadStart, roadEnd) : null);
         }
@@ -6776,6 +6783,13 @@ public sealed partial class TrackPreview : MonoBehaviour
             pitRoute = new[] { entrance, spline, exit };
             pitLengths = new[] { entrance.Length * sourceScale, spline.Length * sourceScale, exit.Length * sourceScale };
             pitHeights = new[] { entryHeight, roadStart, roadEnd, exitHeight };
+            if (definition.id == CoronadoTrackId)
+            {
+                DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart,
+                    useDrivingPath: true);
+                DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight,
+                    useDrivingPath: true);
+            }
             if (sharedConnectorSurface)
             {
                 // Build both paths before creating traffic so its segment distances
@@ -7219,7 +7233,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool underMainTrack = false, bool useDrivingPath = false, bool widenForFormation = false, Vector3? startTangent = null)
     {
         const int segments = PitRibbonSegments;
-        int strips = underMainTrack ? PitConnectorStrips : 1;
+        int strips = underMainTrack || useDrivingPath ? PitConnectorStrips : 1;
         bool bristolConnector = underMainTrack && !useDrivingPath && !UsesAuthoredApronHandoffs && UsesDetailedPavement(definition.id);
         int stride = strips + 1;
         var vertices = new Vector3[(segments + 1) * stride];
@@ -7274,7 +7288,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         if (bristolConnector)
             bristolConnectorVertices[spline] = vertices;
-        if (!importedTrackGeometry)
+        if (!importedTrackGeometry || definition.id == CoronadoTrackId)
         {
             if (definition.id == CharlotteTrackId && useDrivingPath)
                 vertices = ClipCharlottePitApron(vertices, triangles);

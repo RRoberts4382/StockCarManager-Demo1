@@ -55,7 +55,7 @@ internal sealed class SeriesRaceCalendar
         this.rememberView = rememberView;
         this.changed = changed;
         panel.style.flexGrow = 1;
-        var firstDate = FirstScheduledDate(DateTime.Today.Year);
+        var firstDate = FirstScheduledDate(Math.Max(DateTime.Today.Year, series.calendarStartYear));
         firstMonth = month == default ? MonthOf(firstDate) : month;
         selectedDate = selected == default ? firstDate : selected;
         selectionAnchor = selectedDate;
