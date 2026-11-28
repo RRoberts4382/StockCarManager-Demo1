@@ -21,7 +21,7 @@ public sealed partial class TrackPreview
 
     private void ConfigureRichmondPaceBay()
     {
-        if (definition.id is not (RichmondTrackId or NorthWilkesboroTrackId or LasVegasTrackId or DoverTrackId) || !importedTrackGeometry)
+        if (definition.id is not (RichmondTrackId or NorthWilkesboroTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) || !importedTrackGeometry)
             return;
 
         richmondPaceReturn = null;
@@ -44,12 +44,12 @@ public sealed partial class TrackPreview
         inbound[^1] = richmondPaceBay;
         outbound[0] = richmondPaceBay;
 
-        if (definition.id is LasVegasTrackId or DoverTrackId)
+        if (definition.id is LasVegasTrackId or DoverTrackId or RiversideModelledTrackId)
         {
             // Both venues rejoin the imported pit route. Dover joins on the
             // exit connector beyond the end of the through lane.
-            float entry = definition.id == DoverTrackId ? DoverPacePitStation(inbound[0]) : PitStation(inbound[0]);
-            paceBayPitJoin = definition.id == DoverTrackId ? DoverPacePitStation(outbound[^1]) : PitStation(outbound[^1]);
+            float entry = definition.id is DoverTrackId or RiversideModelledTrackId ? DoverPacePitStation(inbound[0]) : PitStation(inbound[0]);
+            paceBayPitJoin = definition.id is DoverTrackId or RiversideModelledTrackId ? DoverPacePitStation(outbound[^1]) : PitStation(outbound[^1]);
             var pitVehicle = new TrackPitTraffic.Car { InPit = true };
             inbound[0] = SampleTrafficPosition(pitVehicle, entry, 0f);
             outbound[^1] = SampleTrafficPosition(pitVehicle, paceBayPitJoin, 0f);

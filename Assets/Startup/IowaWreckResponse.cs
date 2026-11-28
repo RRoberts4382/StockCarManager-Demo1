@@ -226,8 +226,11 @@ public sealed partial class TrackPreview
             1.45f * Mathf.Abs(Vector3.Dot(car, axis)) + .8f * Mathf.Abs(Vector3.Dot(carSide, axis)));
     }
 
-    private IowaResponseUnit IowaAmbulanceAtGate(int gate) =>
-        iowaResponseUnits.Find(unit => unit.Ambulance && unit.GateIndex == gate);
+    private IowaResponseUnit IowaAmbulanceAtGate(int gate)
+    {
+        var local = iowaResponseUnits.Find(unit => unit.Ambulance && unit.GateIndex == gate);
+        return local ?? (UsesRiversideVenue ? iowaResponseUnits.Find(unit => unit.Ambulance) : null);
+    }
 
     private float IowaResponseCourseDistance(IowaResponseUnit unit, IowaWreck incident)
     {
@@ -478,16 +481,19 @@ public sealed partial class TrackPreview
         internal readonly Vector3 Home;
         internal readonly Quaternion Facing;
         internal readonly Vector3[] Access;
+        internal readonly Vector3[] ReturnRoad;
         internal readonly float ApronStation;
         internal readonly float ApproachDistance;
         internal Transform Coupling;
 
-        internal IowaResponseUnit(Transform vehicle, int gateIndex, bool ambulance, Vector3[] access, float station)
+        internal IowaResponseUnit(Transform vehicle, int gateIndex, bool ambulance, Vector3[] access, float station,
+            Vector3[] returnRoad = null)
         {
             Vehicle = vehicle;
             GateIndex = gateIndex;
             Ambulance = ambulance;
             Access = access;
+            ReturnRoad = returnRoad;
             ApronStation = station;
             Home = vehicle.localPosition;
             Facing = vehicle.localRotation;

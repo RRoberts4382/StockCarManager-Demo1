@@ -59,6 +59,18 @@ public sealed partial class TrackPreview
         var accents = new Material[backgrounds.Length];
         string venue = definition.id == IowaTrackId ? "Iowa" : definition.name;
 
+        Vector3[] riversideWall = null;
+        if (definition.id == RiversideModelledTrackId)
+        {
+            var wall = Array.Find(GetComponentsInChildren<MeshFilter>(), filter =>
+                filter.name.Equals("Outside continuous concrete wall", StringComparison.Ordinal));
+            if (wall != null && wall.sharedMesh != null)
+            {
+                Matrix4x4 wallToTrack = transform.worldToLocalMatrix * wall.transform.localToWorldMatrix;
+                riversideWall = Array.ConvertAll(wall.sharedMesh.vertices, wallToTrack.MultiplyPoint3x4);
+            }
+        }
+
         if (definition.id == IowaTrackId)
         {
             foreach (Vector2 anchor in IowaBillboardAnchors)
@@ -102,6 +114,21 @@ public sealed partial class TrackPreview
             board.SetLocalPositionAndRotation(foot, Quaternion.LookRotation(outward, Vector3.up));
             sites.Add(new IowaParkingSpace(foot, board.localRotation, BillboardWidth * .5f, 3.7f));
             float height = edgeHeight - foot.y + 6.85f;
+            if (riversideWall != null)
+            {
+                float cap = float.NegativeInfinity;
+                Vector3 alongWall = Vector3.Cross(Vector3.up, outward);
+                foreach (Vector3 vertex in riversideWall)
+                {
+                    Vector3 offset = vertex - foot;
+                    float depth = Vector3.Dot(offset, outward);
+                    if (Mathf.Abs(Vector3.Dot(offset, alongWall)) <= BillboardWidth * .5f + .45f &&
+                        depth > -8f && depth < .2f)
+                        cap = Mathf.Max(cap, vertex.y);
+                }
+                if (!float.IsNegativeInfinity(cap))
+                    height = cap - foot.y + 1.9f + .15f;
+            }
             Box("Billboard panel", board, Vector3.up * height, new Vector3(BillboardWidth, 3.8f, .27f), panel);
             Box("Billboard accent stripe", board, new Vector3(0f, height - 1.70f, -.145f),
                 new Vector3(BillboardWidth - .36f, .24f, .06f), accent);

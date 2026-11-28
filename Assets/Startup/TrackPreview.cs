@@ -33,6 +33,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private const int MichiganTrackId = 11;
     private const int LasVegasTrackId = 26;
     private const int DoverTrackId = 36;
+    private const int RiversideModelledTrackId = 37;
     private const int BowmanGrayTrackId = 15;
     private const int NashvilleFairgroundsTrackId = 17;
     private const int PoconoTrackId = 18;
@@ -838,7 +839,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         sun.transform.localRotation = Quaternion.Euler(55f, -25f, 0f);
         sun.cullingMask = 1 << PreviewLayer;
         sun.intensity = 1.1f;
-        if (UsesDetailedPavement(track.id) || (track.id is MichiganTrackId or LasVegasTrackId))
+        if (UsesDetailedPavement(track.id) || (track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId))
         {
             sun.transform.localRotation = Quaternion.Euler(41f, -35f, 0f);
             sun.shadowStrength = 0.72f;
@@ -881,6 +882,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             MichiganTrackId => AddImportedTrackGeometry("MichiganSpeedway"),
             LasVegasTrackId => AddImportedTrackGeometry("LasVegasSpeedway"),
             DoverTrackId => AddImportedTrackGeometry("DoverInternationalSpeedway"),
+            RiversideModelledTrackId => AddImportedTrackGeometry("RiversideOvalModel"),
             KansasTrackId => AddImportedTrackGeometry("KansasSpeedway"),
             MartinsvilleTrackId => AddImportedTrackGeometry("MartinsvilleSpeedway"),
             CotaTrackId => AddImportedTrackGeometry("CircuitOfTheAmericas"),
@@ -988,6 +990,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             ApplyIowaNightLighting(TrackSkyIsNight);
         }
 
+        if (UsesRiversideVenue && pitRoute != null)
+            AddRiversideVenue();
         if (UsesDoverVenue && pitRoute != null)
             AddDoverVenue();
         if (track.id == LasVegasTrackId && importedTrackGeometry && pitRoute != null)
@@ -999,7 +1003,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (track.id == NorthWilkesboroTrackId && importedTrackGeometry && pitRoute != null)
             AddNorthWilkesboroVenue();
         // Dover already contains its named access roads, work areas, promenade, and infield crowd.
-        if (pitRoute != null && !UsesDoverVenue)
+        if (pitRoute != null && !UsesDoverVenue && !UsesRiversideVenue)
         {
             AddSharedTrackResponse();
             AddSharedPitPromenade();
@@ -4113,7 +4117,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private bool UsesAuthoredApronHandoffs =>
         definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
-        (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId) && importedTrackGeometry;
+        (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
     private bool UsesKansasLowLanePitRoute => definition.id == KansasTrackId && importedTrackGeometry;
     private bool UsesAuthoredLowLanePitRoute => UsesKansasLowLanePitRoute || definition.id == DarlingtonTrackId;
     private bool UsesEarlyLowLanePitApproach => UsesAuthoredLowLanePitRoute || definition.id == GatewayTrackId;
@@ -6297,6 +6301,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             MichiganTrackId => "Michigan import orientation",
             LasVegasTrackId => "Las Vegas import orientation",
             DoverTrackId => "Dover import orientation",
+            RiversideModelledTrackId => "Riverside import orientation",
             NorthWilkesboroTrackId => "North Wilkesboro import orientation",
             _ => null
         };
@@ -6314,7 +6319,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         venue.transform.localScale = new Vector3(horizontal, 1f, depth);
         venue.transform.localPosition = customLayout.ToTrackSpace(Vector3.zero);
-        ApplyMatteTrackScenery(venue, includeGrassPavement: false);
+        ApplyMatteTrackScenery(venue, includeGrassPavement: definition.id == RiversideModelledTrackId);
+        if (definition.id == RiversideModelledTrackId)
+            riversideLayout = venue;
         if (definition.id == LasVegasTrackId)
             ApplyLasVegasGrass(venue);
         if (definition.id == DoverTrackId)
@@ -6336,6 +6343,11 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void AddTrackScenery(int trackId)
     {
+        if (trackId == RiversideModelledTrackId && importedTrackGeometry)
+        {
+            LoadRiversideScenery();
+            if (UsesRiversideVenue) return;
+        }
         if (trackId == MichiganTrackId && importedTrackGeometry)
         {
             AddMichiganVenue();
@@ -6461,7 +6473,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 {
                     bool iowaAsphalt = source.name.StartsWith("Iowa asphalt", System.StringComparison.Ordinal);
                     Color color = definition.id == IowaTrackId ? IowaImportedMaterialColor(source) : source.color;
-                    if (definition.id == NorthWilkesboroTrackId && source.HasProperty("_BaseColor"))
+                    if ((definition.id is NorthWilkesboroTrackId or RiversideModelledTrackId) && source.HasProperty("_BaseColor"))
                         color = source.GetColor("_BaseColor");
                     if (scoreboardPaint != null &&
                         source.name.StartsWith("North Wilkesboro Scoreboard ", System.StringComparison.Ordinal))
@@ -6497,6 +6509,13 @@ public sealed partial class TrackPreview : MonoBehaviour
                     if (definition.id == NorthWilkesboroTrackId)
                         asphalt |= source.name is "North Wilkesboro circuit asphalt" or
                             "North Wilkesboro pit road asphalt" or "North Wilkesboro paved infield";
+                    if (definition.id == RiversideModelledTrackId)
+                    {
+                        asphalt |= source.name.StartsWith("Riverside ", System.StringComparison.OrdinalIgnoreCase) &&
+                            source.name.EndsWith(" asphalt", System.StringComparison.OrdinalIgnoreCase);
+                        concrete |= source.name.StartsWith("Riverside ", System.StringComparison.OrdinalIgnoreCase) &&
+                            source.name.EndsWith(" concrete", System.StringComparison.OrdinalIgnoreCase);
+                    }
                     if (asphalt || concrete)
                         matte.SetTexture("_BaseMap", BristolPavementTexture(concrete));
                     matteMaterials.Add(source, matte);
@@ -6997,7 +7016,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             var stallCenterline = PitPosition(pitRoute[1], assignedFraction, pitHeights[1], pitHeights[2]);
             var stallHeading = PitTangent(pitRoute[1], assignedFraction, pitHeights[1], pitHeights[2]);
             var infield = Vector3.Cross(Vector3.up, stallHeading).normalized * pitWallSide;
-            if ((i == 0 || detailedWork) && renderers.Length > 0)
+            if ((i == 0 || detailedWork || UsesRiversideVenue) && renderers.Length > 0)
             {
                 Bounds bounds = renderers[0].bounds;
                 foreach (var renderer in renderers)
@@ -7008,7 +7027,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     roof.y = bounds.max.y + 0.65f;
                     playerPitBoxCameraPosition = transform.InverseTransformPoint(roof);
                 }
-                if (detailedWork)
+                if (detailedWork || UsesRiversideVenue)
                     AddIowaPitStallLight(teamPitBoxes.transform, entry.carNumber, stallCenterline,
                         stallHeading, infield, transform.InverseTransformPoint(bounds.center));
             }

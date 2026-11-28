@@ -10,6 +10,7 @@ public sealed partial class TrackPreview
         PhoenixTrackId => "Phoenix",
         LasVegasTrackId => "Las Vegas",
         DoverTrackId => DoverVenueName,
+        RiversideModelledTrackId => "Riverside",
         MichiganTrackId => "Michigan",
         RichmondTrackId => "Richmond",
         NorthWilkesboroTrackId => "North Wilkesboro",
@@ -266,7 +267,7 @@ public sealed partial class TrackPreview
         vehicle.AddComponent<MeshFilter>().sharedMesh = mesh;
         vehicle.AddComponent<MeshRenderer>().sharedMaterial = iowaResponseVehiclePaint ??= CreateIowaResponseVehiclePaint();
         AddIowaResponseWarningLamps(vehicle.transform, ambulance);
-        RegisterAuthoredResponseVehicle(vehicle.transform, ambulance);
+        RegisterAuthoredResponseVehicle(vehicle.transform, ambulance, marker.name);
     }
 
     private uint AuthoredVenueLightingZone(Renderer renderer)

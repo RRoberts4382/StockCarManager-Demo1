@@ -241,6 +241,22 @@ public sealed partial class TrackPreview
     private float AppendIowaHomeApproach(IowaTowPolyline route, IowaResponseTrip pickup, float start, float lane)
     {
         var unit = pickup.Unit;
+        if (unit.ReturnRoad != null)
+        {
+            const float lead = 12f;
+            float arrivalStation = phoenixApronArrival - lead;
+            AppendIowaTowCourse(route, start, arrivalStation, lane, IowaResponseRoadOffset(unit));
+            float entryAt = route.Length;
+            TrackPoint(arrivalStation, ApronLane(arrivalStation), out var entryHeading, out _);
+            Vector3[] points = unit.ReturnRoad;
+            route.Join(points[0], entryHeading * 13f, (points[1] - points[0]).normalized * 9f);
+            var returnRoute = new TrackPitSpline(System.Array.ConvertAll(points, TrackPitSpline.Data));
+            int samples = Mathf.Max(1, Mathf.CeilToInt(returnRoute.Length / .6f));
+            for (int i = 1; i <= samples; i++)
+                route.Add(returnRoute.Sample(i / (float)samples) + Vector3.up * unit.Home.y, Vector3.up);
+            route.Add(unit.Home, Vector3.up);
+            return entryAt;
+        }
         var turn = IowaTowHomeTransition(unit.GateIndex, unit.Ambulance);
         float homeStation = unit.ApronStation - turn.Lead;
         AppendIowaTowCourse(route, start, homeStation, lane, IowaResponseRoadOffset(unit));

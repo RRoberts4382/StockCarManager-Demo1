@@ -202,9 +202,16 @@ public sealed partial class TrackPreview
         int bank = -1;
         if (TrackCautionLampsActive)
         {
-            if (responseWarningBank < 0)
-                responseWarningStarted = Time.unscaledTimeAsDouble;
-            bank = (int)((Time.unscaledTimeAsDouble - responseWarningStarted) / .14d) & 1;
+            if (UsesRiversideVenue)
+            {
+                bank = stages?.CautionFlashPulse == true ? 2 : -1;
+            }
+            else
+            {
+                if (responseWarningBank < 0)
+                    responseWarningStarted = Time.unscaledTimeAsDouble;
+                bank = (int)((Time.unscaledTimeAsDouble - responseWarningStarted) / .14d) & 1;
+            }
         }
 
         if (bank == responseWarningBank)
@@ -214,9 +221,9 @@ public sealed partial class TrackPreview
         for (int side = 0; side < 2; side++)
         {
             responseWarningMaterials[0, side]?.SetColor("_EmissionColor",
-                bank == side ? new Color(3.1f, .085f, .065f) : Color.black);
+                bank == 2 || bank == side ? new Color(3.1f, .085f, .065f) : Color.black);
             responseWarningMaterials[1, side]?.SetColor("_EmissionColor",
-                bank == side ? new Color(3.0f, 1.76f, .04f) : Color.black);
+                bank == 2 || bank == side ? new Color(3.0f, 1.76f, .04f) : Color.black);
         }
     }
 

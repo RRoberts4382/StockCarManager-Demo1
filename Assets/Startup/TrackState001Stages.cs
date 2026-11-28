@@ -101,8 +101,9 @@ internal sealed class TrackState001Stages
     internal bool ReleasingRestartLanes { get; private set; }
     public bool OneToGo => State == SessionTrackState.Caution && !restartHeld && caughtUp && paceMerged && paceDistance >= doubleFileAt;
     internal bool StageWhiteOverriddenByCaution { get; private set; }
+    internal bool CautionFlashPulse => cautionTime % 0.5f < 0.25f;
     public bool LightsVisible => (IsCaution || earlyStageEnd.HasValue) && !paceReturning &&
-        (!IsCaution || !paceMerged || paceDistance < doubleFileAt) && cautionTime % 0.5f < 0.25f;
+        (!IsCaution || !paceMerged || paceDistance < doubleFileAt) && CautionFlashPulse;
     private bool RestartRowsReady => doubleFileBlend >= 1f && doubleFileSpacingBlend >= 1f;
     private bool CanPeelOff => doubleFile && RestartRowsReady && !restartHeld;
 

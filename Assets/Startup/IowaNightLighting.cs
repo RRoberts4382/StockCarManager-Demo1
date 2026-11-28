@@ -22,7 +22,7 @@ public sealed partial class TrackPreview
         return track.id switch
         {
             BristolTrackId or MichiganTrackId => true,
-            IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId =>
+            IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or RiversideModelledTrackId =>
                 track.pitRoad?.enabled == true && track.pitRoad.points?.Length >= 2 &&
                 track.pitRoad.entrance?.Length >= 2 && track.pitRoad.exit?.Length >= 2,
             _ => false
@@ -49,7 +49,7 @@ public sealed partial class TrackPreview
 
     private void AssignTrackLightingLayers()
     {
-        if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or MichiganTrackId or LasVegasTrackId))
+        if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId))
         {
             AssignBristolLighting(transform);
             return;

@@ -67,7 +67,7 @@ public sealed partial class TrackPreview
                     });
             }
 
-            if (innerWalls.Count > 0)
+            if (innerWalls.Count > 0 && !UsesRiversideVenue)
                 AddRows(0f, lapLength, (station, depth) => AddAuthoredFan(innerWalls, station, depth, TrackFrame, 28f));
 
             if (authoredPitWalls.Count > 0)

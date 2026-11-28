@@ -178,6 +178,25 @@ public sealed partial class TrackPreview
     private FireworkSite[] FindFireworkSites(float first, float last, float lapOffset, OutsideBillboardObstacles obstacles)
     {
         var sites = new List<FireworkSite>(FireworkSiteCount);
+        if (UsesRiversideVenue)
+        {
+            foreach (var marker in riversideScenery.GetComponentsInChildren<Transform>(true))
+            {
+                if (!marker.name.StartsWith("Riverside fireworks launch ", System.StringComparison.Ordinal))
+                    continue;
+                var position = transform.InverseTransformPoint(marker.position);
+                float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, position);
+                TrackPoint(station, 0f, out var heading, out _);
+                var along = Vector3.ProjectOnPlane(heading, Vector3.up).normalized;
+                var outward = Vector3.Cross(Vector3.up, along) * -customLayout.InsideSign;
+                sites.Add(new FireworkSite(station + lapOffset, position, along, outward));
+            }
+            if (sites.Count > 0)
+            {
+                sites.Sort((a, b) => a.Distance.CompareTo(b.Distance));
+                return sites.ToArray();
+            }
+        }
         for (int i = 0; i < FireworkSiteCount; i++)
         {
             float station = Mathf.Lerp(first, last, (i + .5f) / FireworkSiteCount);

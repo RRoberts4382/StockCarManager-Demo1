@@ -10,11 +10,13 @@ public sealed partial class TrackPreview
     private AuthoredRecoveryBayPose[] phoenixRecoveryBays;
     private float phoenixApronArrival;
     private float phoenixApronDeparture;
+    private readonly Dictionary<int, (Vector3[] Outbound, Vector3[] Return)> riversideResponseRoutes = new();
     private IowaResponseTrip authoredGateOwner;
 
     private float LimitAuthoredGateTravel(IowaResponseTrip trip, IowaResponseCall response, bool returningHome, float stopAt)
     {
-        if (phoenixResponseOutbound == null || (!returningHome && trip.AccessLength <= 0f))
+        if (phoenixResponseOutbound == null || (!returningHome &&
+            (trip.AccessLength <= 0f || trip.Unit.ReturnRoad != null)))
             return stopAt;
 
         // Both directions share the outbound road. Queue a returning
@@ -97,13 +99,37 @@ public sealed partial class TrackPreview
         phoenixRecoveryBays = recovery;
         phoenixApronArrival = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, entry[0]);
         phoenixApronDeparture = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, exit[^1]);
+        if (UsesRiversideVenue)
+        {
+            for (int gate = 2; gate <= 3; gate++)
+            {
+                Vector3[] gateOutbound = Read($" response gate {gate} outbound ");
+                Vector3[] yardReturn = Read($" response gate {gate} return ");
+                if (gateOutbound.Length < 3 || yardReturn.Length < 3)
+                    continue;
+                var returnRoad = new Vector3[3 + yardReturn.Length];
+                Array.Copy(entry, returnRoad, 3);
+                Array.Copy(yardReturn, 0, returnRoad, 3, yardReturn.Length);
+                riversideResponseRoutes[gate] = (gateOutbound, returnRoad);
+            }
+        }
     }
 
-    private void RegisterAuthoredResponseVehicle(Transform vehicle, bool ambulance)
+    private void RegisterAuthoredResponseVehicle(Transform vehicle, bool ambulance, string markerName)
     {
         if (phoenixResponseOutbound == null) return;
-        float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, phoenixResponseOutbound[^1]);
-        iowaResponseUnits.Add(new IowaResponseUnit(vehicle, 1, ambulance, phoenixResponseOutbound, station));
+        int gate = 1;
+        Vector3[] access = phoenixResponseOutbound;
+        Vector3[] returnRoad = null;
+        if (UsesRiversideVenue && !ambulance && int.TryParse(markerName.Substring(markerName.LastIndexOf(' ') + 1), out int bay)
+            && riversideResponseRoutes.TryGetValue(bay, out var route))
+        {
+            gate = bay;
+            access = route.Outbound;
+            returnRoad = route.Return;
+        }
+        float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, access[^1]);
+        iowaResponseUnits.Add(new IowaResponseUnit(vehicle, gate, ambulance, access, station, returnRoad));
     }
 
     private void BuildAuthoredTowDeliveryTrips(IowaResponseCall response)
