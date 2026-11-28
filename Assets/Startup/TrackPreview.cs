@@ -107,6 +107,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Material carGlass;
     private Transform cockpitGlassCar;
     private readonly List<MeshRenderer> hiddenCockpitGlass = new List<MeshRenderer>();
+    private readonly Dictionary<MeshRenderer, Material[]> cockpitGlassOriginalMaterials = new();
+    private Material cockpitInvisibleGlass;
     internal CameraAngle ViewAngle { get; private set; }
     internal bool CanZoom => ViewAngle is CameraAngle.Player or CameraAngle.Spotter or CameraAngle.TV;
     internal bool TrackSkyIsNight { get; private set; }
@@ -1264,6 +1266,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (renderer != null)
                 renderer.forceRenderingOff = false;
         hiddenCockpitGlass.Clear();
+        foreach (var entry in cockpitGlassOriginalMaterials)
+            if (entry.Key != null)
+                entry.Key.sharedMaterials = entry.Value;
+        cockpitGlassOriginalMaterials.Clear();
         cockpitGlassCar = subject;
         if (subject == null)
             return;
@@ -1271,15 +1277,40 @@ public sealed partial class TrackPreview : MonoBehaviour
         var visuals = carVisualLods[SelectedCarIndex].Current.Root;
         foreach (var renderer in visuals.GetComponentsInChildren<MeshRenderer>(true))
         {
-            var materials = renderer.sharedMaterials;
-            if (materials.Length == 0 || !System.Array.TrueForAll(materials, material =>
-                    material == carGlass || material != null &&
-                    (material.name is "RaceTruck_Windows" or "RaceTruck_RearSideWindows" or "LateModel_Glass" or "FordMustang_Glass" or "ChevroletCamaro_Glass" or "ToyotaCamry_Glass")))
+            var slots = renderer.sharedMaterials;
+            if (!System.Array.Exists(slots, IsCockpitGlass))
                 continue;
 
-            renderer.forceRenderingOff = true;
-            hiddenCockpitGlass.Add(renderer);
+            if (System.Array.TrueForAll(slots, IsCockpitGlass))
+            {
+                renderer.forceRenderingOff = true;
+                hiddenCockpitGlass.Add(renderer);
+                continue;
+            }
+
+            // Cup windshields share a renderer with opaque trim.
+            if (cockpitInvisibleGlass == null)
+            {
+                var shader = Resources.Load<Shader>("Startup/CockpitInvisibleGlass");
+                if (shader == null)
+                    continue;
+                cockpitInvisibleGlass = new Material(shader);
+                materials.Add(cockpitInvisibleGlass);
+            }
+
+            cockpitGlassOriginalMaterials.Add(renderer, (Material[])slots.Clone());
+            for (int i = 0; i < slots.Length; i++)
+                if (IsCockpitGlass(slots[i]))
+                    slots[i] = cockpitInvisibleGlass;
+            renderer.sharedMaterials = slots;
         }
+    }
+
+    private bool IsCockpitGlass(Material material)
+    {
+        return material != null && (material == carGlass || material.name is
+            "RaceTruck_Windows" or "RaceTruck_RearSideWindows" or "LateModel_Glass" or
+            "FordMustang_Glass" or "ChevroletCamaro_Glass" or "ToyotaCamry_Glass");
     }
 
     internal void SetTrackMsaaSamples(int requestedSamples)
