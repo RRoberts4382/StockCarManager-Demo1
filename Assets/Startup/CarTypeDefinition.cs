@@ -6,7 +6,6 @@ using UnityEngine;
 [Serializable]
 internal sealed class CarTypeDefinition
 {
-    internal static readonly string[] GaugeSources = { "Rpm", "Fuel", "Throttle", "Brake" };
     public string displayName;
     // Audio-only RPM flare at the maximum random body-yaw angle.
     public float randomYawEngineRpmBoost;
@@ -19,21 +18,13 @@ internal sealed class CarTypeDefinition
     public CarTrackModelLods[] trackModelLods = Array.Empty<CarTrackModelLods>();
     public string fullDetailInteriorModel;
     public string cockpitStyle;
-    public bool darkDashboardDials;
     public float steeringWheelRatio = 14f;
-    public int dashboardSwitchRows = 2;
     public CarModelPosition inCarCamera = new CarModelPosition("DriverEye", new Vector3(-0.3f, 0.9f, -0.12f));
+    // Approved wheel center in assembled car space.
+    public Vector3 steeringWheelPosition;
     public Vector3 rearviewCamera = new Vector3(0f, 0.95f, -1.58f);
     // Pixel offset from the centered mirror overlay, relative to its default position.
     public Vector2 rearviewMirrorOffset;
-    public string dashboardImage;
-    public CockpitGaugeDefinition[] gauges =
-    {
-        new CockpitGaugeDefinition("Rpm", "RPM", true),
-        new CockpitGaugeDefinition("Fuel", "FUEL"),
-        new CockpitGaugeDefinition("Throttle", "THROTTLE"),
-        new CockpitGaugeDefinition("Brake", "BRAKE")
-    };
     // Model-specific decal fit, measured in the assembled car's local axes.
     public float roofNumberScale = 1f;
     public float roofNumberPitch;
@@ -143,21 +134,6 @@ internal sealed class CarModelPosition
         Vector3 point = car.InverseTransformPoint(target.position);
         point.x += Mathf.Sign(point.x) * sideClearance;
         return point;
-    }
-}
-
-[Serializable]
-internal sealed class CockpitGaugeDefinition
-{
-    public string source;
-    public string label;
-    public bool large;
-
-    public CockpitGaugeDefinition(string source, string label, bool large = false)
-    {
-        this.source = source;
-        this.label = label;
-        this.large = large;
     }
 }
 

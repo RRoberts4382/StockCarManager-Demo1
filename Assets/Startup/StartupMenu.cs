@@ -252,10 +252,6 @@ public sealed partial class StartupMenu : MonoBehaviour
     private int fpsSampleFrames;
     private VisualElement raceViewport;
     private VisualElement trackCockpit, cockpitMirrorImage;
-    private CockpitDashboard cockpitDashboard;
-    private CockpitSteeringWheel cockpitSteeringWheel;
-    private int cockpitSteeringCar = -1;
-    private float cockpitSteeringAngle, cockpitSteeringVelocity;
     private CarTypeDefinition cockpitCarType;
     private TrackSessionMap trackSessionMap;
     private Button returnToGarageButton;
@@ -380,9 +376,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         raceViewport = trackScreen.Q("raceViewport");
         trackCockpit = trackScreen.Q("trackCockpit");
         cockpitMirrorImage = trackScreen.Q("cockpitMirrorImage");
-        cockpitDashboard = new CockpitDashboard(trackScreen.Q("cockpitDashboard"));
-        cockpitSteeringWheel = new CockpitSteeringWheel();
-        trackCockpit.Add(cockpitSteeringWheel);
         trackSessionMap = new TrackSessionMap(trackScreen.Q("trackMapWidget"));
         trackTimingRows = trackScreen.Q<ScrollView>("trackTimingRows");
         trackStandings = trackScreen.Q("trackStandings");
@@ -6467,22 +6460,6 @@ public sealed partial class StartupMenu : MonoBehaviour
             UpdateTrackCameraLabel();
         }
         trackSessionMap.UpdateCars();
-        if (trackPreview.ViewAngle == TrackPreview.CameraAngle.InCar)
-        {
-            int selected = trackPreview.SelectedCarIndex;
-            float target = trackPreview.SteeringWheelAngle;
-            if (cockpitSteeringCar != selected)
-            {
-                cockpitSteeringCar = selected;
-                cockpitSteeringAngle = target;
-                cockpitSteeringVelocity = 0f;
-            }
-            cockpitSteeringAngle = Mathf.SmoothDamp(cockpitSteeringAngle, target, ref cockpitSteeringVelocity,
-                .18f, 360f, Time.unscaledDeltaTime);
-            cockpitSteeringWheel.SetAngle(cockpitSteeringAngle);
-        }
-        else
-            cockpitSteeringCar = -1;
     }
 
     private void UpdateFireworksCamera()
@@ -6544,10 +6521,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         drivingInputRpm.text = $"RPM {rpm:0}";
         drivingInputGear.text = $"Gear {run.TransmissionGear(selected)}";
         if (!sessionInGarage && trackPreview.ViewAngle == TrackPreview.CameraAngle.InCar)
-        {
             UpdateTrackCockpit(trackPreview.SelectedCarType);
-            cockpitDashboard.Update(rpm, fuelPercent / 100f, fuel, throttle, brake);
-        }
     }
 
     private void SetTrackFpsVisible(bool visible)
@@ -8186,7 +8160,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (!string.IsNullOrEmpty(carType.cockpitStyle))
             trackScreen.AddToClassList(carType.cockpitStyle);
 
-        cockpitDashboard.Configure(carType);
         Vector2 mirrorOffset = carType.rearviewMirrorOffset;
         cockpitMirrorImage.parent.style.translate = new Translate(mirrorOffset.x, mirrorOffset.y, 0f);
     }

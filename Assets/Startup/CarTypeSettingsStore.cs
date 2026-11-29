@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-internal enum CarTypeValidationSection { General, Cameras, Numbers, Dashboard }
+internal enum CarTypeValidationSection { General, Cameras, Numbers }
 
 internal static class CarTypeSettingsStore
 {
@@ -22,11 +22,10 @@ internal static class CarTypeSettingsStore
             if (!File.Exists(path)) return defaults;
             var definition = JsonUtility.FromJson<CarTypeDefinition>(JsonUtility.ToJson(defaults));
             JsonUtility.FromJsonOverwrite(File.ReadAllText(path, System.Text.Encoding.UTF8), definition);
-            // Older files saved the entire car type. Update a copied camera default while preserving custom positions.
-            if ((model is "ChevroletCupCamaro" or "ToyotaCupCamry") &&
-                definition.inCarCamera is { anchor: "DriverEye" } savedCamera &&
-                savedCamera.position.Equals(new Vector3(-0.295f, 0.656f, 0.141f)))
+            // Older files saved the entire car type, including any copied camera defaults.
+            if (IsPreviousStockCamera(model, definition.inCarCamera))
                 definition.inCarCamera = defaults.inCarCamera;
+            definition.steeringWheelPosition = defaults.steeringWheelPosition;
             // LODs are bundled assets, not editable car type settings.
             definition.lodModels = defaults.lodModels;
             definition.trackModelLods = defaults.trackModelLods;
@@ -44,13 +43,38 @@ internal static class CarTypeSettingsStore
         }
     }
 
+    private static bool IsPreviousStockCamera(string model, CarModelPosition camera)
+    {
+        if (camera == null)
+            return false;
+
+        if ((model is "ChevroletCupCamaro" or "ToyotaCupCamry") && camera.anchor == "DriverEye" &&
+            camera.position.Equals(new Vector3(-.295f, .656f, .141f)))
+            return true;
+
+        string anchor = model is "LateModelStockCar" or "RaceTruck" ? "DriverEye" : "";
+        if ((camera.anchor ?? "") != anchor)
+            return false;
+
+        Vector3? previous = model switch
+        {
+            "ChevroletCupCamaro" => new Vector3(-.273f, .666f, .214f),
+            "FordCupMustang" => new Vector3(-.295f, .656f, .141f),
+            "ToyotaCupCamry" => new Vector3(-.305f, .663f, .207f),
+            "Impala" => new Vector3(-.218799f, .607245f, -.020394f),
+            "LateModelStockCar" => new Vector3(-.241457f, .558849f, .082954f),
+            "RaceTruck" => new Vector3(-.225f, .75f, .23f),
+            "TourModified" => new Vector3(-.179976f, .5758f, -.070016f),
+            _ => null
+        };
+        return previous.HasValue && camera.position.Equals(previous.Value);
+    }
+
     public static void Save(string model, CarTypeDefinition draft)
     {
         string error = Validate(draft);
         if (error != null) throw new ArgumentException(error);
-        var saved = JsonUtility.FromJson<CarTypeDefinition>(JsonUtility.ToJson(draft));
-        saved.dashboardImage = SeriesSettingsStore.SaveArtwork(saved.dashboardImage);
-        string json = JsonUtility.ToJson(saved, true);
+        string json = JsonUtility.ToJson(draft, true);
         SeriesSettingsStore.AtomicWrite(SettingsPath(model), temporary => File.WriteAllText(temporary, json));
         CarTypeDefinition.Invalidate(model);
     }
@@ -68,19 +92,10 @@ internal static class CarTypeSettingsStore
         if (!ValidAnchor(car.inCarCamera) || !ValidPosition(car.rearviewCamera) ||
             !(Mathf.Abs(car.rearviewMirrorOffset.x) <= 10000f && Mathf.Abs(car.rearviewMirrorOffset.y) <= 10000f))
             yield return (CarTypeValidationSection.Cameras, "Enter valid camera and mirror positions and anchors.");
+        if (!string.IsNullOrEmpty(car.cockpitStyle) && car.cockpitStyle.Length > 50)
+            yield return (CarTypeValidationSection.Cameras, "Use 50 characters or fewer in the cockpit style class.");
         if (!ValidAnchor(car.roofNumber) || !ValidAnchor(car.leftNumber) || !ValidAnchor(car.rightNumber))
             yield return (CarTypeValidationSection.Numbers, "Enter valid number positions and anchors.");
-
-        if (car.dashboardSwitchRows < 0 || car.dashboardSwitchRows > 2)
-            yield return (CarTypeValidationSection.Dashboard, "Use zero, one, or two dashboard switch rows.");
-        if (!string.IsNullOrEmpty(car.cockpitStyle) && car.cockpitStyle.Length > 50)
-            yield return (CarTypeValidationSection.Dashboard, "Use 50 characters or fewer in the cockpit style class.");
-        var gauges = car.gauges ?? Array.Empty<CockpitGaugeDefinition>();
-        if (gauges.Any(gauge => gauge == null || SettingsFormStyle.TextError(gauge.label) != null ||
-            !CarTypeDefinition.GaugeSources.Contains(gauge.source, StringComparer.OrdinalIgnoreCase)))
-            yield return (CarTypeValidationSection.Dashboard, "Choose valid gauges and provide a label for each.");
-        else if (gauges.Select(gauge => gauge.source).Distinct(StringComparer.OrdinalIgnoreCase).Count() != gauges.Length)
-            yield return (CarTypeValidationSection.Dashboard, "Select each dashboard gauge at most once.");
     }
 
     private static bool ValidAnchor(CarModelPosition position) =>

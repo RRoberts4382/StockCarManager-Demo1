@@ -1438,6 +1438,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         UpdateCockpitGlass();
         UpdateRearViewRendering();
         ApplyCameraPose();
+        PresentModelSteeringWheel();
     }
 
     public void ResetView()
@@ -2055,6 +2056,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentBodySuspension();
         PresentTrackBodyDamage();
         PresentRearViewCarLods();
+        PresentModelSteeringWheel();
         UpdateScoringPylon();
         RenderIowaFlagStand();
         UpdateIowaSafetyLights();
@@ -8709,6 +8711,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (bristolAsphalt != null)
             Destroy(bristolAsphalt);
         ClearSkidMarkMeshes();
+        DestroyLegacyCockpitMeshes();
         if (mustangAPostTrimMesh != null)
             Destroy(mustangAPostTrimMesh);
         foreach (var mesh in roadMeshes)

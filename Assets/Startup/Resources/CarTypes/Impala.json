@@ -3,10 +3,15 @@
   "inCarCamera": {
     "anchor": "",
     "position": {
-      "x": -0.218799,
-      "y": 0.607245,
+      "x": -0.258799,
+      "y": 0.627245,
       "z": -0.020394
     }
+  },
+  "steeringWheelPosition": {
+    "x": -0.22379959,
+    "y": 0.46520567,
+    "z": 0.3396072
   },
   "rearviewCamera": {
     "x": 0,
@@ -17,26 +22,6 @@
     "x": 0,
     "y": 0
   },
-  "dashboardImage": "",
-  "gauges": [
-    {
-      "source": "Rpm",
-      "label": "RPM",
-      "large": true
-    },
-    {
-      "source": "Fuel",
-      "label": "FUEL"
-    },
-    {
-      "source": "Throttle",
-      "label": "THROTTLE"
-    },
-    {
-      "source": "Brake",
-      "label": "BRAKE"
-    }
-  ],
   "roofNumber": {
     "anchor": "",
     "position": {

@@ -1,12 +1,17 @@
 {
   "displayName": "Super Late Model Gen6 Chevy",
   "inCarCamera": {
-    "anchor": "DriverEye",
+    "anchor": "",
     "position": {
-      "x": -0.241457,
-      "y": 0.558849,
-      "z": 0.082954
+      "x": -0.24145587,
+      "y": 0.538877,
+      "z": -0.017045952
     }
+  },
+  "steeringWheelPosition": {
+    "x": -0.2064567,
+    "y": 0.37683907,
+    "z": 0.3429565
   },
   "rearviewCamera": {
     "x": 0.0,

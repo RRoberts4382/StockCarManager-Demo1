@@ -7,10 +7,15 @@
   "inCarCamera": {
     "anchor": "",
     "position": {
-      "x": -0.295,
-      "y": 0.656,
+      "x": -0.315,
+      "y": 0.616,
       "z": 0.141
     }
+  },
+  "steeringWheelPosition": {
+    "x": -0.28000042,
+    "y": 0.45397663,
+    "z": 0.50099933
   },
   "rearviewCamera": {
     "x": 0,

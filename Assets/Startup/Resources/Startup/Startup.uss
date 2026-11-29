@@ -1355,17 +1355,6 @@
     justify-content: space-between;
     overflow: hidden;
 }
-.cockpit-steering-wheel {
-    position: absolute;
-    left: 54%;
-    bottom: -67px;
-    width: 174px;
-    height: 174px;
-    translate: -50% 0;
-}
-.tour-modified-cockpit .cockpit-steering-wheel {
-    left: 57%;
-}
 .cockpit-mirror {
     width: 256px;
     max-width: 40%;
@@ -1383,110 +1372,6 @@
     background-position: center;
     background-repeat: no-repeat;
     scale: -1 1;
-}
-.cockpit-dashboard {
-    align-self: flex-start;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-    width: 53%;
-    height: 142px;
-    flex-shrink: 0;
-    padding: 0 12px 5px;
-    border-top-width: 3px;
-    border-top-color: #555958;
-    border-top-right-radius: 12px;
-    border-bottom-width: 9px;
-    border-bottom-color: #101113;
-    background-color: #27292a;
-}
-.cockpit-switch-panel {
-    width: 94px;
-    height: 72px;
-    margin-right: 8px;
-    background-color: #191b1c;
-    border-width: 1px;
-    border-color: #4e504e;
-    border-radius: 3px;
-}
-.cockpit-gauge {
-    width: 66px;
-    height: 66px;
-    flex-shrink: 1;
-    margin: 0 2px;
-}
-.cockpit-gauge-main {
-    width: 106px;
-    height: 106px;
-}
-.cockpit-gauge-needle {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-}
-.cockpit-gauge-labels {
-    position: absolute;
-    align-items: center;
-    right: 0;
-    bottom: 19%;
-    left: 0;
-}
-.cockpit-gauge-labels > Label {
-    margin: 0;
-    color: #292b28;
-    -unity-font-style: bold;
-    white-space: nowrap;
-}
-.cockpit-gauge-name {
-    font-size: 7px;
-}
-.cockpit-gauge-value {
-    font-size: 9px;
-}
-.cockpit-gauge-main .cockpit-gauge-name {
-    font-size: 9px;
-}
-.cockpit-gauge-main .cockpit-gauge-value {
-    font-size: 15px;
-}
-.cockpit-gauge-dark .cockpit-gauge-labels > Label {
-    color: #f0e8d5;
-}
-.tour-modified-cockpit .cockpit-dashboard {
-    position: absolute;
-    left: 23%;
-    bottom: 1%;
-    width: 34%;
-    max-width: 370px;
-    height: 18%;
-    min-height: 65px;
-    max-height: 102px;
-    padding: 0 8px;
-    border-width: 2px;
-    border-bottom-width: 4px;
-    border-color: #4b4d4c;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-    background-color: #1d2022;
-}
-.tour-modified-cockpit .cockpit-switch-panel {
-    width: 65px;
-    height: 29px;
-    margin-right: 4px;
-    background-color: #262a2b;
-    border-color: #555653;
-}
-.tour-modified-cockpit .cockpit-gauge {
-    width: 53px;
-    height: 64%;
-}
-.tour-modified-cockpit .cockpit-gauge-main {
-    width: 88px;
-    height: 94%;
 }
 .tour-modified-cockpit .cockpit-mirror {
     width: 196px;

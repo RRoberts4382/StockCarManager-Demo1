@@ -54,7 +54,6 @@
                 <ui:VisualElement class="cockpit-mirror" picking-mode="Ignore">
                     <ui:VisualElement name="cockpitMirrorImage" class="cockpit-mirror-image" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement name="cockpitDashboard" class="cockpit-dashboard" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="trackStandings" class="track-standings ui-default-font" picking-mode="Ignore">
                 <ui:VisualElement class="scoring-header">

@@ -3,10 +3,15 @@
   "inCarCamera": {
     "anchor": "",
     "position": {
-      "x": -0.179976,
+      "x": -0.199976,
       "y": 0.5758,
-      "z": -0.070016
+      "z": -0.110015996
     }
+  },
+  "steeringWheelPosition": {
+    "x": -0.1649747,
+    "y": 0.41374394,
+    "z": 0.24998473
   },
   "rearviewCamera": {
     "x": 0,
@@ -17,18 +22,6 @@
     "x": 70,
     "y": 8
   },
-  "dashboardImage": "",
-  "gauges": [
-    {
-      "source": "Rpm",
-      "label": "RPM",
-      "large": true
-    },
-    {
-      "source": "Fuel",
-      "label": "FUEL"
-    }
-  ],
   "roofNumberPitch": 4.3,
   "sideNumberScale": 0.74,
   "leftNumberYaw": 7,
@@ -58,8 +51,6 @@
     }
   },
   "cockpitStyle": "tour-modified-cockpit",
-  "darkDashboardDials": true,
-  "dashboardSwitchRows": 1,
   "lodModels": [
     "TourModified",
     "TourModifiedDetail75k",

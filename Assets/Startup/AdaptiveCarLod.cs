@@ -166,6 +166,7 @@ public sealed partial class TrackPreview
                 FallbackRearTiresCenter = rearTires?.localPosition ?? Vector3.zero,
                 SupportsBodyTravel = wheels?.HasFourCorners == true || (frontTires != null && rearTires != null)
             };
+            RemoveLegacyCockpitParts(visual);
             SetCarVisualLayer(visual, layer);
             return visual;
         }

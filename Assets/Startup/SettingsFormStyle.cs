@@ -206,7 +206,7 @@ internal static class SettingsFormStyle
         "Remove" => "Remove this entry.",
         "Browse…" or "Browse..." => "Choose an image file.",
         "Series Settings" => "Open the editor for series rules, manufacturers, staffing, costs, and artwork.",
-        "Car Type Settings" => "Open the editor for car models, cockpit cameras, dashboards, and number placement.",
+        "Car Type Settings" => "Open the editor for car models, cockpit cameras, and number placement.",
         "Game Settings" => "Open the game's display, simulation, and color preferences.",
         "Display" => "Show window mode and resolution settings.",
         "Simulation" => "Show the simulation models, pace vehicle, and practice testing options.",
@@ -224,9 +224,7 @@ internal static class SettingsFormStyle
         "Ratings" => "Set how much different parts of the car contribute to performance at this track.",
         "Cameras & mirror" => "Position the cockpit cameras and rearview mirror for this car.",
         "Number placement" => "Position the car numbers on the body and roof.",
-        "Dashboard" => "Choose the dashboard artwork and configure its gauges.",
         "Clear" => "Clear the artwork assigned to this field.",
-        "Use drawn dashboard" => "Clear the custom dashboard image and use the built-in dashboard drawing.",
         _ => null
     };
 
@@ -237,7 +235,7 @@ internal static class SettingsFormStyle
         "Pace vehicle" => "Choose the car or truck that leads the field during pace laps.",
         "Racing series" => "Choose the series whose rules, suppliers, staffing, and artwork you want to edit.",
         "Track" => "Choose the track whose settings you want to edit.",
-        "Car Type" => "Choose the car model whose cockpit, dashboard, and number placement you want to edit.",
+        "Car Type" => "Choose the car model whose camera, mirror, or number placement you want to edit.",
         "Car model" => "Set which car model teams in this series use on track.",
         "Track style" => "Classify the layout as an oval or road-course variant. This also sets its broad track category.",
         "Surface" => "Set the track's racing surface material.",
@@ -251,13 +249,6 @@ internal static class SettingsFormStyle
         "Override restart zone" => "Use the specified start and end positions for the restart zone.",
         "Enable pit road" => "Allow cars to use the configured pit entrance, lane, stalls, and exit.",
         "Share suppliers across manufacturers" => "Give all manufacturers in this series access to the same engine supplier list.",
-        "Dark gauge faces" => "Use dark dial faces for the in-car dashboard gauges.",
-        "RPM" => "Show the engine RPM gauge on this car's dashboard.",
-        "Fuel" => "Show the remaining fuel gauge on this car's dashboard.",
-        "Throttle" => "Show throttle input on this car's dashboard.",
-        "Brake" => "Show brake input on this car's dashboard.",
-        _ when label?.StartsWith("Large ", StringComparison.Ordinal) == true =>
-            $"Use the larger dashboard dial for {label.Substring(6).ToLowerInvariant()}.",
         _ => null
     };
 
