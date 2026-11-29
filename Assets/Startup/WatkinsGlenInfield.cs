@@ -284,41 +284,110 @@ public sealed partial class TrackPreview
             if (soloTestSession || panels == null || centers == null || across == null)
                 return 0;
 
-            const int rows = 4;
-            const float spacing = 1.18f;
+            const float firstStation = 4f;
+            const float nearDepth = .80f;
+            const float farDepth = 3.58f;
+            const float peoplePerMeter = 3.39f;
+            const float featherLength = 18f;
+            const float minimumSpacing = .64f;
+            const float personCellSize = .45f;
             float toPanel = (centers.Length - 1) / lapLength;
+            float pitBuffer = definition.pitRoad.widthMeters * .5f + 1.3f;
+            var random = new System.Random(26353);
+            var people = new Dictionary<Vector2Int, Vector2>();
+            int sectionCount = Mathf.Max(1, Mathf.CeilToInt((lapLength - 2f * firstStation) / 2f));
+            float sectionLength = (lapLength - 2f * firstStation) / sectionCount;
             int count = 0;
-            for (int row = 0; row < rows; row++)
-            for (float station = 4f + (row % 2) * spacing * .5f; station < lapLength - 4f; station += spacing)
-            {
-                int index = Mathf.FloorToInt(station * toPanel);
-                int before = Mathf.Max(0, Mathf.FloorToInt((station - 3.25f) * toPanel));
-                int after = Mathf.Min(panels.Length - 2, Mathf.FloorToInt((station + 3.25f) * toPanel));
-                bool continuous = true;
-                for (int i = before; i <= after; i++)
-                    continuous &= panels[i];
-                if (!continuous)
-                    continue;
+            int runStart = -1;
 
-                float t = station * toPanel - index;
-                Vector3 direction = Vector3.Lerp(across[index], across[index + 1], t).normalized * inside;
-                Vector3 fence = Vector3.Lerp(centers[index], centers[index + 1], t);
-                Vector2 p = Flat(fence + direction * (.85f + row * .91f));
-                if (PavementDistance(p) > -.5f || RoadDistance(p) > -1.2f)
-                    continue;
-                Vector3 position = Ground(p);
-                if (!site.IsClear(new IowaParkingSpace(position, Quaternion.identity, .46f, .46f)))
-                    continue;
-                Vector3 source = customLayout.ToSourceSpace(position);
-                source.y = 0f;
-                float pitBuffer = definition.pitRoad.widthMeters * .5f + 1.3f;
-                if (pitRoute.Any(route => (route.Sample(route.ClosestFraction(source)) - source).sqrMagnitude <
-                    pitBuffer * pitBuffer))
-                    continue;
-                QueueIowaStandingFan(position, -direction, seed++);
-                count++;
+            // Find crowd stretches using actual fan clearances, so an access gap can
+            // end a crowd even when the nearby fence panels continue uninterrupted.
+            for (int section = 0; section <= sectionCount; section++)
+            {
+                float middle = firstStation + (section + .5f) * sectionLength;
+                bool open = section < sectionCount &&
+                    (TryFanPosition(middle, nearDepth, out _, out _) ||
+                     TryFanPosition(middle, (nearDepth + farDepth) * .5f, out _, out _) ||
+                     TryFanPosition(middle, farDepth, out _, out _));
+                if (open)
+                {
+                    if (runStart < 0)
+                        runStart = section;
+                }
+                else if (runStart >= 0)
+                {
+                    FillStretch(runStart, section);
+                    runStart = -1;
+                }
             }
             return count;
+
+            void FillStretch(int start, int end)
+            {
+                for (int section = start; section < end; section++)
+                {
+                    float fromEnd = Mathf.Min(section - start + .5f, end - section - .5f) * sectionLength;
+                    float density = Mathf.SmoothStep(0f, 1f, fromEnd / featherLength);
+                    int target = Mathf.FloorToInt(sectionLength * peoplePerMeter * density + (float)random.NextDouble());
+                    float begin = firstStation + section * sectionLength;
+                    int placed = 0;
+                    for (int attempt = 0; attempt < target * 3 && placed < target; attempt++)
+                    {
+                        float station = begin + (float)random.NextDouble() * sectionLength;
+                        float depth = Mathf.Lerp(nearDepth, farDepth, (float)random.NextDouble());
+                        if (!TryFanPosition(station, depth, out var position, out var facing) ||
+                            !ClaimFanSpace(Flat(position)))
+                            continue;
+                        QueueIowaStandingFan(position, facing, seed++);
+                        count++;
+                        placed++;
+                    }
+                }
+            }
+
+            bool TryFanPosition(float station, float depth, out Vector3 position, out Vector3 facing)
+            {
+                position = facing = default;
+                int before = Mathf.Max(0, Mathf.FloorToInt((station - 3.25f) * toPanel));
+                int after = Mathf.Min(panels.Length - 2, Mathf.FloorToInt((station + 3.25f) * toPanel));
+                for (int i = before; i <= after; i++)
+                    if (!panels[i])
+                        return false;
+
+                float panel = station * toPanel;
+                int index = Mathf.FloorToInt(panel);
+                float t = panel - index;
+                Vector3 infield = Vector3.Lerp(across[index], across[index + 1], t).normalized * inside;
+                Vector3 fence = Vector3.Lerp(centers[index], centers[index + 1], t);
+                Vector2 p = Flat(fence + infield * depth);
+                if (RoadDistance(p) > -1.2f || lots.Any(lot => PolygonDistance(p, lot) > -.5f))
+                    return false;
+
+                position = Ground(p);
+                facing = -infield;
+                if (WatkinsBetweenPitExitAndTrack(position) ||
+                    !site.IsClear(new IowaParkingSpace(position, Quaternion.identity, .46f, .46f)))
+                    return false;
+
+                Vector3 source = customLayout.ToSourceSpace(position);
+                source.y = 0f;
+                return !pitRoute.Any(route => (route.Sample(route.ClosestFraction(source)) - source).sqrMagnitude <
+                    pitBuffer * pitBuffer);
+            }
+
+            bool ClaimFanSpace(Vector2 point)
+            {
+                int col = Mathf.FloorToInt(point.x / personCellSize);
+                int row = Mathf.FloorToInt(point.y / personCellSize);
+                for (int x = col - 2; x <= col + 2; x++)
+                for (int z = row - 2; z <= row + 2; z++)
+                    if (people.TryGetValue(new Vector2Int(x, z), out Vector2 neighbor) &&
+                        (point - neighbor).sqrMagnitude < minimumSpacing * minimumSpacing)
+                        return false;
+
+                people.Add(new Vector2Int(col, row), point);
+                return true;
+            }
         }
 
         bool PlaceCampsite(Vector2 p, Vector2 along, Vector2 awayFromTrack, Vector2[] zone, bool wallRow)
