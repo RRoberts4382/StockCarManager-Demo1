@@ -24,11 +24,12 @@ internal sealed class VehicleCollision001
         internal readonly Vector2 FirstOffset, SecondOffset;
         internal readonly bool FirstSide, SecondSide;
         internal readonly Vector2? FirstPanelContact, SecondPanelContact;
-        internal readonly float Damage;
+        internal readonly float Damage, ClosingSpeed;
         internal bool SideToSide => FirstSide && SecondSide;
 
         internal BodyImpact(int first, int second, Vector2 firstOffset, Vector2 secondOffset,
-            bool firstSide, bool secondSide, float damage, Vector2? firstPanelContact = null, Vector2? secondPanelContact = null)
+            bool firstSide, bool secondSide, float damage, Vector2? firstPanelContact = null, Vector2? secondPanelContact = null,
+            float closingSpeed = 0f)
         {
             First = first;
             Second = second;
@@ -39,6 +40,7 @@ internal sealed class VehicleCollision001
             FirstPanelContact = firstPanelContact;
             SecondPanelContact = secondPanelContact;
             Damage = damage;
+            ClosingSpeed = closingSpeed;
         }
     }
 
@@ -150,6 +152,7 @@ internal sealed class VehicleCollision001
                 }
                 bool continuingBump = gentleBumpContacts[first, second];
                 bool gentleBump = false;
+                float draftBumpClosingSpeed = 0f;
                 if (contact && (!touching[first, second] || continuingBump))
                 {
                     if (!yawContact && draftBumpEligible != null && wrap && !oriented &&
@@ -170,6 +173,7 @@ internal sealed class VehicleCollision001
                             (continuingBump || closingSpeed >= .03f);
                         if (gentleBump && !continuingBump)
                         {
+                            draftBumpClosingSpeed = closingSpeed;
                             float transfer = strongDraftBumpTargets?[follower] == leader
                                 ? Mathf.Min(DraftBumpTransferFraction * DraftBumpMaximumClosingSpeed,
                                     ChasingDraftBumpTransferFraction * closingSpeed)
@@ -187,6 +191,7 @@ internal sealed class VehicleCollision001
                     // A gentle draft bump leaves a scuff on first contact without adding race damage.
                     if (ReportBodyImpact != null && (!gentleBump || !continuingBump))
                     {
+                        float closingSpeed = gentleBump ? draftBumpClosingSpeed : relativeSpeed;
                         var offset = new Vector2(side + lateral * enter, gap + longitudinal * enter);
                         Vector2 firstOffset = offset, secondOffset = -offset;
                         if (oriented)
@@ -196,10 +201,11 @@ internal sealed class VehicleCollision001
                         }
                         if (yawContact)
                             ReportBodyImpact(new BodyImpact(first, second, firstOffset, secondOffset,
-                                yawHit.FirstSide, yawHit.SecondSide, damage, yawHit.FirstPoint, yawHit.SecondPoint));
+                                yawHit.FirstSide, yawHit.SecondSide, damage, yawHit.FirstPoint, yawHit.SecondPoint, closingSpeed));
                         else
                             ReportBodyImpact(new BodyImpact(first, second, firstOffset, secondOffset,
-                                IsSideContact(firstOffset, contactWidth), IsSideContact(secondOffset, contactWidth), damage));
+                                IsSideContact(firstOffset, contactWidth), IsSideContact(secondOffset, contactWidth), damage,
+                                closingSpeed: closingSpeed));
                     }
                     if (!gentleBump)
                     {
@@ -415,7 +421,8 @@ internal sealed class VehicleCollision001
             if (contact && !touching[i, j])
             {
                 Vector3 relative = (end[j] - start[j]) - (end[i] - start[i]);
-                float damage = Mathf.Clamp(relative.magnitude / seconds * 1.2f, .5f, 100f);
+                float closingSpeed = relative.magnitude / seconds;
+                float damage = Mathf.Clamp(closingSpeed * 1.2f, .5f, 100f);
                 if (ReportBodyImpact != null)
                 {
                     Vector3 gapAtContact = start[j] - start[i] + relative * impactTime;
@@ -423,7 +430,8 @@ internal sealed class VehicleCollision001
                     var firstOffset = LocalOffset(offset, Mathf.LerpAngle(yawStart[i], yawEnd[i], impactTime));
                     var secondOffset = LocalOffset(-offset, Mathf.LerpAngle(yawStart[j], yawEnd[j], impactTime));
                     ReportBodyImpact(new BodyImpact(i, j, firstOffset, secondOffset,
-                        IsSideContact(firstOffset, ContactWidth), IsSideContact(secondOffset, ContactWidth), damage));
+                        IsSideContact(firstOffset, ContactWidth), IsSideContact(secondOffset, ContactWidth), damage,
+                        closingSpeed: closingSpeed));
                 }
                 run.RecordContact(i, j, damage);
                 impactDamage[i] += damage; impactDamage[j] += damage;

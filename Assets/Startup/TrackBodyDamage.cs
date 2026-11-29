@@ -206,6 +206,7 @@ public sealed partial class TrackPreview
 
     private void OnVehicleBodyImpact(VehicleCollision001.BodyImpact impact)
     {
+        KickContactWiggle(impact);
         Vector3 point = RecordTrackPanelImpact(impact.First, impact.FirstOffset, impact.FirstSide, impact.Damage, impact.FirstPanelContact);
         if (impact.Second >= 0)
             RecordTrackPanelImpact(impact.Second, impact.SecondOffset, impact.SecondSide, impact.Damage, impact.SecondPanelContact);

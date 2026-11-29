@@ -71,6 +71,8 @@
 
 - [x] Preserve the current random yaw behavior at lower speeds and gradually reduce the yaw rate as car speed increases.
 
+- [x] Make cars wiggle laterally when bumped by another car. Scale the amount of lateral movement with the severity of the bump.
+
 - [ ] Make loose setups visibly yaw under cornering load in Track View.
 
   - Reuse the existing rear-tire slip yaw effect, which rotates the car around its front axle so the rear steps outward. Feed the existing loose/tight handling balance into that effect.

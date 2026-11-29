@@ -232,7 +232,7 @@ internal class VehicleBehavior004 : VehicleBehavior003
         };
     }
 
-    private static (float Start, float Length)[] MainTurns(float lapLength, float inside,
+    internal static (float Start, float Length)[] MainTurns(float lapLength, float inside,
         Func<float, Vector3> heading, float frontStart, float frontLength)
     {
         int count = Mathf.Clamp(Mathf.CeilToInt(lapLength / 3f), 128, 4096);

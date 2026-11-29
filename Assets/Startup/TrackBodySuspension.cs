@@ -94,7 +94,7 @@ public sealed partial class TrackPreview
 
         private int turnDirection;
         private bool exitConsidered;
-        private float amplitude, elapsed, duration, startDelay, roadYawScale;
+        private float amplitude, elapsed, duration, startDelay, yawScale;
 
         private bool Active => elapsed < duration;
         public float Degrees
@@ -104,13 +104,19 @@ public sealed partial class TrackPreview
                 if (!Active || elapsed <= 0f)
                     return 0f;
                 float envelope = Mathf.Sin(Mathf.PI * elapsed / duration);
-                return amplitude * envelope * envelope * roadYawScale;
+                return amplitude * envelope * envelope * yawScale;
             }
         }
 
         public void Advance(float currentTurn, float turnAhead, float speed, float seconds, System.Random random,
             bool roadCourse, float signedCurvature)
         {
+            if (!roadCourse && currentTurn >= 0f)
+            {
+                this = default;
+                return;
+            }
+
             // A pulse can outlast a bend. End it on a reversal so its old sign
             // cannot swing the rear toward the apex of the next bend.
             if (roadCourse && Active && amplitude * signedCurvature < 0f)
@@ -119,9 +125,9 @@ public sealed partial class TrackPreview
             // Ramp out through zero curvature. Unity's signed yaw turns the
             // nose toward the corner and moves the rear in the opposite direction.
             const float fullYawCurvature = .00015f;
-            roadYawScale = roadCourse
+            yawScale = roadCourse
                 ? Mathf.SmoothStep(0f, 1f, Mathf.Abs(signedCurvature) / fullYawCurvature)
-                : 1f;
+                : Mathf.SmoothStep(0f, 1f, -currentTurn / EntryThreshold);
             if (Active)
             {
                 float delay = Mathf.Min(startDelay, seconds);
@@ -166,6 +172,42 @@ public sealed partial class TrackPreview
         }
     }
 
+    private struct ContactWiggle
+    {
+        private const float Damping = 4.5f;
+        private const float AngularFrequency = 14f;
+        private const float MaximumLateralKick = 4.5f;
+
+        private float velocity;
+        public float Offset { get; private set; }
+
+        public void Kick(float signedClosingSpeed, bool sideContact)
+        {
+            // A bumper tap produces a smaller lateral kick than a hit to the door.
+            float response = sideContact ? .60f : .32f;
+            velocity = Mathf.Clamp(velocity + signedClosingSpeed * response, -MaximumLateralKick, MaximumLateralKick);
+        }
+
+        public void Advance(float seconds)
+        {
+            if (Offset == 0f && velocity == 0f)
+                return;
+
+            // Integrate the damped rebound over the simulation step, including at accelerated playback.
+            float phase = AngularFrequency * seconds;
+            float decay = Mathf.Exp(-Damping * seconds);
+            float cosine = decay * Mathf.Cos(phase);
+            float sine = decay * Mathf.Sin(phase);
+            float previous = Offset;
+            Offset = previous * cosine + (velocity + Damping * previous) * sine / AngularFrequency;
+            velocity = velocity * cosine - (Damping * velocity +
+                (Damping * Damping + AngularFrequency * AngularFrequency) * previous) * sine / AngularFrequency;
+            if (Mathf.Abs(Offset) < .0003f && Mathf.Abs(velocity) < .004f)
+                this = default;
+        }
+    }
+
+    private readonly ContactWiggle[] contactWiggles = new ContactWiggle[CarCount];
     private readonly BodySuspension[] bodySuspensions = new BodySuspension[CarCount];
     private readonly VehicleCollision001.CornerYawSweep[] cornerYawSweeps = new VehicleCollision001.CornerYawSweep[CarCount];
     // Keep the yaw timing on its own random sequence.
@@ -182,8 +224,72 @@ public sealed partial class TrackPreview
     private void ResetBodySuspension()
     {
         Array.Clear(bodySuspensions, 0, bodySuspensions.Length);
+        Array.Clear(contactWiggles, 0, contactWiggles.Length);
         Array.Clear(cornerYawSweeps, 0, cornerYawSweeps.Length);
         underbodySparks?.Clear(false);
+    }
+
+    private void KickContactWiggle(VehicleCollision001.BodyImpact impact)
+    {
+        if (impact.Second < 0 || impact.ClosingSpeed <= 0f)
+            return;
+
+        const float centeredContact = .02f;
+        float firstOffset = impact.FirstOffset.x;
+        float secondOffset = impact.SecondOffset.x;
+        // A centered bumper tap has no clear lateral direction. Give the pair opposite reactions.
+        float firstDirection = Mathf.Abs(firstOffset) >= centeredContact ? -Mathf.Sign(firstOffset)
+            : Mathf.Abs(secondOffset) >= centeredContact ? Mathf.Sign(secondOffset)
+            : ((impact.First + impact.Second) & 1) == 0 ? 1f : -1f;
+        float secondDirection = Mathf.Abs(secondOffset) >= centeredContact ? -Mathf.Sign(secondOffset) : -firstDirection;
+        if (!crashes[impact.First].Active)
+            contactWiggles[impact.First].Kick(firstDirection * impact.ClosingSpeed, impact.FirstSide);
+        if (!crashes[impact.Second].Active)
+            contactWiggles[impact.Second].Kick(secondDirection * impact.ClosingSpeed, impact.SecondSide);
+    }
+
+    private (float Start, float Length)[] ovalYawTurns = Array.Empty<(float, float)>();
+
+    private void PrepareOvalYawTurns(TrackDefinition track)
+    {
+        if (track.majorStyle != "Oval")
+            return;
+        if (customLayout == null)
+        {
+            ovalYawTurns = new[] { (straightLength, turnLength), (2f * straightLength + turnLength, turnLength) };
+            return;
+        }
+
+        Vector3 Heading(float distance)
+        {
+            customLayout.Sample(Mathf.Repeat(distance, lapLength), out var tangent, out _);
+            return tangent;
+        }
+
+        var (frontStart, frontEnd) = VehicleBehavior004.FrontstretchRange(track, lapLength, Heading);
+        ovalYawTurns = VehicleBehavior004.MainTurns(lapLength, customLayout.InsideSign, Heading,
+            frontStart * lapLength, Mathf.Repeat(frontEnd - frontStart, 1f) * lapLength);
+    }
+
+    private float ConstrainYawTurn(float distance, float turn)
+    {
+        if (definition.majorStyle != "Oval")
+            return turn;
+        if (turn >= 0f)
+            return 0f;
+
+        foreach (var (start, length) in ovalYawTurns)
+        {
+            float fromStart = Mathf.Repeat(distance - start, lapLength);
+            if (fromStart >= length)
+                continue;
+
+            // Fade within the corner so yaw reaches zero before the straight.
+            float shoulder = Mathf.Min(35f, length * .12f);
+            float edgeDistance = Mathf.Min(fromStart, length - fromStart);
+            return turn * Mathf.SmoothStep(0f, 1f, edgeDistance / shoulder);
+        }
+        return 0f;
     }
 
     private void AdvanceCornerYaw(float seconds)
@@ -199,14 +305,15 @@ public sealed partial class TrackPreview
             float speed = SessionRun.CurrentSpeed(i);
             bool onTrack = CanUseBodySuspension(i, traffic) && !SessionRun.Finished(i);
             bool canStartYaw = onTrack && speed > 8f;
-            float turn = canStartYaw ? SessionRun.TireHandlingTurnAt(distance) : 0f;
-            float turnAhead = canStartYaw ? SessionRun.TireHandlingTurnAt(distance + speed * CornerYaw.ExitLookAhead) : 0f;
+            float ahead = distance + speed * CornerYaw.ExitLookAhead;
+            float turn = canStartYaw ? ConstrainYawTurn(distance, SessionRun.TireHandlingTurnAt(distance)) : 0f;
+            float turnAhead = canStartYaw ? ConstrainYawTurn(ahead, SessionRun.TireHandlingTurnAt(ahead)) : 0f;
             ref var yaw = ref bodySuspensions[i].BodyYaw;
             float startYaw = yaw.Degrees;
             bool roadCourse = definition.majorStyle == "Road";
             float signedCurvature = roadCourse && canStartYaw ? SessionRun.SignedTrackCurvatureAt(distance) : 0f;
             yaw.Advance(turn, turnAhead, speed, seconds, bodyYawRandom, roadCourse, signedCurvature);
-            if (roadCourse && startYaw * signedCurvature <= 0f)
+            if (roadCourse ? startYaw * signedCurvature <= 0f : turn >= 0f)
                 startYaw = 0f;
             var visuals = carVisualLods[i];
             bool bodyYaws = onTrack && visuals?.Current?.SupportsBodyTravel == true;

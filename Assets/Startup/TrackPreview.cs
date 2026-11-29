@@ -815,6 +815,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (track.layoutPoints?.Length > 0)
             customLayout = new TrackLayout(track.layoutPoints, lapLength, track.widthMeters,
                 track.bankingTransitions, track.smoothLayoutBanking, linearApronWidth: track.id == LasVegasTrackId);
+        PrepareOvalYawTurns(track);
         orbitOffset = new Vector3(0f, 62f, -39f) * Mathf.Max(1f, trackScale);
         wideViewSize = Mathf.Max(StartingViewSize, StartingViewSize * trackScale);
 
@@ -1983,7 +1984,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void LateUpdate()
     {
         UpdateAdaptiveCarLods();
-        PresentLooseSetupYaw();
+        PresentCarYawAndWiggle();
         PresentBodySuspension();
         PresentTrackBodyDamage();
         UpdateScoringPylon();
@@ -3604,6 +3605,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void ResolveTrackCollisions(float seconds)
     {
         AdvanceCornerYaw(seconds);
+        for (int i = 0; i < cars.Length; i++)
+            contactWiggles[i].Advance(seconds);
         if (!collisionsEnabled)
             return;
 
@@ -3768,6 +3771,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (!crash.Active)
         {
             SessionRun.RecordWreck(index);
+            contactWiggles[index] = default;
             crash.Active = true;
             crash.Cause = apron ? CrashCause.Apron : CrashCause.Contact;
             crash.ContactParticipants = null;
@@ -4085,7 +4089,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         var car = SessionRun.Vehicle(index);
         float rearSlip = AxleTireSlip(car, 2);
-        yawDegrees = 18f * turningLoad * rearSlip;
+        yawDegrees = 18f * ConstrainYawTurn(distance, turningLoad) * rearSlip;
 
         float frontSlip = AxleTireSlip(car, 0);
         if (frontSlip == 0f)
@@ -4110,7 +4114,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         return SessionRun.TireHandlingTurnAt(distance) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(12f, 32f, speed));
     }
 
-    private void PresentLooseSetupYaw()
+    private void PresentCarYawAndWiggle()
     {
         if (raceCamera == null || SessionRun == null)
             return;
@@ -4123,12 +4127,16 @@ public sealed partial class TrackPreview : MonoBehaviour
 
             float yaw = looseSetupYawAngles[i];
             var root = visual.Root;
-            if (yaw != 0f || root.localRotation != Quaternion.identity)
+            float offset = crashes[i].Active ? 0f : contactWiggles[i].Offset;
+            if (yaw != 0f || offset != 0f || root.localPosition != Vector3.zero || root.localRotation != Quaternion.identity)
             {
-                // The simulated car and its skid and collision poses stay on the existing tire-slip path.
-                root.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                Vector3 axle = visual.Wheels?.FrontAxleCenter ?? Vector3.forward * RearAxleHeading.CenterToRearAxle;
-                RaceWheelAnimation.ApplyFrontAxleYaw(root, axle, yaw);
+                // Move the visual body and wheels together without moving the simulated car.
+                root.SetLocalPositionAndRotation(Vector3.right * offset, Quaternion.identity);
+                if (yaw != 0f)
+                {
+                    Vector3 axle = visual.Wheels?.FrontAxleCenter ?? Vector3.forward * RearAxleHeading.CenterToRearAxle;
+                    RaceWheelAnimation.ApplyFrontAxleYaw(root, axle, yaw);
+                }
             }
             visual.Wheels?.Present(yaw);
         }
@@ -4144,13 +4152,16 @@ public sealed partial class TrackPreview : MonoBehaviour
             return 0f;
         }
 
-        float turn = TireCorneringLoad(index, distance);
+        float turn = ConstrainYawTurn(distance, TireCorneringLoad(index, distance));
         float extremeSlip = 0f;
         float weight = turn == 0f ? 0f : SessionRun.LooseSetupYawWeight(index, out extremeSlip);
         float existingSlip = Mathf.Clamp01(Mathf.Abs(tireYawAngles[index]) / 18f);
         float marbleYaw = maxExtraYaw * MarbleLoadForCar(index, distance);
         float target = (maxExtraYaw * weight + marbleYaw) * turn * (1f - existingSlip);
-        looseSetupYawAngles[index] = Mathf.MoveTowards(looseSetupYawAngles[index], target, yawRate * SessionStep);
+        float yaw = Mathf.MoveTowards(looseSetupYawAngles[index], target, yawRate * SessionStep);
+        looseSetupYawAngles[index] = definition.majorStyle == "Oval"
+            ? Mathf.Clamp(yaw, 2f * maxExtraYaw * turn, 0f)
+            : yaw;
         return extremeSlip * Mathf.Abs(turn);
     }
 
