@@ -1046,6 +1046,9 @@ internal sealed class RaceSessionRun
     internal float PitRepairableDamage(int index) =>
         (Vehicle(index)?.Damage ?? 0f) + cars[index].SimulatedContactDamage;
 
+    internal float ClampPitRepairPoints(int index, float points) =>
+        Math.Max(0f, Math.Min(points, PitRepairableDamage(index)));
+
     internal void RepairPitDamage(int index, float points)
     {
         if (points <= 0f) return;
@@ -1294,9 +1297,38 @@ internal sealed class RaceSessionRun
         return turnWeight * turnDirection;
     }
 
-    internal Setup SetupForCar(int index) =>
-        (index == 0 || simulationContext.EqualConditionTesting) && simulationContext.PlayerSetup != null
+    private (Setup Source, Setup Adjusted) playerPitSetup;
+
+    internal Setup SetupForCar(int index)
+    {
+        var setup = (index == 0 || simulationContext.EqualConditionTesting) && simulationContext.PlayerSetup != null
             ? simulationContext.PlayerSetup : simulationContext.RivalSetup(index) ?? cars[index].Result.car?.setup;
+        return index == 0 && ReferenceEquals(setup, playerPitSetup.Source) ? playerPitSetup.Adjusted : setup;
+    }
+
+    internal const float DefaultPitRearTrackBarHeight = 9.5f;
+    internal const float MinimumPitRearTrackBarHeight = 5f;
+    internal const float MaximumPitRearTrackBarHeight = 14f;
+    internal bool CanAdjustPlayerPitRearTrackBar => SetupForCar(0) != null;
+    internal float PlayerPitRearTrackBarHeight =>
+        NormalizePitRearTrackBarHeight(SetupForCar(0)?.rearTrackBar?.RightMountHeightAboveGroundInches ?? DefaultPitRearTrackBarHeight);
+
+    internal static float NormalizePitRearTrackBarHeight(float height) => float.IsFinite(height)
+        ? MathF.Round(Math.Clamp(height, MinimumPitRearTrackBarHeight, MaximumPitRearTrackBarHeight) * 10f, MidpointRounding.AwayFromZero) / 10f
+        : DefaultPitRearTrackBarHeight;
+
+    internal void ApplyPlayerPitRearTrackBar(float height)
+    {
+        var setup = SetupForCar(0);
+        if (setup == null)
+            return;
+
+        // Pit work changes only the player's live setup. The event's locked starting setup and rival setups stay intact.
+        if (!ReferenceEquals(setup, playerPitSetup.Adjusted))
+            playerPitSetup = (setup, RivalSetup001.Copy(setup));
+        playerPitSetup.Adjusted.rearTrackBar ??= new TrackBarSetup();
+        playerPitSetup.Adjusted.rearTrackBar.rightMountHeightAboveGroundInches = height;
+    }
 
     internal float SetupAdjustedSpeed(int index, float distance, float speed)
     {

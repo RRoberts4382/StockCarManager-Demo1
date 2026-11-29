@@ -22,6 +22,7 @@ internal sealed class SessionPitStops
         public int TireMask;
         public float[] Pressures;
         public float RepairPoints;
+        public float? RearTrackBarHeight;
         public bool Servicing;
         public bool FlatTireStop;
         public float Time;
@@ -99,29 +100,34 @@ internal sealed class SessionPitStops
     }
 
     public void RequestPlayer(RaceSessionRun run, float fuelGallons, int tireMask, float repairPoints,
-        float[] pressures = null, bool playerEditable = false)
+        float[] pressures = null, bool playerEditable = false, float? rearTrackBarHeight = null)
     {
         if (!CanRequest(run))
             return;
 
         stops[0].Requested = true;
         stops[0].PlayerEditable = playerEditable;
-        SetPlayerService(run, fuelGallons, tireMask, repairPoints, pressures);
+        SetPlayerService(run, fuelGallons, tireMask, repairPoints, pressures, rearTrackBarHeight);
         PlayerStatus = "Pit stop queued";
     }
 
-    public void EditPlayerRequest(RaceSessionRun run, float fuelGallons, int tireMask, float repairPoints, float[] pressures)
+    public void EditPlayerRequest(RaceSessionRun run, float fuelGallons, int tireMask, float repairPoints,
+        float[] pressures, float? rearTrackBarHeight = null)
     {
         if (CanEditPlayerRequest(run))
-            SetPlayerService(run, fuelGallons, tireMask | run.FlatTireMask(0), repairPoints, pressures);
+            SetPlayerService(run, fuelGallons, tireMask | run.FlatTireMask(0), repairPoints, pressures, rearTrackBarHeight);
     }
 
-    private void SetPlayerService(RaceSessionRun run, float fuelGallons, int tireMask, float repairPoints, float[] pressures)
+    private void SetPlayerService(RaceSessionRun run, float fuelGallons, int tireMask, float repairPoints,
+        float[] pressures, float? rearTrackBarHeight)
     {
         stops[0].FuelGallons = fuelGallons;
         stops[0].TireMask = tireMask;
-        stops[0].Pressures = !run.SetupLocked && pressures?.Length == 4 ? (float[])pressures.Clone() : null;
-        stops[0].RepairPoints = repairPoints;
+        // Replacement tires use the pit order's pressures. The starting setup stays locked.
+        stops[0].Pressures = pressures?.Length == 4 ? (float[])pressures.Clone() : null;
+        stops[0].RepairPoints = run.ClampPitRepairPoints(0, repairPoints);
+        stops[0].RearTrackBarHeight = run.CanAdjustPlayerPitRearTrackBar && rearTrackBarHeight is float height && float.IsFinite(height)
+            ? RaceSessionRun.NormalizePitRearTrackBarHeight(height) : null;
     }
 
     internal bool RequestRivalSetupStop(RaceSessionRun run, int index, SetupServicePlan work, Action complete)
@@ -271,7 +277,7 @@ internal sealed class SessionPitStops
                     double fuel = run.Fuel(index);
                     double requestedFuel = stop.RivalStrategy ? stop.RivalFuelTarget - fuel : stop.FuelGallons;
                     stop.FuelGallons = (float)Math.Max(0, Math.Min(requestedFuel, SessionFuel.TankCapacity - fuel));
-                    stop.RepairPoints = Math.Max(0f, Math.Min(stop.RepairPoints, run.PitRepairableDamage(index)));
+                    stop.RepairPoints = run.ClampPitRepairPoints(index, stop.RepairPoints);
 
                     int tireCount = 0;
                     for (int tire = 0; tire < 4; tire++)
@@ -279,7 +285,14 @@ internal sealed class SessionPitStops
                         if ((stop.TireMask & (1 << tire)) != 0 && vehicle?.GetTire(tire) != null)
                             tireCount++;
                     }
-                    stop.Duration = ServiceDuration(tireCount, stop.FuelGallons, stop.RepairPoints) + stop.SetupWork.Seconds;
+                    if (stop.RearTrackBarHeight is float height &&
+                        (!run.CanAdjustPlayerPitRearTrackBar || height == run.PlayerPitRearTrackBarHeight))
+                        stop.RearTrackBarHeight = null;
+
+                    float setupSeconds = stop.SetupWork.Seconds;
+                    if (stop.RearTrackBarHeight.HasValue)
+                        setupSeconds += SetupServicePlan.RearTrackBarSeconds;
+                    stop.Duration = ServiceDuration(tireCount, stop.FuelGallons, stop.RepairPoints) + setupSeconds;
                     car.InGarage = stop.SetupWork.Garage;
                 }
                 else
@@ -291,6 +304,8 @@ internal sealed class SessionPitStops
                 {
                     // Apply setup before fitting the new tires so their cold pressures match.
                     stop.CompleteSetup?.Invoke();
+                    if (stop.RearTrackBarHeight is float height)
+                        run.ApplyPlayerPitRearTrackBar(height);
                     car.InGarage = false;
                     CompleteService(run, index, stop.FuelGallons, stop.TireMask, stop.RepairPoints, stop.Pressures);
                     stop = default;
@@ -418,6 +433,7 @@ internal static class RivalPitStrategy
 // Pressure adjustments use replacement tires and add no time beyond tire service.
 internal struct SetupServicePlan
 {
+    internal const float RearTrackBarSeconds = 5f;
     internal float Seconds;
     internal bool Garage;
     internal static SetupServicePlan Between(Setup before, Setup after)
@@ -425,7 +441,8 @@ internal struct SetupServicePlan
         var plan = new SetupServicePlan();
         if (before == null || after == null) return plan;
         bool Changed(float a, float b) => Math.Abs(a-b) > .0001f;
-        if (Changed(before.rearTrackBar.RightMountHeightAboveGroundInches, after.rearTrackBar.RightMountHeightAboveGroundInches)) plan.Seconds += 5f;
+        if (Changed(before.rearTrackBar.RightMountHeightAboveGroundInches, after.rearTrackBar.RightMountHeightAboveGroundInches))
+            plan.Seconds += RearTrackBarSeconds;
         if (Changed(before.weightDistribution.CrossPercent, after.weightDistribution.CrossPercent)) plan.Seconds += 5f;
         if (Changed(before.weightDistribution.FrontPercent, after.weightDistribution.FrontPercent) ||
             Changed(before.weightDistribution.LeftPercent, after.weightDistribution.LeftPercent))

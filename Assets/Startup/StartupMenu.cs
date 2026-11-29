@@ -93,22 +93,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     private Button scheduleTestSessionButton;
     private TrackOutlineView scheduleTrackOutline;
     private Button trackSettingsButton;
-    private Label playerCarStatus;
     private Label playerPitStatus;
-    private Button requestPitStop;
-    private Toggle refuelAtStop;
-    private Slider pitFuelAmount;
-    private Slider pitRepairAmount;
-    private Label pitFuelAmountLabel;
-    private Label pitRepairAmountLabel;
-    private Label pitDamageLabel;
-    private VisualElement pitFuelFill;
-    private VisualElement pitDamageFill;
-    private RaceSessionRun pressurePanelRun;
-    private readonly FloatField[] pitPressures = new FloatField[4];
-    private readonly Toggle[] pitTires = new Toggle[4];
-    private readonly Label[] pitTireWear = new Label[4];
-    private readonly VisualElement[] pitTireFill = new VisualElement[4];
     private static readonly int[] SessionPlaybackSpeeds = { 1, 2, 4, 8, 16, 200 };
     private int sessionPlaybackSpeed = 1;
     private bool sessionPaused;
@@ -240,7 +225,6 @@ public sealed partial class StartupMenu : MonoBehaviour
     private VisualElement hoveredTrackIcon;
     private Vector2 trackIconHoverPosition;
     private IVisualElementScheduledItem pendingTrackIconTooltip;
-    private VisualElement trackPitSettings;
     private bool trackStandingsExpanded = true;
     private int displayedTimingRevision = -1;
     private int displayedFocusedCarIndex = -1;
@@ -418,8 +402,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         scoringRaceProgress.generateVisualContent += DrawScoringProgress;
         scoringFlag = trackScreen.Q("scoringFlag");
         pitSettingsButton = trackScreen.Q<Button>("pitSettingsButton");
-        trackPitSettings = trackScreen.Q("trackPitSettings");
-        pitSettingsButton.clicked += TogglePitSettings;
+        pitSettingsButton.clicked += OpenPitSettings;
         DrawButtonIcon(pitSettingsButton, DrawPitSettingsIcon);
         trackCameraAngle = trackScreen.Q<Label>("trackCameraAngle");
         cycleTrackCameraButton = trackScreen.Q<Button>("cycleTrackCameraButton");
@@ -435,36 +418,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         trackScreen.RegisterCallback<PointerLeaveEvent>(HideTrackIconTooltip);
         trackSettingsButton = trackScreen.Q<Button>("trackSettingsButton");
         trackSettingsButton.clicked += OpenTrackSettings;
-        playerCarStatus = trackScreen.Q<Label>("playerCarStatus");
         playerPitStatus = trackScreen.Q<Label>("playerPitStatus");
-        requestPitStop = trackScreen.Q<Button>("requestPitStop");
-        refuelAtStop = trackScreen.Q<Toggle>("refuelAtStop");
-        pitFuelAmount = trackScreen.Q<Slider>("pitFuelAmount");
-        pitRepairAmount = trackScreen.Q<Slider>("pitRepairAmount");
-        pitFuelAmountLabel = trackScreen.Q<Label>("pitFuelAmountLabel");
-        pitRepairAmountLabel = trackScreen.Q<Label>("pitRepairAmountLabel");
-        pitDamageLabel = trackScreen.Q<Label>("pitDamageLabel");
-        pitFuelFill = trackScreen.Q("pitFuelFill");
-        pitDamageFill = trackScreen.Q("pitDamageFill");
-        for (int i = 0; i < pitTires.Length; i++)
-        {
-            pitTires[i] = trackScreen.Q<Toggle>($"pitTire{i}");
-            pitTireWear[i] = trackScreen.Q<Label>($"pitTireWear{i}");
-            pitTireFill[i] = trackScreen.Q($"pitTireFill{i}");
-            var pressure = new FloatField { tooltip = "New tire cold pressure (10-60 PSI). Applies only when this tire is changed." };
-            pressure.style.width = 48;
-            pressure.style.fontSize = 11;
-            pressure.RegisterValueChangedCallback(evt => pressure.SetValueWithoutNotify(
-                float.IsNaN(evt.newValue) || float.IsInfinity(evt.newValue) ? 30f : Mathf.Clamp(evt.newValue, 10f, 60f)));
-            pressure.RegisterValueChangedCallback(_ => UpdatePlayerPitRequest(queue: false));
-            pitPressures[i] = pressure;
-            pitTires[i].parent.Add(pressure);
-            pitTires[i].RegisterValueChangedCallback(_ => UpdatePlayerPitRequest(queue: false));
-        }
-        refuelAtStop.RegisterValueChangedCallback(_ => UpdatePlayerPitRequest(queue: false));
-        pitFuelAmount.RegisterValueChangedCallback(_ => UpdatePlayerPitRequest(queue: false));
-        pitRepairAmount.RegisterValueChangedCallback(_ => UpdatePlayerPitRequest(queue: false));
-        requestPitStop.clicked += () => UpdatePlayerPitRequest(queue: true);
         practiceFlags = trackScreen.Q("practiceFlags");
         primaryPracticeFlag = practiceFlags.Q("primaryPracticeFlag");
         blackPracticeFlag = practiceFlags.Q("blackPracticeFlag");
@@ -1163,6 +1117,7 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void OnDestroy()
     {
+        ClosePitSettings(restorePlayback: false);
         CloseTestingNotesDialog(restorePlayback: false);
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         driverRadioSpeech?.Dispose();
@@ -1198,7 +1153,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (scoringRaceProgress != null)
             scoringRaceProgress.generateVisualContent -= DrawScoringProgress;
         if (pitSettingsButton != null)
-            pitSettingsButton.clicked -= TogglePitSettings;
+            pitSettingsButton.clicked -= OpenPitSettings;
         if (driverRadioButton != null)
             driverRadioButton.clicked -= OpenDriverRadioMenu;
         if (cycleTrackCameraButton != null)
@@ -6417,7 +6372,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     private void Update()
     {
         UpdateDriverRadioAudio();
-        if (trackSnapshotDialog != null || testingNotesDialog != null)
+        if (trackSnapshotDialog != null || testingNotesDialog != null || PitSettingsOpen)
             return;
 
         if (!sessionInGarage && trackPreview != null && trackPreview.gameObject.activeSelf)
@@ -6668,21 +6623,6 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         scoringColumnButton.tooltip = $"Showing {ScoringColumnName(scoringColumn)}. Click to show {ScoringColumnName(NextScoringColumn)}.";
         scoringColumnIcon.MarkDirtyRepaint();
-    }
-
-    private bool PitSettingsOpen => trackPitSettings.ClassListContains("pit-settings-open");
-
-    private void TogglePitSettings()
-    {
-        bool open = !PitSettingsOpen;
-        SetPitSettingsOpen(open);
-        ApplySessionPlayback();
-    }
-
-    private void SetPitSettingsOpen(bool open)
-    {
-        trackPitSettings.EnableInClassList("pit-settings-open", open);
-        pitSettingsButton.tooltip = open ? "Hide pit stop settings" : "Show pit stop settings";
     }
 
     private void RefreshTrackTiming()
@@ -7322,59 +7262,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         practiceFlags.tooltip = state.HasValue ? practiceStateLabel.text : string.Empty;
     }
 
-    private void UpdatePlayerPitRequest(bool queue)
-    {
-        if (trackPreview == null || !(queue ? trackPreview.CanRequestPlayerPit : trackPreview.CanEditQueuedPlayerPit))
-            return;
-
-        int tires = 0;
-        for (int i = 0; i < pitTires.Length; i++)
-        {
-            if (pitTires[i].value)
-                tires |= 1 << i;
-        }
-        float fuel = refuelAtStop.value ? pitFuelAmount.value : 0f;
-        var pressures = pitPressures.Select(field => field.value).ToArray();
-        if (queue)
-            trackPreview.RequestPlayerPit(fuel, tires, pitRepairAmount.value, pressures);
-        else
-            trackPreview.EditPlayerPitRequest(fuel, tires, pitRepairAmount.value, pressures);
-    }
-
-    private void UpdatePlayerPitPanel(RaceSessionRun run)
-    {
-        var car = run.Vehicle(0);
-        if (pressurePanelRun != run)
-        {
-            pressurePanelRun = run;
-            for (int i = 0; i < 4; i++) pitPressures[i].SetValueWithoutNotify(VehicleSpeed003.ColdPressure(run.SetupForCar(0), i, car?.GetTire(i)));
-        }
-        double fuel = run.Fuel(0);
-        float damage = run.DisplayDamage(0);
-        playerCarStatus.text = $"Fuel {fuel:F1} / {SessionFuel.TankCapacity:F0} gal";
-        pitFuelFill.style.width = Length.Percent((float)(fuel / SessionFuel.TankCapacity * 100));
-        pitDamageLabel.text = $"Damage {damage:F0}%";
-        pitDamageFill.style.width = Length.Percent(damage);
-        pitFuelAmountLabel.text = pitFuelAmount.value >= SessionFuel.TankCapacity
-            ? "Fill tank" : $"Add {pitFuelAmount.value:F1} gal";
-        pitRepairAmountLabel.text = $"Repair up to {pitRepairAmount.value:F0}%";
-        bool canRequest = trackPreview.CanRequestPlayerPit;
-        bool canEdit = canRequest || trackPreview.CanEditQueuedPlayerPit;
-        requestPitStop.SetEnabled(canRequest);
-        refuelAtStop.SetEnabled(canEdit);
-        pitFuelAmount.SetEnabled(canEdit && refuelAtStop.value);
-        pitRepairAmount.SetEnabled(canEdit);
-        playerPitStatus.text = trackPreview.PlayerPitStatus;
-        for (int i = 0; i < pitTires.Length; i++)
-        {
-            float wear = Mathf.Clamp01(car?.GetTire(i)?.wear ?? 0f);
-            pitTireFill[i].style.height = Length.Percent((1f - wear) * 100f);
-            pitTireWear[i].text = wear.ToString("P0");
-            pitTires[i].SetEnabled(canEdit);
-            pitPressures[i].SetEnabled(canEdit && pitTires[i].value && !run.SetupLocked);
-        }
-    }
-
     private void OpenTrackSnapshotDialog()
     {
         var preview = trackPreview;
@@ -7540,7 +7427,6 @@ public sealed partial class StartupMenu : MonoBehaviour
 
         if (resume && activeSession != null && trackPreview?.SessionComplete == false)
         {
-            SetPitSettingsOpen(false);
             PlaySession();
             nextTrackCameraCut = Time.unscaledTimeAsDouble + CameraCycleIntervalSeconds;
         }
@@ -7562,7 +7448,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         snapshotButton.SetEnabled(trackPreview.CanSaveSnapshot);
         var run = trackPreview.SessionRun;
-        UpdatePlayerPitPanel(run);
+        playerPitStatus.text = trackPreview.PlayerPitStatus;
         var state = trackPreview.TrackState;
         UpdateTrackFlags(state, trackPreview.OneToGoBeforeGreen);
         string cautionReason = trackPreview.CautionReason;
@@ -8986,8 +8872,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (sessionInGarage || (garageVisitPending && !trackPreview.PlayerStoppedOnTrack))
             return;
         bool stoppedOnTrack = trackPreview.PlayerStoppedOnTrack;
-        if (PitSettingsOpen)
-            TogglePitSettings();
+        ClosePitSettings();
         if (!stoppedOnTrack && !trackPreview.PlayerParkedForGarage && sessionPaused)
             PlaySession();
         trackPreview.SetPlayerGarageVisit(true);
@@ -9009,7 +8894,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         ReleaseTrackPointer();
         sessionInGarage = true;
         StopDriverSpeech();
-        SetPitSettingsOpen(false);
+        ClosePitSettings(restorePlayback: false);
         trackPreview.SetSessionSpeed(1);
         garageCarParked = trackPreview.PlayerParkedForGarage;
         trackPreview.SetTrackRendering(false);
@@ -9053,7 +8938,8 @@ public sealed partial class StartupMenu : MonoBehaviour
         StopDriverSpeech();
         closeTrackOptionPicker?.Invoke();
         ReleaseTrackPointer();
-        SetPitSettingsOpen(false);
+        ClosePitSettings(restorePlayback: false);
+        playerPitSetupSession = null;
         trackPreview.FinishPracticeSetups();
         trackPreview.FinishGarageRun("Session ended");
         trackPreview.gameObject.SetActive(false);

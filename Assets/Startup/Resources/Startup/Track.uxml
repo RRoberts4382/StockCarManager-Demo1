@@ -82,50 +82,6 @@
                     <ui:VisualElement name="trackSessionMap" class="track-session-map" picking-mode="Ignore" />
                     <ui:Button name="toggleTrackMap" text="&gt;" tooltip="Collapse track map" class="standings-toggle track-map-toggle track-icon-tooltip-target" />
                 </ui:VisualElement>
-                <ui:VisualElement name="trackPitSettings" class="track-pit-controls ui-default-font">
-                    <ui:VisualElement class="track-player-panel">
-                        <ui:VisualElement class="pit-readouts">
-                            <ui:VisualElement class="pit-tires">
-                                <ui:VisualElement class="pit-tire">
-                                    <ui:Label text="LF" />
-                                    <ui:Toggle name="pitTire0" tooltip="Replace LF tire" />
-                                    <ui:VisualElement class="pit-tire-bar"><ui:VisualElement name="pitTireFill0" class="pit-meter-fill" /></ui:VisualElement>
-                                    <ui:Label name="pitTireWear0" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="pit-tire">
-                                    <ui:Label text="RF" />
-                                    <ui:Toggle name="pitTire1" tooltip="Replace RF tire" />
-                                    <ui:VisualElement class="pit-tire-bar"><ui:VisualElement name="pitTireFill1" class="pit-meter-fill" /></ui:VisualElement>
-                                    <ui:Label name="pitTireWear1" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="pit-tire">
-                                    <ui:Label text="LR" />
-                                    <ui:Toggle name="pitTire2" tooltip="Replace LR tire" />
-                                    <ui:VisualElement class="pit-tire-bar"><ui:VisualElement name="pitTireFill2" class="pit-meter-fill" /></ui:VisualElement>
-                                    <ui:Label name="pitTireWear2" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="pit-tire">
-                                    <ui:Label text="RR" />
-                                    <ui:Toggle name="pitTire3" tooltip="Replace RR tire" />
-                                    <ui:VisualElement class="pit-tire-bar"><ui:VisualElement name="pitTireFill3" class="pit-meter-fill" /></ui:VisualElement>
-                                    <ui:Label name="pitTireWear3" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
-                            <ui:VisualElement class="pit-levels">
-                                <ui:Label name="playerCarStatus" />
-                                <ui:VisualElement class="pit-level-bar"><ui:VisualElement name="pitFuelFill" class="pit-meter-fill" /></ui:VisualElement>
-                                <ui:Toggle name="refuelAtStop" tooltip="Add fuel at the next pit stop" value="true" />
-                                <ui:Slider name="pitFuelAmount" low-value="0" high-value="18" value="18" />
-                                <ui:Label name="pitFuelAmountLabel" />
-                                <ui:Label name="pitDamageLabel" />
-                                <ui:VisualElement class="pit-level-bar"><ui:VisualElement name="pitDamageFill" class="pit-meter-fill pit-damage-fill" /></ui:VisualElement>
-                                <ui:Slider name="pitRepairAmount" low-value="0" high-value="100" value="0" />
-                                <ui:Label name="pitRepairAmountLabel" />
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-                        <ui:Button name="requestPitStop" text="Pit Next Time" tooltip="Request a pit stop on the next lap" class="settings-button" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
             </ui:VisualElement>
             <ui:Label name="trackFpsLabel" text="FPS --" class="track-fps ui-default-font" picking-mode="Ignore" />
         </ui:VisualElement>
@@ -180,7 +136,7 @@
                     </ui:Button>
                     <ui:Label name="trackCameraAngle" text="Player" class="garage-detail" />
                     <ui:Label name="playerPitStatus" class="garage-detail" />
-                    <ui:Button name="pitSettingsButton" tooltip="Show pit stop settings" class="track-header-icon pit-settings-button">
+                    <ui:Button name="pitSettingsButton" tooltip="Open Pit Stop Setup" class="track-header-icon pit-settings-button">
                         <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
                     </ui:Button>
                 </ui:VisualElement>

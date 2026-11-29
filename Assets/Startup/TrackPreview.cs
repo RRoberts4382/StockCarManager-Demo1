@@ -600,15 +600,23 @@ public sealed partial class TrackPreview : MonoBehaviour
         ? (crashes[0].Active || SessionRun.Vehicle(0)?.Damage >= 100f ? "Retired - damage" : "Out of fuel")
         : pitStops?.PlayerStatus ?? string.Empty;
 
-    internal void RequestPlayerPit(float fuelGallons, int tireMask, float repairPoints, float[] pressures = null)
+    internal bool CanAdjustPlayerPitRearTrackBar => SessionRun?.CanAdjustPlayerPitRearTrackBar == true;
+    internal float PlayerPitRearTrackBarHeight =>
+        SessionRun?.PlayerPitRearTrackBarHeight ?? RaceSessionRun.DefaultPitRearTrackBarHeight;
+
+    internal void RequestPlayerPit(float fuelGallons, int tireMask, float repairPoints, float[] pressures = null,
+        float? rearTrackBarHeight = null)
     {
         if (CanRequestPlayerPit)
-            pitStops.RequestPlayer(SessionRun, fuelGallons, tireMask, repairPoints, pressures, playerEditable: true);
+            pitStops.RequestPlayer(SessionRun, fuelGallons, tireMask, repairPoints, pressures, playerEditable: true,
+                rearTrackBarHeight: rearTrackBarHeight);
     }
-    internal void EditPlayerPitRequest(float fuelGallons, int tireMask, float repairPoints, float[] pressures)
+
+    internal void EditPlayerPitRequest(float fuelGallons, int tireMask, float repairPoints, float[] pressures,
+        float? rearTrackBarHeight = null)
     {
         if (CanEditQueuedPlayerPit)
-            pitStops.EditPlayerRequest(SessionRun, fuelGallons, tireMask, repairPoints, pressures);
+            pitStops.EditPlayerRequest(SessionRun, fuelGallons, tireMask, repairPoints, pressures, rearTrackBarHeight);
     }
 
     private Renderer pitSignal;

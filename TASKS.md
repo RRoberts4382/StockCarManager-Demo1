@@ -100,7 +100,7 @@
 
 - [ ] Fix pit stall boxes.
 
-- [ ] Rebuild the pit stop setup form and add a track bar adjustment.
+- [x] Rebuild the pit stop setup form and add a track bar adjustment.
 
 - [x] Add anti-aliasing to dashed track markings and tie it to the Track AA setting.
 

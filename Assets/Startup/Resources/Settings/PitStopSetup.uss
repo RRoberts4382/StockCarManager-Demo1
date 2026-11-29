@@ -1,0 +1,416 @@
+.settings-confirmation-overlay.pit-setup-overlay {
+    background-color: rgba(9, 16, 25, 0.76);
+}
+
+.settings-confirmation-dialog.pit-setup-dialog {
+    width: 820px;
+    max-width: 94%;
+    max-height: 96%;
+    padding: 0;
+    overflow: hidden;
+    background-color: #10151e;
+    border-color: #009bdd;
+    border-radius: 12px;
+    color: #f5f5f5;
+    font-size: 13px;
+}
+
+.pit-setup-header {
+    height: 51px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 22px;
+    border-bottom-width: 1px;
+    border-bottom-color: #244657;
+}
+
+.pit-setup-title {
+    margin: 0;
+    padding: 0;
+    color: #009bdd;
+    font-size: 22px;
+}
+
+.pit-setup-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.pit-setup-header .pit-setup-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 12px;
+}
+
+.pit-setup-body {
+    flex-shrink: 0;
+    padding: 13px 22px 14px;
+}
+
+.pit-setup-section-title {
+    margin: 0 0 9px;
+    padding: 0;
+    color: #f5f5f5;
+    font-size: 15px;
+}
+
+.pit-setup-corner-grid {
+    flex-direction: row;
+    align-items: center;
+    height: 282px;
+    margin-bottom: 10px;
+}
+
+.pit-setup-corner-column {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    align-self: stretch;
+    justify-content: space-between;
+}
+
+.pit-setup-corner-card,
+.pit-setup-service-card {
+    padding: 9px 11px;
+    flex-shrink: 0;
+    background-color: #17232f;
+    border-width: 1px;
+    border-color: #344b5c;
+    border-radius: 9px;
+}
+
+.pit-setup-corner-card.pit-setup-card-with-work,
+.pit-setup-service-card.pit-setup-card-with-work {
+    border-color: #ffd700;
+}
+
+.pit-setup-corner-card {
+    height: 136px;
+}
+
+.pit-setup-corner-heading,
+.pit-setup-pressure-heading,
+.pit-setup-service-heading,
+.pit-setup-service-context {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pit-setup-corner-heading,
+.pit-setup-service-heading {
+    min-height: 19px;
+    color: #f5f5f5;
+    font-size: 13px;
+}
+
+.pit-setup-corner-heading .unity-label,
+.pit-setup-service-heading .unity-label,
+.pit-setup-service-context .unity-label {
+    padding: 0;
+    margin: 0;
+}
+
+.pit-setup-corner-name {
+    flex-grow: 1;
+    padding: 0;
+    margin: 0;
+    color: #f5f5f5;
+}
+
+.pit-setup-corner-wear {
+    flex-grow: 1;
+    color: #bcc9d5;
+    font-size: 11px;
+    -unity-text-align: middle-right;
+}
+
+.pit-setup-choice {
+    flex-direction: row;
+    height: 29px;
+    flex-shrink: 0;
+    margin: 8px 0 6px;
+    padding: 1px;
+    background-color: #111923;
+    border-width: 1px;
+    border-color: #496171;
+    border-radius: 15px;
+}
+
+.pit-setup-choice-button {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 6px;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 12px;
+    color: #c4d0dc;
+    font-size: 11px;
+}
+
+.pit-setup-choice-button:hover,
+.pit-setup-choice-button:focus {
+    background-color: #233748;
+    border-color: #477087;
+    color: #f5f5f5;
+}
+
+.pit-setup-choice-button.pit-setup-choice-selected {
+    background-color: #244153;
+    color: #f5f5f5;
+}
+
+.pit-setup-choice-button.pit-setup-choice-selected.pit-setup-choice-change {
+    background-color: #124367;
+    border-color: #009bdd;
+    color: #f5f5f5;
+}
+
+.pit-setup-choice-button:disabled {
+    opacity: 0.55;
+}
+
+.pit-setup-pressure-label {
+    padding: 0;
+    margin: 0;
+    color: #c4d0dc;
+    font-size: 11px;
+}
+
+.pit-setup-pressure-heading {
+    min-height: 15px;
+}
+
+.pit-setup-pressure-heading .pit-setup-icon {
+    width: 13px;
+    height: 13px;
+    margin-right: 6px;
+}
+
+.pit-setup-stepper {
+    flex-direction: row;
+    height: 34px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    background-color: #111923;
+    border-width: 1px;
+    border-color: #486273;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.pit-setup-stepper-button {
+    width: 34px;
+    flex-shrink: 0;
+    align-self: stretch;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background-color: #203446;
+    border-width: 0;
+    border-radius: 0;
+    color: #dceaf6;
+    font-size: 14px;
+}
+
+.pit-setup-stepper-button:hover,
+.pit-setup-stepper-button:focus {
+    background-color: #2c4c64;
+    color: #ffffff;
+}
+
+.pit-setup-stepper-button:disabled {
+    opacity: 0.45;
+}
+
+.pit-setup-stepper-display {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-color: #405967;
+}
+
+.pit-setup-stepper-value {
+    padding: 0;
+    margin: 0;
+    color: #f5f5f5;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+.pit-setup-stepper > .pit-setup-stepper-value {
+    flex-grow: 1;
+}
+
+.pit-setup-stepper-unit {
+    padding: 0;
+    margin: 0 0 0 4px;
+    color: #b7c4d1;
+    font-size: 10px;
+}
+
+.pit-setup-stepper-disabled .pit-setup-stepper-value {
+    color: #a9b6c4;
+}
+
+.pit-setup-car-column {
+    width: 190px;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-self: stretch;
+    margin: 0 12px;
+}
+
+.pit-setup-car-panel {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    align-items: center;
+    padding: 7px 0 0;
+    background-color: #121e2a;
+    border-width: 1px;
+    border-color: #31495c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.settings-button.pit-setup-change-all {
+    height: 34px;
+    min-height: 34px;
+    flex-shrink: 0;
+    margin: 8px 0 0;
+    padding: 0 10px;
+    background-color: #123d59;
+    border-color: #009bdd;
+    color: #f5f5f5;
+    font-size: 12px;
+}
+
+.settings-button.pit-setup-change-all:hover,
+.settings-button.pit-setup-change-all:focus {
+    background-color: #185476;
+    border-color: #42baf1;
+}
+
+.pit-setup-car-label {
+    padding: 0;
+    margin: 0;
+    color: #c6e9fb;
+    font-size: 10px;
+    flex-shrink: 0;
+    -unity-text-align: middle-center;
+}
+
+.pit-setup-car-art {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    width: 100%;
+    align-self: stretch;
+}
+
+.pit-setup-services {
+    flex-direction: row;
+}
+
+.pit-setup-service-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    height: 104px;
+    margin-right: 10px;
+}
+
+.pit-setup-service-card:disabled {
+    opacity: 0.65;
+}
+
+.pit-setup-service-card.pit-setup-service-last {
+    margin-right: 0;
+}
+
+.pit-setup-service-card .pit-setup-stepper {
+    margin-top: 8px;
+}
+
+.pit-setup-service-context {
+    justify-content: space-between;
+    margin-top: 6px;
+    color: #b7c4d1;
+    font-size: 10px;
+}
+
+.pit-setup-service-value {
+    color: #e2ebf4;
+    -unity-text-align: middle-right;
+}
+
+.settings-confirmation-dialog > .pit-setup-footer,
+.settings-confirmation-dialog > .settings-confirmation-actions.pit-setup-footer {
+    height: 52px;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0 22px;
+    background-color: #101924;
+    border-top-width: 1px;
+    border-top-color: #244657;
+}
+
+.pit-setup-footer .settings-button {
+    min-width: 88px;
+    min-height: 35px;
+    margin: 0 0 0 9px;
+    padding: 0 14px;
+    background-color: #17232f;
+    border-color: #527087;
+    color: #f5f5f5;
+    font-size: 12px;
+}
+
+.pit-setup-footer .settings-button:hover,
+.pit-setup-footer .settings-button:focus {
+    background-color: #23425a;
+    border-color: #009bdd;
+}
+
+.pit-setup-footer .settings-button-primary,
+.pit-setup-footer .pit-setup-action-primary {
+    background-color: #123d59;
+    border-color: #009bdd;
+    color: #f5f5f5;
+}
+
+.pit-setup-footer .settings-button-primary:hover,
+.pit-setup-footer .settings-button-primary:focus,
+.pit-setup-footer .pit-setup-action-primary:hover,
+.pit-setup-footer .pit-setup-action-primary:focus {
+    background-color: #185476;
+    border-color: #42baf1;
+    color: #f5f5f5;
+}
+
+.pit-setup-validation {
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 16px;
+    padding: 0;
+    margin: 0;
+    color: #ff8585;
+    font-size: 11px;
+    white-space: normal;
+}

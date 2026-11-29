@@ -1675,19 +1675,6 @@
 .track-map-car.track-map-focused {
     border-color: #ffd700;
 }
-.track-pit-controls {
-    display: none;
-    flex-shrink: 0;
-    margin-top: 6px;
-    border-width: 1px;
-    border-color: #009bdd;
-    border-radius: 8px;
-    background-color: rgba(16, 21, 30, 0.98);
-    color: #f5f5f5;
-}
-.track-pit-controls.pit-settings-open {
-    display: flex;
-}
 .timing-rows {
     flex-grow: 1;
     min-height: 0;
@@ -2408,67 +2395,6 @@
     white-space: normal;
 }
 
-.track-player-panel {
-    flex-shrink: 0;
-    padding: 6px;
-    font-size: 12px;
-}
-.pit-readouts {
-    flex-direction: row;
-}
-.pit-tires {
-    width: 110px;
-    flex-shrink: 0;
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-.pit-tire {
-    width: 50%;
-    align-items: center;
-}
-.pit-tire .unity-base-field__label,
-.pit-levels .unity-base-field__label {
-    min-width: 0;
-}
-.track-player-panel .unity-toggle__checkmark {
-    scale: 0.5 0.5;
-}
-.pit-tire-bar, .pit-level-bar {
-    background-color: #10151e;
-    border-width: 1px;
-    border-color: #64768b;
-    overflow: hidden;
-}
-.pit-tire-bar {
-    width: 14px;
-    height: 35px;
-    justify-content: flex-end;
-}
-.pit-level-bar {
-    height: 9px;
-    flex-direction: row;
-}
-.pit-meter-fill {
-    background-color: #57d568;
-}
-.pit-damage-fill {
-    background-color: #ef694d;
-}
-.pit-levels {
-    flex-grow: 1;
-    min-width: 0;
-    padding-left: 4px;
-}
-.pit-levels > Label {
-    white-space: normal;
-}
-.track-player-panel .settings-button {
-    align-self: stretch;
-    min-width: 0;
-    min-height: 28px;
-    margin: 4px 0 0;
-    font-size: 13px;
-}
 .practice-run-report {
     background-color: rgba(20, 28, 38, 0.96);
     border-radius: 6px;
