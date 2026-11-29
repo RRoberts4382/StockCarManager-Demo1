@@ -2,7 +2,7 @@ using System;
 
 public sealed partial class TrackPreview
 {
-    private enum IowaStandSignal { None, Yellow, Green, White, StageComplete, Finish }
+    private enum IowaStandSignal { None, Yellow, Green, White, StageComplete, Finish, Red }
 
     private const float IowaFinalFlagHoldSeconds = .20f;
     private const double IowaPacingYellowApproachMeters = 80d;
@@ -34,7 +34,8 @@ public sealed partial class TrackPreview
                 iowaFlagStartDistances[i] = IowaFlagTrackDistance(i);
 
         AdvanceRaceStartStepCore();
-        AdvanceRichmondPaceBay();
+        if (TrackState != SessionTrackState.RedFlag)
+            AdvanceRichmondPaceBay();
         if (iowaFlagStandEnabled)
             AdvanceIowaFlagPresentation();
     }
@@ -42,6 +43,18 @@ public sealed partial class TrackPreview
     private void AdvanceIowaFlagPresentation()
     {
         IowaStandSignal signal = IowaRaceFlag();
+        if (signal == IowaStandSignal.Red)
+        {
+            // Display red immediately since the field stops before it can reach the stand.
+            if (iowaOfficialFlag != signal)
+            {
+                ResetIowaFlagStandTiming();
+                iowaOfficialFlag = iowaDisplayedFlag = signal;
+            }
+            iowaFlagWaveSeconds += SessionStep;
+            return;
+        }
+
         if (signal != iowaOfficialFlag)
         {
             // A newer race-control call supersedes any older flag. One-to-go lowers it immediately.
@@ -110,10 +123,13 @@ public sealed partial class TrackPreview
 
     private IowaStandSignal IowaRaceFlag()
     {
+        var state = TrackState;
+        if (state == SessionTrackState.RedFlag)
+            return IowaStandSignal.Red;
         if (OneToGoBeforeGreen)
             return IowaStandSignal.None;
 
-        return TrackState switch
+        return state switch
         {
             SessionTrackState.Pacing or SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution => IowaStandSignal.Yellow,
             SessionTrackState.TrackOpen => IowaStandSignal.Green,

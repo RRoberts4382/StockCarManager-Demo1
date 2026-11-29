@@ -118,6 +118,15 @@ public sealed partial class TrackPreview
             return;
 
         var arrival = response.Ambulance;
+        if (arrival.Traveled == 0f && stages?.RecoveryRedFlag == true &&
+            (iowaWreckCars.Count > 1 || response.TowPhase != IowaTowPhase.Approach))
+        {
+            // Leave the narrow recovery approach open for tows during a blocked-course red.
+            if (response.TowPhase != IowaTowPhase.Approach)
+                response.Ambulance = null;
+            return;
+        }
+
         if (!arrival.AtWreck)
         {
             MoveIowaResponder(arrival, response, seconds);
@@ -166,7 +175,7 @@ public sealed partial class TrackPreview
         iowaRecoveredCars[response.Incident.CarIndex] = new Pose(wreckPosition, wreckRotation);
 
         Transform tow = path.Unit.Vehicle;
-        Vector3 truckHitch = tow.localPosition + tow.localRotation * new Vector3(0f, .65f, -3.08f);
+        Vector3 truckHitch = tow.localPosition + tow.localRotation * path.Unit.TowHitch;
         Vector3 wreckHitch = wreckPosition + wreckRotation * new Vector3(0f, .30f, 1.35f);
         Vector3 tip = Vector3.Lerp(truckHitch, wreckHitch, hookup * attached);
         Vector3 span = tip - truckHitch;

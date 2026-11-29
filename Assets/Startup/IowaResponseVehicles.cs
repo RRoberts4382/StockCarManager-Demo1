@@ -5,8 +5,11 @@ using Part = IowaPitWorkMesh.Part;
 public sealed partial class TrackPreview
 {
     private Material iowaResponseVehiclePaint;
+    private GameObject importedTowTruckModel;
     private static readonly Color32 AmbulanceWarningLensColor = new Color32(226, 44, 54, 255);
     private static readonly Color32 TowWarningLensColor = new Color32(255, 179, 40, 255);
+    // A 3.4 m tow truck fits the scale of the 2.9 m race-car models.
+    private const float TowTruckVisualScale = .60f;
     private const float IowaAmbulanceLightBarY = 2.65f;
     private const float IowaAmbulanceLightBarZ = .60f;
     private const float IowaTowLightBarY = 2.23f;
@@ -19,29 +22,63 @@ public sealed partial class TrackPreview
         Vector3 facing, int gateIndex)
     {
         Quaternion rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(facing, Vector3.up), Vector3.up);
-        if (iowaResponseVehiclePaint == null)
-            iowaResponseVehiclePaint = CreateIowaResponseVehiclePaint();
-
-        var ambulance = new IowaPitWorkMesh();
-        BuildIowaAmbulance(ambulance);
-        AddVehicle(ambulance, ambulancePosition, $"Iowa gate {gateIndex} ambulance", 0);
-
-        var truck = new IowaPitWorkMesh();
-        BuildIowaTowTruck(truck);
-        AddVehicle(truck, truckPosition, $"Iowa gate {gateIndex} tow truck", 1);
-
-        void AddVehicle(IowaPitWorkMesh shape, Vector3 position, string name, int paint)
-        {
-            var vehicle = CreateObject(name, transform);
-            vehicle.transform.SetLocalPositionAndRotation(position, rotation);
-            Mesh combined = shape.Build(name, paint, 2);
-            roadMeshes.Add(combined);
-            vehicle.AddComponent<MeshFilter>().sharedMesh = combined;
-            vehicle.AddComponent<MeshRenderer>().sharedMaterial = iowaResponseVehiclePaint;
-            AddIowaResponseWarningLamps(vehicle.transform, ambulance: paint == 0);
-            RegisterIowaResponseVehicle(vehicle.transform, gateIndex, ambulance: paint == 0);
-        }
+        var ambulance = CreateResponseVehicle($"Iowa gate {gateIndex} ambulance", ambulancePosition, rotation, ambulance: true);
+        var truck = CreateResponseVehicle($"Iowa gate {gateIndex} tow truck", truckPosition, rotation, ambulance: false);
+        RegisterIowaResponseVehicle(ambulance, gateIndex, ambulance: true);
+        RegisterIowaResponseVehicle(truck, gateIndex, ambulance: false);
     }
+
+    private Transform CreateResponseVehicle(string name, Vector3 position, Quaternion rotation, bool ambulance)
+    {
+        var vehicle = CreateObject(name, transform);
+        vehicle.transform.SetLocalPositionAndRotation(position, rotation);
+        if (!ambulance && TryAttachTowTruck(vehicle.transform))
+            return vehicle.transform;
+
+        // Keep a working responder if the replacement art is missing from a local build.
+        var shape = new IowaPitWorkMesh();
+        if (ambulance) BuildIowaAmbulance(shape);
+        else BuildIowaTowTruck(shape);
+        Mesh mesh = shape.Build(vehicle.name, ambulance ? 0 : 1, 2);
+        roadMeshes.Add(mesh);
+        vehicle.AddComponent<MeshFilter>().sharedMesh = mesh;
+        vehicle.AddComponent<MeshRenderer>().sharedMaterial = iowaResponseVehiclePaint ??= CreateIowaResponseVehiclePaint();
+        AddIowaResponseWarningLamps(vehicle.transform, ambulance);
+        return vehicle.transform;
+    }
+
+
+    private bool TryAttachTowTruck(Transform parent)
+    {
+        importedTowTruckModel ??= Resources.Load<GameObject>("Startup/TowTruck01");
+        if (importedTowTruckModel == null)
+        {
+            Debug.LogWarning("TowTruck01 is missing. Using the recovery truck fallback.", this);
+            return false;
+        }
+
+        var model = Instantiate(importedTowTruckModel, parent, false);
+        model.transform.localScale *= TowTruckVisualScale;
+        var renderers = model.GetComponentsInChildren<MeshRenderer>(true);
+        var left = System.Array.Find(renderers, part => part.name == "TowWarningLeft");
+        var right = System.Array.Find(renderers, part => part.name == "TowWarningRight");
+        if (left == null || left.sharedMaterial == null || right == null || right.sharedMaterial == null)
+        {
+            model.SetActive(false);
+            Destroy(model);
+            Debug.LogWarning("TowTruck01 is missing its warning lenses. Using the recovery truck fallback.", this);
+            return false;
+        }
+
+        foreach (var part in model.GetComponentsInChildren<Transform>(true))
+            part.gameObject.layer = PreviewLayer;
+
+        left.shadowCastingMode = right.shadowCastingMode = ShadowCastingMode.Off;
+        left.sharedMaterial = ResponseWarningMaterial(ambulance: false, bank: 0, authoredLens: left.sharedMaterial);
+        right.sharedMaterial = ResponseWarningMaterial(ambulance: false, bank: 1, authoredLens: right.sharedMaterial);
+        return true;
+    }
+
 
     private static void BuildIowaAmbulance(IowaPitWorkMesh shape)
     {
@@ -158,8 +195,6 @@ public sealed partial class TrackPreview
 
     private void AddIowaResponseWarningLamps(Transform vehicle, bool ambulance)
     {
-        responseWarningMaterials ??= new Material[2, 2];
-        int color = ambulance ? 0 : 1;
         float roofY = ambulance ? IowaAmbulanceLightBarY : IowaTowLightBarY;
         float roofZ = ambulance ? IowaAmbulanceLightBarZ : IowaTowLightBarZ;
         for (int bank = 0; bank < 2; bank++)
@@ -180,19 +215,36 @@ public sealed partial class TrackPreview
             item.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = item.AddComponent<MeshRenderer>();
             renderer.shadowCastingMode = ShadowCastingMode.Off;
-            Material material = responseWarningMaterials[color, bank];
-            if (material == null)
-            {
-                material = MakeMaterial(ambulance ? AmbulanceWarningLensColor : TowWarningLensColor);
-                material.name = $"{(ambulance ? "Ambulance red" : "Tow yellow")} {name}";
-                material.SetFloat("_Smoothness", .24f);
-                material.EnableKeyword("_EMISSION");
-                material.SetColor("_EmissionColor", Color.black);
-                responseWarningMaterials[color, bank] = material;
-            }
-            renderer.sharedMaterial = material;
+            renderer.sharedMaterial = ResponseWarningMaterial(ambulance, bank);
         }
     }
+
+    private Material ResponseWarningMaterial(bool ambulance, int bank, Material authoredLens = null)
+    {
+        responseWarningMaterials ??= new Material[2, 2];
+        int color = ambulance ? 0 : 1;
+        var material = responseWarningMaterials[color, bank];
+        if (material != null)
+            return material;
+
+        if (authoredLens == null)
+        {
+            material = MakeMaterial(ambulance ? AmbulanceWarningLensColor : TowWarningLensColor);
+            material.SetFloat("_Smoothness", .24f);
+        }
+        else
+        {
+            material = new Material(authoredLens);
+            materials.Add(material);
+        }
+
+        material.name = $"{(ambulance ? "Ambulance red" : "Tow yellow")} warning lamps {(bank == 0 ? "left" : "right")}";
+        material.EnableKeyword("_EMISSION");
+        material.SetColor("_EmissionColor", Color.black);
+        responseWarningMaterials[color, bank] = material;
+        return material;
+    }
+
 
     private void UpdateResponseVehicleWarningLights()
     {

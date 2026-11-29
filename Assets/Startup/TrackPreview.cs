@@ -235,6 +235,11 @@ public sealed partial class TrackPreview : MonoBehaviour
     private double previousPaceSnapshotTime = double.NaN;
     private const float PaceClearanceMargin = .55f;
     private const float PaceLaneRate = 2.5f;
+    private const float PaceRecoveryStopDelay = 3f;
+    private const float PaceRecoveryCheckInterval = .25f;
+    private const float PaceRecoveryManeuverSpeed = 6f;
+    private const float RedFlagBraking = 8f;
+    private float paceWreckBlockedTime, paceRecoveryCheckTime;
     private const float FormationSeamLength = 15f;
     private const float FormationHalfWheelTrack = .85f;
     private float FormationHalfLane => Mathf.Min(1.35f, definition.pitRoad.widthMeters * 0.25f);
@@ -673,7 +678,9 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal bool OneToGoBeforeGreen => stages?.OneToGo == true ||
         (!raceReleased && raceStart?.OneToGo == true);
     internal int RaceStartCountdown => raceStart?.SecondsUntilRelease ?? 0;
-    internal SessionTrackState? TrackState => stages?.State ?? raceStart?.State ?? qualifying?.State ?? practice?.State;
+    internal SessionTrackState? TrackState => stages?.RecoveryRedFlag == true
+        ? SessionTrackState.RedFlag
+        : stages?.State ?? raceStart?.State ?? qualifying?.State ?? practice?.State;
     internal bool SessionComplete => DrivingComplete && (SessionRun?.IsRace != true || winnerBurnoutFinished);
     private bool DrivingComplete => stages != null ? RaceFieldParked() :
         raceStart != null || !TrackState.HasValue ? SessionRun.Complete : TrackState == SessionTrackState.Complete;
@@ -2247,6 +2254,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             stages.BeforeStep(SessionRun, trafficCars, SessionStep, restartReady: !IowaWreckResponseInProgress);
             AdvanceSimulation(SessionStep);
             AdvanceIowaWreckResponse(SessionStep);
+            CheckRecoveryRedFlag(SessionStep);
             stages.AfterStep(SessionRun, trafficCars, restartReady: !IowaWreckResponseInProgress,
                 extendFinalCaution: definition.id == NorthWilkesboroTrackId);
             pitSignal.sharedMaterial = stages.PitOpen ? pitOpenSignal : pitClosedSignal;
@@ -2256,6 +2264,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         raceReleased = true;
         stages = ((TrackState001)simulationModel).StartStages(pitTraffic, cars.Length, definition, simulationRandom);
         cautionPaceAvoidanceLane = 0f;
+        paceWreckBlockedTime = paceRecoveryCheckTime = 0f;
         cautionPaceSample = default;
         previousPaceSnapshotTime = double.NaN;
         stages.PaceTrafficSpeed = LimitCautionPaceTrafficSpeed;
@@ -2721,16 +2730,17 @@ public sealed partial class TrackPreview : MonoBehaviour
             stages?.ReducedFuelBurn != true && stages?.ReleasingRestartLanes != true;
         ovalGreenSeconds = ovalGreen ? ovalGreenSeconds + seconds : 0f;
         bool useOvalRaceGear = ovalGreenSeconds >= 3f;
-        bool scoringCaution = TrackState is SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution
+        bool recoveryHold = stages?.RecoveryRedFlag == true;
+        bool scoringCaution = recoveryHold || TrackState is SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution
             or SessionTrackState.FinishUnderCaution or SessionTrackState.Pacing or SessionTrackState.StageComplete;
         bool pitMembershipChanged = false;
         float previousElapsed = elapsed;
         elapsed += seconds;
-        if ((UsesAuthoredApronHandoffs || UsesEarlyApronPitApproach) && pitStops != null && !isQualifying &&
+        if (!recoveryHold && (UsesAuthoredApronHandoffs || UsesEarlyApronPitApproach) && pitStops != null && !isQualifying &&
             !SessionRun.Finished(0) && !SessionRun.Retired(0) && !crashes[0].Active)
             pitStops.ArmQueuedEntry(0, stages?.CanEnterPits(0, trafficCars[0]) ?? true,
                 allowEmergencyEntry: stages?.IsCaution != true);
-        if (stages != null && pitStops != null && SessionRun?.IsRace == true &&
+        if (!recoveryHold && stages != null && pitStops != null && SessionRun?.IsRace == true &&
             TrackState is not (SessionTrackState.Checkered or SessionTrackState.FinishUnderCaution))
         {
             var pitWindow = stages.RivalPitWindow(SessionRun, trafficCars);
@@ -2747,7 +2757,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (SessionRun?.Finished(i) == true)
             {
                 stepSpeeds[i] = 0f;
-                if (!SessionRun.Retired(i) && trafficCars?[i]?.InGarage != true)
+                if (!recoveryHold && !SessionRun.Retired(i) && trafficCars?[i]?.InGarage != true)
                 {
                     if (stages != null)
                         stepSpeeds[i] = i == winnerBurnoutCar
@@ -2763,6 +2773,17 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (crashes[i].Active)
             {
                 stepSpeeds[i] = crashes[i].ForwardSpeed;
+                continue;
+            }
+
+            if (recoveryHold)
+            {
+                stepSpeeds[i] = Mathf.Max(0f, SessionRun.CurrentSpeed(i) - RedFlagBraking * seconds);
+                var car = trafficCars[i];
+                if (car.InPit)
+                    stepSpeeds[i] = pitTraffic.PlannedSpeed(car, stepSpeeds[i], float.PositiveInfinity, seconds);
+                else if (!float.IsPositiveInfinity(car.NextEntry))
+                    stepSpeeds[i] = Mathf.Min(stepSpeeds[i], Mathf.Max(0f, car.NextEntry - car.TrackDistance - .1f) / seconds);
                 continue;
             }
 
@@ -2850,7 +2871,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 bool reducedBurn = wasInPit || stages?.ReducedFuelBurn == true;
                 bool holdRaceGear = useOvalRaceGear && !wasInPit && CanHoldOvalRaceGear(i, car, speed);
                 car.Retired = SessionRun?.Retired(i) == true;
-                if (pitStops != null && !car.Retired && !SessionRun.HasTerminalFailure(i) &&
+                if (!recoveryHold && pitStops != null && !car.Retired && !SessionRun.HasTerminalFailure(i) &&
                     (SessionRun.IsRace || i == 0 && playerGarageVisit || pitStops.IsRequested(i)))
                     pitStops.Advance(i, SessionRun, seconds, speed, stages?.CanEnterPits(i, car) ?? true,
                         allowEmergencyEntry: stages?.IsCaution != true);
@@ -2862,7 +2883,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     car.PreciseTrackDistance, reducedBurn, onTrack: !car.InPit, useOvalRaceGear: holdRaceGear);
                 TimingRun?.Record(i, before, car.InPit ? pitTraffic.RaceDistance(car) : car.PreciseTrackDistance, seconds,
                     onTrackUnderGreen: !wasInPit && !car.InPit && IsUnderGreen);
-                if (SessionRun != null)
+                if (!recoveryHold && SessionRun != null)
                     StartTireWearFailure(i, car);
             }
             else if (SessionRun != null)
@@ -2889,11 +2910,13 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         if (checkTraffic)
         {
-            AdvanceDoverApronLanes();
+            if (!recoveryHold)
+                AdvanceDoverApronLanes();
             AdvanceCautionTireWeaves(seconds);
             ResolveTrackCollisions(seconds);
         }
-        AdvanceNorthWilkesboroGarageTravel(seconds);
+        if (!recoveryHold)
+            AdvanceNorthWilkesboroGarageTravel(seconds);
         TimingRun?.AdvanceClock(seconds, raceLapUnderCaution: scoringCaution, tireWeaveLateralG: cautionWeaveLateralG);
         if (stages != null)
             pitMembershipChanged |= HandleStoppedCars(seconds);
@@ -3152,8 +3175,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool protectRestartMerge = collisionsEnabled && !TrafficLaneChangesEnabled && stages?.ReleasingRestartLanes == true;
         bool allowPassing = !greenFlagMerge && !protectRestartMerge && !practiceYellow && stages?.ReducedFuelBurn != true;
         bool forecastOvalPassing = ovalTraffic && allowPassing;
-        bool canStabilizeLanes = practice == null || practice.State is SessionTrackState.TrackOpen or SessionTrackState.Caution;
-        bool pacedLanes = BlendingStartLanes || TrackState is SessionTrackState.Pacing or SessionTrackState.StageComplete
+        bool canStabilizeLanes = stages?.RecoveryRedFlag != true &&
+            (practice == null || practice.State is SessionTrackState.TrackOpen or SessionTrackState.Caution);
+        bool pacedLanes = BlendingStartLanes || TrackState is SessionTrackState.Pacing or SessionTrackState.StageComplete or SessionTrackState.RedFlag
             or SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution or SessionTrackState.FinishUnderCaution;
         bool hasObstruction = false;
         bool canRouteObstructions = allowPassing || TrackState == SessionTrackState.Caution;
@@ -4212,7 +4236,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 {
                     if (raceReleased)
                         PositionTrackCar(paceCar, pace.Distance,
-                            stages?.HasPaceCar == true ? cautionPaceAvoidanceLane : 0f);
+                            stages?.HasPaceCar == true ? PacePavedLane(pace.Distance, cautionPaceAvoidanceLane) : 0f);
                     else
                         PositionFormationTrackCar(paceCar, pace.Distance, 0f);
                 }
@@ -5210,18 +5234,19 @@ public sealed partial class TrackPreview : MonoBehaviour
         return true;
     }
 
-    private bool TryCautionPaceExitPose(float distance, out Pose pose, out float lane)
+    private bool TryCautionPaceExitPose(float distance, out Pose pose, out float lane, float? laneOffset = null)
     {
         // Richmond's authored departure already includes its full track join.
         if (stages?.HasPaceCar == true && !stages.PaceReturning &&
             (richmondPaceDeparture == null || pitTraffic.PaceBayParkingDistance.HasValue))
-            return TryCautionPaceExitPose(distance, stages.PaceExitStation, out pose, out lane);
+            return TryCautionPaceExitPose(distance, stages.PaceExitStation, out pose, out lane,
+                laneOffset ?? cautionPaceAvoidanceLane);
         pose = default;
         lane = 0f;
         return false;
     }
 
-    private bool TryCautionPaceExitPose(float distance, float exit, out Pose pose, out float lane)
+    private bool TryCautionPaceExitPose(float distance, float exit, out Pose pose, out float lane, float laneOffset = 0f)
     {
         pose = default;
         lane = 0f;
@@ -5251,7 +5276,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             float lane = followsApron
                 ? PitApronLane(station, exit) + (cautionPaceExitLane - apronAtExit) * SeamWeight(station)
                 : cautionPaceExitLane;
-            return Mathf.SmoothStep(lane, 0f, (station - exit) / cautionPaceMergeLength);
+            float nominal = Mathf.SmoothStep(lane, 0f, (station - exit) / cautionPaceMergeLength);
+            return laneOffset == 0f ? nominal : PacePavedLane(station,
+                nominal + laneOffset * Mathf.SmoothStep(0f, 1f, (station - exit) / FormationSeamLength));
         }
 
         Vector3 PointAt(float station) =>
@@ -5321,6 +5348,69 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private float LimitCautionPaceTrafficSpeed(bool onPitRoad, float distance, float speed, float seconds)
     {
+        float allowed = EvaluateCautionPacePath(onPitRoad, distance, speed, seconds, probing: false,
+            out bool laneClear, out int blocker);
+        if (stages?.IsCaution == true && !stages.PaceReturning && !laneClear && allowed <= .5f &&
+            PaceBlockedByWreck(blocker))
+        {
+            paceWreckBlockedTime += seconds;
+            if (paceWreckBlockedTime >= PaceRecoveryStopDelay)
+            {
+                stages.SetRecoveryRedFlag(true);
+                paceRecoveryCheckTime = 0f;
+                cautionPaceTrafficSpeed = 0f;
+                return 0f;
+            }
+        }
+        else
+        {
+            paceWreckBlockedTime = 0f;
+        }
+        return allowed;
+    }
+
+    private bool PaceBlockedByWreck(int blocker) =>
+        blocker >= 0 && trafficCars[blocker] is { InPit: false } &&
+        crashes[blocker].Active && SessionRun.Retired(blocker);
+
+    private void CheckRecoveryRedFlag(float seconds)
+    {
+        if (!stages.RecoveryRedFlag) return;
+        paceRecoveryCheckTime -= seconds;
+        if (paceRecoveryCheckTime > 0f) return;
+        paceRecoveryCheckTime = PaceRecoveryCheckInterval;
+
+        // Recovery still advances each step. Let the field finish braking before releasing the hold.
+        for (int i = 0; i < cars.Length; i++)
+            if (!SessionRun.Retired(i) && !trafficCars[i].InGarage && SessionRun.CurrentSpeed(i) > .25f)
+                return;
+
+        var pace = stages.PacePosition();
+        EvaluateCautionPacePath(pace.OnPitRoad, pace.Distance, definition.CautionSpeed, seconds, probing: true,
+            out bool laneClear, out _);
+        if (laneClear)
+        {
+            stages.SetRecoveryRedFlag(false);
+            paceWreckBlockedTime = 0f;
+        }
+    }
+
+    private float PacePavedLane(float station, float lane)
+    {
+        Vector2 widths = RoadWidths(station);
+        const float edgeMargin = 1.15f;
+        float inside = customLayout?.InsideSign ?? -1f;
+        float roadEdge = Mathf.Max(0f, widths.x * .5f - edgeMargin);
+        // Only use apron pavement on tracks and sections with an authored usable shoulder.
+        float apron = UsesAuthoredApronHandoffs ? LimitRichmondApronOffset(station, widths.y) : 0f;
+        return inside * Mathf.Clamp(lane * inside, -roadEdge, roadEdge + Mathf.Max(0f, apron));
+    }
+
+    private float EvaluateCautionPacePath(bool onPitRoad, float distance, float speed, float seconds, bool probing,
+        out bool laneClear, out int blocker)
+    {
+        laneClear = false;
+        blocker = -1;
         if (seconds <= 0f || paceCar == null) return speed;
         if (richmondPaceReturn != null)
         {
@@ -5337,17 +5427,16 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         float requested = speed;
-        bool fixedPath = onPitRoad || TryCautionPaceExitPose(distance, out _, out _) ||
-            TryPacePitApproachPose(distance, out _, out _) ||
+        bool merging = !onPitRoad && TryCautionPaceExitPose(distance, out _, out _);
+        bool fixedApproach = TryPacePitApproachPose(distance, out _, out _) ||
             richmondPaceReturn != null && stages.PacePitEntry - distance < 78f;
-        if (onPitRoad)
-        {
-            cautionPaceAvoidanceLane = 0f;
-            if (pitTraffic.HoldsPitSpeedAt(distance)) speed = Mathf.Min(speed, pitTraffic.SpeedLimit);
-        }
+        bool fixedPath = onPitRoad || merging || fixedApproach;
+        if (onPitRoad && pitTraffic.HoldsPitSpeedAt(distance))
+            speed = Mathf.Min(speed, pitTraffic.SpeedLimit);
 
-        float currentLane = cautionPaceAvoidanceLane;
+        float currentLane = onPitRoad ? 0f : cautionPaceAvoidanceLane;
         float targetLane = currentLane;
+        float recoverySight = Mathf.Max(20f, speed * 1.3f);
         if (!fixedPath)
         {
             float halfWidth = RoadWidths(distance).x * .5f;
@@ -5379,13 +5468,53 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
         }
 
+        // A wreck can block the nominal pit merge even when its adjacent pavement is clear.
+        float clearAhead = PacePathClearance(distance, recoverySight, speed,
+            (station, time) => SampleCautionPacePose(onPitRoad, station,
+                Mathf.MoveTowards(currentLane, targetLane, PaceLaneRate * time)), out int aheadBlocker);
+        bool recoveryManeuver = false;
+        if (clearAhead < recoverySight && !onPitRoad && !fixedApproach &&
+            (PaceBlockedByWreck(aheadBlocker) || probing))
+        {
+            // Search from the smallest lateral correction outward. Use speed and distance together so
+            // a stopped car cannot slide sideways in place to make a path appear clear.
+            float maneuverSpeed = Mathf.Min(speed, PaceRecoveryManeuverSpeed);
+            const float laneSearchStep = 1.2f;
+            Vector2 widths = RoadWidths(distance);
+            int steps = Mathf.CeilToInt((widths.x + widths.y) / laneSearchStep);
+            for (int step = 1; step <= steps && !recoveryManeuver; step++)
+            {
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    if (stages.PaceWaveByActive && side != (customLayout?.InsideSign ?? -1f)) continue;
+                    float candidate = currentLane + laneSearchStep * step * side;
+                    if (!merging)
+                        candidate = PacePavedLane(distance, candidate);
+                    if (Mathf.Abs(candidate - currentLane) < .25f) continue;
+                    float roomAhead = PacePathClearance(distance, recoverySight, maneuverSpeed,
+                        (station, time) => SampleCautionPacePose(false, station,
+                            Mathf.MoveTowards(currentLane, candidate, PaceLaneRate * time)));
+                    if (roomAhead < recoverySight) continue;
+
+                    targetLane = candidate;
+                    speed = maneuverSpeed;
+                    recoveryManeuver = true;
+                    clearAhead = roomAhead;
+                    break;
+                }
+            }
+        }
+
+        laneClear = clearAhead >= recoverySight;
         float stoppingRoom = Mathf.Max(6f, speed * speed / (2f * TrackPitTraffic.PitApproachDeceleration) + 2f);
         float room = PacePathClearance(distance, stoppingRoom, speed,
             (station, time) => SampleCautionPacePose(onPitRoad, station,
-                Mathf.MoveTowards(currentLane, targetLane, PaceLaneRate * time)), out int blocker);
+                Mathf.MoveTowards(currentLane, targetLane, PaceLaneRate * time)), out blocker);
         string blockReason = blocker >= 0 ? "Predicted path clearance" : speed < requested ? "Pit-road speed limit" : "";
         float allowed = room < stoppingRoom ? Mathf.Min(speed, TrackPitTraffic.ApproachLimit(0f, room, seconds)) : speed;
-        float nextLane = Mathf.MoveTowards(currentLane, targetLane, PaceLaneRate * seconds);
+        float steerTime = recoveryManeuver || merging
+            ? seconds * Mathf.Min(1f, allowed / Mathf.Max(4f, speed)) : seconds;
+        float nextLane = Mathf.MoveTowards(currentLane, targetLane, PaceLaneRate * steerTime);
         Pose next = SampleCautionPacePose(onPitRoad, distance + allowed * seconds, nextLane);
         if (!PacePoseClear(next, seconds, out int laneBlocker))
         {
@@ -5403,9 +5532,16 @@ public sealed partial class TrackPreview : MonoBehaviour
                 blockReason = "Lane change blocked";
             }
         }
-        RecordPaceTrafficSample(requested, allowed, targetLane, room, stoppingRoom, blocker, blockReason);
-        cautionPaceAvoidanceLane = nextLane;
-        cautionPaceTrafficSpeed = allowed;
+        laneClear &= allowed > .5f;
+        if (blocker < 0 && !laneClear)
+            blocker = aheadBlocker;
+        if (!probing)
+        {
+            if (recoveryManeuver && blocker < 0) blockReason = "Passing stopped wreck";
+            RecordPaceTrafficSample(requested, allowed, targetLane, room, stoppingRoom, blocker, blockReason);
+            cautionPaceAvoidanceLane = nextLane;
+            cautionPaceTrafficSpeed = allowed;
+        }
         return allowed;
     }
 
@@ -5459,12 +5595,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             Vector3 forward = CautionPacePitPoint(distance + .2f) - CautionPacePitPoint(distance - .2f);
             return new Pose(point, Quaternion.LookRotation(forward));
         }
-        if (TryCautionPaceExitPose(distance, out var pose, out _) || TryPacePitApproachPose(distance, out pose, out _))
+        if (TryCautionPaceExitPose(distance, out var pose, out _, lane) || TryPacePitApproachPose(distance, out pose, out _))
             return pose;
         if (richmondPaceReturn != null && stages.PacePitEntry - distance < 78f)
             lane = Mathf.SmoothStep(lane, ApronLane(distance),
                 Mathf.InverseLerp(stages.PacePitEntry - 78f, stages.PacePitEntry, distance));
-        Vector3 position = SampleTrackCarPose(distance, lane, out var tangent, out var up);
+        Vector3 position = SampleTrackCarPose(distance, PacePavedLane(distance, lane), out var tangent, out var up);
         return new Pose(position, Quaternion.LookRotation(tangent, up));
     }
 
@@ -5500,7 +5636,11 @@ public sealed partial class TrackPreview : MonoBehaviour
     private float PacePathClearance(float start, float distance, float speed,
         System.Func<float, float, Pose> poseAt, out int blocker)
     {
-        blocker = -1;
+        float near = Mathf.Min(.35f, distance);
+        float nearTime = near / Mathf.Max(4f, speed);
+        if (!PacePoseClear(poseAt(start + near, nearTime), nearTime, out blocker))
+            return 0f;
+
         int samples = Mathf.Max(1, Mathf.CeilToInt(distance / 2f));
         for (int sample = 1; sample <= samples; sample++)
         {
@@ -5539,7 +5679,19 @@ public sealed partial class TrackPreview : MonoBehaviour
                 return false;
             }
         }
+        foreach (var call in iowaResponseCalls)
+            if ((!call.TowParked && ResponderBlocks(call.Tow.Unit.Vehicle)) ||
+                (!call.AmbulanceParked && ResponderBlocks(call.Ambulance.Unit.Vehicle)))
+                return false;
+
         return true;
+
+        bool ResponderBlocks(Transform responder)
+        {
+            Vector3 delta = pose.position - responder.localPosition;
+            return Mathf.Abs(delta.y) <= 2f && delta.sqrMagnitude <= 7f * 7f &&
+                IowaPickupHullGap(delta, responder.localRotation * Vector3.forward, forward) < PaceClearanceMargin;
+        }
     }
 
     private void RecordPaceTrafficSample(float requested, float allowed, float targetLane,
@@ -5561,6 +5713,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Vector3 PaceTrafficCarPosition(int index)
     {
         var car = trafficCars[index];
+        if (iowaRecoveredCars[index] is Pose recovered)
+            return recovered.position;
         if (car.InPit)
             return SampleTrafficPosition(car, car.BackExit ? car.ConnectorDistance : car.PitDistance, car.PitLane);
         if (crashes[index].Active && crashes[index].Cause == CrashCause.FrontTireWear)

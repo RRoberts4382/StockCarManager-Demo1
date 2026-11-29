@@ -206,22 +206,7 @@ public sealed partial class TrackPreview
             line.transform.localRotation = parked;
         }
 
-        iowaResponseVehiclePaint ??= CreateIowaResponseVehiclePaint();
-        AddVehicle(center - side * 3.15f, ambulance: true);
-        AddVehicle(center + side * 3.15f, ambulance: false);
-
-        void AddVehicle(Vector3 position, bool ambulance)
-        {
-            var vehicle = CreateObject(ambulance ? "Emergency ambulance" : "Emergency tow truck", transform);
-            vehicle.transform.SetLocalPositionAndRotation(position, parked);
-            var shape = new IowaPitWorkMesh();
-            if (ambulance) BuildIowaAmbulance(shape);
-            else BuildIowaTowTruck(shape);
-            Mesh mesh = shape.Build(vehicle.name, ambulance ? 0 : 1, 2);
-            roadMeshes.Add(mesh);
-            vehicle.AddComponent<MeshFilter>().sharedMesh = mesh;
-            vehicle.AddComponent<MeshRenderer>().sharedMaterial = iowaResponseVehiclePaint;
-            AddIowaResponseWarningLamps(vehicle.transform, ambulance);
-        }
+        CreateResponseVehicle("Emergency ambulance", center - side * 3.15f, parked, ambulance: true);
+        CreateResponseVehicle("Emergency tow truck", center + side * 3.15f, parked, ambulance: false);
     }
 }

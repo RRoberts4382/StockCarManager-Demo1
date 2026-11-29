@@ -133,6 +133,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     private (SessionTrackState? State, bool BeforeGreen)? scoringFlagState;
     private static readonly Color ScoringGreen = new Color32(66, 199, 100, 255);
     private static readonly Color ScoringYellow = new Color32(255, 215, 53, 255);
+    private static readonly Color ScoringRed = new Color32(226, 66, 66, 255);
     private Button pitSettingsButton;
     private Button cycleTrackCameraButton;
     private Button driverRadioButton;
@@ -6688,6 +6689,7 @@ public sealed partial class StartupMenu : MonoBehaviour
                 SessionTrackState.TrackOpen => ScoringGreen,
                 SessionTrackState.Pacing or SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution
                     or SessionTrackState.FinishUnderCaution => ScoringYellow,
+                SessionTrackState.RedFlag => ScoringRed,
                 SessionTrackState.WhiteFlag or SessionTrackState.Checkered => Color.white,
                 SessionTrackState.StageComplete => ScoringGreen,
                 SessionTrackState.TrackClosed => (Color)new Color32(65, 143, 255, 255),
@@ -6699,6 +6701,7 @@ public sealed partial class StartupMenu : MonoBehaviour
                 SessionTrackState.Pacing => "Pace laps",
                 SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution
                     or SessionTrackState.FinishUnderCaution => "Yellow flag",
+                SessionTrackState.RedFlag => "Red flag",
                 SessionTrackState.WhiteFlag => "White flag",
                 SessionTrackState.Checkered => "Checkered flag",
                 SessionTrackState.StageComplete => "Stage complete",
@@ -6813,19 +6816,22 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
         cell.Driver.EnableInClassList("timing-driver-focused",
             carIndex >= 0 && carIndex == displayedFocusedCarIndex);
-        cell.Value.text = scoringColumn switch
+        var timing = trackPreview.TimingRun;
+        bool didNotFinish = timing.IsRace && carIndex >= 0 && timing.Retired(carIndex);
+        cell.Row.EnableInClassList("timing-retired", didNotFinish);
+        cell.Value.text = didNotFinish ? "DNF" : scoringColumn switch
         {
             ScoringColumn.Mph => FormatScoringSpeed(result.InstantSpeed),
             ScoringColumn.LastLap => FormatScoringLap(result.lapTimes is { Count: > 0 } laps ? laps[^1] : 0f, showLapMinutes),
             ScoringColumn.BestLap => FormatScoringLap(result.FastestLap, showLapMinutes),
             _ => interval
         };
-        cell.Value.tooltip = scoringColumn switch
+        cell.Value.tooltip = didNotFinish ? "Did not finish" : scoringColumn switch
         {
             ScoringColumn.Mph => "Current speed in miles per hour",
             ScoringColumn.LastLap => "Last completed lap time",
             ScoringColumn.BestLap => "Fastest completed lap in this session",
-            _ => trackPreview.TimingRun.IsRace ? "Gap to the race leader" : "Gap to the fastest lap"
+            _ => timing.IsRace ? "Gap to the race leader" : "Gap to the fastest lap"
         };
         UpdateScoringPosition(cell.Position, result, position);
     }
@@ -7232,9 +7238,14 @@ public sealed partial class StartupMenu : MonoBehaviour
             primaryPracticeFlag.style.backgroundColor = Color.yellow;
             practiceStateLabel.text = state == SessionTrackState.FinishUnderCaution ? "Race Over Under Caution" : oneToGo ? "One To Go" : "Caution";
         }
+        else if (state == SessionTrackState.RedFlag)
+        {
+            primaryPracticeFlag.style.backgroundColor = ScoringRed;
+            practiceStateLabel.text = "Red Flag";
+        }
         else if (returning)
         {
-            primaryPracticeFlag.style.backgroundColor = (Color)new Color32(226, 66, 66, 255);
+            primaryPracticeFlag.style.backgroundColor = ScoringRed;
             practiceStateLabel.text = "Return to Pits";
         }
         practiceFlags.tooltip = state.HasValue ? practiceStateLabel.text : string.Empty;

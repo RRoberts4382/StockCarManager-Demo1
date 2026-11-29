@@ -1592,6 +1592,9 @@
     border-left-width: 3px;
     padding-left: 2px;
 }
+.timing-row.timing-retired {
+    opacity: 0.65;
+}
 .timing-row > Label {
     margin: 0;
     padding: 0;

@@ -13,7 +13,8 @@ internal enum SessionTrackState
     WhiteFlag,
     Checkered,
     ReturnToPits,
-    Complete
+    Complete,
+    RedFlag
 }
 
 internal sealed class TrackState001Practice

@@ -15,10 +15,11 @@ public sealed partial class TrackPreview
         Material sleeve = MakeMaterial(new Color32(27, 39, 57, 255));
         Material glove = MakeMaterial(new Color32(223, 229, 231, 255));
         Material pole = MakeMaterial(new Color32(161, 172, 177, 255));
-        iowaFlagFabrics = new Material[6];
+        iowaFlagFabrics = new Material[(int)IowaStandSignal.Red + 1];
         iowaFlagFabrics[(int)IowaStandSignal.Yellow] = Fabric("Yellow caution flag", new Color32(255, 213, 18, 255));
         iowaFlagFabrics[(int)IowaStandSignal.Green] = Fabric("Green racing flag", new Color32(18, 180, 71, 255));
         iowaFlagFabrics[(int)IowaStandSignal.White] = Fabric("White last-lap flag", new Color32(250, 251, 255, 255));
+        iowaFlagFabrics[(int)IowaStandSignal.Red] = Fabric("Red stop flag", new Color32(226, 40, 36, 255));
         iowaFlagFabrics[(int)IowaStandSignal.StageComplete] = Fabric("Green-white stage checkered flag",
             new Color32(19, 158, 73, 255), new Color32(247, 250, 255, 255));
         iowaFlagFabrics[(int)IowaStandSignal.Finish] = Fabric("Black-white race checkered flag",

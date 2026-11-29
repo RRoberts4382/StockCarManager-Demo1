@@ -258,17 +258,9 @@ public sealed partial class TrackPreview
         Vector3 facing = Vector3.ProjectOnPlane(transform.InverseTransformDirection(marker.forward), Vector3.up);
         if (facing.sqrMagnitude < .001f) facing = Vector3.forward;
         HideAuthoredVenueMarker(marker);
-        var vehicle = CreateObject(VenueSceneryName + (ambulance ? " ambulance" : " tow truck"), transform);
-        vehicle.transform.SetLocalPositionAndRotation(position, Quaternion.LookRotation(facing, Vector3.up));
-        var shape = new IowaPitWorkMesh();
-        if (ambulance) BuildIowaAmbulance(shape);
-        else BuildIowaTowTruck(shape);
-        Mesh mesh = shape.Build(vehicle.name, ambulance ? 0 : 1, 2);
-        roadMeshes.Add(mesh);
-        vehicle.AddComponent<MeshFilter>().sharedMesh = mesh;
-        vehicle.AddComponent<MeshRenderer>().sharedMaterial = iowaResponseVehiclePaint ??= CreateIowaResponseVehiclePaint();
-        AddIowaResponseWarningLamps(vehicle.transform, ambulance);
-        RegisterAuthoredResponseVehicle(vehicle.transform, ambulance, marker.name);
+        var vehicle = CreateResponseVehicle(VenueSceneryName + (ambulance ? " ambulance" : " tow truck"),
+            position, Quaternion.LookRotation(facing, Vector3.up), ambulance);
+        RegisterAuthoredResponseVehicle(vehicle, ambulance, marker.name);
     }
 
     private uint AuthoredVenueLightingZone(Renderer renderer)

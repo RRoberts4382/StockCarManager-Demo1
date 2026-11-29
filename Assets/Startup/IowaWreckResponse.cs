@@ -210,7 +210,10 @@ public sealed partial class TrackPreview
                 bestClearance = route;
             }
         }
-        return closest ?? (iowaResponseCalls.Count == 0 ? bestClearance : null);
+        // An ambulance still returning can keep a call open after its tow has parked.
+        // Let an idle tow handle the next wreck while the ambulance waits for a clear route.
+        bool towOnCourse = iowaResponseCalls.Exists(call => !call.TowParked);
+        return closest ?? (!towOnCourse ? bestClearance : null);
     }
 
     private static float IowaPickupHullGap(Vector3 offset, Vector3 truckHeading, Vector3 carHeading)
@@ -479,6 +482,7 @@ public sealed partial class TrackPreview
         internal readonly int GateIndex;
         internal readonly bool Ambulance;
         internal readonly Vector3 Home;
+        internal readonly Vector3 TowHitch;
         internal readonly Quaternion Facing;
         internal readonly Vector3[] Access;
         internal readonly Vector3[] ReturnRoad;
@@ -497,6 +501,11 @@ public sealed partial class TrackPreview
             ApronStation = station;
             Home = vehicle.localPosition;
             Facing = vehicle.localRotation;
+            if (!ambulance)
+            {
+                var hitch = System.Array.Find(vehicle.GetComponentsInChildren<Transform>(true), part => part.name == "TowHitch");
+                TowHitch = hitch != null ? vehicle.InverseTransformPoint(hitch.position) : new Vector3(0f, .65f, -3.08f);
+            }
             for (int i = 1; i < access.Length; i++)
                 ApproachDistance += Vector3.Distance(access[i - 1], access[i]);
         }
@@ -552,7 +561,8 @@ public sealed partial class TrackPreview
     private sealed class IowaResponseCall
     {
         internal readonly IowaWreck Incident;
-        internal readonly IowaResponseTrip Ambulance, Tow;
+        internal IowaResponseTrip Ambulance;
+        internal readonly IowaResponseTrip Tow;
         internal readonly int GarageStall;
         internal IowaResponseTrip LoadedTow, EmptyTow, AmbulanceReturn;
         internal IowaTowPhase TowPhase;

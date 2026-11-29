@@ -14,7 +14,8 @@ public sealed partial class TrackPreview
 
     private bool TrackCautionLampsActive => TrackState switch
     {
-        SessionTrackState.StageComplete or SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution => true,
+        SessionTrackState.StageComplete or SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution
+            or SessionTrackState.RedFlag => true,
         SessionTrackState.FinishUnderCaution => !SessionComplete,
         SessionTrackState.WhiteFlag => stages?.ReducedFuelBurn == true,
         _ => false
@@ -49,10 +50,12 @@ public sealed partial class TrackPreview
 
     private TrackSafetySignal ReadTrackSafetySignal()
     {
+        var state = TrackState;
+        if (state == SessionTrackState.RedFlag)
+            return TrackSafetySignal.Red;
         if (OneToGoBeforeGreen)
             return TrackSafetySignal.Off;
 
-        var state = TrackState;
         // Stop signalling movement once the last car has returned to its stall.
         if ((state is SessionTrackState.Checkered or SessionTrackState.FinishUnderCaution) && SessionComplete)
             return TrackSafetySignal.Red;
