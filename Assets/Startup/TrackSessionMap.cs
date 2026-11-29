@@ -165,11 +165,21 @@ internal sealed class TrackSessionMap
             return;
 
         var painter = context.painter2D;
-        DrawRing(apron, inside, new Color32(71, 86, 96, 255));
         var trackSurfaceColor = new Color32(175, 187, 196, 255);
+        DrawRing(apron, inside, trackSurfaceColor);
         DrawRing(outside, inside, trackSurfaceColor);
         painter.fillColor = trackSurfaceColor;
-        painter.strokeColor = painter.fillColor;
+        painter.strokeColor = trackSurfaceColor;
+        painter.lineCap = LineCap.Round;
+        foreach (var join in preview.MapPitJoins)
+        {
+            painter.lineWidth = Mathf.Max(1f, join.Width * scale);
+            painter.BeginPath();
+            painter.MoveTo(join.From * scale + offset);
+            painter.LineTo(join.To * scale + offset);
+            painter.Stroke();
+        }
+
         painter.lineWidth = 1f;
         painter.lineJoin = LineJoin.Round;
         foreach (var ribbon in preview.MapPitRibbons)

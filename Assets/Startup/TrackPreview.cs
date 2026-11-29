@@ -86,6 +86,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private (Color HoodAndTrunk, Color RoofAndSides)[] renderedCarPaint;
     private readonly List<Vector2[]> mapPitRibbons = new List<Vector2[]>();
     internal IReadOnlyList<Vector2[]> MapPitRibbons => mapPitRibbons;
+    private readonly List<(Vector2 From, Vector2 To, float Width)> mapPitJoins = new();
+    internal IReadOnlyList<(Vector2 From, Vector2 To, float Width)> MapPitJoins => mapPitJoins;
     private RearAxleHeading[] carHeadings;
     internal static readonly string[] CarDetailLabels = { "Low", "Medium", "High", "Very High", "Full" };
     internal bool SupportsCarDetail { get; private set; }
@@ -7124,7 +7126,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                 : UsesDetailedPavement(definition.id) ? BristolMergeHeight(entrance.Sample(0f), entryDistance)
                 : TrackPoint(entryDistance, 0f, out _, out _).y;
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
-                DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart, underMainTrack: true);
+                DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart, underMainTrack: true,
+                    mapEntryStation: entryDistance);
         }
         if (exit != null)
         {
@@ -7135,7 +7138,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight, underMainTrack: true,
                     startTangent: definition.id == BristolTrackId || UsesWatkinsGlenGeometry
-                        ? PitTangent(spline, 1f, roadStart, roadEnd) : null);
+                        ? PitTangent(spline, 1f, roadStart, roadEnd) : null, mapExitStation: exitDistance);
         }
         if (entrance != null && exit != null)
         {
@@ -7146,9 +7149,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (definition.id == CoronadoTrackId)
             {
                 DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart,
-                    useDrivingPath: true);
+                    useDrivingPath: true, mapEntryStation: entryDistance);
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight,
-                    useDrivingPath: true);
+                    useDrivingPath: true, mapExitStation: exitDistance);
             }
             if (sharedConnectorSurface)
             {
@@ -7173,9 +7176,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (sharedConnectorSurface)
             {
                 DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart,
-                    underMainTrack: true, useDrivingPath: true);
+                    underMainTrack: true, useDrivingPath: true, mapEntryStation: entryDistance);
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight,
-                    underMainTrack: true, useDrivingPath: true, widenForFormation: true);
+                    underMainTrack: true, useDrivingPath: true, widenForFormation: true, mapExitStation: exitDistance);
             }
             const int pitProgressSamples = 128;
             var trackDistances = new float[pitProgressSamples + 1];
@@ -7292,8 +7295,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         bristolBackExitHeight = BristolMergeHeight(bristolBackExit.Sample(1f), backExit);
         pitTraffic.ConfigureSplitRoad(frontEntry, bristolFrontJoin, bristolBackLeave, backExit,
             bristolBackExitLength, bristolFrontEntry.Length * scale);
-        DrawPitRibbon("Bristol Turn 4 entry", bristolFrontEntry, pit.widthMeters, pavement, bristolFrontEntryHeight, 0f, underMainTrack: true);
-        DrawPitRibbon("Bristol Turn 3 exit", bristolBackExit, pit.widthMeters, pavement, 0f, bristolBackExitHeight, underMainTrack: true);
+        DrawPitRibbon("Bristol Turn 4 entry", bristolFrontEntry, pit.widthMeters, pavement, bristolFrontEntryHeight, 0f,
+            underMainTrack: true, mapEntryStation: frontEntry);
+        DrawPitRibbon("Bristol Turn 3 exit", bristolBackExit, pit.widthMeters, pavement, 0f, bristolBackExitHeight,
+            underMainTrack: true, mapExitStation: backExit);
 
         TrackPitPoint[] Mirror(TrackPitPoint[] points) =>
             System.Array.ConvertAll(points, point => new TrackPitPoint { x = -point.x, z = -point.z });
@@ -7596,8 +7601,32 @@ public sealed partial class TrackPreview : MonoBehaviour
     private static float PitHeight(float startHeight, float endHeight, float fraction) =>
         Mathf.SmoothStep(startHeight, endHeight, fraction) + PitSurfaceLift;
 
+    // Apron handoffs can end outside the racing surface. Join them on the map at their actual track stations.
+    private void AddMapPitJoin(Vector2 left, Vector2 right, float station)
+    {
+        Vector2 from = (left + right) * .5f;
+        float halfWidth = RoadWidths(station).x * .5f;
+        Vector2 center = MapPoint(TrackPoint(station, 0f, out _, out _));
+        Vector2 edge = MapPoint(TrackPoint(station, halfWidth, out _, out _));
+        Vector2 across = edge - center;
+        float trackHalfWidth = across.magnitude;
+        if (trackHalfWidth <= 0f)
+            return;
+
+        across /= trackHalfWidth;
+        float lateral = Vector2.Dot(from - center, across);
+        if (Mathf.Abs(lateral) < trackHalfWidth)
+            return;
+
+        float pitWidth = Vector2.Distance(left, right);
+        float inset = Mathf.Min(trackHalfWidth, pitWidth * .5f);
+        Vector2 to = center + across * (Mathf.Sign(lateral) * (trackHalfWidth - inset));
+        mapPitJoins.Add((from, to, pitWidth));
+    }
+
     private void DrawPitRibbon(string objectName, TrackPitSpline spline, float width, Material material, float startHeight, float endHeight,
-        bool underMainTrack = false, bool useDrivingPath = false, bool widenForFormation = false, Vector3? startTangent = null)
+        bool underMainTrack = false, bool useDrivingPath = false, bool widenForFormation = false, Vector3? startTangent = null,
+        float? mapEntryStation = null, float? mapExitStation = null)
     {
         const int segments = PitRibbonSegments;
         int strips = underMainTrack || useDrivingPath ? PitConnectorStrips : 1;
@@ -7661,6 +7690,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             outline[outline.Length - 1 - i] = MapPoint(vertices[i * stride + strips]);
         }
         mapPitRibbons.Add(outline);
+        if (mapEntryStation.HasValue)
+            AddMapPitJoin(outline[0], outline[outline.Length - 1], mapEntryStation.Value);
+        if (mapExitStation.HasValue)
+            AddMapPitJoin(outline[segments], outline[segments + 1], mapExitStation.Value);
 
         if (bristolConnector)
             bristolConnectorVertices[spline] = vertices;
