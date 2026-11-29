@@ -59,11 +59,21 @@ public sealed partial class TrackPreview
         double openingDelay = System.Math.Max(TrackState001RaceStart.OpeningDelay,
             starterCue + (raceStarter != null ? raceStarter.length : 0f) + .10) + AdditionalRolloutDelaySeconds;
 
+        const float announcerGain = .9f;
+        float announcerVolume = GameSettings.TrackAnnouncerVolume;
+        if (raceOpeningSource != null && raceOpeningSource.clip == raceStartCommand && raceOpeningSource.isPlaying)
+        {
+            if (announcerVolume > 0f)
+                raceOpeningSource.volume = announcerGain * announcerVolume;
+            else
+                raceOpeningSource.Stop();
+        }
+
         if (!raceCommandPlayed && elapsed >= AnnouncerCueSeconds)
         {
             raceCommandPlayed = true;
-            if (raceStartCommand != null && elapsed < starterCue)
-                PlayRaceOpeningClip(raceStartCommand, .9f);
+            if (announcerVolume > 0f && raceStartCommand != null && elapsed < starterCue)
+                PlayRaceOpeningClip(raceStartCommand, announcerGain * announcerVolume);
         }
 
         if (!raceStarterPlayed && elapsed >= starterCue)

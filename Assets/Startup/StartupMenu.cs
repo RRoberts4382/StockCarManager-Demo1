@@ -410,6 +410,8 @@ public sealed partial class StartupMenu : MonoBehaviour
         DrawButtonIcon(cycleTrackCameraButton, DrawSnapshotIcon);
         driverRadioButton = trackScreen.Q<Button>("driverRadioButton");
         trackRadioLog = trackScreen.Q<ScrollView>("trackRadioLog");
+        trackAudioButton = trackScreen.Q<Button>("trackAudioButton");
+        trackAudioButton.clicked += OpenTrackAudio;
         driverRadioButton.clicked += OpenDriverRadioMenu;
         DrawButtonIcon(driverRadioButton, DrawDriverRadioIcon);
         trackIconTooltip = trackScreen.Q<Label>("trackIconTooltip");
@@ -1117,6 +1119,7 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void OnDestroy()
     {
+        CloseTrackAudio(restorePlayback: false);
         ClosePitSettings(restorePlayback: false);
         CloseTestingNotesDialog(restorePlayback: false);
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
@@ -6372,7 +6375,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     private void Update()
     {
         UpdateDriverRadioAudio();
-        if (trackSnapshotDialog != null || testingNotesDialog != null || PitSettingsOpen)
+        if (trackSnapshotDialog != null || testingNotesDialog != null || PitSettingsOpen || trackAudioDialog != null)
             return;
 
         if (!sessionInGarage && trackPreview != null && trackPreview.gameObject.activeSelf)
@@ -7456,7 +7459,9 @@ public sealed partial class StartupMenu : MonoBehaviour
         bool underCaution = trackPreview.IsUnderCaution;
         ReportDriverIncidents(run);
         ReportSpotter(run);
-        if (underCaution && !driverWasUnderCaution && run.PlayerCompletedGreenFlagLap &&
+        ReportRoutineDriverHandling(run);
+        if (settings.DriverFrequency != GameSettings.DriverCallFrequency.Low &&
+            underCaution && !driverWasUnderCaution && run.PlayerCompletedGreenFlagLap &&
             run.PreciseElapsed - lastDriverIncidentTime > 5d)
             ShowDriverMessage(DriverHandlingReply(run));
         driverWasUnderCaution = underCaution;
@@ -7548,7 +7553,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             }
         }
 
-        if (!racing || now < nextDriverComplaint || Time.unscaledTimeAsDouble < nextRealTimeDriverComplaint ||
+        if (settings.DriverFrequency != GameSettings.DriverCallFrequency.High || !racing || now < nextDriverComplaint || Time.unscaledTimeAsDouble < nextRealTimeDriverComplaint ||
             now - lastDriverIncidentTime <= 5d)
             return;
 
@@ -7609,7 +7614,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             });
         }
 
-        ShowDriverMessage("Driver: " + string.Join(" ", messages), urgent: true, spokenLines: messages);
+        if (settings.DriverFrequency == GameSettings.DriverCallFrequency.High)
+            ShowDriverMessage("Driver: " + string.Join(" ", messages), urgent: true, spokenLines: messages);
         lastDriverIncidentTime = run.PreciseElapsed;
     }
 
@@ -7952,6 +7958,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         cycleTrackCameraButton.SetEnabled(trackPreview.Image != null);
         driverRadioButton.SetEnabled(trackPreview.Image != null);
         StopDriverSpeech();
+        nextRoutineDriverComment = 0d;
         trackRadioLog.contentContainer.Clear();
         trackRadioLog.scrollOffset = Vector2.zero;
         UpdateDriverPaceIndicator(DriverPaceMode.Normal);
@@ -8290,9 +8297,22 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void AppendRadioMessage(RadioSpeaker speaker, string message)
     {
+        var channel = speaker switch
+        {
+            RadioSpeaker.Driver => GameSettings.RadioChannel.Driver,
+            RadioSpeaker.Crew => GameSettings.RadioChannel.CrewChief,
+            _ => GameSettings.RadioChannel.Spotter
+        };
+        if (!settings.RadioMessagesEnabled(channel))
+            return;
+
         const int historyLimit = 60;
         bool followNewMessages = trackRadioLog.verticalScroller.value >= trackRadioLog.verticalScroller.highValue - 2f;
-        var row = new VisualElement { tooltip = speaker == RadioSpeaker.Crew ? "Crew chief" : speaker.ToString() };
+        var row = new VisualElement
+        {
+            tooltip = speaker == RadioSpeaker.Crew ? "Crew chief" : speaker.ToString(),
+            userData = channel
+        };
         row.AddToClassList("track-radio-log-row");
         row.AddToClassList("track-icon-tooltip-target");
         var icon = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -8933,6 +8953,7 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void CloseTrackSession(bool showTestPracticeGarage = false, string testPracticeMessage = null)
     {
+        CloseTrackAudio(restorePlayback: false);
         CloseTestingNotesDialog(restorePlayback: false);
         CloseTrackSnapshotDialog(resume: false);
         StopDriverSpeech();

@@ -126,6 +126,8 @@
                     <ui:ScrollView name="trackRadioLog" class="track-radio-log"
                                    horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
                 </ui:VisualElement>
+                <ui:Button name="trackAudioButton" text="&#x2699;" tooltip="Adjust Track View audio and radio messages"
+                           class="track-header-icon track-icon-tooltip-target track-audio-button" />
                 <ui:VisualElement class="track-footer-pit">
                     <ui:Button name="driverRadioButton" tooltip="Send a message to the driver" class="track-header-icon track-driver-radio">
                         <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />

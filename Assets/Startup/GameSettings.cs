@@ -14,9 +14,20 @@ internal sealed class GameSettings
     private const string Key = "StockCarManager.Settings.";
     private const string MasterVolumeKey = Key + "MasterVolume";
     private const string EngineVolumeKey = Key + "EngineVolume";
+    private const string TrackAnnouncerEnabledKey = Key + "TrackAnnouncerEnabled";
+    private const string TrackAnnouncerVolumeKey = Key + "TrackAnnouncerVolume";
+    private readonly Toggle trackAnnouncer;
+    private readonly (SliderInt Slider, Label Value) trackAnnouncerVolume;
+    private bool savedTrackAnnouncer;
+    private int savedTrackAnnouncerVolume;
     private readonly (SliderInt Slider, Label Value) masterVolume;
     private readonly (SliderInt Slider, Label Value) engineVolume;
     private int savedMasterVolume;
+    private bool masterAudioEnabled;
+    private int radioMessageMask;
+    internal enum RadioChannel { Master, Driver, CrewChief, Spotter }
+    internal enum DriverCallFrequency { Low, Medium, High }
+    internal DriverCallFrequency DriverFrequency { get; private set; }
     private int savedEngineVolume;
     private static readonly string[] CrewChiefVoices = { "Roger", "Adam", "Wade" };
     private static readonly string[] SpotterVoices = { "Adam", "Cal", "Roger" };
@@ -259,6 +270,9 @@ internal sealed class GameSettings
         var audio = AddTab(SettingsTab.Audio, "Audio");
         savedMasterVolume = Mathf.Clamp(PlayerPrefs.GetInt(MasterVolumeKey, 100), 0, 100);
         savedEngineVolume = Mathf.Clamp(PlayerPrefs.GetInt(EngineVolumeKey, 100), 0, 100);
+        masterAudioEnabled = PlayerPrefs.GetInt(Key + "MasterAudioEnabled", 1) != 0;
+        radioMessageMask = PlayerPrefs.GetInt(Key + "RadioMessageMask", 15);
+        DriverFrequency = (DriverCallFrequency)Mathf.Clamp(PlayerPrefs.GetInt(Key + "DriverCallFrequency", 2), 0, 2);
         ApplyVolume();
 
         var volumeRow = new VisualElement();
@@ -266,6 +280,19 @@ internal sealed class GameSettings
         masterVolume = AddVolumeSlider(volumeRow, "Master volume", "Adjust the volume of all game audio.");
         engineVolume = AddVolumeSlider(volumeRow, "Engine volume", "Adjust engine sounds independently of radio voices.");
         audio.Add(volumeRow);
+
+        savedTrackAnnouncer = LoadTrackAnnouncerEnabled();
+        savedTrackAnnouncerVolume = LoadTrackAnnouncerVolume();
+        var announcerRow = new VisualElement();
+        announcerRow.AddToClassList("settings-row");
+        trackAnnouncer = SettingsFormStyle.StyleField(SettingsFormStyle.PillSwitch("Track announcer",
+            savedTrackAnnouncer, labelAbove: true));
+        trackAnnouncer.style.flexGrow = 0;
+        trackAnnouncer.tooltip = "Turn the track announcer on or off.";
+        trackAnnouncer.RegisterValueChangedCallback(_ => RefreshRevert());
+        announcerRow.Add(trackAnnouncer);
+        trackAnnouncerVolume = AddVolumeSlider(announcerRow, "Announcer volume", "Adjust the track announcer volume.");
+        audio.Add(announcerRow);
 
         driverRadio = AddRadioVoiceControls(audio, frame, "Driver", "SpeakDriverMessages", "DriverRadioVolume");
         crewChiefRadio = AddRadioVoiceControls(audio, frame, "Crew chief", "SpeakCrewChiefMessages",
@@ -562,9 +589,15 @@ internal sealed class GameSettings
         return (slider, value);
     }
 
+    private static bool LoadTrackAnnouncerEnabled() => PlayerPrefs.GetInt(TrackAnnouncerEnabledKey, 1) != 0;
+
+    private static int LoadTrackAnnouncerVolume() => Mathf.Clamp(PlayerPrefs.GetInt(TrackAnnouncerVolumeKey, 100), 0, 100);
+
+    internal static float TrackAnnouncerVolume => LoadTrackAnnouncerEnabled() ? LoadTrackAnnouncerVolume() / 100f : 0f;
+
     private void ApplyVolume()
     {
-        AudioListener.volume = savedMasterVolume / 100f;
+        AudioListener.volume = masterAudioEnabled ? savedMasterVolume / 100f : 0f;
         TrackEngineAudio.Volume = savedEngineVolume / 100f;
     }
 
@@ -587,6 +620,49 @@ internal sealed class GameSettings
 
         driverRadio.SetEnabled(enabled);
         PlayerPrefs.Save();
+        RadioAudioChanged?.Invoke();
+    }
+
+    internal bool RadioMessagesEnabled(RadioChannel channel) =>
+        (radioMessageMask & 1) != 0 && (radioMessageMask & (1 << (int)channel)) != 0;
+
+    internal (bool Messages, bool Audio, int Volume, int Frequency) ReadTrackAudio(RadioChannel channel)
+    {
+        bool messages = (radioMessageMask & (1 << (int)channel)) != 0;
+        return channel switch
+        {
+            RadioChannel.Driver => (messages, DriverRadio.Enabled, DriverRadio.Volume, (int)DriverFrequency),
+            RadioChannel.CrewChief => (messages, CrewChiefRadio.Enabled, CrewChiefRadio.Volume, 0),
+            RadioChannel.Spotter => (messages, SpotterRadio.Enabled, SpotterRadio.Volume, (int)SpotterFrequency),
+            _ => (messages, masterAudioEnabled, savedMasterVolume, 0)
+        };
+    }
+
+    internal void SaveTrackAudio((bool Messages, bool Audio, int Volume, int Frequency)[] channels)
+    {
+        var master = channels[(int)RadioChannel.Master];
+        var driver = channels[(int)RadioChannel.Driver];
+        var crew = channels[(int)RadioChannel.CrewChief];
+        var spotter = channels[(int)RadioChannel.Spotter];
+
+        radioMessageMask = 0;
+        for (int i = 0; i < channels.Length; i++)
+            if (channels[i].Messages)
+                radioMessageMask |= 1 << i;
+        masterAudioEnabled = master.Audio;
+        savedMasterVolume = master.Volume;
+        DriverFrequency = (DriverCallFrequency)driver.Frequency;
+        SpotterFrequency = (SpotterCallFrequency)spotter.Frequency;
+        driverRadio.SetMix(driver.Audio, driver.Volume);
+        crewChiefRadio.SetMix(crew.Audio, crew.Volume);
+        spotterRadio.SetMix(spotter.Audio, spotter.Volume);
+        PlayerPrefs.SetInt(MasterVolumeKey, savedMasterVolume);
+        PlayerPrefs.SetInt(Key + "MasterAudioEnabled", masterAudioEnabled ? 1 : 0);
+        PlayerPrefs.SetInt(Key + "RadioMessageMask", radioMessageMask);
+        PlayerPrefs.SetInt(Key + "DriverCallFrequency", (int)DriverFrequency);
+        PlayerPrefs.SetInt(Key + "SpotterCallFrequency", (int)SpotterFrequency);
+        PlayerPrefs.Save();
+        ApplyVolume();
         RadioAudioChanged?.Invoke();
     }
 
@@ -638,6 +714,13 @@ internal sealed class GameSettings
             PlayerPrefs.SetInt(volumeKey, Saved.Volume);
             if (voiceKey != null)
                 PlayerPrefs.SetString(voiceKey, Saved.Voice);
+        }
+
+        internal void SetMix(bool enabled, int volume)
+        {
+            SetEnabled(enabled);
+            Saved = (Saved.Enabled, volume, Saved.Voice);
+            PlayerPrefs.SetInt(volumeKey, volume);
         }
 
         internal void SetEnabled(bool enabled)
@@ -937,6 +1020,9 @@ internal sealed class GameSettings
         masterVolume.Value.text = savedMasterVolume + "%";
         engineVolume.Slider.SetValueWithoutNotify(savedEngineVolume);
         engineVolume.Value.text = savedEngineVolume + "%";
+        trackAnnouncer.SetValueWithoutNotify(savedTrackAnnouncer);
+        trackAnnouncerVolume.Slider.SetValueWithoutNotify(savedTrackAnnouncerVolume);
+        trackAnnouncerVolume.Value.text = savedTrackAnnouncerVolume + "%";
         driverRadio.Restore();
         crewChiefRadio.Restore();
         spotterRadio.Restore();
@@ -1020,6 +1106,7 @@ internal sealed class GameSettings
             vehicleBehaviorModel.index != savedBehaviorModel || paceVehicle.index != savedPaceVehicle ||
             equalConditionPractice.value != EqualConditionPractice ||
             masterVolume.Slider.value != savedMasterVolume || engineVolume.Slider.value != savedEngineVolume ||
+            trackAnnouncer.value != savedTrackAnnouncer || trackAnnouncerVolume.Slider.value != savedTrackAnnouncerVolume ||
             driverRadio.HasChanges || crewChiefRadio.HasChanges || spotterRadio.HasChanges ||
             spotterFrequency.value != (int)SpotterFrequency)
             return true;
@@ -1105,6 +1192,10 @@ internal sealed class GameSettings
         savedEngineVolume = engineVolume.Slider.value;
         PlayerPrefs.SetInt(MasterVolumeKey, savedMasterVolume);
         PlayerPrefs.SetInt(EngineVolumeKey, savedEngineVolume);
+        savedTrackAnnouncer = trackAnnouncer.value;
+        savedTrackAnnouncerVolume = trackAnnouncerVolume.Slider.value;
+        PlayerPrefs.SetInt(TrackAnnouncerEnabledKey, savedTrackAnnouncer ? 1 : 0);
+        PlayerPrefs.SetInt(TrackAnnouncerVolumeKey, savedTrackAnnouncerVolume);
         ApplyVolume();
         driverRadio.Save();
         crewChiefRadio.Save();

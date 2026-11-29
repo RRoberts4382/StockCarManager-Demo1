@@ -288,6 +288,17 @@
     border-color: #009bdd;
     border-radius: 5px;
 }
+.track-audio-button.track-header-icon {
+    align-self: flex-end;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+    margin: 0 0 1px 5px;
+    padding: 0;
+    font-size: 16px;
+}
+
 .track-radio-log {
     flex-grow: 1;
     min-height: 0;
