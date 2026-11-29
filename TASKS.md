@@ -69,6 +69,8 @@
   - **Daytona International Speedway (pre-2010 repave).** The old asphalt was rough enough that teams used softer suspension setups to keep the cars settled. A pothole opened during the 2010 Daytona 500. [Daytona repaving report](https://www.news-journalonline.com/story/news/2010/07/02/daytonas-repaving/30718108007/)
   - **Atlanta Motor Speedway (pre-2022 reconfiguration).** The worn 1997 pavement was known for rough, tire-wearing bumps that rewarded car control. [Historical discussion](https://www.reddit.com/r/NASCAR/comments/1anpd1p/how_much_more_difficult_was_it_to_drive_on/) · [Video reference](https://www.youtube.com/watch?v=FAAny3J033k)
 
+- [x] Preserve the current random yaw behavior at lower speeds and gradually reduce the yaw rate as car speed increases.
+
 - [ ] Make loose setups visibly yaw under cornering load in Track View.
 
   - Reuse the existing rear-tire slip yaw effect, which rotates the car around its front axle so the rear steps outward. Feed the existing loose/tight handling balance into that effect.

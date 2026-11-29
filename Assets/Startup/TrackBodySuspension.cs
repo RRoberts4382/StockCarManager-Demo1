@@ -87,11 +87,14 @@ public sealed partial class TrackPreview
         private const float MinimumDuration = .46f;
         private const float MaximumDuration = 3.04f;
         private const float MaximumStartDelay = .08f;
+        private const float SlowdownStartSpeed = 35f; // About 78 mph.
+        private const float FullSlowdownSpeed = 85f; // About 190 mph.
+        private const float MaximumDurationScale = 2f;
         public const float ExitLookAhead = MaximumDuration + MaximumStartDelay;
 
         private int turnDirection;
         private bool exitConsidered;
-        private float amplitude, elapsed, duration, roadYawScale;
+        private float amplitude, elapsed, duration, startDelay, roadYawScale;
 
         private bool Active => elapsed < duration;
         public float Degrees
@@ -105,7 +108,7 @@ public sealed partial class TrackPreview
             }
         }
 
-        public void Advance(float currentTurn, float turnAhead, float seconds, System.Random random,
+        public void Advance(float currentTurn, float turnAhead, float speed, float seconds, System.Random random,
             bool roadCourse, float signedCurvature)
         {
             // A pulse can outlast a bend. End it on a reversal so its old sign
@@ -120,7 +123,14 @@ public sealed partial class TrackPreview
                 ? Mathf.SmoothStep(0f, 1f, Mathf.Abs(signedCurvature) / fullYawCurvature)
                 : 1f;
             if (Active)
-                elapsed = Mathf.Min(duration, elapsed + seconds);
+            {
+                float delay = Mathf.Min(startDelay, seconds);
+                startDelay -= delay;
+                float speedBlend = Mathf.InverseLerp(SlowdownStartSpeed, FullSlowdownSpeed, speed);
+                float durationScale = Mathf.SmoothStep(1f, MaximumDurationScale, speedBlend);
+                // Slow the pulse clock so speed changes never jump to another yaw angle.
+                elapsed = Mathf.Min(duration, elapsed + (seconds - delay) / durationScale);
+            }
 
             // The lower exit threshold keeps shallow changes in curvature from retriggering an entry.
             if (turnDirection * currentTurn <= ExitThreshold)
@@ -151,7 +161,8 @@ public sealed partial class TrackPreview
             // Left turns are negative, so the rear swings right around the front axle.
             amplitude = turnDirection * Mathf.Lerp(1f, MaximumDegrees, (float)random.NextDouble());
             duration = Mathf.Lerp(MinimumDuration, MaximumDuration, (float)random.NextDouble());
-            elapsed = -MaximumStartDelay * (float)random.NextDouble();
+            elapsed = 0f;
+            startDelay = MaximumStartDelay * (float)random.NextDouble();
         }
     }
 
@@ -194,7 +205,7 @@ public sealed partial class TrackPreview
             float startYaw = yaw.Degrees;
             bool roadCourse = definition.majorStyle == "Road";
             float signedCurvature = roadCourse && canStartYaw ? SessionRun.SignedTrackCurvatureAt(distance) : 0f;
-            yaw.Advance(turn, turnAhead, seconds, bodyYawRandom, roadCourse, signedCurvature);
+            yaw.Advance(turn, turnAhead, speed, seconds, bodyYawRandom, roadCourse, signedCurvature);
             if (roadCourse && startYaw * signedCurvature <= 0f)
                 startYaw = 0f;
             var visuals = carVisualLods[i];
