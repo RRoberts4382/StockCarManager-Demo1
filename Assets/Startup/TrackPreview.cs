@@ -4802,14 +4802,22 @@ public sealed partial class TrackPreview : MonoBehaviour
         kinkSteeringBlend = null;
         if (UsesPreviewPreferredLine)
         {
-            racingLine = HasAuthoredPreferredLine
-                ? BuildPreferredLaneLookup(definition.preferredLineLaneMetres)
-                : definition.id switch
+            if (HasAuthoredPreferredLine)
+            {
+                var lanes = definition.preferredLineLaneMetres;
+                racingLine = definition.majorStyle == "Road"
+                    ? BuildRoadPreferredLaneLookup(lanes)
+                    : BuildPreferredLaneLookup(lanes);
+            }
+            else
+            {
+                racingLine = definition.id switch
                 {
                     BristolTrackId => BuildBristolPreferredLine(),
                     CharlotteTrackId => BuildCharlottePreferredLine(),
                     _ => BuildNashvilleFairgroundsPreferredLine()
                 };
+            }
             if (behaviorModel is VehicleBehavior006)
                 sweepingLineTracking = _ => 1f;
             return;
@@ -5099,6 +5107,36 @@ public sealed partial class TrackPreview : MonoBehaviour
             float sample = Mathf.Repeat(distance, lapLength) / lapLength * count;
             int index = Mathf.FloorToInt(sample);
             return Mathf.Lerp(lanes[index % count], lanes[(index + 1) % count], sample - index);
+        };
+    }
+
+    private System.Func<float, float> BuildRoadPreferredLaneLookup(float[] lanes)
+    {
+        int count = lanes.Length;
+        var tangents = new float[count];
+        for (int i = 0; i < count; i++)
+        {
+            float incoming = lanes[i] - lanes[(i + count - 1) % count];
+            float outgoing = lanes[(i + 1) % count] - lanes[i];
+            if (incoming * outgoing <= 0f)
+                continue;
+
+            // Share the knot tangent across adjoining segments. Bound it using
+            // the smaller slope so the curve stays between the saved offsets.
+            float limit = 3f * Mathf.Min(Mathf.Abs(incoming), Mathf.Abs(outgoing));
+            tangents[i] = Mathf.Clamp((incoming + outgoing) * .5f, -limit, limit);
+        }
+
+        return distance =>
+        {
+            float sample = Mathf.Repeat(distance, lapLength) / lapLength * count;
+            int segment = Mathf.FloorToInt(sample);
+            int start = segment % count;
+            int end = (start + 1) % count;
+            float t = sample - segment;
+            float u = 1f - t;
+            float offset = Mathf.Lerp(lanes[start], lanes[end], t * t * (3f - 2f * t));
+            return offset + t * u * (u * tangents[start] - t * tangents[end]);
         };
     }
 
