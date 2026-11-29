@@ -8445,7 +8445,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             var text = label.AddComponent<TextMesh>();
             text.font = font;
             CarNumberFonts.Apply(text, paintStyle);
-            text.text = numberText ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            text.text = string.IsNullOrWhiteSpace(numberText)
+                ? number.ToString(System.Globalization.CultureInfo.InvariantCulture) : numberText;
             text.anchor = TextAnchor.MiddleCenter;
             text.fontSize = 64;
             text.characterSize = 0.06f * scale;

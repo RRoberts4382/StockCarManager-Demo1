@@ -31,7 +31,7 @@ internal sealed class CarThumbnails : IDisposable
 
     public RenderTexture Get(TeamCar car, string[] sponsorNames, CarPaintStyle? preview = null, bool overhead = false, string cacheScope = null,
         bool transparentBackground = false, bool retainOrbitScene = true, int? displayNumber = null, TrackDefinition track = null,
-        string displayNumberText = null, bool frontDriverSide = false)
+        string displayNumberText = null, bool frontDriverSide = false, bool lowerCamera = false)
     {
         int number = displayNumber ?? car.number;
         string numberText = displayNumberText ?? car.rivalRaceNumberText;
@@ -43,6 +43,9 @@ internal sealed class CarThumbnails : IDisposable
             key += ":overhead";
         if (bumperView)
             key += ":front-driver-side";
+        bool lowerView = lowerCamera && !overhead && !preview.HasValue && !bumperView;
+        if (lowerView)
+            key += ":lower-camera";
         if (transparentBackground)
             key += ":transparent";
         string highestModel = track?.CarModelForTrack(car.modelResource) ??
@@ -122,7 +125,7 @@ internal sealed class CarThumbnails : IDisposable
             }
             else
             {
-                camera.transform.localPosition = new Vector3(4f, 3.5f, 5f);
+                camera.transform.localPosition = new Vector3(4f, lowerView ? 1.75f : 3.5f, 5f);
                 camera.transform.localRotation = Quaternion.LookRotation(new Vector3(0f, 0.5f, 0f) - camera.transform.localPosition);
             }
             var light = Child("Thumbnail light").AddComponent<Light>();

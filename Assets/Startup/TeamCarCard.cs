@@ -13,9 +13,23 @@ internal static class TeamCarCard
         var image = new Image { image = thumbnail, scaleMode = ScaleMode.ScaleToFit };
         image.AddToClassList("car-card-image");
         card.Add(image);
+        string manufacturer = ManufacturerCatalog.Name(car.manufacturer);
+        var logo = ManufacturerCatalog.Logo(car.manufacturer);
+        if (logo != null)
+        {
+            var badge = new Image { image = logo, scaleMode = ScaleMode.ScaleToFit, tooltip = manufacturer };
+            badge.AddToClassList("car-card-manufacturer");
+            badge.AddToClassList("car-card-manufacturer-logo");
+            card.Add(badge);
+        }
+        else
+        {
+            var name = AddLabel(card, manufacturer, "car-card-manufacturer");
+            name.AddToClassList("car-card-manufacturer-name");
+        }
         var title = AddLabel(card, $"Chassis {car.chassisNumber ?? "Unassigned"}", "team-home-heading");
         title.AddToClassList("car-card-title");
-        AddLabel(card, $"{ManufacturerCatalog.Name(car.manufacturer)} · {car.ChassisTypeName}", "car-card-specs");
+        AddLabel(card, car.ChassisTypeName, "car-card-specs");
 
         AddComponentRatings(card, car, useIcons: true);
 
@@ -68,7 +82,7 @@ internal static class TeamCarCard
             }
             AddMetric(row, condition.Level / (float)TeamCar.MaximumComponentLevel, $"{condition.Level}/{TeamCar.MaximumComponentLevel}",
                 ShopComponentPanel.ComponentColor(component));
-            AddComponentWear(row, condition.Wear, $"{condition.Wear:P0}");
+            AddComponentWear(row, condition.Wear, $"{condition.Wear:P0}", condition.BlocksRaceEntry);
             card.Add(row);
         }
 
@@ -89,10 +103,11 @@ internal static class TeamCarCard
             ShopComponentPanel.ComponentColor(component));
     }
 
-    internal static void AddComponentWear(VisualElement row, float wear, string wearText) =>
-        AddMetric(row, wear, wearText, ComponentWearGradient.ColorAt(wear), wearMeter: true);
+    internal static void AddComponentWear(VisualElement row, float wear, string wearText, bool blocksRaceEntry = false) =>
+        AddMetric(row, wear, wearText, ComponentWearGradient.ColorAt(wear), wearMeter: true, blocksRaceEntry: blocksRaceEntry);
 
-    private static void AddMetric(VisualElement row, float fraction, string value, Color color, bool wearMeter = false)
+    private static void AddMetric(VisualElement row, float fraction, string value, Color color, bool wearMeter = false,
+        bool blocksRaceEntry = false)
     {
         var metric = new VisualElement { tooltip = wearMeter ? "Component wear: " + value : "Component level: " + value };
         metric.AddToClassList("car-card-metric");
@@ -105,7 +120,8 @@ internal static class TeamCarCard
         fill.style.backgroundColor = color;
         if (wearMeter) ComponentWearGradient.Apply(fill, fraction);
         track.Add(fill);
-        AddLabel(metric, value, "car-card-value");
+        var label = AddLabel(metric, value, "car-card-value");
+        label.EnableInClassList("car-card-wear-blocked", blocksRaceEntry);
         row.Add(metric);
     }
 

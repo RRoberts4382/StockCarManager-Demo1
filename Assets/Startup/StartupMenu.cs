@@ -3949,7 +3949,8 @@ public sealed partial class StartupMenu : MonoBehaviour
         var sponsors = ActiveSponsorNames();
         foreach (var car in activeCareer.cars)
         {
-            var card = TeamCarCard.Create(car, largeCarPreviews.Get(car, sponsors, transparentBackground: true), activeCareer.cars.Count > 1,
+            var thumbnail = largeCarPreviews.Get(car, sponsors, transparentBackground: true, lowerCamera: true);
+            var card = TeamCarCard.Create(car, thumbnail, activeCareer.cars.Count > 1,
                 () => ShowCarPaint(car), () => ConfirmCarSale(car), () =>
                 {
                     shopCarPicker.SelectCar(car);
