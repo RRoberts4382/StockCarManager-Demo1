@@ -2156,7 +2156,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 var grid = raceStart.GridPosition(i, 0f);
                 float travel = raceStart.PacedMeters(i);
                 // The green marker can cut this step's travel short without slowing the cars.
-                float speed = releasingField && !grid.OnPitRoad ? TrackState001RaceStart.PaceSpeed : travel / SessionStep;
+                float speed = releasingField && !grid.OnPitRoad ? raceStart.PaceSpeed : travel / SessionStep;
                 SessionRun.RecordTravel(i, travel, speed, grid.Distance,
                     reducedBurn: true, onTrack: !grid.OnPitRoad);
             }
@@ -2489,7 +2489,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             trafficPaceSpeeds[i] = 0f;
             float preferredLineSpeedFactor = 1f;
             bool shortTrackYellow = yellow && definition.lengthMiles <= .5f;
-            float yellowSpeed = shortTrackYellow ? TrackState001Stages.ShortTrackPaceSpeed : TrackState001Stages.PaceSpeed;
+            float yellowSpeed = definition.CautionSpeed;
             if (yellow && !shortTrackYellow && !trafficCars[i].InPit && !trafficCars[i].ApronEntryActive && !trafficCars[i].ApronExitActive)
                 yellowSpeed += TrackState001RaceStart.PaceSpeedVariation(i, SessionRun.Elapsed, amplitude: .35f);
             stepSpeeds[i] = SessionRun.Retired(i) ? 0f : crashes[i].Active ? crashes[i].ForwardSpeed :
@@ -2687,7 +2687,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                             : stages.FinishedCarSpeed(trafficCars[i], seconds, practiceStallDistances[i]);
                     else if (SessionRun.IsRace && SessionRun.HasCheckeredFinish)
                         stepSpeeds[i] = Mathf.Min(SessionRun.CurrentSpeed(i),
-                            Mathf.Max(TrackState001RaceStart.PaceSpeed, SessionRun.CurrentSpeed(i) - 3f * seconds));
+                            Mathf.Max(definition.CautionSpeed, SessionRun.CurrentSpeed(i) - 3f * seconds));
                 }
                 continue;
             }
@@ -2930,7 +2930,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private bool ClearStalledPitTraffic(float seconds)
     {
         // Measure a caution lap in simulation time so a stationary field cannot stop cleanup.
-        float timeout = lapLength / TrackState001Stages.PaceSpeed;
+        float timeout = lapLength / definition.CautionSpeed;
         System.Array.Clear(pitObstruction, 0, pitObstruction.Length);
         for (int i = 0; i < trafficCars.Length; i++)
         {
@@ -3389,7 +3389,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 float entryRemaining = exitCar.NextEntry - drivingDistances[i];
                 if (returningAfterFinish)
                 {
-                    float approachSpeed = TrackState001Stages.ShortTrackPaceSpeed;
+                    float approachSpeed = 55f * TrackDefinition.MetersPerMile / 3600f;
                     if (laneRemaining > .25f)
                     {
                         float secondsToSettle = laneRemaining / VehicleBehavior003.MaximumLateralSpeed + 1.25f;
@@ -5281,7 +5281,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (onPitRoad)
         {
             cautionPaceAvoidanceLane = 0f;
-            if (distance < pitTraffic.RoadEnd) speed = Mathf.Min(speed, pitTraffic.SpeedLimit);
+            if (pitTraffic.HoldsPitSpeedAt(distance)) speed = Mathf.Min(speed, pitTraffic.SpeedLimit);
         }
 
         float currentLane = cautionPaceAvoidanceLane;

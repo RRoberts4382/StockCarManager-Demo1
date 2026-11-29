@@ -4,7 +4,7 @@ using UnityEngine;
 internal sealed class TrackState001RaceStart
 {
     internal const double OpeningDelay = 5.0;
-    internal const float PaceSpeed = 32f;
+    internal float PaceSpeed { get; }
     private const float FormationPositionVariation = .55f;
     private const float VariationFadeDistance = 120f;
     private const float RolloutAcceleration = 3.4f;
@@ -57,10 +57,11 @@ internal sealed class TrackState001RaceStart
         Mathf.Lerp(PaceSpeed, targetSpeed, Mathf.Clamp01(secondsSinceGreen / 3f));
 
     public TrackState001RaceStart(TrackPitTraffic pit, int[] slots, float startLine,
-        float lapLength, float zoneStart, float zoneEnd, System.Random random)
+        float lapLength, float zoneStart, float zoneEnd, System.Random random, float paceTargetSpeed)
     {
         this.pit = pit;
         this.slots = slots;
+        PaceSpeed = paceTargetSpeed;
         int rows = (slots.Length + 1) / 2;
         rowSpacing = Math.Min(4.5f, pit.RoadLength / (rows + 2));
         positionVariation = Mathf.Clamp((rowSpacing - VehicleCollision001.ContactLength - .15f) * .5f,
@@ -185,7 +186,8 @@ internal sealed class TrackState001RaceStart
     private float RolloutTravel(float station, float movingSeconds, float stepSeconds, float targetSpeed, ref float speed)
     {
         float seconds = Mathf.Clamp(movingSeconds, 0f, stepSeconds);
-        if (station < pit.RouteLength)
+        bool onPitRoad = pit.HoldsPitSpeedAt(station);
+        if (onPitRoad)
         {
             targetSpeed = Mathf.Min(pit.SpeedLimit, targetSpeed);
             float variation = .0125f + PaceSpeedVariation(0, flashTime + 3f, .0125f);
@@ -193,7 +195,7 @@ internal sealed class TrackState001RaceStart
         }
 
         float previousSpeed = speed;
-        speed = Mathf.Min(station < pit.RouteLength ? pit.SpeedLimit : PaceSpeed,
+        speed = Mathf.Min(onPitRoad ? pit.SpeedLimit : PaceSpeed,
             Mathf.MoveTowards(speed, targetSpeed, RolloutAcceleration * seconds));
         return (previousSpeed + speed) * .5f * seconds;
     }

@@ -274,7 +274,7 @@ public sealed partial class TrackPreview
             return;
 
         float lead = raceStart.OnTrackFieldLead.Value;
-        float before = previousFireworkLead ?? (lead - seconds * TrackState001RaceStart.PaceSpeed);
+        float before = previousFireworkLead ?? (lead - seconds * raceStart.PaceSpeed);
         previousFireworkLead = lead;
         while (nextFireworkSite < fireworkSites.Length && lead >= fireworkSites[nextFireworkSite].Distance)
         {

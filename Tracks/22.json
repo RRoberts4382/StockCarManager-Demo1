@@ -35,6 +35,7 @@
   },
   "qualifyingReferenceMph": 129.491,
   "lengthMiles": 2.45,
+  "cautionSpeedMph": 45,
   "widthMeters": 11.5824,
   "raceLaps": 100,
   "raceStageLaps": [

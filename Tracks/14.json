@@ -7,6 +7,7 @@
   },
   "qualifyingReferenceMph": 158.035,
   "lengthMiles": 0.94,
+  "cautionSpeedMph": 45,
   "aspectRatio": 1.9318181818181819,
   "majorStyle": "Oval",
   "minorStyle": "Tri-Oval",

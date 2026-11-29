@@ -35,6 +35,7 @@
   },
   "qualifyingReferenceMph": 96.568,
   "lengthMiles": 1.99,
+  "cautionSpeedMph": 45,
   "widthMeters": 12,
   "raceLaps": 110,
   "raceStageLaps": [
@@ -426,7 +427,7 @@
     "enabled": true,
     "fuelFillSide": 1,
     "widthMeters": 12.192,
-    "speedLimitMph": 45,
+    "speedLimitMph": 40,
     "speedLimitStart": 0.055,
     "speedLimitEnd": 0.945,
     "points": [

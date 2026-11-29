@@ -741,7 +741,7 @@ internal sealed class RaceSessionRun
     }
 
     public float FlatTireSpeed(float speed, int mask) =>
-        mask == 0 ? speed : Math.Min(speed, TireCount(mask) == 1 ? TrackState001Stages.PaceSpeed : 20f);
+        mask == 0 ? speed : Math.Min(speed, TireCount(mask) == 1 ? 32f : 20f);
 
     public void RecordFlatTireDamage(int index, int mask, double meters)
     {
@@ -1082,7 +1082,7 @@ internal sealed class RaceSessionRun
         {
             double yellow = Math.Min(meters, window.YellowMeters);
             return (float)(simulationContext.TireWearRate * tireWearPerMeter * ((meters - yellow) * speed +
-                yellow * SessionFuel.ReducedBurnFactor * TrackState001Stages.PaceSpeed) / 63d) * weightWear;
+                yellow * SessionFuel.ReducedBurnFactor * simulationContext.Track.CautionSpeed) / 63d) * weightWear;
         }
     }
 

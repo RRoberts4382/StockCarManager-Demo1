@@ -35,6 +35,15 @@ public sealed class TrackDefinition
     public const float MetersPerFoot = 0.3048f;
 
     public float qualifyingReferenceMph;
+    // Zero uses the venue category for legacy and custom tracks.
+    public float cautionSpeedMph;
+    internal float CautionSpeed => (cautionSpeedMph > 0f ? cautionSpeedMph : DefaultCautionSpeedMph) * MetersPerMile / 3600f;
+    private float DefaultCautionSpeedMph => majorStyle == "Road" ? 45f
+        : restrictorPlate || lengthMiles >= 2.5f ? 70f
+        : lengthMiles >= 2f ? 65f
+        : lengthMiles <= .6f ? 35f
+        : lengthMiles < 1f ? 45f
+        : lengthMiles <= 1.4f ? 50f : 55f;
     // Venue-specific VehicleSpeed003 corner calibration, applied before car
     // setup/condition penalties. One preserves existing tracks and A/B models.
     public float cornerSpeedCalibration = 1f;
@@ -175,6 +184,8 @@ public sealed class TrackDefinition
 
         if (raceLaps <= 0)
             yield return (TrackValidationSection.Race, "Enter at least one race lap.");
+        if (!InRange(cautionSpeedMph, 0f, 100f))
+            yield return (TrackValidationSection.Race, "Use a caution speed from 0 to 100 mph. Zero uses the track category.");
         if (!InRange(qualifyingReferenceMph, 0f, 300f))
             yield return (TrackValidationSection.Race, "Enter a qualifying reference from 0 to 300 mph.");
         if (!InRange(cornerSpeedCalibration, 0.5f, 1.5f))

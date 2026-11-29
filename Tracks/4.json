@@ -6,6 +6,7 @@
     "state": "SC"
   },
   "lengthMiles": 1.366,
+  "cautionSpeedMph": 50,
   "aspectRatio": 1.5864426482296181,
   "majorStyle": "Oval",
   "minorStyle": "Oval",

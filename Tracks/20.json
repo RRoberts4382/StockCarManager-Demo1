@@ -7,6 +7,7 @@
   },
   "qualifyingReferenceMph": 212.809,
   "lengthMiles": 2.66,
+  "cautionSpeedMph": 70,
   "aspectRatio": 1.7092198581560283,
   "majorStyle": "Oval",
   "minorStyle": "Tri-Oval",
@@ -308,7 +309,7 @@
   "pitRoad": {
     "enabled": true,
     "widthMeters": 8,
-    "speedLimitMph": 45,
+    "speedLimitMph": 55,
     "speedLimitStart": 0.055,
     "speedLimitEnd": 0.945,
     "points": [

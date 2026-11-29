@@ -21,6 +21,7 @@
   },
   "qualifyingReferenceMph": 206.558,
   "lengthMiles": 2,
+  "cautionSpeedMph": 65,
   "minorStyle": "D-Oval",
   "aspectRatio": 1.7699115044247788,
   "banking": {

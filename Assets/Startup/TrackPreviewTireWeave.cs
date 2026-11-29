@@ -151,7 +151,7 @@ public sealed partial class TrackPreview
             {
                 weave.Wait -= seconds;
                 if (weave.Wait <= 0f &&
-                    weaveEnd - distance > Mathf.Max(speed, TrackState001RaceStart.PaceSpeed) * TireWeaveDuration + 4f)
+                    weaveEnd - distance > Mathf.Max(speed, definition.CautionSpeed) * TireWeaveDuration + 4f)
                 {
                     weave.Active = true;
                     weave.Elapsed = 0f;

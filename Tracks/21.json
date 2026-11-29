@@ -7,6 +7,7 @@
   },
   "qualifyingReferenceMph": 88.37970540098199,
   "lengthMiles": 2.4,
+  "cautionSpeedMph": 45,
   "aspectRatio": 2.58,
   "majorStyle": "Road",
   "minorStyle": "Road Course",

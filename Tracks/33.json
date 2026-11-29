@@ -6,6 +6,7 @@
     "state": "VA"
   },
   "lengthMiles": 0.526,
+  "cautionSpeedMph": 35,
   "aspectRatio": 3.1348142522355213,
   "majorStyle": "Oval",
   "minorStyle": "Oval",

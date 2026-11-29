@@ -6,6 +6,7 @@
   "raceLaps": 160,
   "qualifyingReferenceMph": 188.47,
   "lengthMiles": 2.5,
+  "cautionSpeedMph": 70,
   "weights": {
     "surfaceRoughness": 0.5,
     "aerodynamics": 0.5,
@@ -909,7 +910,7 @@
   "pitRoad": {
     "enabled": true,
     "widthMeters": 8,
-    "speedLimitMph": 45,
+    "speedLimitMph": 55,
     "speedLimitStart": 0.055,
     "speedLimitEnd": 0.945,
     "points": [

@@ -6,6 +6,7 @@
     "state": "FL"
   },
   "lengthMiles": 2.5,
+  "cautionSpeedMph": 70,
   "widthMeters": 12.192,
   "qualifyingReferenceMph": 183.65098151246787,
   "majorStyle": "Oval",

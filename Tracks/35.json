@@ -6,6 +6,7 @@
     "state": "IA"
   },
   "lengthMiles": 0.875,
+  "cautionSpeedMph": 45,
   "aspectRatio": 1.8156797269022216,
   "majorStyle": "Oval",
   "minorStyle": "D-Oval",

@@ -11,13 +11,13 @@ internal sealed class TrackState001 : ICarSimulationModel
     public TrackState001RaceStart StartRace(TrackPitTraffic pit, int[] slots, TrackDefinition track, Random random)
     {
         var zone = RestartZone(track);
-        return new TrackState001RaceStart(pit, slots, zone.Finish, zone.Length, zone.Start, zone.End, random);
+        return new TrackState001RaceStart(pit, slots, zone.Finish, zone.Length, zone.Start, zone.End, random, track.CautionSpeed);
     }
 
     public TrackState001Stages StartStages(TrackPitTraffic pit, int count, TrackDefinition track, Random random)
     {
         var zone = RestartZone(track);
-        return new TrackState001Stages(pit, zone.Length, zone.Finish, zone.Start, zone.End, count, random,
+        return new TrackState001Stages(pit, zone.Length, zone.Finish, zone.Start, zone.End, count, random, track.CautionSpeed,
             widenRestartFormationFirst: track.id is TrackPreview.RichmondTrackId or TrackPreview.NorthWilkesboroTrackId);
     }
 

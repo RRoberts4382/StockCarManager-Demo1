@@ -189,6 +189,8 @@ internal sealed class TrackPitTraffic
     public float RouteLength => boundaries[2];
     public float SpeedLimit => speedLimit;
 
+    internal bool HoldsPitSpeedAt(float station) => station >= RoadStart && station < RoadEnd;
+
     private float PitRoadStart(Car car) => car.FrontEntry ? frontJoin : RoadStart;
 
     internal bool HoldsPitSpeed(Car car) => car.InPit && !car.BackExit &&
