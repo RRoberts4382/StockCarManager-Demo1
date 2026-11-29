@@ -6263,7 +6263,7 @@ public sealed partial class StartupMenu : MonoBehaviour
                 return;
         }
         trackPreview.SetPlayerSetup(raceEventView.CurrentSetup);
-        trackPreview.SessionRun.SetFuel(0, raceEventView.StartingFuelGallons);
+        trackPreview.SessionRun.TopUpFuel(0, raceEventView.StartingFuelGallons);
         trackPreview.BeginGarageLaps(laps);
         garageCarParked = false;
         raceEventView.RefreshGarageParking();
@@ -8915,7 +8915,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         System.Array.Clear(driverHandlingByPhase, 0, driverHandlingByPhase.Length);
         trackPreview.CancelGarageLapSimulation();
         if (trackPreview.PlayerParkedForGarage)
-            trackPreview.SessionRun.SetFuel(0, raceEventView.StartingFuelGallons);
+            trackPreview.SessionRun.TopUpFuel(0, raceEventView.StartingFuelGallons);
         trackPreview.SetPlayerSetup(raceEventView.CurrentSetup);
         trackPreview.SetPlayerGarageVisit(false);
         sessionInGarage = false;

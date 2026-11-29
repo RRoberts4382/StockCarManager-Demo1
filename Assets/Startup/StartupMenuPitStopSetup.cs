@@ -68,9 +68,15 @@ public sealed partial class StartupMenu
         body.Add(PitSetupLabel("Fuel and adjustments", "section-title"));
         var services = PitSetupElement("services");
         float tankCapacity = (float)SessionFuel.TankCapacity;
-        services.Add(CreatePitServiceCard("Fuel to add", PitSetupIcon.Fuel, "In tank",
-            $"{run.Fuel(0):F1} / {tankCapacity:F1} gal",
-            (draft.FuelGallons, 0f, tankCapacity, .5f, "gal"), editable, value => draft.FuelGallons = value));
+        double currentFuel = run.Fuel(0);
+        string FuelEstimate(float gallons) =>
+            $"{currentFuel:F1} to {RaceSessionRun.FuelAfterAdding(currentFuel, gallons):F1} gal";
+
+        var fuel = CreatePitServiceCard("Fuel to add", PitSetupIcon.Fuel, "Tank estimate",
+            FuelEstimate(draft.FuelGallons), (draft.FuelGallons, 0f, tankCapacity, .5f, "gal"),
+            editable, value => draft.FuelGallons = value, formatContext: FuelEstimate);
+        fuel.tooltip = "Current fuel and estimated fuel after adding this amount. The estimate uses the current tank level.";
+        services.Add(fuel);
         float repairableDamage = Mathf.Max(0f, run.PitRepairableDamage(0));
         draft.RepairPoints = run.ClampPitRepairPoints(0, draft.RepairPoints);
         var repair = CreatePitServiceCard("Damage to repair", PitSetupIcon.Repair, "Current damage",
@@ -239,18 +245,21 @@ public sealed partial class StartupMenu
 
     private static VisualElement CreatePitServiceCard(string title, PitSetupIcon icon, string detail, string current,
         (float Value, float Min, float Max, float Step, string Unit) setting, bool editable, Action<float> changed,
-        float unchangedValue = 0f, Func<float, string> formatValue = null)
+        float unchangedValue = 0f, Func<float, string> formatValue = null, Func<float, string> formatContext = null)
     {
         var card = PitSetupElement("service-card");
         var heading = PitSetupElement("service-heading");
         heading.Add(CreatePitSetupIcon(icon));
         heading.Add(new Label(title));
         card.Add(heading);
+        var contextValue = PitSetupLabel(current, "service-value");
         var stepper = CreatePitStepper(title.ToLowerInvariant(), setting.Unit, setting.Value, setting.Min, setting.Max,
             setting.Step, value =>
             {
                 changed(value);
                 RefreshBorder(value);
+                if (formatContext != null)
+                    contextValue.text = formatContext(value);
             }, formatValue);
         card.Add(stepper);
         SetPitStepperEnabled(stepper, editable);
@@ -258,7 +267,7 @@ public sealed partial class StartupMenu
 
         var context = PitSetupElement("service-context");
         context.Add(new Label(detail));
-        context.Add(PitSetupLabel(current, "service-value"));
+        context.Add(contextValue);
         card.Add(context);
         return card;
 

@@ -804,7 +804,21 @@ internal sealed class RaceSessionRun
     public void AddFuel(int index, double gallons)
     {
         var result = cars[index].Result;
-        result.Fuel = Math.Min(SessionFuel.TankCapacity, result.Fuel + Math.Max(0, gallons));
+        result.Fuel = FuelAfterAdding(result.Fuel, gallons);
+    }
+
+    internal static double FuelAfterAdding(double currentFuel, double gallons)
+    {
+        if (gallons > 0d && double.IsFinite(gallons) && currentFuel < SessionFuel.TankCapacity)
+            return Math.Min(SessionFuel.TankCapacity, currentFuel + gallons);
+        return currentFuel;
+    }
+
+    internal void TopUpFuel(int index, double targetGallons)
+    {
+        if (simulationContext.EqualConditionTesting)
+            targetGallons = SessionFuel.TankCapacity;
+        AddFuel(index, targetGallons - Fuel(index));
     }
 
     internal void SetFuel(int index, double gallons)
