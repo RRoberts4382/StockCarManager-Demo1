@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-public sealed class StartupMenu : MonoBehaviour
+public sealed partial class StartupMenu : MonoBehaviour
 {
     private int[] chassisManufacturers = System.Array.Empty<int>();
     private static readonly ChassisType[] NewChassisTypes =
@@ -581,6 +581,10 @@ public sealed class StartupMenu : MonoBehaviour
         snapshotStatus = trackScreen.Q<Label>("snapshotStatus");
         snapshotButton.clicked += OpenTrackSnapshotDialog;
         DrawSnapshotButtonIcon(snapshotButton);
+        testingNotesButton = trackScreen.Q<Button>("testingNotesButton");
+        testingNotesButton.clicked += OpenTestingNotesDialog;
+        MarkDevelopmentButton(testingNotesButton);
+        DrawButtonIcon(testingNotesButton, DrawTestingNotesIcon);
         returnToGarageButton = trackScreen.Q<Button>("returnToGarageButton");
         returnToGarageButton.clicked += ReturnToGarage;
         DrawButtonIcon(returnToGarageButton, DrawLeaveSessionIcon);
@@ -1159,6 +1163,7 @@ public sealed class StartupMenu : MonoBehaviour
 
     private void OnDestroy()
     {
+        CloseTestingNotesDialog(restorePlayback: false);
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         driverRadioSpeech?.Dispose();
 #endif
@@ -1242,6 +1247,8 @@ public sealed class StartupMenu : MonoBehaviour
             resetCameraButton.clicked -= ResetTrackCamera;
         if (snapshotButton != null)
             snapshotButton.clicked -= OpenTrackSnapshotDialog;
+        if (testingNotesButton != null)
+            testingNotesButton.clicked -= OpenTestingNotesDialog;
         if (raceViewport != null)
         {
             ReleaseTrackPointer();
@@ -6410,7 +6417,7 @@ public sealed class StartupMenu : MonoBehaviour
     private void Update()
     {
         UpdateDriverRadioAudio();
-        if (trackSnapshotDialog != null)
+        if (trackSnapshotDialog != null || testingNotesDialog != null)
             return;
 
         if (!sessionInGarage && trackPreview != null && trackPreview.gameObject.activeSelf)
@@ -6488,7 +6495,7 @@ public sealed class StartupMenu : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (trackSnapshotDialog != null || trackScreen?.style.display != DisplayStyle.Flex)
+        if (trackSnapshotDialog != null || testingNotesDialog != null || trackScreen?.style.display != DisplayStyle.Flex)
             return;
 
         UpdateFireworksCamera();
@@ -7420,6 +7427,7 @@ public sealed class StartupMenu : MonoBehaviour
         var actions = new VisualElement();
         actions.AddToClassList("settings-footer");
         var save = SettingsFormStyle.Button("Save Snapshot", null, primary: true);
+        MarkDevelopmentButton(save);
         save.tooltip = "Save the last 15 seconds with your comment.";
         var cancel = SettingsFormStyle.Button("Cancel", null);
         cancel.tooltip = "Close the dialog without saving a snapshot.";
@@ -8802,7 +8810,11 @@ public sealed class StartupMenu : MonoBehaviour
         painter.LineTo(new Vector2(16, 15));
     }
 
-    internal static void DrawSnapshotButtonIcon(Button button) => DrawButtonIcon(button, DrawSnapshotIcon);
+    internal static void DrawSnapshotButtonIcon(Button button)
+    {
+        MarkDevelopmentButton(button);
+        DrawButtonIcon(button, DrawSnapshotIcon);
+    }
 
     private static void DrawRadioQuestionIcon(Painter2D painter)
     {
@@ -9036,6 +9048,7 @@ public sealed class StartupMenu : MonoBehaviour
 
     private void CloseTrackSession(bool showTestPracticeGarage = false, string testPracticeMessage = null)
     {
+        CloseTestingNotesDialog(restorePlayback: false);
         CloseTrackSnapshotDialog(resume: false);
         StopDriverSpeech();
         closeTrackOptionPicker?.Invoke();

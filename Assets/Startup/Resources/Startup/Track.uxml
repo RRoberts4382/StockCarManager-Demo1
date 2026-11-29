@@ -36,6 +36,9 @@
                     <ui:Button name="snapshotButton" class="track-header-icon" tooltip="Pause and save a snapshot of the last 15 seconds">
                         <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
                     </ui:Button>
+                    <ui:Button name="testingNotesButton" class="track-header-icon" tooltip="Open testing notes">
+                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
+                    </ui:Button>
                     <ui:Button name="resetCameraButton" class="track-header-icon" tooltip="Reset the track camera">
                         <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
                     </ui:Button>

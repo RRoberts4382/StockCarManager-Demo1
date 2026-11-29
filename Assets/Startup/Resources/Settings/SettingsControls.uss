@@ -134,6 +134,21 @@
 }
 .settings-button-primary:hover { background-color: #cde8ff; color: #142436; }
 .settings-button:disabled { opacity: 0.44; }
+
+.track-header-icon.settings-development-button,
+.settings-button.settings-development-button {
+    background-color: #491b23;
+    border-color: #ff505b;
+    color: #ffb3b8;
+}
+.track-header-icon.settings-development-button:hover,
+.track-header-icon.settings-development-button:focus,
+.settings-button.settings-development-button:hover,
+.settings-button.settings-development-button:focus {
+    background-color: #712631;
+    border-color: #ff7b84;
+    color: #ffe5e6;
+}
 .settings-footer {
     flex-direction: row;
     flex-shrink: 0;
