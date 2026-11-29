@@ -143,10 +143,10 @@ public sealed partial class TrackPreview
         float entryStation = phoenixApronArrival - entranceLead;
         float exitStation = phoenixApronDeparture + departureLead;
         Vector3 slotForward = (bay.Depart - bay.Drop).normalized;
-        Vector3 stop = bay.Drop + slotForward * IowaTowVehicleSpacing;
+        Vector3 stop = bay.Drop + slotForward * unit.TowVehicleSpacing;
 
         var loaded = new IowaTowPolyline();
-        Vector3 tail = TrackPoint(pickup.CourseStation - IowaTowVehicleSpacing, pickup.CourseLane,
+        Vector3 tail = TrackPoint(pickup.CourseStation - unit.TowVehicleSpacing, pickup.CourseLane,
             out _, out var tailUp) + Vector3.up * roadOffset;
         loaded.Add(tail, tailUp);
         loaded.Add(unit.Vehicle.localPosition, unit.Vehicle.localRotation * Vector3.up);

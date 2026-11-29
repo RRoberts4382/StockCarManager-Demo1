@@ -112,7 +112,18 @@ public sealed partial class TrackPreview
                 MoveIowaResponder(response.Tow, response, seconds,
                     stopAt: waitForLeadWreck ? stagingDistance : float.PositiveInfinity);
                 if (response.Tow.AtWreck)
-                    BeginIowaTowHookup(response);
+                {
+                    response.BackingRemaining = response.Tow.Unit.PickupBackingDistance;
+                    if (response.BackingRemaining > 0f)
+                    {
+                        response.Tow.Speed = 0f;
+                        response.TowPhase = IowaTowPhase.BackingUp;
+                    }
+                    else
+                    {
+                        BeginIowaTowHookup(response);
+                    }
+                }
             }
             if (response.TowPhase != IowaTowPhase.Approach)
                 AdvanceIowaTowRecovery(response, seconds);
@@ -275,8 +286,10 @@ public sealed partial class TrackPreview
         float station = unit.ApronStation;
         float delta = IowaResponseCourseDistance(unit, incident);
         const float apronJoin = 12f;
-        float towStop = delta + IowaTowVehicleSpacing;
-        float finish = unit.Ambulance ? Mathf.Max(apronJoin + 1f, towStop - 11.7f) : towStop;
+        const float ambulanceStandOff = 5.45f;
+        float finish = unit.Ambulance
+            ? Mathf.Max(apronJoin + 1f, delta - ambulanceStandOff)
+            : delta + unit.TowVehicleSpacing + unit.PickupBackingDistance;
         Vector3 start = road[road.Length - 1];
         float joinStation = station + apronJoin;
         float roadOffset = IowaResponseRoadOffset(unit);
@@ -296,7 +309,11 @@ public sealed partial class TrackPreview
         }
         int apronStart = route.Count - 1;
 
-        int courseSamples = Mathf.Max(1, Mathf.CeilToInt((finish - apronJoin) / 1.25f));
+        bool closePickup = unit.PickupBackingDistance > 0f;
+        float pickupTurnStart = delta + (closePickup ? 2f : 3f);
+        float pickupTurnEnd = closePickup ? finish - .45f : finish;
+        float courseEnd = closePickup ? pickupTurnStart : finish;
+        int courseSamples = Mathf.Max(1, Mathf.CeilToInt((courseEnd - apronJoin) / 1.25f));
         float laneChange = Mathf.Max(0f, Mathf.Min(28f, finish - apronJoin) - 3f) * .55f;
         float inside = customLayout.InsideSign;
         const float passingClearance = 3.55f;
@@ -325,8 +342,25 @@ public sealed partial class TrackPreview
         var bypasses = GetIowaApronBypasses(joinStation, bypassLength, incident.CarIndex);
         float finalLane = 0f;
         for (int sample = 1; sample <= courseSamples; sample++)
+            AddCoursePose(Mathf.Lerp(apronJoin, courseEnd, sample / (float)courseSamples));
+
+        if (closePickup)
         {
-            float along = Mathf.Lerp(apronJoin, finish, sample / (float)courseSamples);
+            // Sample the tighter approach separately and finish straight so the hitch faces the wreck.
+            int pickupSamples = Mathf.Max(1, Mathf.CeilToInt((pickupTurnEnd - pickupTurnStart) / .30f));
+            for (int sample = 1; sample <= pickupSamples; sample++)
+                AddCoursePose(Mathf.Lerp(pickupTurnStart, pickupTurnEnd, sample / (float)pickupSamples));
+            AddCoursePose(finish);
+        }
+
+        return new IowaResponseTrip(unit, route.ToArray(), up.ToArray(), accessEnd, apronStart)
+        {
+            CourseStation = station + finish,
+            CourseLane = finalLane
+        };
+
+        void AddCoursePose(float along)
+        {
             float sampleStation = station + along;
             Vector2 widths = RoadWidths(sampleStation);
             float apronLane = ApronLane(sampleStation);
@@ -338,18 +372,12 @@ public sealed partial class TrackPreview
             float passLane = inside * Mathf.Clamp(passingLane, -halfWidth + 1.6f, insidePassLimit);
             float lane = Mathf.SmoothStep(apronLane, passLane, Mathf.InverseLerp(passStart, passReady, along));
             lane = apronLane + IowaApronBypassOffset(bypasses, along - apronJoin, bypassLength, (lane - apronLane) * inside) * inside;
-            if (!unit.Ambulance && along > delta + 3f)
+            if (!unit.Ambulance && along > pickupTurnStart)
                 lane = Mathf.SmoothStep(passLane, Mathf.MoveTowards(apronLane, safeLane, laneChange),
-                    Mathf.InverseLerp(delta + 3f, finish, along));
+                    Mathf.InverseLerp(pickupTurnStart, pickupTurnEnd, along));
             finalLane = lane;
             Add(TrackPoint(sampleStation, lane, out _, out var surfaceUp) + Vector3.up * roadOffset, surfaceUp);
         }
-
-        return new IowaResponseTrip(unit, route.ToArray(), up.ToArray(), accessEnd, apronStart)
-        {
-            CourseStation = station + finish,
-            CourseLane = finalLane
-        };
 
         void Add(Vector3 point, Vector3 normal)
         {
@@ -414,7 +442,8 @@ public sealed partial class TrackPreview
         return false;
     }
 
-    private bool IowaOtherResponderAhead(IowaResponseUnit unit, IowaResponseCall response, Vector3 current, Vector3 next)
+    private bool IowaOtherResponderAhead(IowaResponseUnit unit, IowaResponseCall response, Vector3 current, Vector3 next,
+        float truckClearance = 7.4f)
     {
         Vector3 direction = Vector3.ProjectOnPlane(next - current, Vector3.up).normalized;
         if (direction == Vector3.zero)
@@ -423,10 +452,10 @@ public sealed partial class TrackPreview
         foreach (var other in iowaResponseCalls)
         {
             if (!other.TowParked && other.Tow.Unit != unit && other.Tow.Traveled > 0f &&
-                Ahead(other.Tow.Unit.Vehicle.localPosition, 7.4f, 2.75f))
+                Ahead(other.Tow.Unit.Vehicle.localPosition, truckClearance, 2.75f))
                 return true;
             if (!other.AmbulanceParked && other.Ambulance.Unit != unit && other.Ambulance.Traveled > 0f &&
-                Ahead(other.Ambulance.Unit.Vehicle.localPosition, 7.4f, 2.75f))
+                Ahead(other.Ambulance.Unit.Vehicle.localPosition, truckClearance, 2.75f))
                 return true;
             if (other != response && (other.TowPhase == IowaTowPhase.Hookup || other.TowPhase == IowaTowPhase.Hauling ||
                 other.TowPhase == IowaTowPhase.Unhooking) &&
@@ -483,6 +512,9 @@ public sealed partial class TrackPreview
         internal readonly bool Ambulance;
         internal readonly Vector3 Home;
         internal readonly Vector3 TowHitch;
+        internal readonly float TowVehicleSpacing;
+        internal float PickupBackingDistance => !Ambulance && TowVehicleSpacing < IowaFallbackTowSpacing
+            ? IowaTowBackingDistance : 0f;
         internal readonly Quaternion Facing;
         internal readonly Vector3[] Access;
         internal readonly Vector3[] ReturnRoad;
@@ -505,6 +537,9 @@ public sealed partial class TrackPreview
             {
                 var hitch = System.Array.Find(vehicle.GetComponentsInChildren<Transform>(true), part => part.name == "TowHitch");
                 TowHitch = hitch != null ? vehicle.InverseTransformPoint(hitch.position) : new Vector3(0f, .65f, -3.08f);
+                TowVehicleSpacing = hitch != null
+                    ? IowaWreckTowHitch.z - TowHitch.z + IowaTowBarClearance
+                    : IowaFallbackTowSpacing;
             }
             for (int i = 1; i < access.Length; i++)
                 ApproachDistance += Vector3.Distance(access[i - 1], access[i]);
@@ -574,6 +609,7 @@ public sealed partial class TrackPreview
         internal Vector3 InitialWreckPosition;
         internal Quaternion InitialWreckRotation;
         internal float ServiceTime;
+        internal float BackingRemaining;
 
         internal IowaResponseCall(IowaWreck incident, IowaResponseTrip ambulance, IowaResponseTrip tow, int garageStall)
         {

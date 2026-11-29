@@ -6,10 +6,11 @@ public sealed partial class TrackPreview
 {
     private Material iowaResponseVehiclePaint;
     private GameObject importedTowTruckModel;
+    private const bool AmbulanceResponseEnabled = false;
     private static readonly Color32 AmbulanceWarningLensColor = new Color32(226, 44, 54, 255);
     private static readonly Color32 TowWarningLensColor = new Color32(255, 179, 40, 255);
-    // A 3.4 m tow truck fits the scale of the 2.9 m race-car models.
-    private const float TowTruckVisualScale = .60f;
+    // The scaled truck is about 2.8 m long in the race-car scene.
+    private const float TowTruckVisualScale = .50f;
     private const float IowaAmbulanceLightBarY = 2.65f;
     private const float IowaAmbulanceLightBarZ = .60f;
     private const float IowaTowLightBarY = 2.23f;
@@ -24,12 +25,16 @@ public sealed partial class TrackPreview
         Quaternion rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(facing, Vector3.up), Vector3.up);
         var ambulance = CreateResponseVehicle($"Iowa gate {gateIndex} ambulance", ambulancePosition, rotation, ambulance: true);
         var truck = CreateResponseVehicle($"Iowa gate {gateIndex} tow truck", truckPosition, rotation, ambulance: false);
-        RegisterIowaResponseVehicle(ambulance, gateIndex, ambulance: true);
+        if (ambulance != null)
+            RegisterIowaResponseVehicle(ambulance, gateIndex, ambulance: true);
         RegisterIowaResponseVehicle(truck, gateIndex, ambulance: false);
     }
 
     private Transform CreateResponseVehicle(string name, Vector3 position, Quaternion rotation, bool ambulance)
     {
+        if (ambulance && !AmbulanceResponseEnabled)
+            return null;
+
         var vehicle = CreateObject(name, transform);
         vehicle.transform.SetLocalPositionAndRotation(position, rotation);
         if (!ambulance && TryAttachTowTruck(vehicle.transform))

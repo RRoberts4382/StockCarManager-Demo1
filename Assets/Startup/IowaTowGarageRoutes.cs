@@ -24,8 +24,8 @@ public sealed partial class TrackPreview
         new Vector2(250f, 353f), new Vector2(254f, 358.7f)
     };
 
-    private void GetIowaTowGarageYard(float height, int stall, out int entryGate, out Vector3[] delivery,
-        out int exitGate, out Vector3[] departure)
+    private void GetIowaTowGarageYard(float height, int stall, float towSpacing,
+        out int entryGate, out Vector3[] delivery, out int exitGate, out Vector3[] departure)
     {
         if (stall < 0 || stall >= IowaTowGarageCapacity)
             throw new ArgumentOutOfRangeException(nameof(stall));
@@ -39,15 +39,18 @@ public sealed partial class TrackPreview
         const float entryRadius = 7f;
         const float exitRadius = 6.5f;
         const float exitX = 263f;
+        // The truck approaches this stall westbound. Shift its stop east to preserve the wreck's drop position.
+        float truckStopX = 270f + (IowaFallbackTowSpacing - towSpacing) / IowaMetersPerPixel;
         var route = new List<Vector3>(300);
         AddSpline(IowaTowGarageEntrance);
         AddStraight(new Vector2(291f, y - entryRadius));
         AddArc(new Vector2(291f - entryRadius, y - entryRadius), entryRadius, towardWest: true);
-        AddStraight(new Vector2(270f, y));
+        var truckStop = new Vector2(truckStopX, y);
+        AddStraight(truckStop);
         delivery = route.ToArray();
 
         route.Clear();
-        route.Add(ToWorld(new Vector2(270f, y)));
+        route.Add(ToWorld(truckStop));
         AddStraight(new Vector2(exitX + exitRadius, y));
         AddArc(new Vector2(exitX + exitRadius, y + exitRadius), exitRadius, towardWest: false);
         AddStraight(IowaTowGarageExit[0]);

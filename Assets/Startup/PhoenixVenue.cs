@@ -260,7 +260,8 @@ public sealed partial class TrackPreview
         HideAuthoredVenueMarker(marker);
         var vehicle = CreateResponseVehicle(VenueSceneryName + (ambulance ? " ambulance" : " tow truck"),
             position, Quaternion.LookRotation(facing, Vector3.up), ambulance);
-        RegisterAuthoredResponseVehicle(vehicle, ambulance, marker.name);
+        if (vehicle != null)
+            RegisterAuthoredResponseVehicle(vehicle, ambulance, marker.name);
     }
 
     private uint AuthoredVenueLightingZone(Renderer renderer)

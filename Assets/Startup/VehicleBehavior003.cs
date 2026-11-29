@@ -361,6 +361,9 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
         const float carWidth = VehicleCollision001.ContactWidth;
         const float passLookAhead = 2f * carLength; // One car length between bumpers.
         const float obstructionLookAheadSeconds = 3f;
+        const float stoppedObstructionLookAheadSeconds = 4.5f;
+        const float stoppedObstructionMinimumDistance = 15f;
+        const float stoppedSpeed = 1f;
         // Aggression changes the driver's caution, never the physical collision footprint.
         // Keep neutral spacing for 007 so merely looking for a pass does not change traffic following.
         bool legacyPassing = allowPassing && !UsePreferredLineTraffic;
@@ -472,7 +475,7 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
                 int previousBlocker = control.PassBlocker;
                 float gap = TrackGap(previousBlocker);
                 bool avoidingObstruction = Obstructions?[previousBlocker] == true;
-                float holdDistance = avoidingObstruction ? ObstructionLookAhead() : passLookAhead;
+                float holdDistance = avoidingObstruction ? ObstructionLookAhead(previousBlocker) : passLookAhead;
                 bool finished = !onTrack[previousBlocker] || gap < -rearClearance - PassReturnBuffer ||
                     gap > holdDistance + carSpacing;
                 bool noRoomAhead = false;
@@ -514,7 +517,7 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
                     if (j == i || !onTrack[j] || !Obstructions[j])
                         continue;
                     float gap = TrackGap(j);
-                    if (gap <= 0f || gap >= nearest || gap > ObstructionLookAhead())
+                    if (gap <= 0f || gap >= nearest || gap > ObstructionLookAhead(j))
                         continue;
 
                     float obstacleLane = OtherLane(j);
@@ -814,8 +817,13 @@ internal class VehicleBehavior003 : IVehicleBehaviorModel
                     OvalPassCommitted?.Invoke(i, leader, side);
             }
 
-            float ObstructionLookAhead() =>
-                Mathf.Min(lapLength * .5f, Mathf.Max(passLookAhead, carSpacing + currentSpeeds[i] * obstructionLookAheadSeconds));
+            float ObstructionLookAhead(int blocker)
+            {
+                bool stopped = currentSpeeds[blocker] <= stoppedSpeed;
+                float horizon = stopped ? stoppedObstructionLookAheadSeconds : obstructionLookAheadSeconds;
+                float minimum = stopped ? stoppedObstructionMinimumDistance : passLookAhead;
+                return Mathf.Min(lapLength * .5f, Mathf.Max(minimum, carSpacing + currentSpeeds[i] * horizon));
+            }
 
             bool ObstructionPassClear(int side)
             {

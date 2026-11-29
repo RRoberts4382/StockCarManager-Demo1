@@ -3,9 +3,13 @@ using UnityEngine;
 
 public sealed partial class TrackPreview
 {
-    private enum IowaTowPhase { Approach, Hookup, Hauling, Unhooking, Returning }
+    private enum IowaTowPhase { Approach, Hookup, Hauling, Unhooking, Returning, BackingUp }
 
-    private const float IowaTowVehicleSpacing = 6.25f;
+    private const float IowaFallbackTowSpacing = 6.25f;
+    private const float IowaTowBarClearance = .675f;
+    // Leave room to straighten out ahead of the wreck before backing to the hitch.
+    private const float IowaTowBackingDistance = .675f;
+    private static readonly Vector3 IowaWreckTowHitch = new(0f, .30f, 1.35f);
     private const float IowaTowHookupSeconds = 1.8f;
     private const float IowaTowUnhookSeconds = 1.15f;
     private readonly Pose?[] iowaRecoveredCars = new Pose?[CarCount];
@@ -57,6 +61,10 @@ public sealed partial class TrackPreview
         response.ServiceTime += seconds;
         switch (response.TowPhase)
         {
+            case IowaTowPhase.BackingUp:
+                BackIowaTowIntoPickup(response, seconds);
+                break;
+
             case IowaTowPhase.Hookup:
                 float hookup = Mathf.Clamp01(response.ServiceTime / IowaTowHookupSeconds);
                 PoseIowaTowLoad(response, hookup);
@@ -73,7 +81,7 @@ public sealed partial class TrackPreview
                 // A single truck uses the garage aisles at a time. Others stop on the paved apron before the turnoff.
                 float stopAt = iowaTowGarageOwner == response ? float.PositiveInfinity : response.LoadedYardAt;
                 MoveIowaResponder(response.LoadedTow, response, seconds, maximumSpeed: atYard ? 7f : 12f,
-                    trailingSpacing: IowaTowVehicleSpacing, stopAt: stopAt);
+                    trailingSpacing: response.LoadedTow.Unit.TowVehicleSpacing, stopAt: stopAt);
                 PoseIowaTowLoad(response, 1f);
                 if (response.LoadedTow.AtWreck)
                 {
@@ -98,6 +106,38 @@ public sealed partial class TrackPreview
                 if (!response.TowParked)
                     DriveIowaEmptyTowHome(response, seconds);
                 break;
+        }
+    }
+
+    private void BackIowaTowIntoPickup(IowaResponseCall response, float seconds)
+    {
+        var trip = response.Tow;
+        var unit = trip.Unit;
+        float remaining = response.BackingRemaining;
+        const float backingAcceleration = 2.5f;
+        const float maximumBackingSpeed = 1.15f;
+        float targetSpeed = Mathf.Min(maximumBackingSpeed, Mathf.Sqrt(2f * backingAcceleration * remaining));
+        float speed = Mathf.MoveTowards(trip.Speed, targetSpeed, backingAcceleration * seconds);
+        float nextRemaining = Mathf.Max(0f, remaining - speed * seconds);
+        float station = trip.CourseStation - (unit.PickupBackingDistance - nextRemaining);
+        Vector3 next = TrackPoint(station, trip.CourseLane, out var forward, out var up) +
+            Vector3.up * IowaResponseRoadOffset(unit);
+        Vector3 current = unit.Vehicle.localPosition;
+
+        if (IowaOtherResponderAhead(unit, response, current, next, truckClearance: 5.3f) ||
+            IowaResponderMustYield(current, next))
+        {
+            trip.Speed = 0f;
+            return;
+        }
+
+        trip.Speed = speed;
+        unit.Vehicle.SetLocalPositionAndRotation(next, Quaternion.LookRotation(forward, up));
+        response.BackingRemaining = nextRemaining;
+        if (nextRemaining <= 0f)
+        {
+            trip.CourseStation = station;
+            BeginIowaTowHookup(response);
         }
     }
 
@@ -165,7 +205,8 @@ public sealed partial class TrackPreview
     private void PoseIowaTowLoad(IowaResponseCall response, float hookup, float attached = 1f)
     {
         var path = response.LoadedTow;
-        Vector3 load = path.Sample(Mathf.Max(0f, path.Traveled - IowaTowVehicleSpacing), out var heading, out var up);
+        float loadDistance = Mathf.Max(0f, path.Traveled - path.Unit.TowVehicleSpacing);
+        Vector3 load = path.Sample(loadDistance, out var heading, out var up);
         Quaternion rotation = Quaternion.LookRotation(heading, up);
         float lifted = .12f * attached;
         float align = Mathf.SmoothStep(0f, 1f, hookup);
@@ -176,7 +217,7 @@ public sealed partial class TrackPreview
 
         Transform tow = path.Unit.Vehicle;
         Vector3 truckHitch = tow.localPosition + tow.localRotation * path.Unit.TowHitch;
-        Vector3 wreckHitch = wreckPosition + wreckRotation * new Vector3(0f, .30f, 1.35f);
+        Vector3 wreckHitch = wreckPosition + wreckRotation * IowaWreckTowHitch;
         Vector3 tip = Vector3.Lerp(truckHitch, wreckHitch, hookup * attached);
         Vector3 span = tip - truckHitch;
         Quaternion line = span.sqrMagnitude > .00001f ? Quaternion.FromToRotation(Vector3.up, span) : Quaternion.identity;
@@ -193,7 +234,7 @@ public sealed partial class TrackPreview
         }
         IowaResponseTrip pickup = response.Tow;
         IowaResponseUnit unit = pickup.Unit;
-        GetIowaTowGarageYard(unit.Home.y, response.GarageStall,
+        GetIowaTowGarageYard(unit.Home.y, response.GarageStall, unit.TowVehicleSpacing,
             out int entryGate, out Vector3[] delivery, out int exitGate, out Vector3[] departure);
         IowaResponseUnit gateIn = IowaTowAtGate(entryGate);
         IowaResponseUnit gateOut = IowaTowAtGate(exitGate);
@@ -201,7 +242,7 @@ public sealed partial class TrackPreview
         var exit = IowaTowGarageTransition(exitGate);
 
         var loaded = new IowaTowPolyline();
-        float rearStation = pickup.CourseStation - IowaTowVehicleSpacing;
+        float rearStation = pickup.CourseStation - unit.TowVehicleSpacing;
         Vector3 behind = TrackPoint(rearStation, pickup.CourseLane, out _, out var behindUp) + Vector3.up * unit.Home.y;
         loaded.Add(behind, behindUp);
         loaded.Add(unit.Vehicle.localPosition, unit.Vehicle.localRotation * Vector3.up);

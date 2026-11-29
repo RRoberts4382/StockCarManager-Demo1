@@ -3180,7 +3180,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool pacedLanes = BlendingStartLanes || TrackState is SessionTrackState.Pacing or SessionTrackState.StageComplete or SessionTrackState.RedFlag
             or SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution or SessionTrackState.FinishUnderCaution;
         bool hasObstruction = false;
-        bool canRouteObstructions = allowPassing || TrackState == SessionTrackState.Caution;
+        // A stage-ending yellow still lets drivers steer around a disabled car.
+        bool canRouteObstructions = canStabilizeLanes && (allowPassing || IsUnderCaution);
         bool CanSteer(int i)
         {
             var traffic = trafficCars?[i];
@@ -3240,7 +3241,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             trafficStartLaneSpeeds[i] = stabilizeTrafficLane[i] && laneControl.HasLane &&
                 Mathf.Abs(laneControl.LastLane - drivingLanes[i]) <= .001f ? laneControl.LateralSpeed : 0f;
             collisionParticipants[i] = onTrack[i];
-            bool obstruction = onTrack[i] && (failed || crashes[i].Active);
+            bool obstruction = onTrack[i] && (failed || crashes[i].Active || SessionRun.Retired(i));
             float yaw = 0f;
             float bodyLane = drivingLanes[i];
             if (onTrack[i] && (collisionsEnabled || obstruction))
@@ -8248,8 +8249,12 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         bool emitSmoke = ++smokeStep >= 3 * Mathf.Max(1, sessionSpeed);
         if (emitSmoke)
+        {
             smokeStep = 0;
+            wreckSmokePhase = (wreckSmokePhase + 1) % WreckSmokePhases;
+        }
         emitSmoke &= raceCamera != null && raceCamera.enabled;
+        SampleTowRecoverySparks(emitSmoke);
         for (int i = 0; i < cars.Length; i++)
         {
             var traffic = isQualifying ? (i == 0 ? qualifying?.Car : null) : trafficCars?[i];

@@ -313,6 +313,21 @@ public sealed partial class TrackPreview
         bodyContactSparks?.Simulate(seconds, false, false, false);
     }
 
+    private bool EnsureBodyContactSparks()
+    {
+        if (bodyContactSparks != null)
+            return true;
+        if (!LoadFireworkMaterial())
+            return false;
+
+        bodyContactSparks = CreateTrackSparkEmitter("Body contact sparks", transform, 160, .85f,
+            ParticleSystemRenderMode.Stretch);
+        var renderer = bodyContactSparks.GetComponent<ParticleSystemRenderer>();
+        renderer.velocityScale = .018f;
+        renderer.lengthScale = 2f;
+        return true;
+    }
+
     private void EmitBodyContactEffects(Transform car, Vector3 localPoint, float damage, float speed)
     {
         if (raceCamera == null || !raceCamera.enabled || !car.gameObject.activeInHierarchy)
@@ -332,15 +347,7 @@ public sealed partial class TrackPreview
                 Mathf.Lerp(.13f, .29f, strength));
         }
 
-        if (bodyContactSparks == null)
-        {
-            if (!LoadFireworkMaterial()) return;
-            bodyContactSparks = CreateTrackSparkEmitter("Body contact sparks", transform, 160, .85f,
-                ParticleSystemRenderMode.Stretch);
-            var renderer = bodyContactSparks.GetComponent<ParticleSystemRenderer>();
-            renderer.velocityScale = .018f;
-            renderer.lengthScale = 2f;
-        }
+        if (!EnsureBodyContactSparks()) return;
         int sparks = Mathf.RoundToInt(Mathf.Lerp(7f, 19f, strength));
         for (int i = 0; i < sparks; i++)
         {

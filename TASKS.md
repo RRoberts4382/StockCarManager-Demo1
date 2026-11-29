@@ -100,6 +100,8 @@
 
 - [ ] Fix pit stall boxes.
 
+- [x] Replace the tow truck with the TowTruck01 model and finish its in-game recovery setup.
+
 - [x] Rebuild the pit stop setup form and add a track bar adjustment.
 
 - [x] Add anti-aliasing to dashed track markings and tie it to the Track AA setting.

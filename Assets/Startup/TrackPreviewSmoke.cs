@@ -9,7 +9,10 @@ public sealed partial class TrackPreview
     private float[] engineSmokeAge;
     private int[] tireSmokeCooldown;
     private int smokeStep;
+    private int wreckSmokePhase;
+    private const int WreckSmokePhases = 3;
     private uint smokeSeed;
+    private readonly float[] lastTowSparkDistance = new float[CarCount];
 
     private ParticleSystem playerFire;
     private float playerFireRemaining;
@@ -93,7 +96,9 @@ public sealed partial class TrackPreview
         engineSmokeAge = new float[cars.Length];
         tireSmokeCooldown = new int[cars.Length];
         smokeStep = 0;
+        wreckSmokePhase = 0;
         smokeSeed = 0;
+        System.Array.Clear(lastTowSparkDistance, 0, lastTowSparkDistance.Length);
     }
 
     private void SampleTrackSmoke(int index, TrackPitTraffic.Car traffic, bool spinning, bool lockup, bool emit,
@@ -110,20 +115,22 @@ public sealed partial class TrackPreview
             tireSmokeCooldown[index]--;
 
         if (raceCamera == null || !raceCamera.enabled || !car.gameObject.activeSelf || traffic?.InGarage == true ||
-            (isQualifying && index != 0) || (index == 0 && NorthWilkesboroGarageOffPitRoute))
+            iowaDeliveredWrecks[index] || (isQualifying && index != 0) || (index == 0 && NorthWilkesboroGarageOffPitRoute))
             return;
 
         if (emit)
             EmitWatkinsGrassDust(index, traffic);
 
         bool onFire = index == 0 && playerFireRemaining > 0f;
-        if (emit && (onFire || engineFailure && engineSmokeAge[index] < (blownEngine ? 9f : 6f)))
+        // Stagger the engine plumes so every wreck can share one emitter during pileups.
+        bool wreckPulse = crashes[index].Active && (index + wreckSmokePhase) % WreckSmokePhases == 0;
+        if (emit && (onFire || wreckPulse || engineFailure && engineSmokeAge[index] < (blownEngine ? 9f : 6f)))
         {
             var position = car.TransformPoint(EngineSmokeOrigin(index));
-            bool darkSmoke = blownEngine || onFire;
+            bool darkSmoke = blownEngine || onFire || wreckPulse;
             var drift = Vector3.up * (darkSmoke ? 1.25f : .85f) - car.forward * .8f;
             var color = darkSmoke ? new Color(.38f, .38f, .39f, .54f) : new Color(.80f, .81f, .82f, .46f);
-            EmitTrackSmoke(ref engineSmoke, "Engine smoke", position, drift, color, true);
+            EmitTrackSmoke(ref engineSmoke, "Engine smoke", position, drift, color, true, wreckPulse ? .57f : 0f);
         }
 
         // Pit traffic has no driven-wheel slip value. Use the first few meters of
@@ -169,6 +176,40 @@ public sealed partial class TrackPreview
         }
     }
 
+    private void SampleTowRecoverySparks(bool emit)
+    {
+        foreach (var response in iowaResponseCalls)
+        {
+            if (response.TowPhase != IowaTowPhase.Hauling)
+                continue;
+
+            int index = response.Incident.CarIndex;
+            var trip = response.LoadedTow;
+            float previous = lastTowSparkDistance[index];
+            lastTowSparkDistance[index] = trip.Traveled;
+            var wreck = cars[index];
+            // Travel can stop at a blocked gate without clearing the trip's cached speed.
+            if (!emit || previous <= 0f || trip.Traveled <= previous || trip.Speed <= .5f ||
+                !wreck.gameObject.activeInHierarchy || !EnsureBodyContactSparks())
+                continue;
+
+            Vector3 origin = wreck.TransformPoint(new Vector3(0f, -.05f, -1.05f));
+            for (int spark = 0; spark < 3; spark++)
+            {
+                float spread = spark * .5f;
+                bodyContactSparks.Emit(new ParticleSystem.EmitParams
+                {
+                    position = origin,
+                    velocity = wreck.forward * (trip.Speed * .25f - 3.6f) +
+                        wreck.right * Mathf.Lerp(-1.55f, 1.55f, spread) + Vector3.up * (.8f + .42f * spread),
+                    startColor = Color.Lerp(new Color(1f, .84f, .48f), new Color(1f, .40f, .12f), spread),
+                    startSize = Mathf.Lerp(.045f, .025f, spread),
+                    startLifetime = Mathf.Lerp(.14f, .22f, spread)
+                }, 1);
+            }
+        }
+    }
+
     private void EmitTrackSmoke(ref ParticleSystem system, string name, Vector3 position,
         Vector3 velocity, Color color, bool engine, float startSize = 0f)
     {
@@ -190,7 +231,7 @@ public sealed partial class TrackPreview
             var main = system.main;
             main.playOnAwake = false;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = engine ? 160 : 600;
+            main.maxParticles = engine ? 800 : 600;
             main.startLifetime = engine ? new ParticleSystem.MinMaxCurve(1.8f, 2.7f) :
                 new ParticleSystem.MinMaxCurve(1.1f, 1.9f);
             main.startSize = engine ? .48f : .52f;
