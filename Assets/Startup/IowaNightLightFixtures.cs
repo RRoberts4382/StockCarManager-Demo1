@@ -136,7 +136,7 @@ public sealed partial class TrackPreview
             light.spotAngle = outerAngle;
             light.innerSpotAngle = innerAngle;
             light.shadows = LightShadows.None;
-            light.cullingMask = 1 << PreviewLayer;
+            light.cullingMask = PreviewLightingMask;
             configureLight(light, race);
         }
 

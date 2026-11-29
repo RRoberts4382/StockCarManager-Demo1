@@ -179,7 +179,7 @@ internal sealed class RaceWheelAnimation
         }
     }
 
-    public void CopyMotionFrom(RaceWheelAnimation source)
+    public void CopyMotionFrom(RaceWheelAnimation source, bool copySurfaceOffset = false)
     {
         if (source == null)
         {
@@ -192,7 +192,20 @@ internal sealed class RaceWheelAnimation
         previousRotation = source.previousRotation;
         foreach (var wheel in wheels)
         {
-            var prior = Array.Find(source.wheels, candidate => candidate.Name == wheel.Name);
+            Wheel prior = null;
+            foreach (var candidate in source.wheels)
+            {
+                if (candidate.Name != wheel.Name)
+                    continue;
+                prior = candidate;
+                break;
+            }
+            if (copySurfaceOffset)
+            {
+                Vector3 offset = prior?.SurfaceOffset ?? Vector3.zero;
+                wheel.Steer.localPosition += offset - wheel.SurfaceOffset;
+                wheel.SurfaceOffset = offset;
+            }
             wheel.Angle = prior?.Angle ?? 0f;
             wheel.SteeringAngle = prior?.SteeringAngle ?? 0f;
             wheel.FilteredSteering = prior?.FilteredSteering ?? 0f;

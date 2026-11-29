@@ -15,6 +15,12 @@ public sealed partial class TrackPreview : MonoBehaviour
     private const float MouseWheelZoomRate = 0.055f;
     private const float ClosestSpotterFieldOfView = 3f;
     private const int PreviewLayer = 31;
+    private const int MainViewCarLayer = 29;
+    private const int RearViewCarLayer = 28;
+    private const int PreviewSceneryMask = 1 << PreviewLayer;
+    private const int MainViewMask = PreviewSceneryMask | (1 << MainViewCarLayer);
+    private const int RearViewMask = PreviewSceneryMask | (1 << RearViewCarLayer);
+    private const int PreviewLightingMask = MainViewMask | RearViewMask;
     private static readonly int SkyNight = Shader.PropertyToID("_Night");
     private static readonly int SkyCloudSeed = Shader.PropertyToID("_CloudSeed");
     private Material trackSkyMaterial;
@@ -836,7 +842,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         ApplyCameraPose();
         raceCamera.targetTexture = Image;
         raceCamera.allowMSAA = true;
-        raceCamera.cullingMask = 1 << PreviewLayer;
+        raceCamera.cullingMask = MainViewMask;
         TrackSkyIsNight = night;
         var skyShader = Resources.Load<Shader>("Startup/TrackSky");
         if (skyShader != null && skyShader.isSupported)
@@ -853,7 +859,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         var sun = CreateObject("Track Light", transform).AddComponent<Light>();
         sun.type = LightType.Directional;
         sun.transform.localRotation = Quaternion.Euler(55f, -25f, 0f);
-        sun.cullingMask = 1 << PreviewLayer;
+        sun.cullingMask = PreviewLightingMask;
         sun.intensity = 1.1f;
         if (UsesDetailedPavement(track.id) || (track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId))
         {
@@ -1372,6 +1378,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         mustangAPostTrim.SetParent(body, false);
+        // Cockpit trim is only for the forward camera, including when the car model is shared.
+        mustangAPostTrim.gameObject.layer = MainViewCarLayer;
         mustangAPostTrim.gameObject.SetActive(true);
     }
 
@@ -1975,6 +1983,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             RearViewImage = new RenderTexture(384, 100, 24) { name = "Rear-view Mirror" };
             rearViewCamera = CreateObject("Rear-view Camera", transform).AddComponent<Camera>();
             rearViewCamera.CopyFrom(raceCamera);
+            rearViewCamera.cullingMask = RearViewMask;
             ConfigureTrackSky(rearViewCamera);
             rearViewCamera.targetTexture = RearViewImage;
             rearViewCamera.depth = raceCamera.depth - 1f;
@@ -1986,6 +1995,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         if (rearViewCamera != null)
             rearViewCamera.enabled = visible;
+        if (!visible)
+            HideRearViewCarLods();
     }
 
     internal void SetTrackRendering(bool visible)
@@ -2043,6 +2054,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentCarYawAndWiggle();
         PresentBodySuspension();
         PresentTrackBodyDamage();
+        PresentRearViewCarLods();
         UpdateScoringPylon();
         RenderIowaFlagStand();
         UpdateIowaSafetyLights();
@@ -6944,7 +6956,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             light.range = range;
             light.spotAngle = angle;
             light.innerSpotAngle = angle * 0.65f;
-            light.cullingMask = 1 << PreviewLayer;
+            light.cullingMask = PreviewLightingMask;
             light.GetUniversalAdditionalLightData().renderingLayers = BristolLightingLayer;
             bristolFloodlights.Add(light);
         }

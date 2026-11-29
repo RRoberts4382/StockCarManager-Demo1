@@ -31,7 +31,7 @@ public sealed partial class TrackPreview
 
     private void RegisterIowaVenueLight(Light lamp, bool racing)
     {
-        lamp.cullingMask = 1 << PreviewLayer;
+        lamp.cullingMask = PreviewLightingMask;
         lamp.GetUniversalAdditionalLightData().renderingLayers = racing ? IowaRaceLightingLayer : IowaRoadLightingLayer;
         lamp.enabled = TrackSkyIsNight;
         iowaVenueLights.Add(lamp);

@@ -45,7 +45,7 @@ public sealed partial class TrackPreview
         spot.spotAngle = 63f;
         spot.innerSpotAngle = 40f;
         spot.shadows = LightShadows.None;
-        spot.cullingMask = 1 << PreviewLayer;
+        spot.cullingMask = PreviewLightingMask;
         spot.GetUniversalAdditionalLightData().renderingLayers = IowaPitLightingLayer;
         spot.enabled = TrackSkyIsNight;
         iowaPitStallLights.Add(spot);

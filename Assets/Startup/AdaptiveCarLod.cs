@@ -22,6 +22,8 @@ public sealed partial class TrackPreview
     private readonly CarVisualLods[] carVisualLods = new CarVisualLods[CarCount];
     private readonly HashSet<string> loadedCarLodResources = new();
     private readonly HashSet<string> missingCarLodResources = new();
+    private readonly Dictionary<string, bool> rearViewCarResources = new();
+    private readonly Plane[] rearViewFrustum = new Plane[6];
     private ResourceRequest carLodRequest;
     private string requestedCarLodResource;
 
@@ -45,6 +47,9 @@ public sealed partial class TrackPreview
         public Material BodyPaint, HoodPaint;
         // Keep one previous visual so returning to the last level is cheap.
         public CarVisual Previous;
+        public CarVisual RearView;
+        public string LowestResource;
+        public int RearViewDamageRevision = -1;
         public int Level, CoverageLevel;
     }
 
@@ -93,40 +98,8 @@ public sealed partial class TrackPreview
         if (next?.Resource != resource)
         {
             var discarded = next;
-            bool wasActive = car.gameObject.activeSelf;
-            car.gameObject.SetActive(true);
-            var root = CreateObject("Car visuals", car).transform;
-            try
-            {
-                var body = CreateObject("Sprung body", root).transform;
-                state.Build(body, resource, state.Current == null);
-                // Wheel pivots are attached to the unsprung root and continue to follow the track pose.
-                var wheels = RaceWheelAnimation.Bind(root, detachRearBrakes: true);
-                var frontTires = body.Find("Front tires");
-                var rearTires = body.Find("Rear tires");
-                frontTires?.SetParent(root, false);
-                rearTires?.SetParent(root, false);
-                next = new CarVisual
-                {
-                    Resource = resource,
-                    Root = root,
-                    Body = body,
-                    Wheels = wheels,
-                    FallbackRearTires = rearTires,
-                    FallbackRearTiresCenter = rearTires?.localPosition ?? Vector3.zero,
-                    SupportsBodyTravel = wheels?.HasFourCorners == true || (frontTires != null && rearTires != null)
-                };
-            }
-            catch
-            {
-                root.gameObject.SetActive(false);
-                Destroy(root.gameObject);
-                throw;
-            }
-            finally
-            {
-                car.gameObject.SetActive(wasActive);
-            }
+            int layer = resource == state.LowestResource ? PreviewLayer : MainViewCarLayer;
+            next = BuildCarVisual(index, resource, layer, state.Current == null);
 
             if (discarded != null)
             {
@@ -141,6 +114,7 @@ public sealed partial class TrackPreview
         if (old == null)
             state.BodyYawPivot = next.Wheels?.FrontAxleCenter ?? Vector3.forward * RearAxleHeading.CenterToRearAxle;
         next.Wheels?.CopyMotionFrom(old?.Wheels);
+        SetCarVisualLayer(next, resource == state.LowestResource ? PreviewLayer : MainViewCarLayer);
         PresentBodySuspension(index, next);
         ApplyTrackBodyDamage(index, next);
         next.Root.gameObject.SetActive(true);
@@ -164,6 +138,139 @@ public sealed partial class TrackPreview
             }
         }
         return true;
+    }
+
+    private CarVisual BuildCarVisual(int index, string resource, int layer, bool first)
+    {
+        var car = cars[index];
+        bool wasActive = car.gameObject.activeSelf;
+        car.gameObject.SetActive(true);
+        var root = CreateObject("Car visuals", car).transform;
+        try
+        {
+            var body = CreateObject("Sprung body", root).transform;
+            carVisualLods[index].Build(body, resource, first);
+            // Wheel pivots stay on the unsprung root so they still follow the track pose.
+            var wheels = RaceWheelAnimation.Bind(root, detachRearBrakes: true);
+            var frontTires = body.Find("Front tires");
+            var rearTires = body.Find("Rear tires");
+            frontTires?.SetParent(root, false);
+            rearTires?.SetParent(root, false);
+            var visual = new CarVisual
+            {
+                Resource = resource,
+                Root = root,
+                Body = body,
+                Wheels = wheels,
+                FallbackRearTires = rearTires,
+                FallbackRearTiresCenter = rearTires?.localPosition ?? Vector3.zero,
+                SupportsBodyTravel = wheels?.HasFourCorners == true || (frontTires != null && rearTires != null)
+            };
+            SetCarVisualLayer(visual, layer);
+            return visual;
+        }
+        catch
+        {
+            root.gameObject.SetActive(false);
+            Destroy(root.gameObject);
+            throw;
+        }
+        finally
+        {
+            car.gameObject.SetActive(wasActive);
+        }
+    }
+
+    private void SetCarVisualLayer(CarVisual visual, int layer)
+    {
+        if (visual.Root.gameObject.layer == layer)
+            return;
+
+        foreach (var node in visual.Root.GetComponentsInChildren<Transform>(true))
+            node.gameObject.layer = node == mustangAPostTrim ? MainViewCarLayer : layer;
+    }
+
+    private string ResolveLowestCarResource(CarVisualLods state)
+    {
+        foreach (string resource in state.Resources)
+        {
+            if (!rearViewCarResources.TryGetValue(resource, out bool available))
+            {
+                available = Resources.Load<GameObject>("Startup/" + resource) != null;
+                rearViewCarResources.Add(resource, available);
+            }
+            if (available)
+                return resource;
+        }
+        // Preserve BuildCar's existing fallback if the entire model chain is missing.
+        return state.Resources[0];
+    }
+
+    private void PresentRearViewCarLods()
+    {
+        if (rearViewCamera == null || !rearViewCamera.enabled)
+            return;
+
+        GeometryUtility.CalculateFrustumPlanes(rearViewCamera, rearViewFrustum);
+        for (int i = 0; i < cars.Length; i++)
+        {
+            var state = carVisualLods[i];
+            if (state?.Current == null)
+                continue;
+
+            var car = cars[i];
+            // A loose bound covers the full car as it rotates and rides over kerbs.
+            var bounds = new Bounds(car.position + Vector3.up * .5f, Vector3.one * (RenderedCarLength + .5f));
+            bool visible = car.gameObject.activeInHierarchy && GeometryUtility.TestPlanesAABB(rearViewFrustum, bounds);
+            if (visible)
+                state.LowestResource ??= ResolveLowestCarResource(state);
+            bool shareMainVisual = state.Current.Resource == state.LowestResource;
+            if (shareMainVisual)
+                SetCarVisualLayer(state.Current, PreviewLayer);
+            if (!visible || shareMainVisual)
+            {
+                if (state.RearView != null && state.RearView.Root.gameObject.activeSelf)
+                    state.RearView.Root.gameObject.SetActive(false);
+                continue;
+            }
+
+            bool needsLighting = false;
+            if (state.RearView == null)
+            {
+                state.RearView = BuildCarVisual(i, state.LowestResource, RearViewCarLayer, first: false);
+                needsLighting = true;
+            }
+
+            var mirror = state.RearView;
+            if (!mirror.Root.gameObject.activeSelf)
+                mirror.Root.gameObject.SetActive(true);
+            PresentBodySuspension(i, mirror);
+            mirror.Wheels?.CopyMotionFrom(state.Current.Wheels, copySurfaceOffset: true);
+            mirror.Body.SetLocalPositionAndRotation(state.Current.Body.localPosition, state.Current.Body.localRotation);
+
+            int damageRevision = carBodyDamage[i]?.Revision ?? -1;
+            if (state.RearViewDamageRevision != damageRevision)
+            {
+                needsLighting |= mirror.DamageSurface == null;
+                ApplyTrackBodyDamage(i, mirror);
+                state.RearViewDamageRevision = damageRevision;
+            }
+
+            if (needsLighting)
+            {
+                if (iowaVehicleLighting.ContainsKey(car))
+                    CacheIowaVehicleLighting(car);
+                else if (bristolSun != null)
+                    AssignBristolLighting(mirror.Root);
+            }
+        }
+    }
+
+    private void HideRearViewCarLods()
+    {
+        foreach (var state in carVisualLods)
+            if (state?.RearView?.Root.gameObject.activeSelf == true)
+                state.RearView.Root.gameObject.SetActive(false);
     }
 
     private bool UsesMaximumCarLod(int index) =>
@@ -288,8 +395,6 @@ public sealed partial class TrackPreview
             {
                 Vector3 center = cars[i].position + Vector3.up * .5f;
                 coverage = CarCameraCoverage(raceCamera, center);
-                if (rearViewCamera != null && rearViewCamera.enabled)
-                    coverage = Mathf.Max(coverage, CarCameraCoverage(rearViewCamera, center));
 
                 int coverageLevel = CarLodForCoverage(coverage, state.CoverageLevel, configuredMaximum);
                 state.CoverageLevel = coverageLevel;
