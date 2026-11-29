@@ -581,6 +581,7 @@ internal sealed class TrackPitTraffic
         int index = car.FieldIndex;
         if (index < 0 || seconds <= 0f) return speed;
         bool arrival = stopAt == stalls[index] && !car.BypassingBlockedStall;
+        if (arrival && car.PitDistance == stopAt) return 0f;
         bool departure = !arrival && Mathf.Abs(car.PitDistance - stalls[index]) < .001f;
         if (car.Maneuver && (car.ArrivalManeuver != arrival ||
             car.PitDistance > car.ManeuverStart + car.ManeuverLength + .01f)) car.Maneuver = false;
@@ -1087,6 +1088,14 @@ internal sealed class TrackPitTraffic
         UpdateExitClearance(car, stopAt, 0f);
         AdvanceCore(car, seconds, trackSpeed, stopAt);
         predictionOffset = 0f;
+        // Release the arrival reservation at the stall, even on a zero-speed step.
+        if (car.InPit && car.Maneuver && car.ArrivalManeuver && car.FieldIndex >= 0 &&
+            car.PitDistance == stopAt && stopAt == stalls[car.FieldIndex])
+        {
+            car.Maneuver = false;
+            car.ArrivalManeuver = false;
+        }
+
         if (wasInPit && car.InPit && !car.BackExit)
         {
             car.PitYaw = RearAxleHeading.Advance(car.PitYaw,

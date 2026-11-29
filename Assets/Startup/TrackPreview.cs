@@ -5405,7 +5405,17 @@ public sealed partial class TrackPreview : MonoBehaviour
         Vector3 paceForward = pose.rotation * Vector3.forward;
         for (int i = 0; i < trafficCars.Length; i++)
         {
-            if (stepSpeeds[i] <= 0f || crashes[i].Active || trafficCars[i].InGarage) continue;
+            var car = trafficCars[i];
+            if (stepSpeeds[i] <= 0f || crashes[i].Active || car.InGarage) continue;
+
+            // A car turning out of its stall can point toward a stopped pace car
+            // it has already passed on the same pit route.
+            if (pace.OnPitRoad && pace.Distance < pitTraffic.RouteLength && richmondPaceReturn == null &&
+                cautionPaceTrafficSpeed <= .05f && car.InPit && car.Maneuver && !car.ArrivalManeuver &&
+                !car.BackExit && (!car.FrontEntry || car.PitDistance >= bristolFrontJoin) &&
+                car.PitDistance > pace.Distance)
+                continue;
+
             Vector3 delta = pose.position - PaceTrafficCarPosition(i);
             Vector3 forward = cars[i].localRotation * Vector3.forward;
             Vector3 across = Vector3.Cross(Vector3.up, forward).normalized;
