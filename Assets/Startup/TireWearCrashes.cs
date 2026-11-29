@@ -126,7 +126,6 @@ public sealed partial class TrackPreview
             SessionRun.ApplyDamage(index, damage);
             OnWallBodyImpact(index, Vector2.up * VehicleCollision001.ContactLength, side: false,
                 damage: damage, speed: nextSpeed);
-            collisionFlashRemaining[index] = CollisionFlashSeconds;
         }
         if (hitWall || nextSpeed == 0f)
         {

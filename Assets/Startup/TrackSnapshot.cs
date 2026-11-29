@@ -59,7 +59,7 @@ internal sealed class TrackSnapshot
         public int number, flatTireMask;
         public float thermalTrackPositionMeters;
         public bool thermalOnTrack;
-        public bool visible, inPit, retired, spinning, servicing, pitRequested, collisionFlash;
+        public bool visible, inPit, retired, spinning, servicing, pitRequested;
         public float trackMeters, pitMeters, laneMeters, mph, damage;
         public float throttle, brake;
         public float preferredLaneMeters, preferredLineSpeedFactor;

@@ -764,8 +764,6 @@ public sealed partial class TrackPreview : MonoBehaviour
         practiceLeftStall = new bool[count];
         crashes = new CrashMotion[count];
         chasePoseBeforeYaw = new Pose?[count];
-        collisionFlashes = new Transform[count];
-        collisionFlashRemaining = new float[count];
         collisionParticipants = new bool[count];
         collisionEndDistances = new float[count];
         collisionStartLanes = new float[count];
@@ -1728,7 +1726,6 @@ public sealed partial class TrackPreview : MonoBehaviour
         nextPitClearAt = 0d;
         System.Array.Clear(practiceStoppedCars, 0, practiceStoppedCars.Length);
         System.Array.Clear(practiceLeftStall, 0, practiceLeftStall.Length);
-        PrepareCollisionFlashes();
         SetBaseSpeeds();
         float startLine = Mathf.Repeat(definition.StartFinishFraction, 1f) * lapLength + lapLength;
         float spacing = Mathf.Min(4.5f, lapLength / (2f * cars.Length));
@@ -2068,7 +2065,6 @@ public sealed partial class TrackPreview : MonoBehaviour
         timingFrames++;
         timingFrameTotal += frameMs;
         timingFrameMax = System.Math.Max(timingFrameMax, frameMs);
-        UpdateCollisionFlashes();
         if (sessionSpeed == 0)
             return;
         tireSmoke?.Simulate(Time.deltaTime, false, false, false);
@@ -2681,9 +2677,6 @@ public sealed partial class TrackPreview : MonoBehaviour
         public float Spin;
         public StraightTireMotion Straight;
     }
-    private const float CollisionFlashSeconds = 0.4f;
-    private Transform[] collisionFlashes;
-    private float[] collisionFlashRemaining;
     private bool[] collisionParticipants;
     private float[] collisionEndDistances;
     private float[] collisionStartLanes;
@@ -3524,52 +3517,6 @@ public sealed partial class TrackPreview : MonoBehaviour
     private bool HoldsPracticePosition(int index) =>
         racingTraffic[index] && stepSpeeds[index] > 0f && !crashes[index].Active;
 
-    private void PrepareCollisionFlashes()
-    {
-        if (collisionFlashes[0] == null)
-        {
-            var light = MakeMaterial(new Color32(255, 218, 95, 255));
-            light.EnableKeyword("_EMISSION");
-            light.SetColor("_EmissionColor", new Color(3f, 1.8f, 0.2f));
-            for (int i = 0; i < cars.Length; i++)
-            {
-                var flash = CreateObject("Collision flash", cars[i]).transform;
-                flash.localPosition = Vector3.up * 1.9f;
-                Box("Flash core", flash, Vector3.zero, Vector3.one * 0.25f, light);
-                for (int ray = 0; ray < 4; ray++)
-                {
-                    var streak = Box("Flash ray", flash, Vector3.zero, new Vector3(0.08f, 0.08f, 1.35f), light);
-                    streak.transform.localRotation = Quaternion.Euler(0f, 45f * ray, 0f);
-                }
-                collisionFlashes[i] = flash;
-            }
-        }
-        System.Array.Clear(collisionFlashRemaining, 0, collisionFlashRemaining.Length);
-        foreach (var flash in collisionFlashes)
-            flash.gameObject.SetActive(false);
-    }
-
-    private void UpdateCollisionFlashes()
-    {
-        if (collisionFlashes[0] == null)
-            return;
-
-        for (int i = 0; i < collisionFlashes.Length; i++)
-        {
-            float remaining = collisionFlashRemaining[i];
-            var flash = collisionFlashes[i];
-            bool visible = remaining > 0f;
-            if (flash.gameObject.activeSelf != visible)
-                flash.gameObject.SetActive(visible);
-            if (!visible)
-                continue;
-
-            flash.localScale = Vector3.one * Mathf.Lerp(0.4f, 1.25f, remaining / CollisionFlashSeconds);
-            if (sessionSpeed != 0)
-                collisionFlashRemaining[i] = Mathf.Max(0f, remaining - Time.unscaledDeltaTime);
-        }
-    }
-
     private void AdvanceCrash(int index, float seconds)
     {
         if (SessionRun.Retired(index))
@@ -3777,9 +3724,6 @@ public sealed partial class TrackPreview : MonoBehaviour
                 if (collisions.ReceivedDraftBump(i))
                     draftBumpsReceived[i]++;
             }
-            if (collisions.HadImpact(i) || pitCollisions.HadImpact(i) || backExitCollisions?.HadImpact(i) == true)
-                collisionFlashRemaining[i] = CollisionFlashSeconds;
-
             float impulse = collisions.CrashImpulse(i);
             if (impulse != 0f && !SessionRun.Finished(i))
                 StartSpin(i, impulse);
@@ -3982,7 +3926,6 @@ public sealed partial class TrackPreview : MonoBehaviour
                 spinning = crashes[i].Active && crashes[i].Cause != CrashCause.FrontTireWear && !SessionRun.Retired(i),
                 servicing = pitStops?.IsServicing(i) == true,
                 pitRequested = pitStops?.IsRequested(i) == true,
-                collisionFlash = collisionFlashRemaining[i] > 0f,
                 trackMeters = inPit && raceStart != null && !raceReleased ? 0f : distance,
                 pitMeters = inPit ? (raceStart != null && !raceReleased ? distance : traffic.PitDistance) : 0f,
                 laneMeters = lane,
