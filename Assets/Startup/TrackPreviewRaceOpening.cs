@@ -29,13 +29,7 @@ public sealed partial class TrackPreview
         if (raceOpeningSource != null)
             return;
 
-        // A broadcast reference can be auditioned in the editor without bundling it in player builds.
-#if UNITY_EDITOR
-        raceStartCommand = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(
-            "Assets/Editor/LocalRaceAudio/DaytonaRaceStartCommand.wav");
-#endif
-        if (raceStartCommand == null)
-            raceStartCommand = Resources.Load<AudioClip>("Startup/RaceStartAnnouncer");
+        raceStartCommand = Resources.Load<AudioClip>("Startup/RaceStartAnnouncer");
         raceStarter = Resources.Load<AudioClip>("Startup/RaceEngineStarter");
         raceOpeningSource = gameObject.AddComponent<AudioSource>();
         raceOpeningSource.playOnAwake = false;
