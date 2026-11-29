@@ -243,7 +243,7 @@ internal sealed class RaceSessionRun
         var car = cars[index];
         double speed = Math.Max(0d, car.Result.InstantSpeed + speedChange);
         car.Result.InstantSpeed = speed;
-        car.Transmission.Update(speed * 3600d / TrackDefinition.MetersPerMile);
+        car.Transmission.UpdateAfterDraftBump(speed * 3600d / TrackDefinition.MetersPerMile);
         thermalSpeeds[index] = (float)speed;
     }
     private readonly bool[] thermalRacing;
@@ -1094,13 +1094,14 @@ internal sealed class RaceSessionRun
     internal bool ThermalOnTrack(int index) => thermalOnTrack[index];
 
     public void RecordTravel(int index, double meters, double speedMetersPerSecond, double trackPosition,
-        bool reducedBurn = false, bool onTrack = true)
+        bool reducedBurn = false, bool onTrack = true, bool useOvalRaceGear = false)
     {
         var car = cars[index];
         car.WornOutTireMask = 0;
         var result = car.Result;
         result.InstantSpeed = meters > 0 ? speedMetersPerSecond : 0;
-        car.Transmission.Update(result.InstantSpeed * 3600.0 / TrackDefinition.MetersPerMile);
+        car.Transmission.Update(result.InstantSpeed * 3600.0 / TrackDefinition.MetersPerMile,
+            useOvalRaceGear && onTrack && !reducedBurn);
         if (meters <= 0) throttleInputs[index]=brakeInputs[index]=0f;
         thermalSpeeds[index] = (float)result.InstantSpeed;
         thermalRacing[index] = onTrack && !reducedBurn && meters > 0;

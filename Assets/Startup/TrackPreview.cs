@@ -214,6 +214,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private float formationExitLane, formationMergeLength;
     private (float Distance, float Lane)[] greenFlagFormation;
     private float greenFlagMergeEnd;
+    private float ovalGreenSeconds;
     private float pacePitEntryLane;
     private Pose pacePitEntryPose, cautionPaceExitPose;
     private float cautionPaceExitLane, cautionPaceMergeLength;
@@ -1694,6 +1695,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         ResetWinnerBurnout();
         greenFlagFormation = null;
         greenFlagMergeEnd = 0f;
+        ovalGreenSeconds = 0f;
         if (paceCar != null)
             Destroy(paceCar.gameObject);
         paceWheels = null;
@@ -2644,6 +2646,11 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void AdvanceSimulation(float seconds)
     {
         UpdateDriverPaceActive(trafficCars?[0]);
+        bool ovalGreen = definition.majorStyle == "Oval" && SessionRun?.IsRace == true &&
+            (TrackState is null or SessionTrackState.TrackOpen or SessionTrackState.WhiteFlag) &&
+            stages?.ReducedFuelBurn != true && stages?.ReleasingRestartLanes != true;
+        ovalGreenSeconds = ovalGreen ? ovalGreenSeconds + seconds : 0f;
+        bool useOvalRaceGear = ovalGreenSeconds >= 3f;
         bool scoringCaution = TrackState is SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution
             or SessionTrackState.FinishUnderCaution or SessionTrackState.Pacing or SessionTrackState.StageComplete;
         bool pitMembershipChanged = false;
@@ -2746,6 +2753,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 double beforeMovement = car.Odometer;
                 bool wasInPit = car.InPit;
                 bool reducedBurn = wasInPit || stages?.ReducedFuelBurn == true;
+                bool holdRaceGear = useOvalRaceGear && !wasInPit && CanHoldOvalRaceGear(i, car, speed);
                 car.Retired = SessionRun?.Retired(i) == true;
                 if (pitStops != null && !car.Retired && !SessionRun.HasTerminalFailure(i) &&
                     (SessionRun.IsRace || i == 0 && playerGarageVisit || pitStops.IsRequested(i)))
@@ -2755,7 +2763,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                     pitTraffic.Advance(car, seconds, speed);
                 if (wasInPit && !car.InPit) drivingLanes[i] = TargetDrivingLane(i, car.TrackDistance, car);
                 pitMembershipChanged |= wasInPit != car.InPit;
-                TimingRun?.RecordTravel(i, car.Odometer - beforeMovement, (car.Odometer - beforeMovement) / seconds, car.PreciseTrackDistance, reducedBurn, onTrack: !car.InPit);
+                TimingRun?.RecordTravel(i, car.Odometer - beforeMovement, (car.Odometer - beforeMovement) / seconds,
+                    car.PreciseTrackDistance, reducedBurn, onTrack: !car.InPit, useOvalRaceGear: holdRaceGear);
                 TimingRun?.Record(i, before, car.InPit ? pitTraffic.RaceDistance(car) : car.PreciseTrackDistance, seconds,
                     onTrackUnderGreen: !wasInPit && !car.InPit && IsUnderGreen);
                 if (SessionRun != null)
@@ -2765,7 +2774,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             {
                 float before = sessionDistances[i];
                 sessionDistances[i] += speed * seconds;
-                SessionRun.RecordTravel(i, sessionDistances[i] - before, speed, sessionDistances[i]);
+                SessionRun.RecordTravel(i, sessionDistances[i] - before, speed, sessionDistances[i],
+                    useOvalRaceGear: useOvalRaceGear && CanHoldOvalRaceGear(i, null, speed));
                 SessionRun.Record(i, before, sessionDistances[i], seconds,
                     onTrackUnderGreen: IsUnderGreen);
                 StartTireWearFailure(i, null);
@@ -2794,6 +2804,41 @@ public sealed partial class TrackPreview : MonoBehaviour
             pitMembershipChanged |= HandleStoppedCars(seconds);
         if (pitMembershipChanged && stages?.ReducedFuelBurn == true && stages.ControlsField)
             stages.UpdatePitFormation(SessionRun, trafficCars);
+    }
+
+    private bool CanHoldOvalRaceGear(int index, TrackPitTraffic.Car car, float speed)
+    {
+        if (SessionRun.HasTerminalFailure(index) || SessionRun.FlatTireMask(index) != 0 ||
+            car?.ApronEntryActive == true || car?.ApronExitActive == true)
+            return false;
+
+        float currentSpeed = SessionRun.CurrentSpeed(index);
+        if (car != null && !float.IsPositiveInfinity(car.NextEntry))
+        {
+            float pitLimit = pitTraffic.SpeedLimit;
+            float brakingDistance = Mathf.Max(0f, currentSpeed * currentSpeed - pitLimit * pitLimit) /
+                (2f * TrackPitTraffic.PitApproachDeceleration);
+            if (car.NextEntry - car.TrackDistance <= brakingDistance + currentSpeed * .5f)
+                return false;
+        }
+
+        // Free-running pace already accounts for normal corner braking. Only
+        // unlock for a traffic slowdown near an actual on-track obstruction.
+        if (speed >= freeRunningSpeeds[index] - .5f)
+            return true;
+
+        float lookAhead = Mathf.Max(30f, currentSpeed * 3f);
+        for (int other = 0; other < cars.Length; other++)
+        {
+            if (other == index || !trafficObstructions[other])
+                continue;
+
+            float gap = Mathf.Repeat(drivingDistances[other] - drivingDistances[index], lapLength);
+            if (gap <= lookAhead)
+                return false;
+        }
+
+        return true;
     }
 
     private bool HandleStoppedCars(float seconds)

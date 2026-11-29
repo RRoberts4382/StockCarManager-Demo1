@@ -12,12 +12,14 @@ internal struct FourSpeedTransmission
     private readonly double driveshaftRpmPerMph;
     private int gearIndex;
     private double drivenRpm;
+    private bool holdingOvalRaceGear;
 
     internal FourSpeedTransmission(double rearGearRatio)
     {
         driveshaftRpmPerMph = WheelRpmPerMph * rearGearRatio;
         gearIndex = 0;
         drivenRpm = 0.0;
+        holdingOvalRaceGear = false;
     }
 
     internal static double RearGearRatioForTopSpeed(double topSpeedMph) =>
@@ -26,18 +28,32 @@ internal struct FourSpeedTransmission
     internal int Gear => gearIndex + 1;
     internal double EngineRpm => Math.Max(IdleRpm, drivenRpm);
 
-    internal void Update(double mph)
+    internal void UpdateAfterDraftBump(double mph) => Update(mph, holdingOvalRaceGear);
+
+    internal void Update(double mph, bool useOvalRaceGear = false)
     {
         if (double.IsNaN(mph) || double.IsInfinity(mph) || mph < 0.0)
             mph = 0.0;
 
         double driveshaftRpm = mph * driveshaftRpmPerMph;
-        while (gearIndex < GearRatios.Length - 1 && driveshaftRpm * GearRatios[gearIndex] >= RedlineRpm)
-            gearIndex++;
+        int topGear = GearRatios.Length - 1;
+        // Once the car reaches the usable range for top gear, keep it there
+        // through normal oval corners and traffic. An exception re-arms the shift schedule.
+        holdingOvalRaceGear = useOvalRaceGear && (holdingOvalRaceGear || gearIndex == topGear ||
+            driveshaftRpm * GearRatios[topGear - 1] >= DownshiftRpm);
+        if (holdingOvalRaceGear)
+        {
+            gearIndex = topGear;
+        }
+        else
+        {
+            while (gearIndex < topGear && driveshaftRpm * GearRatios[gearIndex] >= RedlineRpm)
+                gearIndex++;
 
-        // Leave a gap below the upshift threshold so small speed changes do not undo a shift.
-        while (gearIndex > 0 && driveshaftRpm * GearRatios[gearIndex - 1] <= DownshiftRpm)
-            gearIndex--;
+            // Leave a gap below the upshift threshold so small speed changes do not undo a shift.
+            while (gearIndex > 0 && driveshaftRpm * GearRatios[gearIndex - 1] <= DownshiftRpm)
+                gearIndex--;
+        }
 
         drivenRpm = driveshaftRpm * GearRatios[gearIndex];
     }
