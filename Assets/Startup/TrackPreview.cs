@@ -1654,8 +1654,10 @@ public sealed partial class TrackPreview : MonoBehaviour
     }
 
     internal void BeginSession(CarSimulationContext simulation, ICarSimulationModel model, IVehicleSpeedModel speedModel,
-        IVehicleBehaviorModel behaviorModel, int[] qualifyingOrder = null, bool usePaceTruck = false, bool fullBristolStands = false)
+        IVehicleBehaviorModel behaviorModel, int[] qualifyingOrder = null, bool usePaceTruck = false,
+        bool fullBristolStands = false, string seriesId = null)
     {
+        StopPitAudio();
         ResetIowaFlagStandTiming();
         System.Array.Clear(looseSetupYawAngles, 0, looseSetupYawAngles.Length);
         ResetIowaWreckResponse();
@@ -1822,6 +1824,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             ConfigurePitField();
             pitStops = new SessionPitStops(pitTraffic, trafficCars, practiceStallDistances);
+            LoadPitAudio(seriesId, simulation.Cars[0].car?.modelResource);
             ConfigureNorthWilkesboroHaulerGarage();
         }
         System.Array.Clear(failureLateralSpeeds, 0, failureLateralSpeeds.Length);
@@ -2017,6 +2020,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             engineAudio?.Stop();
             raceOpeningSource?.Stop();
             raceCrowdSource?.Stop();
+            StopPitAudio();
             tireSmoke?.Clear();
             watkinsGrassDust?.Clear();
             engineSmoke?.Clear();
@@ -2055,6 +2059,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         ApplyCarLodPlaybackOverride(speed);
+        if (speed != sessionSpeed)
+            ApplyPitAudioSpeed(speed);
         sessionSpeed = speed;
     }
 
@@ -2071,6 +2077,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         UpdateIowaSafetyLights();
         UpdateResponseVehicleWarningLights();
         UpdateRaceCrowdAudio();
+        UpdatePitAudio();
         if (raceCamera == null || !raceCamera.enabled || SessionRun == null ||
             !SessionRun.EnginesRunning || sessionSpeed == 0)
         {
@@ -8914,6 +8921,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         engineAudio?.Stop();
         raceOpeningSource?.Stop();
         raceCrowdSource?.Stop();
+        StopPitAudio();
         DisableBristolLighting();
     }
 

@@ -963,7 +963,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             }
         }
         trackPreview.BeginSession(simulation, new TrackState001(), settings.SpeedModel, settings.BehaviorModel,
-            session.qualifyingOrder, settings.UsePaceTruck);
+            session.qualifyingOrder, settings.UsePaceTruck, seriesId: career.seriesId);
         raceEventView.EqualConditionTesting = trackPreview.EqualConditionTesting;
         RefreshTrackTiming();
         sessionPlaybackSpeed = 1;
@@ -6345,7 +6345,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             EqualConditionTesting = settings.EqualConditionPractice && session.kind == RaceSessionKind.Practice
         };
         trackPreview.BeginSession(simulation, settings.SimulationModel, settings.SpeedModel, settings.BehaviorModel,
-            QualifyingOrder(activeRace), settings.UsePaceTruck);
+            QualifyingOrder(activeRace), settings.UsePaceTruck, seriesId: activeCareer.seriesId);
         if (session.kind != RaceSessionKind.Practice)
             careerSetup.SaveProgress(activeCareer); // Persist the qualifying lock before the session runs.
         raceEventView.EqualConditionTesting = trackPreview.EqualConditionTesting;

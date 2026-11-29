@@ -20,6 +20,7 @@ internal sealed class SessionPitStops
         public double RivalFuelTarget;
         public float FuelGallons;
         public int TireMask, FittedTireMask, FirstJackSide;
+        public int PlayedTireGunCues;
         public float[] Pressures;
         public float RepairPoints;
         public float? RearTrackBarHeight;
@@ -75,17 +76,81 @@ internal sealed class SessionPitStops
     // Positive fractions lift the driver's right side. Negative fractions lift the left.
     internal float TireJackLift(int index, Func<int, int> trackFacingSide)
     {
+        if (!TryGetTireServicePhase(index, trackFacingSide, out var phase))
+            return 0f;
+
+        const float positionJackSeconds = .35f;
+        const float moveJackToOtherSideSeconds = .35f;
+        const float groundedBeforeSideEndsSeconds = .30f;
+        const float raiseSeconds = .45f;
+        const float lowerSeconds = .40f;
+        float beforeLift = positionJackSeconds + (phase.SecondSide ? moveJackToOtherSideSeconds : 0f);
+        float up = (phase.Elapsed - beforeLift) / raiseSeconds;
+        float down = (phase.Duration - phase.Elapsed - groundedBeforeSideEndsSeconds) / lowerSeconds;
+        return phase.Side * UnityEngine.Mathf.SmoothStep(0f, 1f, Math.Min(up, down));
+    }
+
+    internal int TakeTireGunCues(int index, Func<int, int> trackFacingSide, float clipSeconds)
+    {
+        if (!TryGetTireServicePhase(index, trackFacingSide, out var phase))
+            return 0;
+
+        ref var stop = ref stops[index];
+        int sideTires = stop.FittedTireMask & (phase.Side > 0 ? 0b1010 : 0b0101);
+        int frontTire = sideTires & 0b0011;
+        int rearTire = sideTires & 0b1100;
+        bool twoGuns = frontTire != 0 && rearTire != 0;
+        float rearRemovalDelay = twoGuns ? .22f : 0f;
+        float rearTighteningDelay = twoGuns ? .27f : 0f;
+        const float firstCueDelay = .65f;
+        const float finalGap = .10f;
+        const float wheelChangeGap = .12f;
+        const float tightenEarlier = .95f;
+        float latestTightenAt = phase.Duration - clipSeconds - finalGap - rearTighteningDelay;
+        float preferredEarliestTightenAt = firstCueDelay + rearRemovalDelay + clipSeconds + wheelChangeGap;
+        float tightenAt = Math.Min(latestTightenAt,
+            Math.Max(preferredEarliestTightenAt, latestTightenAt - tightenEarlier));
+        float removeAt = Math.Min(firstCueDelay, tightenAt - clipSeconds - wheelChangeGap - rearRemovalDelay);
+        if (phase.Elapsed < removeAt)
+            return 0;
+
+        bool tightening = phase.Elapsed >= tightenAt;
+        float rearCueAt = tightening ? tightenAt + rearTighteningDelay : removeAt + rearRemovalDelay;
+        int dueTires = frontTire | (phase.Elapsed >= rearCueAt ? rearTire : 0);
+        // The low four bits track removal by tire. The next four track tightening.
+        int cueShift = tightening ? 4 : 0;
+        int dueCues = dueTires << cueShift;
+        int newCues = dueCues & ~stop.PlayedTireGunCues;
+        stop.PlayedTireGunCues |= dueCues;
+        return newCues >> cueShift;
+    }
+
+    internal bool TryGetRepairPhase(int index, out float repairPoints, out float elapsed, out float remaining)
+    {
+        ref var stop = ref stops[index];
+        repairPoints = stop.RepairPoints;
+        remaining = stop.Duration.GetValueOrDefault() - stop.Time;
+        elapsed = repairPoints * RepairSecondsPerPoint - remaining;
+        var car = cars[index];
+        return stop.Duration.HasValue && repairPoints > 0f && elapsed >= 0f && remaining > 0f &&
+            car.InPit && !car.InGarage && !car.Retired && !car.Maneuver && car.PitDistance == stalls[index];
+    }
+
+    private bool TryGetTireServicePhase(int index, Func<int, int> trackFacingSide,
+        out (int Side, float Elapsed, float Duration, bool SecondSide) phase)
+    {
+        phase = default;
         ref var stop = ref stops[index];
         var car = cars[index];
         if (!stop.Duration.HasValue || stop.FittedTireMask == 0 || !car.InPit ||
             car.InGarage || car.Retired || car.Maneuver || car.PitDistance != stalls[index])
-            return 0f;
+            return false;
 
         int right = RaceSessionRun.TireCount(stop.FittedTireMask & 0b1010);
         int left = RaceSessionRun.TireCount(stop.FittedTireMask & 0b0101);
         float tireSeconds = TireServiceSeconds(right + left);
         if (stop.Time >= tireSeconds)
-            return 0f;
+            return false;
 
         // Resolve the track-facing side once from the parked car's pose.
         if (stop.FirstJackSide == 0)
@@ -103,15 +168,8 @@ internal sealed class SessionPitStops
             phaseDuration = tireSeconds - phaseDuration;
         }
 
-        const float positionJackSeconds = .35f;
-        const float moveJackToOtherSideSeconds = .35f;
-        const float groundedBeforeSideEndsSeconds = .30f;
-        const float raiseSeconds = .45f;
-        const float lowerSeconds = .40f;
-        float beforeLift = positionJackSeconds + (secondSide ? moveJackToOtherSideSeconds : 0f);
-        float up = (phaseTime - beforeLift) / raiseSeconds;
-        float down = (phaseDuration - phaseTime - groundedBeforeSideEndsSeconds) / lowerSeconds;
-        return side * UnityEngine.Mathf.SmoothStep(0f, 1f, Math.Min(up, down));
+        phase = (side, phaseTime, phaseDuration, secondSide);
+        return true;
     }
 
     internal void ClearObstructedCar(int index)
