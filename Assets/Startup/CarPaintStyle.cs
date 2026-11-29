@@ -77,10 +77,15 @@ internal readonly struct CarPaintStyle
     public readonly string NumberFont;
     public readonly bool NumberBold;
     public readonly bool NumberItalic;
+    public readonly bool NumberOutline;
+    public readonly bool NumberDropShadow;
     public readonly bool HideRenderedNumber;
     public readonly CarPaintTemplateAssignment Template;
 
-    public CarPaintStyle(CarPaintScheme scheme, Color32 primary, Color32 secondary, Color32 trim, bool hasTrim, Color32? numberColor = null, string numberFont = null, bool numberBold = true, bool numberItalic = false, bool hideRenderedNumber = false, CarPaintTemplateAssignment template = default)
+    public CarPaintStyle(CarPaintScheme scheme, Color32 primary, Color32 secondary, Color32 trim, bool hasTrim,
+        Color32? numberColor = null, string numberFont = null, bool numberBold = true, bool numberItalic = false,
+        bool hideRenderedNumber = false, CarPaintTemplateAssignment template = default,
+        bool numberOutline = false, bool numberDropShadow = false)
     {
         Scheme = scheme;
         Primary = primary;
@@ -91,15 +96,19 @@ internal readonly struct CarPaintStyle
         NumberFont = CarNumberFonts.Canonical(numberFont);
         NumberBold = numberBold;
         NumberItalic = numberItalic;
+        NumberOutline = numberOutline;
+        NumberDropShadow = numberDropShadow;
         HideRenderedNumber = hideRenderedNumber;
         Template = template;
     }
 
     public CarPaintStyle WithRenderedNumberHidden(bool hidden) =>
-        new CarPaintStyle(Scheme, Primary, Secondary, Trim, HasTrim, NumberColor, NumberFont, NumberBold, NumberItalic, hidden, Template);
+        new CarPaintStyle(Scheme, Primary, Secondary, Trim, HasTrim, NumberColor, NumberFont, NumberBold, NumberItalic,
+            hidden, Template, NumberOutline, NumberDropShadow);
 
     public CarPaintStyle WithTemplate(CarPaintTemplateAssignment template) =>
-        new CarPaintStyle(Scheme, Primary, Secondary, Trim, HasTrim, NumberColor, NumberFont, NumberBold, NumberItalic, HideRenderedNumber, template);
+        new CarPaintStyle(Scheme, Primary, Secondary, Trim, HasTrim, NumberColor, NumberFont, NumberBold, NumberItalic,
+            HideRenderedNumber, template, NumberOutline, NumberDropShadow);
 
     public void ApplyTo(TeamCar car)
     {
@@ -111,6 +120,8 @@ internal readonly struct CarPaintStyle
         car.numberFont = NumberFont;
         car.numberBold = NumberBold;
         car.numberItalic = NumberItalic;
+        car.numberOutline = NumberOutline;
+        car.numberDropShadow = NumberDropShadow;
         car.hideRenderedNumber = HideRenderedNumber;
         car.paintTemplate = Template;
     }
@@ -337,15 +348,22 @@ internal static class CarPaintEditor
         dialog.style.width = 700;
         var content = new VisualElement();
         content.AddToClassList("settings-row");
+        content.style.flexWrap = Wrap.NoWrap;
+        content.style.alignItems = Align.Center;
+        var previewColumn = new VisualElement();
+        previewColumn.style.flexGrow = 1;
+        previewColumn.style.flexBasis = 0;
+        previewColumn.style.minWidth = 0;
+        previewColumn.style.marginRight = 12;
+        content.Add(previewColumn);
         var preview = paintPreviewThumbnails.CreateOrbitPreview();
-        preview.style.width = 365;
         preview.style.height = 260;
         preview.style.flexShrink = 0;
         preview.style.alignSelf = Align.Center;
-        content.Add(preview);
+        previewColumn.Add(preview);
         var controls = new VisualElement();
-        controls.style.flexGrow = 1;
-        controls.style.minWidth = 220;
+        controls.style.width = 312;
+        controls.style.flexShrink = 0;
         content.Add(controls);
         dialog.Add(content);
         var error = SettingsFormStyle.Label("", "settings-validation-summary");
@@ -355,7 +373,7 @@ internal static class CarPaintEditor
         {
             draft = style.WithTemplate(draft.Template);
             UpdatePreview();
-        }, error, () => draft.Template.IsAssigned, showRenderNumberSwitch: true);
+        }, error, () => draft.Template.IsAssigned, renderNumberHost: previewColumn);
         refreshAvailability = updateAvailability;
         var templatePicker = new TemplatePicker(error, selection =>
         {
@@ -420,12 +438,16 @@ internal static class CarPaintEditor
         }
         void Save()
         {
-            var previous = (car.primaryPaint, car.secondaryPaint, car.trimPaint, car.paintScheme, car.numberPaint, car.numberFont, car.numberBold, car.numberItalic, car.hideRenderedNumber, car.paintTemplate);
+            var previous = (car.primaryPaint, car.secondaryPaint, car.trimPaint, car.paintScheme, car.numberPaint,
+                car.numberFont, car.numberBold, car.numberItalic, car.numberOutline, car.numberDropShadow,
+                car.hideRenderedNumber, car.paintTemplate);
             draft.ApplyTo(car);
             string saveError = savePaint(car);
             if (saveError != null)
             {
-                (car.primaryPaint, car.secondaryPaint, car.trimPaint, car.paintScheme, car.numberPaint, car.numberFont, car.numberBold, car.numberItalic, car.hideRenderedNumber, car.paintTemplate) = previous;
+                (car.primaryPaint, car.secondaryPaint, car.trimPaint, car.paintScheme, car.numberPaint,
+                    car.numberFont, car.numberBold, car.numberItalic, car.numberOutline, car.numberDropShadow,
+                    car.hideRenderedNumber, car.paintTemplate) = previous;
                 SettingsFormStyle.SetValidationMessage(error, saveError, true);
                 return;
             }
@@ -435,7 +457,8 @@ internal static class CarPaintEditor
 
     internal static (Button SchemeButton, Action RefreshAvailability) BuildControls(VisualElement controls, VisualElement popupHost, VisualElement underlay,
         Func<TeamCar> currentCar, string[] sponsors, CarPaintStyle original, Action<CarPaintStyle> changed, Label error,
-        Func<bool> templateSelected, Func<bool> numberHidden = null, bool showRenderNumberSwitch = false, bool compactLayout = false)
+        Func<bool> templateSelected, Func<bool> numberHidden = null, bool compactLayout = false,
+        VisualElement renderNumberHost = null)
     {
         var schemes = CarPaintStyle.Schemes;
         int schemeIndex = 0;
@@ -446,6 +469,8 @@ internal static class CarPaintEditor
         string numberFont = original.NumberFont;
         bool numberBold = original.NumberBold;
         bool numberItalic = original.NumberItalic;
+        bool numberOutline = original.NumberOutline;
+        bool numberDropShadow = original.NumberDropShadow;
         bool hideRenderedNumber = original.HideRenderedNumber;
         bool hasTrim = original.HasTrim;
         var schemeField = new VisualElement();
@@ -458,26 +483,28 @@ internal static class CarPaintEditor
         controls.Add(schemeField);
         var primary = AddColor("Primary color", 0);
         var secondary = AddColor("Secondary color", 1);
-        var numberControls = new VisualElement();
-        numberControls.AddToClassList("settings-row");
+        VisualElement numberControls = controls;
         if (compactLayout)
         {
+            numberControls = new VisualElement();
+            numberControls.AddToClassList("settings-row");
             numberControls.AddToClassList("career-paint-color-actions");
             numberControls.style.flexWrap = Wrap.NoWrap;
         }
-        var trim = AddColor("Trim color", 2, compactLayout ? numberControls : controls);
-        var numberColor = AddColor("Car number color", 3, showRenderNumberSwitch || compactLayout ? numberControls : controls);
-        if (showRenderNumberSwitch)
+        var trim = AddColor("Trim color", 2, numberControls);
+        var numberColor = AddColor("Car number color", 3, numberControls);
+        if (renderNumberHost != null)
         {
             var renderNumber = CreateRenderNumberSwitch(!hideRenderedNumber);
+            renderNumber.style.alignSelf = Align.Center;
             renderNumber.RegisterValueChangedCallback(evt =>
             {
                 hideRenderedNumber = !evt.newValue;
                 UpdatePreview();
             });
-            numberControls.Add(renderNumber);
+            renderNumberHost.Add(renderNumber);
         }
-        if (showRenderNumberSwitch || compactLayout)
+        if (compactLayout)
             controls.Add(numberControls);
         var fontField = new VisualElement();
         fontField.AddToClassList("settings-field");
@@ -524,6 +551,13 @@ internal static class CarPaintEditor
             fontField.Add(styles);
         else
             controls.Add(styles);
+        var effects = new VisualElement();
+        effects.AddToClassList("settings-row");
+        var outline = AddEffectToggle("Outline", "Toggle a contrasting border around the car numbers.",
+            numberOutline, enabled => numberOutline = enabled);
+        var dropShadow = AddEffectToggle("Drop shadow", "Toggle a contrasting drop shadow behind the car numbers.",
+            numberDropShadow, enabled => numberDropShadow = enabled);
+        controls.Add(effects);
         fontButton.clicked += ChooseNumberFont;
         schemeButton.clicked += ChooseScheme;
         RefreshAvailability();
@@ -542,13 +576,35 @@ internal static class CarPaintEditor
             fontButton.SetEnabled(renderNumber);
             bold.SetEnabled(renderNumber);
             italic.SetEnabled(renderNumber);
+            outline.SetEnabled(renderNumber);
+            dropShadow.SetEnabled(renderNumber);
         }
 
         void UpdatePreview()
         {
             SettingsFormStyle.SetValidationMessage(error, null, false);
-            changed(new CarPaintStyle(schemes[schemeIndex], colors[0], colors[1], colors[2], hasTrim,
-                hasNumberColor ? colors[3] : (Color32?)null, numberFont, numberBold, numberItalic, RenderedNumberHidden()));
+            changed(CurrentStyle(schemes[schemeIndex]));
+        }
+
+        CarPaintStyle CurrentStyle(CarPaintScheme scheme) =>
+            new CarPaintStyle(scheme, colors[0], colors[1], colors[2], hasTrim,
+                hasNumberColor ? colors[3] : (Color32?)null, numberFont, numberBold, numberItalic,
+                RenderedNumberHidden(), numberOutline: numberOutline, numberDropShadow: numberDropShadow);
+
+        Button AddEffectToggle(string label, string tooltip, bool enabled, Action<bool> update)
+        {
+            var button = SettingsFormStyle.Button(label, null);
+            button.tooltip = tooltip;
+            button.EnableInClassList("settings-tab-current", enabled);
+            button.clicked += () =>
+            {
+                enabled = !enabled;
+                update(enabled);
+                button.EnableInClassList("settings-tab-current", enabled);
+                UpdatePreview();
+            };
+            effects.Add(button);
+            return button;
         }
 
         bool RenderedNumberHidden() => numberHidden?.Invoke() ?? hideRenderedNumber;
@@ -673,7 +729,7 @@ internal static class CarPaintEditor
                 var image = new Image
                 {
                     image = thumbnails.Get(car, sponsors,
-                        new CarPaintStyle(schemes[i], colors[0], colors[1], colors[2], hasTrim, hasNumberColor ? colors[3] : (Color32?)null, numberFont, numberBold, numberItalic, RenderedNumberHidden()),
+                        CurrentStyle(schemes[i]),
                         cacheScope: "paint-scheme-" + schemes[i], transparentBackground: true, retainOrbitScene: false),
                     scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore
                 };

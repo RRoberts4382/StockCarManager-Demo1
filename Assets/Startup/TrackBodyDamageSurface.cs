@@ -94,7 +94,8 @@ internal sealed partial class TrackBodyDamageSurface : MonoBehaviour
             return;
         }
 
-        if (renderer.name is "Race number" or "Sponsor decal" or "Front tires" or "Rear tires" or "Cabin") return;
+        if (renderer.name is "Race number" or CarNumberEffects.RendererName or "Sponsor decal" or
+            "Front tires" or "Rear tires" or "Cabin") return;
         // The procedural fallback uses a painted chassis box as its body.
         if (IsInnerSideSupport(renderer.name) && renderer.transform.parent != transform)
         {

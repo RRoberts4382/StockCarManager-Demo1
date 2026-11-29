@@ -51,7 +51,8 @@ internal sealed class CarThumbnails : IDisposable
         string highestModel = track?.CarModelForTrack(car.modelResource) ??
             CarTypeDefinition.ForModel(car.modelResource).ModelForLod(car.modelResource, 5);
         var livery = preview ?? car.PaintStyle;
-        string liveryKey = $"{car.modelResource}|{highestModel}|{number}|{numberText}|{livery.Scheme}|{livery.Primary}|{livery.Secondary}|{livery.Trim}|{livery.HasTrim}|{livery.NumberColor}|{livery.NumberFont}|{livery.NumberBold}|{livery.NumberItalic}|{livery.HideRenderedNumber}|{livery.Template.asset}|{string.Join("|", sponsorNames)}";
+        string liveryKey = $"{car.modelResource}|{highestModel}|{number}|{numberText}|{livery.Scheme}|{livery.Primary}|{livery.Secondary}|{livery.Trim}|{livery.HasTrim}|{livery.NumberColor}|{livery.NumberFont}|{livery.NumberBold}|{livery.NumberItalic}|" +
+            $"{livery.NumberOutline}|{livery.NumberDropShadow}|{livery.HideRenderedNumber}|{livery.Template.asset}|{string.Join("|", sponsorNames)}";
         if (images.TryGetValue(key, out var cached))
         {
             if (cached.Livery == liveryKey)

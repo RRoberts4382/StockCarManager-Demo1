@@ -8671,6 +8671,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                 label.transform.localScale = Vector3.one * fit;
                 label.transform.localPosition = position - rotation * (ink.center * fit);
             }
+            if (paintStyle is CarPaintStyle style && (style.NumberOutline || style.NumberDropShadow))
+                label.AddComponent<CarNumberEffects>().Bind(text, renderer, style.NumberOutline, style.NumberDropShadow);
         }
     }
 

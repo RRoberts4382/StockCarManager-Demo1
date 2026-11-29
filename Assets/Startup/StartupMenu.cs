@@ -4653,6 +4653,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             trimPaint = "#848482", paintScheme = teamCar.paintScheme,
             numberPaint = teamCar.numberPaint, numberFont = teamCar.numberFont,
             numberBold = teamCar.numberBold, numberItalic = teamCar.numberItalic,
+            numberOutline = teamCar.numberOutline, numberDropShadow = teamCar.numberDropShadow,
             hideRenderedNumber = teamCar.hideRenderedNumber
         };
         RestoreNewChassisConfiguration();

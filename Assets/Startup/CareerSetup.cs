@@ -829,6 +829,8 @@ internal sealed class TeamCar
     public string numberFont;
     public bool numberBold = true;
     public bool numberItalic;
+    public bool numberOutline;
+    public bool numberDropShadow;
     public bool hideRenderedNumber;
     public CarPaintTemplateAssignment paintTemplate;
     public CarPaintScheme paintScheme;
@@ -843,7 +845,7 @@ internal sealed class TeamCar
             return new CarPaintStyle(scheme, colors.HoodAndTrunk, colors.RoofAndSides,
                 hasTrim ? (Color32)trim : new Color32(240, 240, 240, 255), hasTrim,
                 ColorUtility.TryParseHtmlString(numberPaint, out var numberColor) ? (Color32?)numberColor : null,
-                numberFont, numberBold, numberItalic, hideRenderedNumber, paintTemplate);
+                numberFont, numberBold, numberItalic, hideRenderedNumber, paintTemplate, numberOutline, numberDropShadow);
         }
     }
 
@@ -1508,7 +1510,8 @@ internal sealed class CareerSetup
         team.value, selectedSeries.ToString(), manufacturer.value, supplier.value,
         carNumber.value.ToString(), draftPaint.Scheme.ToString(), draftPaint.Primary.ToString(),
         draftPaint.Secondary.ToString(), draftPaint.Trim.ToString(), draftPaint.NumberColor.ToString(),
-        draftPaint.NumberFont, draftPaint.NumberBold.ToString(), draftPaint.NumberItalic.ToString(), draftPaint.HideRenderedNumber.ToString(),
+        draftPaint.NumberFont, draftPaint.NumberBold.ToString(), draftPaint.NumberItalic.ToString(),
+        draftPaint.NumberOutline.ToString(), draftPaint.NumberDropShadow.ToString(), draftPaint.HideRenderedNumber.ToString(),
         draftPaint.Template.asset, draftPaint.Template.fileName
     });
 
@@ -1741,7 +1744,8 @@ internal sealed class CareerSetup
             PaintColor(career.primaryTeamColor ?? car.primaryPaint, "#009BDD"),
             PaintColor(career.secondaryTeamColor ?? car.secondaryPaint, "#FFFFFF"),
             PaintColor(car.trimPaint, "#F0F0F0"), true, paint.NumberColor, paint.NumberFont,
-            paint.NumberBold, paint.NumberItalic, paint.HideRenderedNumber, paint.Template);
+            paint.NumberBold, paint.NumberItalic, paint.HideRenderedNumber, paint.Template,
+            paint.NumberOutline, paint.NumberDropShadow);
         RefreshPaintPreview();
         saveButton.text = "Review Series Change";
         ShowTeamForm(false); RefreshValidation(); savedDraft = DraftState();

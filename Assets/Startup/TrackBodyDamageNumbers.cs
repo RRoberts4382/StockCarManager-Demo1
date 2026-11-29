@@ -8,6 +8,7 @@ internal sealed partial class TrackBodyDamageSurface
     {
         internal TextMesh Text;
         internal MeshRenderer Flat, Projected;
+        internal CarNumberEffects Effects;
         internal Mesh Mesh;
         internal float Side;
         internal Bounds BodyBounds;
@@ -45,12 +46,15 @@ internal sealed partial class TrackBodyDamageSurface
             if (Mathf.Abs(outward.x) < .8f) continue;
             Matrix4x4 toBody = transform.worldToLocalMatrix * label.transform.localToWorldMatrix;
             Bounds line = renderer.localBounds;
+            var effects = label.GetComponent<CarNumberEffects>();
+            Vector2 padding = effects != null ? effects.Padding : Vector2.zero;
             var bounds = new Bounds(toBody.MultiplyPoint3x4(line.center), Vector3.zero);
             for (int x = -1; x <= 1; x += 2)
                 for (int y = -1; y <= 1; y += 2)
                     bounds.Encapsulate(toBody.MultiplyPoint3x4(line.center +
-                        new Vector3(x * line.extents.x, y * line.extents.y, 0f)));
-            sideNumbers.Add(new SideNumber { Text = label, Flat = renderer, Side = Mathf.Sign(outward.x), BodyBounds = bounds });
+                        new Vector3(x * (line.extents.x + padding.x), y * (line.extents.y + padding.y), 0f)));
+            sideNumbers.Add(new SideNumber
+                { Text = label, Flat = renderer, Effects = effects, Side = Mathf.Sign(outward.x), BodyBounds = bounds });
         }
     }
 
@@ -89,6 +93,7 @@ internal sealed partial class TrackBodyDamageSurface
         {
             bool projected = number.NeedsProjection && ProjectNumber(number);
             number.Flat.enabled = !projected;
+            number.Effects?.SetProjected(projected);
             if (number.Projected != null) number.Projected.enabled = projected;
         }
         numberAtlasDirty = false;
@@ -105,75 +110,19 @@ internal sealed partial class TrackBodyDamageSurface
     private bool ProjectNumber(SideNumber number)
     {
         var text = number.Text;
-        if (text.font == null || !TrackPreview.TryGetCarNumberAscent(text, out float ascent)) return false;
-        numberGlyphs.Clear();
-        int advance = 0;
-        foreach (char character in text.text)
-        {
-            if (!text.font.GetCharacterInfo(character, out var glyph, text.fontSize, text.fontStyle)) return false;
-            advance += glyph.advance;
-            numberGlyphs.Add(glyph);
-        }
-        Bounds line = number.Flat.localBounds;
-        if (advance <= 0 || line.size.x <= 0f) return false;
+        if (!CarNumberEffects.TryReadGlyphLine(text, number.Flat.localBounds, numberGlyphs,
+            out float units, out Vector2 baseline))
+            return false;
 
         numberPoints.Clear();
         numberUv.Clear();
         numberColors.Clear();
         numberTriangles.Clear();
         Matrix4x4 toInk = text.transform.worldToLocalMatrix * transform.localToWorldMatrix;
-        float units = line.size.x / advance;
-        var baseline = new Vector2(line.min.x, line.max.y - ascent * units);
-        float pen = baseline.x;
-        foreach (var glyph in numberGlyphs)
-        {
-            var min = new Vector2(pen + glyph.minX * units, baseline.y + glyph.minY * units);
-            var max = new Vector2(pen + glyph.maxX * units, baseline.y + glyph.maxY * units);
-            pen += glyph.advance * units;
-            if (max.x <= min.x || max.y <= min.y) continue;
-
-            foreach (var surface in surfaces)
-            {
-                int[] triangles = surface.PaintTriangles;
-                if (triangles == null || surface.Artwork ||
-                    surface.RestBounds.max.y < number.BodyBounds.min.y || surface.RestBounds.min.y > number.BodyBounds.max.y ||
-                    surface.RestBounds.max.z < number.BodyBounds.min.z || surface.RestBounds.min.z > number.BodyBounds.max.z)
-                    continue;
-                for (int i = 0; i + 2 < triangles.Length; i += 3)
-                {
-                    int a = triangles[i], b = triangles[i + (surface.Mirrored ? 2 : 1)], c = triangles[i + (surface.Mirrored ? 1 : 2)];
-                    float facing = (surface.RestNormals[a].x + surface.RestNormals[b].x + surface.RestNormals[c].x) * number.Side;
-                    float across = (surface.Rest[a].x + surface.Rest[b].x + surface.Rest[c].x) * number.Side;
-                    if (facing < .9f || across < 1.16f) continue;
-
-                    numberPolygon.Clear();
-                    numberPolygon.Add(Vertex(a));
-                    numberPolygon.Add(Vertex(b));
-                    numberPolygon.Add(Vertex(c));
-                    ClipNumberPolygon(numberPolygon, numberClip, min, max);
-                    if (numberPolygon.Count < 3) continue;
-                    int start = numberPoints.Count;
-                    foreach (var vertex in numberPolygon)
-                    {
-                        float u = Mathf.InverseLerp(min.x, max.x, vertex.Ink.x);
-                        float v = Mathf.InverseLerp(min.y, max.y, vertex.Ink.y);
-                        numberUv.Add(Vector2.Lerp(Vector2.Lerp(glyph.uvBottomLeft, glyph.uvBottomRight, u),
-                            Vector2.Lerp(glyph.uvTopLeft, glyph.uvTopRight, u), v));
-                        numberPoints.Add(vertex.Point);
-                        numberColors.Add(text.color);
-                    }
-                    for (int triangle = 1; triangle < numberPolygon.Count - 1; triangle++)
-                    {
-                        numberTriangles.Add(start);
-                        numberTriangles.Add(start + triangle);
-                        numberTriangles.Add(start + triangle + 1);
-                    }
-
-                    NumberVertex Vertex(int index) => new NumberVertex(toInk.MultiplyPoint3x4(surface.Rest[index]),
-                        surface.Points[index] + surface.Normals[index] * .0011f);
-                }
-            }
-        }
+        if (number.Effects != null)
+            foreach (var layer in number.Effects.Layers)
+                AddLayer(layer.Offset, layer.Color);
+        AddLayer(Vector2.zero, text.color);
         if (numberTriangles.Count == 0) return false;
 
         if (number.Mesh == null)
@@ -194,6 +143,60 @@ internal sealed partial class TrackBodyDamageSurface
         number.Mesh.SetColors(numberColors);
         number.Mesh.SetTriangles(numberTriangles, 0);
         return true;
+
+        void AddLayer(Vector2 offset, Color32 color)
+        {
+            float pen = baseline.x;
+            foreach (var glyph in numberGlyphs)
+            {
+                var min = new Vector2(pen + glyph.minX * units, baseline.y + glyph.minY * units) + offset;
+                var max = new Vector2(pen + glyph.maxX * units, baseline.y + glyph.maxY * units) + offset;
+                pen += glyph.advance * units;
+                if (max.x <= min.x || max.y <= min.y) continue;
+
+                foreach (var surface in surfaces)
+                {
+                    int[] triangles = surface.PaintTriangles;
+                    if (triangles == null || surface.Artwork ||
+                        surface.RestBounds.max.y < number.BodyBounds.min.y || surface.RestBounds.min.y > number.BodyBounds.max.y ||
+                        surface.RestBounds.max.z < number.BodyBounds.min.z || surface.RestBounds.min.z > number.BodyBounds.max.z)
+                        continue;
+                    for (int i = 0; i + 2 < triangles.Length; i += 3)
+                    {
+                        int a = triangles[i], b = triangles[i + (surface.Mirrored ? 2 : 1)], c = triangles[i + (surface.Mirrored ? 1 : 2)];
+                        float facing = (surface.RestNormals[a].x + surface.RestNormals[b].x + surface.RestNormals[c].x) * number.Side;
+                        float across = (surface.Rest[a].x + surface.Rest[b].x + surface.Rest[c].x) * number.Side;
+                        if (facing < .9f || across < 1.16f) continue;
+
+                        numberPolygon.Clear();
+                        numberPolygon.Add(Vertex(a));
+                        numberPolygon.Add(Vertex(b));
+                        numberPolygon.Add(Vertex(c));
+                        ClipNumberPolygon(numberPolygon, numberClip, min, max);
+                        if (numberPolygon.Count < 3) continue;
+                        int start = numberPoints.Count;
+                        foreach (var vertex in numberPolygon)
+                        {
+                            float u = Mathf.InverseLerp(min.x, max.x, vertex.Ink.x);
+                            float v = Mathf.InverseLerp(min.y, max.y, vertex.Ink.y);
+                            numberUv.Add(Vector2.Lerp(Vector2.Lerp(glyph.uvBottomLeft, glyph.uvBottomRight, u),
+                                Vector2.Lerp(glyph.uvTopLeft, glyph.uvTopRight, u), v));
+                            numberPoints.Add(vertex.Point);
+                            numberColors.Add(color);
+                        }
+                        for (int triangle = 1; triangle < numberPolygon.Count - 1; triangle++)
+                        {
+                            numberTriangles.Add(start);
+                            numberTriangles.Add(start + triangle);
+                            numberTriangles.Add(start + triangle + 1);
+                        }
+
+                        NumberVertex Vertex(int index) => new NumberVertex(toInk.MultiplyPoint3x4(surface.Rest[index]),
+                            surface.Points[index] + surface.Normals[index] * .0011f);
+                    }
+                }
+            }
+        }
     }
 
     internal static void ClipNumberPolygon(List<NumberVertex> polygon, List<NumberVertex> buffer, Vector2 min, Vector2 max)
