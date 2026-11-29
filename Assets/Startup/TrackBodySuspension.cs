@@ -441,6 +441,58 @@ public sealed partial class TrackPreview
         return 0f;
     }
 
+    private Func<int, int> pitTrackFacingSide;
+
+    private int PitTrackFacingSide(int index)
+    {
+        if (customLayout == null)
+            return 1;
+
+        var car = cars[index];
+        Vector3 position = car.localPosition;
+        float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, position);
+        float halfWidth = RoadWidths(station).x * .5f;
+        float nearLane = Mathf.Clamp(TrackLaneAtPoint(station, position), -halfWidth, halfWidth);
+        Vector3 towardTrack = TrackPoint(station, nearLane, out _, out _) - position;
+        Vector3 carRight = car.localRotation * Vector3.right;
+        float side = towardTrack.x * carRight.x + towardTrack.z * carRight.z;
+        if (Mathf.Abs(side) < .001f)
+        {
+            towardTrack = TrackPoint(station, 0f, out _, out _) - position;
+            side = towardTrack.x * carRight.x + towardTrack.z * carRight.z;
+        }
+        return side < 0f ? -1 : 1;
+    }
+
+    private Pose PitJackPose(int index, CarVisual visual)
+    {
+        float lift = pitStops?.TireJackLift(index, pitTrackFacingSide ??= PitTrackFacingSide) ?? 0f;
+        if (lift == 0f)
+            return Pose.identity;
+
+        float side = Mathf.Sign(lift);
+        float halfTireSpan = Mathf.Max(.3f, raceCarHalfWidths[index] * .8f);
+        float tireSpan = 2f * halfTireSpan;
+        Vector3 pivot = Vector3.left * (side * halfTireSpan);
+        Vector3 axis = Vector3.forward;
+        var wheels = visual.Wheels;
+        if (wheels?.TireContact(true, -side) is Vector3 front &&
+            wheels.TireContact(false, -side) is Vector3 rear && front.z - rear.z > .05f)
+        {
+            // The two tires opposite the jack stay planted on the pit surface.
+            pivot = (front + rear) * .5f;
+            axis = (front - rear).normalized;
+            if (wheels.TireContact(true, side) is Vector3 liftedFront &&
+                wheels.TireContact(false, side) is Vector3 liftedRear)
+                tireSpan = Mathf.Max(.3f, Mathf.Abs((liftedFront.x + liftedRear.x) * .5f - pivot.x));
+        }
+
+        const float fullLiftMeters = .12f;
+        float angle = Mathf.Asin(Mathf.Min(.25f, fullLiftMeters * Mathf.Abs(lift) / tireSpan)) * Mathf.Rad2Deg;
+        Quaternion rotation = Quaternion.AngleAxis(side * angle, axis);
+        return new Pose(pivot - rotation * pivot, rotation);
+    }
+
     private void PresentBodySuspension(int index, CarVisual visual)
     {
         if (!visual.SupportsBodyTravel)

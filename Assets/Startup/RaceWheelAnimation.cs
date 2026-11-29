@@ -230,6 +230,18 @@ internal sealed class RaceWheelAnimation
         }
     }
 
+    internal void CenterFrontSteering()
+    {
+        foreach (var wheel in wheels)
+        {
+            if (!wheel.Front)
+                continue;
+
+            wheel.SteeringAngle = 0f;
+            wheel.FilteredSteering = 0f;
+        }
+    }
+
     internal void SpinBurnoutTires(float seconds)
     {
         foreach (var wheel in wheels)

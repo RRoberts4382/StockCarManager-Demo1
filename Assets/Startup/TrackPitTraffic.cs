@@ -880,7 +880,7 @@ internal sealed class TrackPitTraffic
         return Mathf.Min(speed, ApproachLimit(reservationSpeed, distance, seconds));
     }
 
-    private bool ParkedInStall(Car car) =>
+    internal bool ParkedInStall(Car car) =>
         car.InPit && car.FieldIndex >= 0 && !car.Maneuver &&
         Mathf.Abs(car.PitDistance - stalls[car.FieldIndex]) < .05f &&
         Mathf.Abs(car.PitLane - stallLanes[car.FieldIndex]) < .1f;

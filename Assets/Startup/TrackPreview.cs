@@ -4169,8 +4169,16 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (visual == null)
                 continue;
 
-            float yaw = looseSetupYawAngles[i];
             var root = visual.Root;
+            Pose jack = PitJackPose(i, visual);
+            if (jack.rotation != Quaternion.identity)
+            {
+                root.SetLocalPositionAndRotation(jack.position, jack.rotation);
+                visual.Wheels?.Present();
+                continue;
+            }
+
+            float yaw = looseSetupYawAngles[i];
             float offset = crashes[i].Active ? 0f : contactWiggles[i].Offset;
             if (yaw != 0f || offset != 0f || root.localPosition != Vector3.zero || root.localRotation != Quaternion.identity)
             {
@@ -4335,18 +4343,18 @@ public sealed partial class TrackPreview : MonoBehaviour
 
             if (!previewCollisionPose)
             {
+                var traffic = isQualifying ? (i == 0 ? qualifying?.Car : null) : trafficCars?[i];
                 float steeringBlend = 0f;
-                if (!spinning && kinkSteeringBlend != null)
-                {
-                    var traffic = isQualifying ? (i == 0 ? qualifying?.Car : null) : trafficCars?[i];
-                    if (traffic != null && !traffic.InPit && !traffic.ApronEntryActive && !traffic.ApronExitActive
-                        && traffic.FlatTireLaneBlend == 0f)
-                        steeringBlend = kinkSteeringBlend(traffic.TrackDistance);
-                }
+                if (!spinning && kinkSteeringBlend != null && traffic != null && !traffic.InPit &&
+                    !traffic.ApronEntryActive && !traffic.ApronExitActive && traffic.FlatTireLaneBlend == 0f)
+                    steeringBlend = kinkSteeringBlend(traffic.TrackDistance);
                 if (tireYaw)
                     raceWheels[i]?.SampleTireYaw(cars[i]);
                 else
                     raceWheels[i]?.Sample(cars[i], spinning, steeringBlend);
+
+                if (traffic != null && pitTraffic?.ParkedInStall(traffic) == true)
+                    raceWheels[i]?.CenterFrontSteering();
             }
         }
     }

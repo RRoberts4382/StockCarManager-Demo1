@@ -245,6 +245,9 @@ public sealed partial class TrackPreview
             var mirror = state.RearView;
             if (!mirror.Root.gameObject.activeSelf)
                 mirror.Root.gameObject.SetActive(true);
+            Pose jack = PitJackPose(i, mirror);
+            if (mirror.Root.localPosition != jack.position || mirror.Root.localRotation != jack.rotation)
+                mirror.Root.SetLocalPositionAndRotation(jack.position, jack.rotation);
             PresentBodySuspension(i, mirror);
             mirror.Wheels?.CopyMotionFrom(state.Current.Wheels, copySurfaceOffset: true);
             mirror.Body.SetLocalPositionAndRotation(state.Current.Body.localPosition, state.Current.Body.localRotation);

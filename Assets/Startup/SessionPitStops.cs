@@ -19,7 +19,7 @@ internal sealed class SessionPitStops
         public bool StrategicEmergency;
         public double RivalFuelTarget;
         public float FuelGallons;
-        public int TireMask;
+        public int TireMask, FittedTireMask, FirstJackSide;
         public float[] Pressures;
         public float RepairPoints;
         public float? RearTrackBarHeight;
@@ -71,6 +71,48 @@ internal sealed class SessionPitStops
     public bool IsRequested(int index) => stops[index].Requested;
 
     public bool IsServicing(int index) => stops[index].Servicing;
+
+    // Positive fractions lift the driver's right side. Negative fractions lift the left.
+    internal float TireJackLift(int index, Func<int, int> trackFacingSide)
+    {
+        ref var stop = ref stops[index];
+        var car = cars[index];
+        if (!stop.Duration.HasValue || stop.FittedTireMask == 0 || !car.InPit ||
+            car.InGarage || car.Retired || car.Maneuver || car.PitDistance != stalls[index])
+            return 0f;
+
+        int right = RaceSessionRun.TireCount(stop.FittedTireMask & 0b1010);
+        int left = RaceSessionRun.TireCount(stop.FittedTireMask & 0b0101);
+        float tireSeconds = TireServiceSeconds(right + left);
+        if (stop.Time >= tireSeconds)
+            return 0f;
+
+        // Resolve the track-facing side once from the parked car's pose.
+        if (stop.FirstJackSide == 0)
+            stop.FirstJackSide = left == 0 ? 1 : right == 0 ? -1 : trackFacingSide(index);
+
+        int side = stop.FirstJackSide;
+        int firstSideTires = side > 0 ? right : left;
+        float phaseDuration = tireSeconds * firstSideTires / (right + left);
+        float phaseTime = stop.Time;
+        bool secondSide = phaseTime >= phaseDuration;
+        if (secondSide)
+        {
+            side = -side;
+            phaseTime -= phaseDuration;
+            phaseDuration = tireSeconds - phaseDuration;
+        }
+
+        const float positionJackSeconds = .35f;
+        const float moveJackToOtherSideSeconds = .35f;
+        const float groundedBeforeSideEndsSeconds = .30f;
+        const float raiseSeconds = .45f;
+        const float lowerSeconds = .40f;
+        float beforeLift = positionJackSeconds + (secondSide ? moveJackToOtherSideSeconds : 0f);
+        float up = (phaseTime - beforeLift) / raiseSeconds;
+        float down = (phaseDuration - phaseTime - groundedBeforeSideEndsSeconds) / lowerSeconds;
+        return side * UnityEngine.Mathf.SmoothStep(0f, 1f, Math.Min(up, down));
+    }
 
     internal void ClearObstructedCar(int index)
     {
@@ -144,18 +186,17 @@ internal sealed class SessionPitStops
     internal static float FuelServiceSeconds(float gallons) =>
         gallons > 0f ? 7f + 2f * (float)(gallons / SessionFuel.TankCapacity) : 0f;
 
-    internal static float ServiceDuration(int tireCount, float gallons, float repairPoints)
+    private static float TireServiceSeconds(int tireCount) => tireCount switch
     {
-        float tireSeconds = tireCount switch
-        {
-            1 => 5f,
-            2 => 8f,
-            3 => 10f,
-            4 => 12f,
-            _ => 0f
-        };
-        return Math.Max(tireSeconds, FuelServiceSeconds(gallons)) + repairPoints * RepairSecondsPerPoint;
-    }
+        1 => 5f,
+        2 => 8f,
+        3 => 10f,
+        4 => 12f,
+        _ => 0f
+    };
+
+    internal static float ServiceDuration(int tireCount, float gallons, float repairPoints) =>
+        Math.Max(TireServiceSeconds(tireCount), FuelServiceSeconds(gallons)) + repairPoints * RepairSecondsPerPoint;
 
     internal bool ArmQueuedEntry(int index, bool pitOpen, bool allowEmergencyEntry)
     {
@@ -279,12 +320,14 @@ internal sealed class SessionPitStops
                     stop.FuelGallons = (float)Math.Max(0, Math.Min(requestedFuel, SessionFuel.TankCapacity - fuel));
                     stop.RepairPoints = run.ClampPitRepairPoints(index, stop.RepairPoints);
 
-                    int tireCount = 0;
+                    int fittedTires = 0;
                     for (int tire = 0; tire < 4; tire++)
                     {
-                        if ((stop.TireMask & (1 << tire)) != 0 && vehicle?.GetTire(tire) != null)
-                            tireCount++;
+                        int corner = 1 << tire;
+                        if ((stop.TireMask & corner) != 0 && vehicle?.GetTire(tire) != null)
+                            fittedTires |= corner;
                     }
+                    stop.FittedTireMask = fittedTires;
                     if (stop.RearTrackBarHeight is float height &&
                         (!run.CanAdjustPlayerPitRearTrackBar || height == run.PlayerPitRearTrackBarHeight))
                         stop.RearTrackBarHeight = null;
@@ -292,7 +335,8 @@ internal sealed class SessionPitStops
                     float setupSeconds = stop.SetupWork.Seconds;
                     if (stop.RearTrackBarHeight.HasValue)
                         setupSeconds += SetupServicePlan.RearTrackBarSeconds;
-                    stop.Duration = ServiceDuration(tireCount, stop.FuelGallons, stop.RepairPoints) + setupSeconds;
+                    stop.Duration = ServiceDuration(RaceSessionRun.TireCount(fittedTires), stop.FuelGallons,
+                        stop.RepairPoints) + setupSeconds;
                     car.InGarage = stop.SetupWork.Garage;
                 }
                 else
