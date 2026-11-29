@@ -39,12 +39,6 @@
                     <ui:Button name="testingNotesButton" class="track-header-icon" tooltip="Open testing notes">
                         <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
                     </ui:Button>
-                    <ui:Button name="resetCameraButton" class="track-header-icon" tooltip="Reset the track camera">
-                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button name="visitGarageButton" class="track-header-icon" tooltip="Call your car to its pit stall" style="display: none;">
-                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
-                    </ui:Button>
                     <ui:Button name="trackSettingsButton" text="&#x2699;" tooltip="Open track settings" class="track-header-icon" />
                 </ui:VisualElement>
             </ui:VisualElement>

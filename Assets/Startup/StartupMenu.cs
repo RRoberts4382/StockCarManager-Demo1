@@ -256,11 +256,9 @@ public sealed partial class StartupMenu : MonoBehaviour
     private CarTypeDefinition cockpitCarType;
     private TrackSessionMap trackSessionMap;
     private Button returnToGarageButton;
-    private Button visitGarageButton;
     private TrackPreview trackPreview;
     private TrackCatalog catalog;
     private TrackCatalog.Entry previewTrack;
-    private Button resetCameraButton;
     private Button snapshotButton;
     private Label snapshotStatus;
     private VisualElement trackSnapshotDialog;
@@ -524,9 +522,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         raceViewport.RegisterCallback<PointerMoveEvent>(MoveTrackPointer);
         raceViewport.RegisterCallback<PointerUpEvent>(EndTrackPointer);
         raceViewport.RegisterCallback<PointerCaptureOutEvent>(LoseTrackPointer);
-        resetCameraButton = trackScreen.Q<Button>("resetCameraButton");
-        resetCameraButton.clicked += ResetTrackCamera;
-        DrawButtonIcon(resetCameraButton, DrawResetCameraIcon);
         snapshotButton = trackScreen.Q<Button>("snapshotButton");
         snapshotStatus = trackScreen.Q<Label>("snapshotStatus");
         snapshotButton.clicked += OpenTrackSnapshotDialog;
@@ -538,10 +533,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         returnToGarageButton = trackScreen.Q<Button>("returnToGarageButton");
         returnToGarageButton.clicked += ReturnToGarage;
         DrawButtonIcon(returnToGarageButton, DrawLeaveSessionIcon);
-        visitGarageButton = trackScreen.Q<Button>("visitGarageButton");
-        visitGarageButton.style.display = DisplayStyle.None;
-        visitGarageButton.clicked += VisitGarageDuringSession;
-        DrawButtonIcon(visitGarageButton, DrawGarageIcon);
 
         loadCareerButton = titleScreen.Q<Button>("loadCareerButton");
         continueCareerButton = titleScreen.Q<Button>("continueCareerButton");
@@ -969,7 +960,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         sessionPlaybackSpeed = 1;
         sessionPaused = false;
         ApplySessionPlayback();
-        ConfigureGarageVisitButton();
+        garageVisitPending = false;
         UpdateSessionLabel();
     }
 
@@ -1193,10 +1184,6 @@ public sealed partial class StartupMenu : MonoBehaviour
             garageQuitButton.clicked -= Quit;
         if (returnToGarageButton != null)
             returnToGarageButton.clicked -= ReturnToGarage;
-        if (visitGarageButton != null)
-            visitGarageButton.clicked -= VisitGarageDuringSession;
-        if (resetCameraButton != null)
-            resetCameraButton.clicked -= ResetTrackCamera;
         if (snapshotButton != null)
             snapshotButton.clicked -= OpenTrackSnapshotDialog;
         if (testingNotesButton != null)
@@ -6359,17 +6346,8 @@ public sealed partial class StartupMenu : MonoBehaviour
         sessionPlaybackSpeed = 1;
         sessionPaused = false;
         ApplySessionPlayback();
-        ConfigureGarageVisitButton();
-        UpdateSessionLabel();
-    }
-
-    private void ConfigureGarageVisitButton()
-    {
         garageVisitPending = false;
-        visitGarageButton.style.display = DisplayStyle.Flex;
-        visitGarageButton.SetEnabled(trackPreview.CanVisitGarage);
-        visitGarageButton.tooltip = trackPreview.CanVisitGarage ? CallToGarageTooltip :
-            "Garage visits require a pit route for this session.";
+        UpdateSessionLabel();
     }
 
     private void Update()
@@ -6399,17 +6377,6 @@ public sealed partial class StartupMenu : MonoBehaviour
 
         if (garageVisitPending && trackPreview.PlayerParkedForGarage && !trackPreview.SessionComplete)
             OpenGarageAfterParking();
-        else if (garageVisitPending && !sessionInGarage)
-        {
-            bool stopped = trackPreview.PlayerStoppedOnTrack;
-            visitGarageButton.SetEnabled(stopped);
-            visitGarageButton.tooltip = stopped ? "Car stopped on track. Click to open the garage." :
-                GarageArrivalTooltip;
-        }
-        else if (trackPreview.UsesNorthWilkesboroHaulerGarage && !sessionInGarage)
-        {
-            visitGarageButton.SetEnabled(trackPreview.CanVisitGarage);
-        }
 
         UpdateDrivingReadouts();
         if (sessionInGarage)
@@ -7979,7 +7946,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         SetTrackHeaderLogo("trackVenueLogo", SeriesSettingsStore.LoadArtwork(track.Definition.logo));
         SetTrackHeaderLogo("trackSeriesLogo", series.Logo);
         trackPreview.gameObject.SetActive(true);
-        visitGarageButton.style.display = DisplayStyle.None;
         garageScreen.style.display = DisplayStyle.None;
         fpsSampleStart = Time.unscaledTimeAsDouble;
         fpsSampleFrames = 0;
@@ -8257,6 +8223,24 @@ public sealed partial class StartupMenu : MonoBehaviour
         else
             menu.AddDisabledItem(stayOut, false);
         AddRadioMenuIcon(menu, new Color32(245, 245, 245, 255), DrawRadioStayOutIcon);
+
+        const string garageCommand = "Bring it to the garage";
+        if (CanRequestGarageVisit)
+        {
+            menu.AddItem(garageCommand, false, () =>
+            {
+                if (trackScreen.style.display != DisplayStyle.Flex || trackPreview?.SessionRun != run ||
+                    !CanRequestGarageVisit)
+                    return;
+
+                VisitGarageDuringSession();
+                AppendRadioMessage(RadioSpeaker.Crew, garageCommand);
+                PlayDriverMessageAudio(string.Empty, urgent: false, crewMessage: garageCommand);
+            });
+        }
+        else
+            menu.AddDisabledItem(garageCommand, false);
+        AddRadioMenuIcon(menu, new Color32(245, 245, 245, 255), DrawGarageIcon);
         ShowTrackChoiceMenu(menu, driverRadioButton);
 
         void AddQuestion(string question, Color color, System.Func<RaceSessionRun, string> reply)
@@ -8348,7 +8332,7 @@ public sealed partial class StartupMenu : MonoBehaviour
 
         var driver = settings.DriverRadio;
         var crew = settings.CrewChiefRadio;
-        bool playDriver = driver.Enabled && driver.Volume > 0;
+        bool playDriver = !string.IsNullOrEmpty(message) && driver.Enabled && driver.Volume > 0;
         bool playCrew = crewMessage != null && crew.Enabled && crew.Volume > 0;
         if (!playDriver && !playCrew)
             return;
@@ -8822,15 +8806,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         painter.ClosePath();
     }
 
-    private static void DrawResetCameraIcon(Painter2D painter)
-    {
-        painter.MoveTo(new Vector2(16, 6));
-        painter.Arc(new Vector2(11, 11), 7, Angle.Degrees(315), Angle.Degrees(585));
-        painter.MoveTo(new Vector2(6, 1));
-        painter.LineTo(new Vector2(6, 6));
-        painter.LineTo(new Vector2(11, 6));
-    }
-
     private static void DrawPitSettingsIcon(Painter2D painter)
     {
         painter.MoveTo(new Vector2(13, 3));
@@ -8867,19 +8842,13 @@ public sealed partial class StartupMenu : MonoBehaviour
         painter.LineTo(new Vector2(16, 17));
     }
 
-    private string CallToGarageTooltip => trackPreview.UsesNorthWilkesboroHaulerGarage
-        ? "Call your car to the team hauler" : "Call your car to its pit stall";
-
-    private string GarageArrivalTooltip => trackPreview.UsesNorthWilkesboroHaulerGarage
-        ? "The garage will open when your car is parked behind the team hauler."
-        : "The garage will open when your car is parked in its pit stall.";
+    private bool CanRequestGarageVisit => activeRace != null && activeSession != null &&
+        trackPreview != null && trackPreview.CanVisitGarage && !trackPreview.SessionComplete &&
+        !sessionInGarage && (!garageVisitPending || trackPreview.PlayerStoppedOnTrack);
 
     private void VisitGarageDuringSession()
     {
-        if (activeRace == null || activeSession == null || !trackPreview.CanVisitGarage || trackPreview.SessionComplete)
-            return;
-
-        if (sessionInGarage || (garageVisitPending && !trackPreview.PlayerStoppedOnTrack))
+        if (!CanRequestGarageVisit)
             return;
         bool stoppedOnTrack = trackPreview.PlayerStoppedOnTrack;
         ClosePitSettings();
@@ -8887,8 +8856,6 @@ public sealed partial class StartupMenu : MonoBehaviour
             PlaySession();
         trackPreview.SetPlayerGarageVisit(true);
         garageVisitPending = true;
-        visitGarageButton.tooltip = GarageArrivalTooltip;
-        visitGarageButton.SetEnabled(false);
         if (trackPreview.PlayerParkedForGarage || stoppedOnTrack)
             OpenGarageAfterParking(stoppedOnTrack);
     }
@@ -8926,8 +8893,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         sessionInGarage = false;
         ApplySessionPlayback();
         garageVisitPending = false;
-        visitGarageButton.SetEnabled(trackPreview.CanVisitGarage);
-        visitGarageButton.tooltip = CallToGarageTooltip;
         raceEventView.Screen.style.display = DisplayStyle.None;
         HideTrackIconTooltip();
         trackScreen.style.display = DisplayStyle.Flex;
@@ -8936,7 +8901,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         fpsSampleStart = Time.unscaledTimeAsDouble;
         fpsSampleFrames = 0;
         trackFpsLabel.text = "FPS --";
-        visitGarageButton.Focus();
+        driverRadioButton.Focus();
     }
 
     private void ReturnToGarage() => CloseTrackSession();
@@ -8959,8 +8924,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         activeSession = null;
         sessionInGarage = false;
         garageVisitPending = false;
-        visitGarageButton.SetEnabled(trackPreview.CanVisitGarage);
-        visitGarageButton.tooltip = CallToGarageTooltip;
         UpdateTrackFlags(null);
         UpdateCautionReason(null);
         driverIncidentRun = driverPaceRun = null;
