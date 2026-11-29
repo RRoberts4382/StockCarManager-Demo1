@@ -813,7 +813,9 @@ internal sealed class RaceSessionRun
 
     public float CurrentSpeed(int index) => (float)cars[index].Result.InstantSpeed;
     internal int TransmissionGear(int index) => cars[index].Transmission.Gear;
-    internal double EngineRpm(int index) => cars[index].Retired ? 0.0 : cars[index].Transmission.EngineRpm;
+    internal bool EnginesRunning { get; set; } = true;
+    internal double EngineRpm(int index) =>
+        EnginesRunning && !cars[index].Retired ? cars[index].Transmission.EngineRpm : 0.0;
 
     public bool Retired(int index) => cars[index].Retired;
 
@@ -1319,7 +1321,25 @@ internal sealed class RaceSessionRun
         return pace;
     }
 
-    public void AdvanceClock(float seconds, bool? raceLapUnderCaution = null)
+    internal void AdvanceTireTemperature(int i, float seconds, float weaveLateralG = 0f)
+    {
+        if (usesSpringPerformance && seconds > 0f)
+        {
+            float longitudinalG = (thermalSpeeds[i] - previousThermalSpeeds[i]) / seconds / 9.80665f;
+            float lateralG = thermalOnTrack[i] ? thermalSpeeds[i] * thermalSpeeds[i] * tireTemperatures.CurvatureAt(thermalDistances[i]) / 9.80665f + weaveLateralG : 0f;
+            dynamicLoads[i].Advance(SetupForCar(i), Fuel(i), longitudinalG, lateralG, seconds);
+        }
+        tireTemperatures.Advance(cars[i].Result.car, seconds, thermalDistances[i],
+            thermalSpeeds[i], previousThermalSpeeds[i],
+            usesSpringPerformance ? simulationContext.Track : null, SetupForCar(i), thermalRacing[i], Weather.TrackFahrenheit, Fuel(i), usesSpringPerformance ? dynamicLoads[i] : null, onTrack: thermalOnTrack[i],
+            heatFactor: i == 0 && thermalRacing[i] && DriverAggressionBonus > 0f ? 1.05f : 1f,
+            weaveLateralG: weaveLateralG);
+        previousThermalSpeeds[i] = thermalSpeeds[i];
+        thermalSpeeds[i] = 0f;
+        thermalRacing[i] = false;
+    }
+
+    public void AdvanceClock(float seconds, bool? raceLapUnderCaution = null, float[] tireWeaveLateralG = null)
     {
         for (int i = 0; i < cars.Length; i++)
         {
@@ -1329,19 +1349,7 @@ internal sealed class RaceSessionRun
                 pedalInputs[i] = StepPedal(pedalInputs[i], demand, seconds, brakeInputs[i] > 0f);
             }
             draftDrive[i] = default;
-            if (usesSpringPerformance && seconds > 0f)
-            {
-                float longitudinalG = (thermalSpeeds[i] - previousThermalSpeeds[i]) / seconds / 9.80665f;
-                float lateralG = thermalOnTrack[i] ? thermalSpeeds[i] * thermalSpeeds[i] * tireTemperatures.CurvatureAt(thermalDistances[i]) / 9.80665f : 0f;
-                dynamicLoads[i].Advance(SetupForCar(i), Fuel(i), longitudinalG, lateralG, seconds);
-            }
-            tireTemperatures.Advance(cars[i].Result.car, seconds, thermalDistances[i],
-                thermalSpeeds[i], previousThermalSpeeds[i],
-                usesSpringPerformance ? simulationContext.Track : null, SetupForCar(i), thermalRacing[i], Weather.TrackFahrenheit, Fuel(i), usesSpringPerformance ? dynamicLoads[i] : null, onTrack: thermalOnTrack[i],
-                heatFactor: i == 0 && thermalRacing[i] && DriverAggressionBonus > 0f ? 1.05f : 1f);
-            previousThermalSpeeds[i] = thermalSpeeds[i];
-            thermalSpeeds[i] = 0f;
-            thermalRacing[i] = false;
+            AdvanceTireTemperature(i, seconds, tireWeaveLateralG?[i] ?? 0f);
         }
         if (IsRace)
         {

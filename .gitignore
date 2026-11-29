@@ -8,3 +8,7 @@
 /*.sln
 /*.slnx
 /UpgradeLog.htm
+
+# Local broadcast reference for the Unity editor
+/Assets/Editor/LocalRaceAudio/
+/Assets/Editor/LocalRaceAudio.meta

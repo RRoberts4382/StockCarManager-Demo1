@@ -98,6 +98,8 @@ internal sealed class TrackState001Stages
     internal float PacePitEntry => peelOffAt;
     internal int PaceLeaderIndex => leader;
     internal bool DoubleFile => doubleFile;
+    internal bool CanWarmTires => IsCaution && paceMerged && caughtUp && !paceReturning &&
+        !doubleFile && !PaceWaveByActive && !freePassInProgress && freePassLaneBlend == 0f;
     internal bool ReleasingRestartLanes { get; private set; }
     public bool OneToGo => State == SessionTrackState.Caution && !restartHeld && caughtUp && paceMerged && paceDistance >= doubleFileAt;
     internal bool StageWhiteOverriddenByCaution { get; private set; }

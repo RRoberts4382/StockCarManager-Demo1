@@ -93,12 +93,12 @@ internal sealed class TireTemperatureModel
     }
 
     internal void Advance(TeamCar car, float seconds, float distance, float speed, float previousSpeed,
-        TrackDefinition springTrack = null, Setup setup = null, bool racing = true, float trackFahrenheit = 90f, double fuelGallons = 0d, DynamicTireLoads dynamicLoads = null, bool onTrack = true, float heatFactor = 1f)
+        TrackDefinition springTrack = null, Setup setup = null, bool racing = true, float trackFahrenheit = 90f, double fuelGallons = 0d, DynamicTireLoads dynamicLoads = null, bool onTrack = true, float heatFactor = 1f, float weaveLateralG = 0f)
     {
         if (car == null || seconds <= 0f)
             return;
 
-        float lateralG = onTrack ? Mathf.Clamp(speed * speed * CurvatureAt(distance) / 9.80665f, -3.5f, 3.5f) : 0f;
+        float lateralG = onTrack ? Mathf.Clamp(speed * speed * CurvatureAt(distance) / 9.80665f + weaveLateralG, -3.5f, 3.5f) : 0f;
         float brakingG = Mathf.Clamp((previousSpeed - speed) / seconds / 9.80665f, 0f, 2.7f);
         float rollingHeat = Mathf.Clamp01(speed / 55f) * 75f;
         Vector2 shockMotion = springTrack != null && onTrack ? ShockMotionAt(distance, speed) : Vector2.zero;

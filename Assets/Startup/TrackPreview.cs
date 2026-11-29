@@ -1224,7 +1224,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             bool stagePace = stages?.HasPaceCar == true;
             var pace = stagePace ? stages.PacePosition() : raceStart.PacePosition();
             bool returning = stagePace ? stages.PaceReturning : raceStart.PaceReturning;
-            if (raceStart.State == SessionTrackState.TrackClosed || returning && pace.OnPitRoad && pace.ParkingBlend >= 1f)
+            if (returning && pace.OnPitRoad && pace.ParkingBlend >= 1f)
                 return false;
         }
 
@@ -1720,6 +1720,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         SetSessionSpeed(1);
         ResetCarLodBudget();
         SessionRun = new RaceSessionRun(session, lapLength, startLine, simulation, speedModel, simulationRandom, initialDistances: sessionDistances);
+        BeginRaceOpening(session.kind == RaceSessionKind.Race);
+        PrepareFormationTireWeaves();
         ResetBodySuspension();
         PrepareRaceStartFireworks(session);
         PrepareGrandstandCameraFlashes(session.kind == RaceSessionKind.Race);
@@ -1926,6 +1928,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (!visible)
         {
             engineAudio?.Stop();
+            raceOpeningSource?.Stop();
+            raceCrowdSource?.Stop();
             tireSmoke?.Clear();
             watkinsGrassDust?.Clear();
             engineSmoke?.Clear();
@@ -1952,6 +1956,17 @@ public sealed partial class TrackPreview : MonoBehaviour
             pausedAt = null;
         }
 
+        if (speed == 0 && sessionSpeed != 0)
+        {
+            raceOpeningSource?.Pause();
+            raceCrowdSource?.Pause();
+        }
+        else if (speed != 0 && sessionSpeed == 0)
+        {
+            raceOpeningSource?.UnPause();
+            raceCrowdSource?.UnPause();
+        }
+
         ApplyCarLodPlaybackOverride(speed);
         sessionSpeed = speed;
     }
@@ -1966,7 +1981,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         RenderIowaFlagStand();
         UpdateIowaSafetyLights();
         UpdateResponseVehicleWarningLights();
-        if (raceCamera == null || !raceCamera.enabled || SessionRun == null || sessionSpeed == 0)
+        UpdateRaceCrowdAudio();
+        if (raceCamera == null || !raceCamera.enabled || SessionRun == null ||
+            !SessionRun.EnginesRunning || sessionSpeed == 0)
         {
             engineAudio?.Stop();
             return;
@@ -1994,15 +2011,17 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UpdateWinnerBurnout(Time.deltaTime))
             return;
 
+        bool holdingRaceGrid = SessionRun != null && UpdateRaceOpening();
         if (SessionRun == null)
         {
             AdvanceSimulation(Time.deltaTime);
         }
         else if (TrackState.HasValue)
         {
-            UpdateTrackStateSession();
+            if (!holdingRaceGrid)
+                UpdateTrackStateSession();
         }
-        else
+        else if (!holdingRaceGrid)
         {
             if (SessionRun.Complete)
                 return;
@@ -2043,7 +2062,6 @@ public sealed partial class TrackPreview : MonoBehaviour
             double visibleSeconds = now - trackClosedSince.Value;
             practice?.UpdateOpening(visibleSeconds);
             qualifying?.UpdateOpening(visibleSeconds);
-            raceStart?.UpdateOpening(visibleSeconds);
             return;
         }
 
@@ -2126,13 +2144,19 @@ public sealed partial class TrackPreview : MonoBehaviour
             for (int i = 0; i < cars.Length; i++)
             {
                 var grid = raceStart.GridPosition(i, 0f);
-                float travel = raceStart.PacedMeters(i, pacedMeters);
+                float travel = raceStart.PacedMeters(i);
                 // The green marker can cut this step's travel short without slowing the cars.
                 float speed = releasingField && !grid.OnPitRoad ? TrackState001RaceStart.PaceSpeed : travel / SessionStep;
                 SessionRun.RecordTravel(i, travel, speed, grid.Distance,
                     reducedBurn: true, onTrack: !grid.OnPitRoad);
             }
             UpdateInitialPacingLanes(SessionStep);
+            for (int i = 0; i < cars.Length; i++)
+            {
+                var grid = raceStart.GridPosition(i, FormationHalfLane);
+                float lateralG = AdvanceFormationTireWeave(i, grid, SessionRun.CurrentSpeed(i), SessionStep);
+                SessionRun.AdvanceTireTemperature(i, SessionStep, lateralG);
+            }
         }
         if (raceStart.State != SessionTrackState.TrackOpen)
             return;
@@ -2755,10 +2779,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (checkTraffic)
         {
             AdvanceDoverApronLanes();
+            AdvanceCautionTireWeaves(seconds);
             ResolveTrackCollisions(seconds);
         }
         AdvanceNorthWilkesboroGarageTravel(seconds);
-        TimingRun?.AdvanceClock(seconds, raceLapUnderCaution: scoringCaution);
+        TimingRun?.AdvanceClock(seconds, raceLapUnderCaution: scoringCaution, tireWeaveLateralG: cautionWeaveLateralG);
         if (stages != null)
             pitMembershipChanged |= HandleStoppedCars(seconds);
         if (pitMembershipChanged && stages?.ReducedFuelBurn == true && stages.ControlsField)
@@ -3782,7 +3807,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                 var grid = raceStart.GridPosition(i, FormationHalfLane);
                 inPit = grid.OnPitRoad;
                 distance = grid.Distance;
-                lane = inPit ? grid.Lane : FormationTrackLane(distance, drivingLanesReady ? drivingLanes[i] : grid.Lane);
+                lane = inPit ? grid.Lane : FormationTrackLane(distance, drivingLanesReady ? drivingLanes[i] : grid.Lane) +
+                    formationTireWeaves[i].Offset;
             }
             else if (!inPit)
                 lane = TireAdjustedLane(i, distance, lane, traffic, out _);
@@ -3964,6 +3990,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private float TireAdjustedLane(int index, float distance, float lane, TrackPitTraffic.Car traffic, out float yawDegrees)
     {
         yawDegrees = 0f;
+        if (raceReleased && cautionWeaveSession && stages?.IsCaution == true)
+            return lane + formationTireWeaves[index].Offset;
         if (!CanApplyTireHandling(index, traffic))
             return lane;
 
@@ -4100,7 +4128,11 @@ public sealed partial class TrackPreview : MonoBehaviour
                 if (grid.OnPitRoad)
                     PositionPitCar(cars[i], grid.Distance, grid.Lane, isRaceFormation: true);
                 else
-                    PositionFormationTrackCar(cars[i], grid.Distance, drivingLanesReady ? drivingLanes[i] : grid.Lane);
+                {
+                    var weave = formationTireWeaves[i];
+                    float formationLane = drivingLanesReady ? drivingLanes[i] : grid.Lane;
+                    PositionFormationTrackCar(cars[i], grid.Distance, formationLane + weave.Offset, weave.LaneSlope);
+                }
                 continue;
             }
 
@@ -5088,14 +5120,16 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         pose = default;
         lane = 0f;
-        if (richmondPaceReturn != null) return false;
+        // The opening pace car starts with the field, so it uses the standard
+        // pit-entry approach even at venues with an authored caution-car bay.
+        if (richmondPaceReturn != null && raceReleased) return false;
         float entry = stages?.HasPaceCar == true ? stages.PacePitEntry : raceStart.PacePitEntry;
         float approachLength = Mathf.Min(100f, lapLength * .45f);
         float start = entry - approachLength;
-        if (distance <= start) return false;
+        if (distance <= start || distance > entry) return false;
 
         Vector2 entryWidths = RoadWidths(entry);
-        float inside = customLayout.InsideSign;
+        float inside = customLayout?.InsideSign ?? -1f;
         float apronOffset = pacePitEntryLane * inside - entryWidths.x * .5f;
         Vector3 mouthCorrection = pacePitEntryPose.position - TrackPoint(entry, pacePitEntryLane, out _, out _);
         lane = ApproachLane(distance);
@@ -5378,10 +5412,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         lane + Mathf.SmoothStep(formationExitLane, 0f,
             (distance - pitTraffic.ExitDistance) / formationMergeLength);
 
-    private void PositionFormationTrackCar(Transform car, float distance, float lane)
+    private void PositionFormationTrackCar(Transform car, float distance, float lane, float laneSlope = 0f)
     {
         float trackLane = FormationTrackLane(distance, lane);
-        PositionTrackCar(car, distance, trackLane);
+        PositionTrackCar(car, distance, trackLane, laneSlope);
 
         // A row can straddle the inside stripe as the apron meets the banking.
         // Derive roll across the wheels so the car banks over its full width.
@@ -8422,6 +8456,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void OnDisable()
     {
         engineAudio?.Stop();
+        raceOpeningSource?.Stop();
+        raceCrowdSource?.Stop();
         DisableBristolLighting();
     }
 

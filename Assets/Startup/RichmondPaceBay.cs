@@ -8,7 +8,7 @@ public sealed partial class TrackPreview
     private enum RichmondPacePhase { Parked, Departing, Pacing, Returning }
 
     private RichmondPacePhase richmondPacePhase;
-    private PaceBayRoute richmondPaceReturn, richmondInitialDeparture, richmondCautionDeparture;
+    private PaceBayRoute richmondPaceReturn, richmondCautionDeparture;
     private PaceBayRoute richmondPaceDeparture;
     private Vector3 richmondPaceBay;
     private Quaternion richmondPaceBayHeading;
@@ -55,9 +55,9 @@ public sealed partial class TrackPreview
             outbound[^1] = SampleTrafficPosition(pitVehicle, paceBayPitJoin, 0f);
             pitTraffic.PaceBayParkingDistance = entry;
             richmondPaceReturn = new PaceBayRoute(new List<Vector3>(inbound));
-            richmondInitialDeparture = richmondCautionDeparture = new PaceBayRoute(new List<Vector3>(outbound));
+            richmondCautionDeparture = new PaceBayRoute(new List<Vector3>(outbound));
             richmondPaceDriveIntoYardAt = 0f;
-            richmondPacePhase = RichmondPacePhase.Parked;
+            richmondPacePhase = RichmondPacePhase.Pacing;
             richmondPaceTravel = 0f;
             return;
         }
@@ -84,21 +84,19 @@ public sealed partial class TrackPreview
         richmondPaceDriveIntoYardAt = new PaceBayRoute(returning).Length;
         returning.AddRange(inbound.Skip(1));
         richmondPaceReturn = new PaceBayRoute(returning);
-        richmondInitialDeparture = DepartureRoute(outbound, departureRun, true);
-        richmondCautionDeparture = DepartureRoute(outbound, departureRun, false);
-        richmondPacePhase = RichmondPacePhase.Parked;
+        richmondCautionDeparture = DepartureRoute(outbound, departureRun);
+        richmondPacePhase = RichmondPacePhase.Pacing;
         richmondPaceTravel = 0f;
 
-        PaceBayRoute DepartureRoute(Vector3[] markersOnPath, float gateDistance, bool formation)
+        PaceBayRoute DepartureRoute(Vector3[] markersOnPath, float gateDistance)
         {
             var route = new List<Vector3>(markersOnPath);
             float gateOffset = LaneAt(route[^1], pitExit + gateDistance);
             Sample(gateDistance, richmondPaceJoinAfterExit, offset =>
             {
                 float station = pitExit + offset;
-                float target = formation ? FormationTrackLane(station, 0f) : 0f;
                 float blend = Mathf.InverseLerp(gateDistance, richmondPaceJoinAfterExit, offset);
-                return TrackPoint(station, Mathf.SmoothStep(gateOffset, target, blend), out _, out _);
+                return TrackPoint(station, Mathf.SmoothStep(gateOffset, 0f, blend), out _, out _);
             }, route, includeBeginning: false);
             return new PaceBayRoute(route);
         }
@@ -143,10 +141,9 @@ public sealed partial class TrackPreview
         switch (richmondPacePhase)
         {
             case RichmondPacePhase.Parked:
-                if (returning || raceStart.State == SessionTrackState.TrackClosed ||
-                    virtualPace.OnPitRoad && virtualPace.Distance < pitParking)
+                if (!stagePace || returning || virtualPace.OnPitRoad && virtualPace.Distance < pitParking)
                     return;
-                richmondPaceDeparture = stagePace ? richmondCautionDeparture : richmondInitialDeparture;
+                richmondPaceDeparture = richmondCautionDeparture;
                 richmondPaceTravel = 0f;
                 richmondPacePhase = RichmondPacePhase.Departing;
                 break;
@@ -234,10 +231,11 @@ public sealed partial class TrackPreview
                 PositionRoute(richmondPaceReturn);
                 break;
             default:
+                if (!raceReleased && !raceStart.PaceReturning)
+                    return false;
                 if (!virtualPace.OnPitRoad)
                     return PositionRichmondPacePitApproach(virtualPace.Distance);
-                PositionPitCar(paceCar, virtualPace.Distance,
-                    isRaceFormation: pitTraffic.PaceBayParkingDistance.HasValue && !raceReleased && !raceStart.PaceReturning);
+                PositionPitCar(paceCar, virtualPace.Distance);
                 break;
         }
         return true;

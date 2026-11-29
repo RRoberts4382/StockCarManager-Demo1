@@ -3,10 +3,24 @@ using UnityEngine;
 
 internal sealed class TrackState001RaceStart
 {
-    private const double OpeningDelay = 5.0;
+    internal const double OpeningDelay = 5.0;
     internal const float PaceSpeed = 32f;
     private const float FormationPositionVariation = .55f;
     private const float VariationFadeDistance = 120f;
+    private const float RolloutAcceleration = 3.4f;
+    private const float FirstRowReactionSeconds = .45f;
+    private const float FollowingRowReactionSeconds = .30f;
+    private const float PackUpPitSpeedFraction = .74f;
+    private const float PackUpSpreadTolerance = 2.5f;
+    private const float MaxClosingSpeed = 6f;
+    private const float PaceGapAllowance = 2.5f;
+
+    private struct FormationRow
+    {
+        public float Station;
+        public float PreviousStation;
+        public float Speed;
+    }
     private readonly TrackPitTraffic pit;
     private readonly int[] slots;
     private readonly float rowSpacing;
@@ -14,20 +28,22 @@ internal sealed class TrackState001RaceStart
     private readonly float peelOffAt;
     private readonly float greenAt;
     private readonly float parkingDistance;
-    private readonly float firstRowOffset;
+    private readonly FormationRow[] formationRows;
     private readonly float positionVariation;
     private float progress;
     private float rolloutSeconds;
     private float fieldLead;
     private float paceLead;
     private float flashTime;
-    private float previousProgress;
+    private float paceSpeed;
+    private float pitReturnSpeed;
+    private bool fieldPacked;
     private float previousFieldLead;
     private float previousFlashTime;
     private TrackPitTraffic.Car returningPaceCar;
 
     public SessionTrackState State { get; private set; } = SessionTrackState.TrackClosed;
-    public int SecondsUntilRelease { get; private set; } = 5;
+    public int SecondsUntilRelease { get; private set; } = (int)OpeningDelay;
     internal bool OneToGo => State == SessionTrackState.Pacing && paceLead >= lightsOffAt;
     public bool LightsVisible => paceLead < lightsOffAt && flashTime % 0.5f < 0.25f;
     internal bool PaceReturning => returningPaceCar != null;
@@ -35,7 +51,7 @@ internal sealed class TrackState001RaceStart
     public float TimingStartLine { get; }
     public float FormationProgress => progress;
     internal float GreenDistance => greenAt;
-    internal float? OnTrackFieldLead => progress - firstRowOffset >= pit.RouteLength ? fieldLead : null;
+    internal float? OnTrackFieldLead => formationRows[0].Station >= pit.RouteLength ? fieldLead : null;
 
     public float RacingSpeed(float targetSpeed, float secondsSinceGreen) =>
         Mathf.Lerp(PaceSpeed, targetSpeed, Mathf.Clamp01(secondsSinceGreen / 3f));
@@ -49,11 +65,17 @@ internal sealed class TrackState001RaceStart
         rowSpacing = Math.Min(4.5f, pit.RoadLength / (rows + 2));
         positionVariation = Mathf.Clamp((rowSpacing - VehicleCollision001.ContactLength - .15f) * .5f,
             0f, FormationPositionVariation);
-        firstRowOffset = rowSpacing;
+        formationRows = new FormationRow[rows];
         // Center the race grid on the through lane, with the pace car one row ahead.
         float gridHalfLength = (rows - 1) * rowSpacing * .5f;
         float pitRoadMidpoint = (pit.RoadStart + pit.RoadEnd) * .5f;
-        progress = pitRoadMidpoint + gridHalfLength + firstRowOffset;
+        progress = pitRoadMidpoint + gridHalfLength + rowSpacing;
+        for (int row = 0; row < rows; row++)
+        {
+            float station = progress - (row + 1) * rowSpacing;
+            formationRows[row].Station = formationRows[row].PreviousStation = station;
+        }
+        fieldLead = ToTrackDistance(formationRows[0].Station);
         parkingDistance = pit.ParkingDistance;
 
         lightsOffAt = NextAtOrAfter(pit.ExitDistance, startLine, lapLength);
@@ -66,11 +88,11 @@ internal sealed class TrackState001RaceStart
     private static float NextAtOrAfter(float distance, float marker, float lapLength) =>
         marker + Mathf.Ceil((distance - marker) / lapLength) * lapLength;
 
-    public void UpdateOpening(double visibleSeconds)
+    public void UpdateOpening(double visibleSeconds, double openingDelay = OpeningDelay)
     {
         flashTime = (float)visibleSeconds;
-        SecondsUntilRelease = Math.Max(0, (int)Math.Ceiling(OpeningDelay - visibleSeconds));
-        if (visibleSeconds >= OpeningDelay)
+        SecondsUntilRelease = Math.Max(0, (int)Math.Ceiling(openingDelay - visibleSeconds));
+        if (visibleSeconds >= openingDelay)
             State = SessionTrackState.Pacing;
     }
 
@@ -80,62 +102,114 @@ internal sealed class TrackState001RaceStart
         flashTime += seconds;
         if (State == SessionTrackState.Pacing)
         {
-            previousProgress = progress;
             previousFieldLead = fieldLead;
-            float speed = progress < pit.RouteLength ? Math.Min(PaceSpeed, pit.SpeedLimit) : PaceSpeed;
-            if (progress < pit.RouteLength)
-            {
-                // Vary the rollout speed together so spacing and pit speed limits hold.
-                float variation = .0125f + PaceSpeedVariation(0, flashTime + 3f, .0125f);
-                speed *= 1f - PitVariationBlend(progress) * variation;
-            }
-            progress += speed * seconds;
             rolloutSeconds += seconds;
-            paceLead = pit.ExitDistance + progress - pit.RouteLength;
-            fieldLead = Math.Min(paceLead - firstRowOffset, greenAt);
+
+            // Keep the pace car below the pit limit while the staggered rows close up.
+            // Hold that speed until the tail has cleared the pit exit as well.
+            float tailGap = progress - formationRows.Length * rowSpacing - formationRows[^1].Station;
+            if (rolloutSeconds >= RowReactionDelay(formationRows.Length - 1) &&
+                tailGap <= PackUpSpreadTolerance)
+                fieldPacked = true;
+            float packUpSpeed = Mathf.Min(PaceSpeed, pit.SpeedLimit * PackUpPitSpeedFraction);
+            float paceTarget = fieldPacked && formationRows[^1].Station >= pit.RouteLength ? PaceSpeed : packUpSpeed;
+            if (progress >= pit.RouteLength && returningPaceCar == null)
+            {
+                float leadGap = progress - formationRows[0].Station - rowSpacing;
+                float correction = (PaceGapAllowance - leadGap) * .9f;
+                paceTarget = Mathf.Min(paceTarget, Mathf.Max(packUpSpeed, formationRows[0].Speed + correction));
+            }
+            float aheadPreviousStation = progress;
+            progress += RolloutTravel(progress, rolloutSeconds, seconds, paceTarget, ref paceSpeed);
+            paceLead = ToTrackDistance(progress);
+
+            float aheadSpeed = paceSpeed;
+            float nextStation = progress - rowSpacing;
+            float greenStation = pit.RouteLength + greenAt - pit.ExitDistance;
+            for (int row = 0; row < formationRows.Length; row++)
+            {
+                ref FormationRow formation = ref formationRows[row];
+                formation.PreviousStation = formation.Station;
+                float rowSeconds = rolloutSeconds - RowReactionDelay(row);
+                float gap = Mathf.Max(0f, aheadPreviousStation - rowSpacing - formation.PreviousStation);
+                float target = Mathf.Min(PaceSpeed, aheadSpeed + Mathf.Min(gap * .9f, MaxClosingSpeed));
+                float travel = RolloutTravel(formation.Station, rowSeconds, seconds, target, ref formation.Speed);
+                float limit = row == 0 ? Mathf.Min(nextStation, greenStation) : nextStation;
+                formation.Station = Mathf.Min(formation.Station + travel, Mathf.Max(formation.Station, limit));
+                if (formation.Station < formation.PreviousStation + travel)
+                    formation.Speed = (formation.Station - formation.PreviousStation) / seconds;
+                nextStation = formation.Station - rowSpacing;
+                aheadPreviousStation = formation.PreviousStation;
+                aheadSpeed = formation.Speed;
+            }
+            fieldLead = formationRows[0].Station >= greenStation
+                ? greenAt : ToTrackDistance(formationRows[0].Station);
             if (returningPaceCar == null && paceLead >= peelOffAt)
             {
                 returningPaceCar = new TrackPitTraffic.Car { TrackDistance = peelOffAt, InPit = true };
-                seconds = Mathf.Clamp((paceLead - peelOffAt) / speed, 0f, seconds);
+                pitReturnSpeed = paceSpeed;
+                seconds = Mathf.Clamp((paceLead - peelOffAt) / paceSpeed, 0f, seconds);
             }
             if (fieldLead >= greenAt)
                 State = SessionTrackState.TrackOpen;
         }
 
         if (returningPaceCar != null)
-            pit.Advance(returningPaceCar, seconds, Math.Min(PaceSpeed, pit.SpeedLimit), parkingDistance);
+        {
+            float previousReturnSpeed = pitReturnSpeed;
+            pitReturnSpeed = Mathf.MoveTowards(pitReturnSpeed, Mathf.Min(PaceSpeed, pit.SpeedLimit),
+                RolloutAcceleration * seconds);
+            pit.Advance(returningPaceCar, seconds, (previousReturnSpeed + pitReturnSpeed) * .5f, parkingDistance);
+        }
     }
 
     public (bool OnPitRoad, float Distance, float Lane) GridPosition(int index, float lane)
     {
         int slot = slots[index];
-        float offset = slot / 2 * rowSpacing;
-        float distance = progress - firstRowOffset - offset;
+        int row = slot / 2;
+        float distance = formationRows[row].Station;
         float side = slot % 2 == 0 ? -lane : lane;
         // Both cars in a row drift together, keeping the two lanes apart.
         float pitLane = lane > 0f
-            ? side + PitVariationBlend(distance) * PaceSpeedVariation(slot / 2, flashTime, Mathf.Min(.08f, lane * .1f))
+            ? side + PitVariationBlend(distance, rolloutSeconds - RowReactionDelay(row)) *
+                PaceSpeedVariation(row, flashTime, Mathf.Min(.08f, lane * .1f))
             : side;
         return distance < pit.RouteLength ? (true, distance, pitLane)
-            : (false, fieldLead - offset + FormationVariation(index, distance, fieldLead, flashTime), side);
+            : (false, ToTrackDistance(distance) + FormationVariation(index, distance, fieldLead, flashTime), side);
     }
 
-    private float PitVariationBlend(float distance)
+    private float ToTrackDistance(float station) => pit.ExitDistance + (station - pit.RouteLength);
+
+    private static float RowReactionDelay(int row) => FirstRowReactionSeconds + row * FollowingRowReactionSeconds;
+
+    private float RolloutTravel(float station, float movingSeconds, float stepSeconds, float targetSpeed, ref float speed)
+    {
+        float seconds = Mathf.Clamp(movingSeconds, 0f, stepSeconds);
+        if (station < pit.RouteLength)
+        {
+            targetSpeed = Mathf.Min(pit.SpeedLimit, targetSpeed);
+            float variation = .0125f + PaceSpeedVariation(0, flashTime + 3f, .0125f);
+            targetSpeed *= 1f - PitVariationBlend(station, movingSeconds) * variation;
+        }
+
+        float previousSpeed = speed;
+        speed = Mathf.Min(station < pit.RouteLength ? pit.SpeedLimit : PaceSpeed,
+            Mathf.MoveTowards(speed, targetSpeed, RolloutAcceleration * seconds));
+        return (previousSpeed + speed) * .5f * seconds;
+    }
+
+    private float PitVariationBlend(float distance, float movingSeconds)
     {
         float room = Mathf.Min(distance - pit.RoadStart, pit.RoadEnd - distance);
-        return Mathf.SmoothStep(0f, 1f, room / 12f) * Mathf.SmoothStep(0f, 1f, rolloutSeconds);
+        return Mathf.SmoothStep(0f, 1f, room / 12f) * Mathf.SmoothStep(0f, 1f, movingSeconds);
     }
 
-    internal float PacedMeters(int index, float fallback)
+    internal float PacedMeters(int index)
     {
-        float offset = firstRowOffset + slots[index] / 2 * rowSpacing;
-        float before = previousProgress - offset;
-        if (before < pit.RouteLength)
-            return fallback;
-
-        float previousVariation = FormationVariation(index, before, previousFieldLead, previousFlashTime);
-        float currentVariation = FormationVariation(index, progress - offset, fieldLead, flashTime);
-        return Mathf.Max(0f, fieldLead - previousFieldLead + currentVariation - previousVariation);
+        FormationRow row = formationRows[slots[index] / 2];
+        float previousVariation = FormationVariation(index, row.PreviousStation, previousFieldLead, previousFlashTime);
+        float currentVariation = FormationVariation(index, row.Station, fieldLead, flashTime);
+        return Mathf.Max(0f, row.Station - row.PreviousStation + currentVariation - previousVariation);
     }
 
     private float FormationVariation(int index, float distance, float lead, float time)
