@@ -150,7 +150,7 @@ public sealed partial class TrackPreview
         }
     }
 
-    private void AddIowaFanFurnishings(IowaPitWorkMesh furnishings)
+    private void AddIowaFanFurnishings(IowaPitWorkMesh furnishings, string name = "Iowa pit walkway amenities")
     {
         var palette = new Texture2D(IowaPitWorkMesh.PartCount, 1, TextureFormat.RGBA32, false)
         {
@@ -168,7 +168,7 @@ public sealed partial class TrackPreview
         Material paint = MakeMaterial(Color.white);
         paint.SetTexture("_BaseMap", palette);
         paint.SetFloat("_Smoothness", .17f);
-        var root = CreateObject("Iowa pit walkway amenities", transform);
+        var root = CreateObject(name, transform);
         Mesh mesh = furnishings.Build(root.name, 0, 1);
         roadMeshes.Add(mesh);
         root.AddComponent<MeshFilter>().sharedMesh = mesh;

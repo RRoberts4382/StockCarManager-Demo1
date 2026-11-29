@@ -572,6 +572,12 @@ public sealed partial class TrackPreview
         var grills = new IowaRvMesh();
         var carts = new IowaRvMesh();
         var tents = new IowaRvMesh();
+        const float tentHalfWidth = 1.15f;
+        const float tentHalfLength = 1.38f;
+        var canopyModels = LoadTracksideCanopies(tentHalfWidth, tentHalfLength);
+        Transform canopyGroup = null;
+        int nextCanopy = 0;
+        TrackCanopyAppearance canopyAppearance = null;
         var random = new System.Random(352781);
         for (int i = 1; i < spaces.Count; i += 2)
         {
@@ -584,8 +590,8 @@ public sealed partial class TrackPreview
                 grills.AddGrill(grill.Center, grill.Heading, i % 5 == 0);
             if (i % 5 == 1 && TryFindSite(camper, .71f, 1.23f, out var cart))
                 carts.AddGolfCart(cart.Center, cart.Heading, random.Next(8));
-            if (i % 11 == 1 && TryFindSite(camper, 1.15f, 1.38f, out var tent))
-                tents.AddTent(tent.Center, tent.Heading, 4 + random.Next(4));
+            if (i % 11 == 1)
+                AddCampCanopy(camper);
             if (TryFindSite(camper, .39f, .39f, out var visitor))
                 QueueIowaStandingFan(visitor.Center, (camper.Center - visitor.Center).normalized, 35191 + i * 311);
             if (i % 7 == 1 && TryFindSite(camper, .44f, 1.35f, out var walker))
@@ -595,6 +601,35 @@ public sealed partial class TrackPreview
         AddIowaVehicleMesh("Iowa campsite barbecue grills", grills, surfaces);
         AddIowaVehicleMesh("Iowa campsite golf carts", carts, surfaces);
         AddIowaVehicleMesh("Iowa campsite tents", tents, surfaces);
+
+        void AddCampCanopy(IowaParkingSpace camper)
+        {
+            var canopy = canopyModels.Count > 0 ? canopyModels[nextCanopy] : default;
+            bool foundSite = TryFindSite(camper, canopy.Source != null ? canopy.HalfWidth : tentHalfWidth,
+                canopy.Source != null ? canopy.HalfLength : tentHalfLength, out var tent);
+            if (!foundSite && canopyModels.Count > 1 &&
+                (canopy.HalfWidth > tentHalfWidth || canopy.HalfLength > tentHalfLength))
+            {
+                // A wider tent needs more space. Use a regular canopy if this campsite is too tight.
+                int fallback = (nextCanopy + 1) % canopyModels.Count;
+                canopy = canopyModels[fallback];
+                foundSite = TryFindSite(camper, canopy.HalfWidth, canopy.HalfLength, out tent);
+            }
+            if (!foundSite)
+                return;
+
+            int fabric = 4 + random.Next(4);
+            if (canopy.Source == null)
+            {
+                tents.AddTent(tent.Center, tent.Heading, fabric);
+                return;
+            }
+
+            canopyGroup ??= CreateObject("Iowa campsite canopies", transform).transform;
+            canopyAppearance ??= new TrackCanopyAppearance(this, definition.id);
+            canopyAppearance.Place(canopyGroup, canopy, tent.Center, tent.Heading);
+            nextCanopy = (nextCanopy + 1) % canopyModels.Count;
+        }
 
         bool TryFindSite(IowaParkingSpace camper, float width, float length, out IowaParkingSpace placed)
         {
@@ -617,6 +652,69 @@ public sealed partial class TrackPreview
             placed = default;
             return false;
         }
+    }
+
+    private static List<(Transform Source, Vector3 GroundCenter, float Scale, float HalfWidth, float HalfLength)>
+        LoadTracksideCanopies(float standardHalfWidth, float standardHalfLength)
+    {
+        var result = new List<(Transform, Vector3, float, float, float)>(4);
+        var asset = Resources.Load<GameObject>("Startup/TradeShowCanopies");
+        if (asset == null)
+            return result;
+
+        var toAsset = asset.transform.worldToLocalMatrix;
+        foreach (Transform variant in asset.transform)
+        {
+            if (variant.name is not ("Canopy Compact" or "Canopy Square" or "Canopy Tall" or "Canopy Tent"))
+                continue;
+
+            // Measure the entire canopy in the collection's coordinates, including its roof overhangs.
+            Bounds bounds = default;
+            bool hasBounds = false;
+            foreach (var part in variant.GetComponentsInChildren<MeshFilter>())
+            {
+                if (part.sharedMesh == null)
+                    continue;
+
+                Bounds meshBounds = part.sharedMesh.bounds;
+                Matrix4x4 toCollection = toAsset * part.transform.localToWorldMatrix;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    Vector3 point = meshBounds.center + Vector3.Scale(meshBounds.extents, new Vector3(
+                        (corner & 1) == 0 ? -1f : 1f, (corner & 2) == 0 ? -1f : 1f, (corner & 4) == 0 ? -1f : 1f));
+                    point = toCollection.MultiplyPoint3x4(point);
+                    if (hasBounds)
+                        bounds.Encapsulate(point);
+                    else
+                    {
+                        bounds = new Bounds(point, Vector3.zero);
+                        hasBounds = true;
+                    }
+                }
+            }
+
+            Vector3 size = bounds.size;
+            if (size.x <= 0f || size.y <= 0f || size.z <= 0f)
+                continue;
+
+            const float canopyHeight = 2.8f;
+            float scale = canopyHeight / size.y;
+            float halfWidth = standardHalfWidth;
+            float halfLength = standardHalfLength;
+            if (variant.name == "Canopy Tent")
+            {
+                halfWidth = size.x * scale * .5f;
+                halfLength = size.z * scale * .5f;
+            }
+            else
+            {
+                scale = Mathf.Min(1f, Mathf.Min(scale, Mathf.Min(
+                    standardHalfWidth * 2f / size.x, standardHalfLength * 2f / size.z)));
+            }
+            Vector3 floorCenter = new(bounds.center.x, bounds.min.y, bounds.center.z);
+            result.Add((variant, floorCenter - variant.localPosition, scale, halfWidth, halfLength));
+        }
+        return result;
     }
 
     private readonly struct IowaParkingSpace

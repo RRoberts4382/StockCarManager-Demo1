@@ -136,6 +136,7 @@ public sealed partial class TrackPreview
         var carts = new IowaRvMesh();
         var grills = new IowaRvMesh();
         var occupied = new List<Vector2>();
+        var campsiteProps = new List<IowaParkingSpace>();
         int campsiteIndex = 0;
         int seed = 22051;
 
@@ -211,6 +212,7 @@ public sealed partial class TrackPreview
         AddIowaVehicleMesh("Watkins Glen camping RVs", campers, palette);
         AddIowaVehicleMesh("Watkins Glen camping golf carts", carts, palette);
         AddIowaVehicleMesh("Watkins Glen camping grills", grills, palette);
+        DrawWatkinsCanopies(site, campsiteProps, Ground, RouteClearance, PavementDistance);
         DrawWatkinsTrees(ClearTree, Ground);
         int fenceFans = AddFenceFans();
 #if UNITY_EDITOR
@@ -343,11 +345,23 @@ public sealed partial class TrackPreview
             var grill = p - along * (wallRow ? 1.4f : 3f) + awayFromTrack * (wallRow ? 6.8f : 3.6f);
             var fan = grill + awayFromTrack * 1.2f;
             if (campsiteIndex % 3 == 0 && ClearProp(cart, zone))
-                carts.AddGolfCart(Ground(cart), heading, campsiteIndex % 8);
+            {
+                Vector3 position = Ground(cart);
+                carts.AddGolfCart(position, heading, campsiteIndex % 8);
+                campsiteProps.Add(new IowaParkingSpace(position, heading, .85f, 1.35f));
+            }
             if ((wallRow || campsiteIndex % 2 == 0) && ClearProp(grill, zone))
-                grills.AddGrill(Ground(grill), heading, campsiteIndex % 4 == 0);
+            {
+                Vector3 position = Ground(grill);
+                grills.AddGrill(position, heading, campsiteIndex % 4 == 0);
+                campsiteProps.Add(new IowaParkingSpace(position, heading, .58f, .58f));
+            }
             if (ClearProp(fan, zone))
-                QueueIowaStandingFan(Ground(fan), new Vector3(-awayFromTrack.x, 0f, -awayFromTrack.y), seed++);
+            {
+                Vector3 position = Ground(fan);
+                QueueIowaStandingFan(position, new Vector3(-awayFromTrack.x, 0f, -awayFromTrack.y), seed++);
+                campsiteProps.Add(new IowaParkingSpace(position, Quaternion.identity, .46f, .46f));
+            }
             return true;
         }
 
