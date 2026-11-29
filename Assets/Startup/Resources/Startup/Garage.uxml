@@ -133,16 +133,22 @@
                 </ui:VisualElement>
                 <ui:VisualElement class="schedule-details team-home-panel">
                     <ui:Label text="Event details" class="team-home-heading" />
-                    <ui:Label name="scheduleStatus" class="garage-detail schedule-status" />
-                    <ui:Button name="eventCarPicker" text="Choose Race Car" class="nav-button settings-button" tooltip="Choose the chassis entered in the selected race." />
-                    <ui:VisualElement name="scheduleTrackOutline" class="schedule-track-outline" picking-mode="Ignore" />
+                    <ui:VisualElement class="schedule-track-info">
+                        <ui:Label name="scheduleTrackName" class="garage-detail schedule-track-name" style="display: none;" />
+                        <ui:Label name="scheduleStatus" class="garage-detail schedule-status" />
+                        <ui:VisualElement name="scheduleTrackOutline" class="schedule-track-outline" picking-mode="Ignore" />
+                    </ui:VisualElement>
                     <ui:VisualElement name="scheduleTrackRatings" class="track-ratings" />
-                    <ui:VisualElement class="schedule-event-actions">
-                        <ui:Button name="scheduleTestSessionButton" text="Test Session" class="settings-button schedule-action-button" tooltip="Run a solo test session on the selected track with your car." />
-                        <ui:VisualElement class="schedule-action-spacer" picking-mode="Ignore" />
-                        <ui:Button name="simulateSeasonButton" text="Simulate Season" class="settings-button schedule-action-button" tooltip="Temporary testing: generate random results for all remaining events without running race simulations, then move to the day after the last race." />
-                        <ui:Button name="simulateEventButton" text="Simulate Event" class="settings-button schedule-action-button" tooltip="Simulate the selected race event." />
-                        <ui:Button name="startRaceButton" text="Go To Event" class="settings-button schedule-action-button" tooltip="Open the selected event or view its results." />
+                    <ui:Button name="eventCarPicker" text="Choose Race Car" class="nav-button settings-button" tooltip="Choose the chassis entered in the selected race." />
+                    <ui:VisualElement class="schedule-event-footer">
+                        <ui:VisualElement name="scheduleSelectedCar" style="display: none;" />
+                        <ui:VisualElement class="schedule-event-actions">
+                            <ui:Button name="scheduleTestSessionButton" text="Test Session" class="settings-button schedule-action-button" tooltip="Run a solo test session on the selected track with your car." />
+                            <ui:VisualElement class="schedule-action-spacer" picking-mode="Ignore" />
+                            <ui:Button name="simulateSeasonButton" text="Simulate Season" class="settings-button schedule-action-button" tooltip="Temporary testing: generate random results for all remaining events without running race simulations, then move to the day after the last race." />
+                            <ui:Button name="simulateEventButton" text="Simulate Event" class="settings-button schedule-action-button" tooltip="Simulate the selected race event." />
+                            <ui:Button name="startRaceButton" text="Go To Event" class="settings-button schedule-action-button" tooltip="Open the selected event or view its results." />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -253,11 +259,10 @@
                 <ui:Label name="requiredEmailTooltip" text="A Required Email Message Needs A Response" class="required-email-tooltip" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="carOptionsOverlay" class="skip-race-overlay">
+        <ui:VisualElement name="carOptionsOverlay" class="skip-race-overlay ui-default-font">
             <ui:VisualElement class="garage-entry skip-race-dialog car-options-dialog settings-confirmation-dialog garage-legacy-dialog">
-                <ui:Label name="carOptionsTitle" class="garage-detail schedule-heading" />
-                <ui:ScrollView name="carOptionsRows" />
-                <ui:Label name="carOptionsStatus" class="garage-detail" />
+                <ui:Label name="carOptionsTitle" class="garage-detail schedule-heading car-options-title" />
+                <ui:ScrollView name="carOptionsRows" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" />
                 <ui:VisualElement class="actions settings-footer">
                     <ui:Button name="carOptionsClose" text="Close" class="settings-button" tooltip="Close the car options." />
                 </ui:VisualElement>

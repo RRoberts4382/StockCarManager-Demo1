@@ -66,6 +66,7 @@ public sealed class StartupMenu : MonoBehaviour
     private Button addTeamCarButton;
     private CarComponent? maintenanceComponent;
     private Employee maintenanceEmployee;
+    private readonly Dictionary<VisualElement, bool> carOptionsUnderlayStates = new();
     private readonly Dictionary<VisualElement, bool> maintenanceUnderlayStates = new();
     private bool showingWorkInProgress;
     private readonly CarThumbnails carThumbnails = new CarThumbnails();
@@ -498,6 +499,12 @@ public sealed class StartupMenu : MonoBehaviour
         garageScreen.Q<Button>("simulateSeasonButton").clicked += SimulateSeasonTemporary;
         garageScreen.Q<Button>("eventCarPicker").clicked += ShowRaceCarPicker;
         garageScreen.Q<Button>("carOptionsClose").clicked += CloseCarOptions;
+        garageScreen.Q("carOptionsOverlay").RegisterCallback<KeyDownEvent>(evt =>
+        {
+            if (evt.keyCode != KeyCode.Escape) return;
+            CloseCarOptions();
+            evt.StopPropagation();
+        }, TrickleDown.TrickleDown);
         scheduleTrackOutline = new TrackOutlineView(garageScreen.Q("scheduleTrackOutline"));
         addTeamCarButton = garageScreen.Q<Button>("addTeamCarButton");
         addTeamCarButton.clicked += OpenCarMarket;
@@ -4103,47 +4110,132 @@ public sealed class StartupMenu : MonoBehaviour
     }
 
 
-    private ScrollView OpenCarOptions(string title)
-    {
-        garageScreen.Q<Label>("carOptionsTitle").text = title;
-        garageScreen.Q<Label>("carOptionsStatus").text = "";
-        var rows = garageScreen.Q<ScrollView>("carOptionsRows");
-        rows.Clear();
-        rows.scrollOffset = Vector2.zero;
-        garageScreen.Q("carOptionsOverlay").style.display = DisplayStyle.Flex;
-        garageScreen.Q<Button>("carOptionsClose").Focus();
-        return rows;
-    }
-
-    private void CloseCarOptions()
-    {
-        garageScreen.Q("carOptionsOverlay").style.display = DisplayStyle.None;
-    }
-
     private void ShowRaceCarPicker()
     {
         if (selectedEvent == null || selectedEvent.completed)
             return;
 
-        var rows = OpenCarOptions("Choose Race Car");
-        foreach (var car in activeCareer.cars)
+        var track = catalog.Find(selectedEvent.trackId)?.Definition;
+        var weights = TrackRatings.DisplayAttributes(track?.weights ?? new TrackWeights())
+            .Where(attribute => attribute.Component.HasValue)
+            .Select(attribute => (Component: attribute.Component.Value, Weight: attribute.Value))
+            .ToArray();
+        bool useTrackWeights = track != null && weights.Any(attribute => attribute.Weight > 0f);
+        var assignedCar = AssignedEventCar(selectedEvent);
+        var cars = activeCareer.cars
+            .OrderByDescending(car => car == assignedCar)
+            .ThenByDescending(car => car.chassisType == track?.TrackCategory)
+            .ThenByDescending(car => weights.Sum(attribute =>
+                (useTrackWeights ? attribute.Weight : 1f) * car.GetComponent(attribute.Component).EffectiveValue))
+            .ThenByDescending(ChassisCondition)
+            .ThenBy(car => car.Damage);
+
+        string trackName = string.IsNullOrWhiteSpace(track?.name) ? selectedEvent.trackName : track.name;
+        garageScreen.Q<Label>("carOptionsTitle").text = string.IsNullOrWhiteSpace(trackName)
+            ? "Choose a Race Car" : $"Choose a Race Car for {trackName}";
+        var rows = garageScreen.Q<ScrollView>("carOptionsRows");
+        rows.Clear();
+        rows.scrollOffset = Vector2.zero;
+        var sponsors = ActiveSponsorNames();
+        foreach (var car in cars)
         {
+            var image = carThumbnails.Get(car, sponsors, transparentBackground: true, frontDriverSide: true);
             string reason = RaceCarBlockReason(car, selectedEvent);
-            var image = new Image
+            var row = CreateEventCarOption(car, image, reason, () =>
             {
-                image = carThumbnails.Get(car, ActiveSponsorNames()),
-                scaleMode = ScaleMode.ScaleToFit,
-                pickingMode = PickingMode.Ignore
-            };
-            var row = AddCarOption(rows, $"Chassis # {car.chassisNumber}" + (reason == null ? "" : $"\n{reason}"),
-                image, () =>
-                {
-                    CloseCarOptions();
-                    AssignEventCar(car);
-                });
-            row.SetEnabled(reason == null);
+                CloseCarOptions();
+                AssignEventCar(car);
+            });
+            row.EnableInClassList("car-option-selected", car == assignedCar);
+            rows.Add(row);
         }
+
+        var overlay = garageScreen.Q("carOptionsOverlay");
+        carOptionsUnderlayStates.Clear();
+        foreach (var child in garageScreen.Children())
+        {
+            if (child == overlay) continue;
+            carOptionsUnderlayStates[child] = child.enabledSelf;
+            child.SetEnabled(false);
+        }
+        overlay.style.display = DisplayStyle.Flex;
+        overlay.BringToFront();
+        garageScreen.Q<Button>("carOptionsClose").Focus();
         settings?.RestorePalette();
+    }
+
+    private void CloseCarOptions()
+    {
+        garageScreen.Q("carOptionsOverlay").style.display = DisplayStyle.None;
+        foreach (var state in carOptionsUnderlayStates)
+            state.Key.SetEnabled(state.Value);
+        carOptionsUnderlayStates.Clear();
+        garageScreen.Q<Button>("eventCarPicker").Focus();
+    }
+
+    private static Button CreateEventCarOption(TeamCar car, Texture thumbnail, string reason, System.Action select)
+    {
+        string manufacturer = ManufacturerCatalog.Name(car.manufacturer);
+        var row = new Button(select)
+        {
+            tooltip = reason ?? $"Select {manufacturer} {car.ChassisTypeName.ToLowerInvariant()} chassis {car.chassisNumber}."
+        };
+        PopulateEventCarCard(row, car, thumbnail, reason);
+        row.SetEnabled(reason == null);
+        return row;
+    }
+
+    private static void PopulateEventCarCard(VisualElement row, TeamCar car, Texture thumbnail, string reason)
+    {
+        string manufacturer = ManufacturerCatalog.Name(car.manufacturer);
+        row.AddToClassList("car-option-row");
+        var content = new VisualElement();
+        content.AddToClassList("car-option-content");
+        row.Add(content);
+
+        var identity = new VisualElement();
+        identity.AddToClassList("car-option-identity");
+        content.Add(identity);
+        var manufacturerBadge = new VisualElement { tooltip = manufacturer };
+        manufacturerBadge.AddToClassList("car-option-manufacturer");
+        identity.Add(manufacturerBadge);
+        var logo = ManufacturerCatalog.Logo(car.manufacturer);
+        if (logo != null)
+        {
+            var image = new Image { image = logo, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+            image.AddToClassList("car-option-logo");
+            manufacturerBadge.Add(image);
+        }
+        else
+        {
+            manufacturerBadge.Add(SettingsFormStyle.Label(manufacturer, "car-option-manufacturer-name"));
+        }
+        identity.Add(SettingsFormStyle.Label(car.ChassisTypeName, "car-option-type"));
+        var preview = new Image { image = thumbnail, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+        preview.AddToClassList("car-option-image");
+        identity.Add(preview);
+        var chassisNumber = SettingsFormStyle.Label(
+            string.IsNullOrWhiteSpace(car.chassisNumber) ? "Unassigned" : car.chassisNumber, "car-option-chassis");
+        chassisNumber.tooltip = "Chassis number";
+        identity.Add(chassisNumber);
+
+        var attributes = new VisualElement();
+        attributes.AddToClassList("car-option-attributes");
+        content.Add(attributes);
+        foreach (var component in CarComponentDisplay.Order)
+        {
+            var attribute = new VisualElement();
+            attribute.AddToClassList("car-option-component");
+            attribute.Add(ShopComponentPanel.ComponentIcon(component));
+            attribute.Add(SettingsFormStyle.Label(CarComponentDisplay.Name(component), "car-option-component-name"));
+            TeamCarCard.AddComponentLevel(attribute, car, component);
+            float wear = car.GetComponent(component).Wear;
+            TeamCarCard.AddComponentWear(attribute, wear, $"{wear:P0}");
+            attributes.Add(attribute);
+        }
+
+        if (reason != null)
+            row.Add(SettingsFormStyle.Label(reason, "car-option-unavailable"));
     }
 
     private void ShowCarPaint(TeamCar car)
@@ -4156,20 +4248,6 @@ public sealed class StartupMenu : MonoBehaviour
                 return "Could not save paint scheme. " + ex.Message;
             }
         }, RefreshTeamCars);
-    }
-
-    private static Button AddCarOption(ScrollView rows, string text, VisualElement preview, System.Action action)
-    {
-        var button = new Button(action);
-        button.AddToClassList("car-option-row");
-        preview.AddToClassList("car-option-image");
-        button.Add(preview);
-        var label = new Label(text) { pickingMode = PickingMode.Ignore };
-        label.style.whiteSpace = WhiteSpace.Normal;
-        label.style.flexShrink = 1;
-        button.Add(label);
-        rows.Add(button);
-        return button;
     }
 
     private void OpenCarMaintenance(TeamCar car, CarComponent component)
@@ -4885,8 +4963,8 @@ public sealed class StartupMenu : MonoBehaviour
         }
     }
 
-    private static double UsedChassisCondition(UsedCarListing listing) =>
-        TeamCar.Components.Average(component => 1d - Mathf.Clamp01(listing.car.ComponentWear(component)));
+    private static double ChassisCondition(TeamCar car) =>
+        TeamCar.Components.Average(component => 1d - Mathf.Clamp01(car.ComponentWear(component)));
 
     private void RestoreUsedCarFilters()
     {
@@ -5029,8 +5107,8 @@ public sealed class StartupMenu : MonoBehaviour
         switch (usedCarSort)
         {
             case 1: filtered = filtered.OrderByDescending(listing => listing.price).ToList(); break;
-            case 2: filtered = filtered.OrderByDescending(UsedChassisCondition).ThenBy(listing => listing.price).ToList(); break;
-            case 3: filtered = filtered.OrderBy(UsedChassisCondition).ThenBy(listing => listing.price).ToList(); break;
+            case 2: filtered = filtered.OrderByDescending(listing => ChassisCondition(listing.car)).ThenBy(listing => listing.price).ToList(); break;
+            case 3: filtered = filtered.OrderBy(listing => ChassisCondition(listing.car)).ThenBy(listing => listing.price).ToList(); break;
             default: filtered = filtered.OrderBy(listing => listing.price).ToList(); break;
         }
         garageScreen.Q<Button>("usedCarSortButton").text = UsedCarSortLabels[usedCarSort];
@@ -5225,14 +5303,28 @@ public sealed class StartupMenu : MonoBehaviour
         DisplayTeamStandings(schedule);
         RefreshHomeDashboard();
         var chosenCar = EventCar(selectedEvent);
+        var assignedCar = AssignedEventCar(selectedEvent);
         var carPicker = garageScreen.Q<Button>("eventCarPicker");
         carPicker.style.display = selectedEvent != null && !selectedEvent.completed ? DisplayStyle.Flex : DisplayStyle.None;
-        carPicker.text = chosenCar == null ? "Choose Race Car" : $"Race car - Chassis # {chosenCar.chassisNumber}";
+        carPicker.text = assignedCar == null ? "Choose Race Car" : "Change Race Car";
+
+        var carPreview = garageScreen.Q("scheduleSelectedCar");
+        carPreview.Clear();
+        carPreview.style.display = assignedCar == null ? DisplayStyle.None : DisplayStyle.Flex;
+        if (assignedCar != null)
+        {
+            var thumbnail = carThumbnails.Get(assignedCar, ActiveSponsorNames(), transparentBackground: true, frontDriverSide: true);
+            var card = new VisualElement();
+            string reason = selectedEvent.completed ? null : RaceCarBlockReason(assignedCar, selectedEvent);
+            PopulateEventCarCard(card, assignedCar, thumbnail, reason);
+            card.AddToClassList("car-option-selected");
+            carPreview.Add(card);
+        }
 
         var eventTrack = selectedEvent == null ? null : catalog.Find(selectedEvent.trackId);
         bool available = eventTrack != null;
         scheduleTestSessionButton.SetEnabled(available && !simulatingScheduleEvent && TestSessionCar(selectedEvent) != null);
-        DisplayTrackRatings(garageScreen.Q("scheduleTrackRatings"), eventTrack?.Definition.weights);
+        DisplayTrackRatings(garageScreen.Q("scheduleTrackRatings"), eventTrack?.Definition.weights, tireWearFirst: true);
         scheduleTrackOutline.SetTrack(eventTrack?.Definition);
         bool eventCompleted = selectedEvent?.completed == true;
         bool isNextEvent = next != null && selectedEvent == next;
@@ -5250,6 +5342,9 @@ public sealed class StartupMenu : MonoBehaviour
         startRaceButton.tooltip = eventCompleted ? "View this event's recorded results."
             : !isNextEvent ? "Select the next scheduled event to open it."
             : canFieldDriver ? "Go to the selected race event." : DriverEntryMessage(activeCareer);
+        var trackName = garageScreen.Q<Label>("scheduleTrackName");
+        trackName.text = selectedEvent?.trackName ?? string.Empty;
+        trackName.style.display = selectedEvent == null ? DisplayStyle.None : DisplayStyle.Flex;
         var details = garageScreen.Q<Label>("scheduleStatus");
         if (selectedEvent == null)
         {
@@ -5259,16 +5354,16 @@ public sealed class StartupMenu : MonoBehaviour
         {
             string status = selectedEvent.completed ? "Completed" : !available ? "Track definition unavailable"
                 : !HasDriver(activeCareer) ? "No driver assigned" : DriverInCustody(activeCareer) ? "Driver unavailable"
-                : isNextEvent ? "Next race" : "Upcoming";
-            details.text = $"{selectedEvent.trackName}\n{RaceDate(selectedEvent)}\n{selectedEvent.EffectiveRaceLaps} laps  /  {status}";
+                : isNextEvent ? null : "Upcoming";
+            details.text = $"{RaceDate(selectedEvent)}\n{selectedEvent.EffectiveRaceLaps} laps";
+            if (status != null)
+                details.text += $"  /  {status}";
             if (selectedEvent.completed)
                 details.text += "\n" + (selectedEvent.playerSkipped ? "Team skipped this race" : chosenCar?.ChassisDisplayName ?? "Car not recorded");
             if (!eventCompleted && !canFieldDriver)
                 details.text += "\n" + DriverEntryMessage(activeCareer);
             if (!eventCompleted && chosenCar == null)
                 details.text += "\nChoose a race-ready chassis from the race car list.";
-            if (selectedEvent.purse > 0)
-                details.text += $"\nPurse  /  {RaceFinances.Dollars(selectedEvent.purse)}";
         }
         settings?.RestorePalette();
     }
@@ -5413,14 +5508,17 @@ public sealed class StartupMenu : MonoBehaviour
         }
     }
 
-    internal static void DisplayTrackRatings(VisualElement chart, TrackWeights weights)
+    internal static void DisplayTrackRatings(VisualElement chart, TrackWeights weights, bool tireWearFirst = false)
     {
         chart.Clear();
         chart.style.display = weights == null ? DisplayStyle.None : DisplayStyle.Flex;
         if (weights == null)
             return;
 
-        foreach (var (title, value, component) in TrackRatings.DisplayAttributes(weights))
+        var attributes = TrackRatings.DisplayAttributes(weights);
+        if (tireWearFirst)
+            attributes = attributes.OrderBy(attribute => attribute.Component.HasValue);
+        foreach (var (title, value, component) in attributes)
             AddRatingBar(chart, title, value, component);
     }
 
@@ -5518,20 +5616,25 @@ public sealed class StartupMenu : MonoBehaviour
         return car != null && CanEnterRace(car, race) ? car : null;
     }
 
-    private TeamCar EventGarageCar(ScheduledRace race)
+    private TeamCar AssignedEventCar(ScheduledRace race)
     {
         if (race == null)
             return null;
-        var car = string.IsNullOrEmpty(race.carChassisNumber)
-            ? activeCareer.cars.Find(item => item.number == race.carNumber)
-            : activeCareer.cars.Find(item => item.chassisNumber == race.carChassisNumber);
-        return race.completed ? car : car ?? activeCareer.cars.FirstOrDefault();
+        if (!string.IsNullOrEmpty(race.carChassisNumber))
+            return activeCareer.cars.Find(item => item.chassisNumber == race.carChassisNumber);
+        return race.carNumber > 0 ? activeCareer.cars.Find(item => item.number == race.carNumber) : null;
+    }
+
+    private TeamCar EventGarageCar(ScheduledRace race)
+    {
+        var car = AssignedEventCar(race);
+        return race == null || race.completed ? car : car ?? activeCareer.cars.FirstOrDefault();
     }
 
     private void AssignEventCar(TeamCar car)
     {
         if (selectedEvent == null || selectedEvent.completed || !CanEnterRace(car, selectedEvent) ||
-            EventCar(selectedEvent) == car)
+            AssignedEventCar(selectedEvent) == car)
             return;
         int previous = selectedEvent.carNumber;
         string previousChassis = selectedEvent.carChassisNumber;

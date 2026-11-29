@@ -30,15 +30,19 @@ internal sealed class CarThumbnails : IDisposable
     }
 
     public RenderTexture Get(TeamCar car, string[] sponsorNames, CarPaintStyle? preview = null, bool overhead = false, string cacheScope = null,
-        bool transparentBackground = false, bool retainOrbitScene = true, int? displayNumber = null, TrackDefinition track = null, string displayNumberText = null)
+        bool transparentBackground = false, bool retainOrbitScene = true, int? displayNumber = null, TrackDefinition track = null,
+        string displayNumberText = null, bool frontDriverSide = false)
     {
         int number = displayNumber ?? car.number;
         string numberText = displayNumberText ?? car.rivalRaceNumberText;
         string key = car.chassisNumber ?? number.ToString();
         if (cacheScope != null)
             key = cacheScope + "|" + key;
+        bool bumperView = frontDriverSide && !overhead && !preview.HasValue;
         if (overhead)
             key += ":overhead";
+        if (bumperView)
+            key += ":front-driver-side";
         if (transparentBackground)
             key += ":transparent";
         string highestModel = track?.CarModelForTrack(car.modelResource) ??
@@ -109,6 +113,13 @@ internal sealed class CarThumbnails : IDisposable
             }
             else if (preview.HasValue)
                 PositionOrbitCamera(camera);
+            else if (bumperView)
+            {
+                // The car faces local +Z, with the driver's side on local -X.
+                camera.orthographicSize = 1.08f;
+                camera.transform.localPosition = new Vector3(-4.5f, 0.42f, 4.5f);
+                camera.transform.localRotation = Quaternion.LookRotation(Vector3.right + Vector3.back);
+            }
             else
             {
                 camera.transform.localPosition = new Vector3(4f, 3.5f, 5f);

@@ -108,7 +108,8 @@
 }
 
 .garage-styled .garage-legacy-dialog.car-options-dialog {
-    width: 520px;
+    width: 760px;
+    max-height: 85%;
 }
 
 .garage-styled .garage-legacy-dialog > .settings-footer {
