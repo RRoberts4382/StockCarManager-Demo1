@@ -776,7 +776,7 @@ internal static class CarPaintEditor
         {
             var car = currentCar();
             if (car == null) return;
-            var thumbnails = new CarThumbnails();
+            var thumbnails = new CarThumbnails(tighterOrbit: true);
             var picker = new VisualElement();
             picker.AddToClassList("settings-confirmation-overlay");
             var box = MakeDialog("Choose paint scheme");
@@ -828,10 +828,23 @@ internal static class CarPaintEditor
                         cacheScope: "paint-scheme-" + schemes[i], transparentBackground: true, retainOrbitScene: false),
                     scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore
                 };
-                image.style.height = 72;
+                row.style.flexDirection = FlexDirection.Row;
+                row.style.alignItems = Align.Center;
+                row.style.paddingLeft = 3;
+                row.style.paddingRight = 8;
+                image.style.flexGrow = 1;
+                image.style.flexBasis = 0;
+                image.style.minWidth = 0;
                 image.style.alignSelf = Align.Stretch;
                 row.Add(image);
-                row.Add(SettingsFormStyle.Label(CarPaintStyle.SchemeName(schemes[i]), "settings-note"));
+                var name = SettingsFormStyle.Label(CarPaintStyle.SchemeName(schemes[i]), "settings-note");
+                name.pickingMode = PickingMode.Ignore;
+                name.style.flexShrink = 0;
+                name.style.whiteSpace = WhiteSpace.NoWrap;
+                name.style.unityTextAlign = TextAnchor.MiddleRight;
+                name.style.marginLeft = 4;
+                name.style.marginTop = name.style.marginBottom = 0;
+                row.Add(name);
                 list.Add(row);
             }
             if (selectedRow != null)

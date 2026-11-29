@@ -17,7 +17,8 @@ internal sealed class CarThumbnails : IDisposable
     private float yaw = 55f;
     private float pitch = 16f;
 
-    public CarThumbnails(int width = 256) : this(width, highQuality: false) { }
+    public CarThumbnails(int width = 256, bool tighterOrbit = false)
+        : this(width, highQuality: false, tighterOrbit: tighterOrbit) { }
 
     public static CarThumbnails CreateLargePreview(bool tighterOrbit = false) =>
         new CarThumbnails(2560, highQuality: true, tighterOrbit: tighterOrbit);
