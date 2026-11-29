@@ -106,7 +106,7 @@
 
 - [ ] Fix the bar obstructing the Camaro in-car camera and check all car models for similar obstructions.
 
-- [ ] Investigate and fix why too many cars miss pit-road entry during caution stops.
+- [x] Investigate and fix why too many cars miss pit-road entry during caution stops.
 
 - [x] Extend rubber buildup farther onto the straights and widen the racing groove by 50%.
 

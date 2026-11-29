@@ -176,10 +176,12 @@ internal sealed class TrackPitTraffic
 
     internal System.Func<Car, float, bool> EntryReady;
     internal System.Func<Car, float, bool> CautionTailExitClear;
+    internal System.Func<Car, bool> QueueBlockedEntry;
     internal System.Func<Car, bool, bool> ExitGapClear;
     internal System.Func<bool> ExitCheckAvailable;
     internal float ExitMergeSetback;
     internal const float PitApproachDeceleration = 6f;
+    internal const float PitEntryClearance = 5.5f;
 
     public float RoadStart { get; }
     public float RoadEnd { get; }
@@ -238,6 +240,8 @@ internal sealed class TrackPitTraffic
         public int FieldIndex = -1;
         public float NextEntry = float.PositiveInfinity;
         internal float DeferredEntry = float.NegativeInfinity;
+        internal float HeldPitEntry = float.NegativeInfinity;
+        internal bool HeldFrontEntry;
         internal bool ApronEntryActive;
         public float LastExit = float.NegativeInfinity;
         public bool InPit;
@@ -274,6 +278,8 @@ internal sealed class TrackPitTraffic
             target.FieldIndex = FieldIndex;
             target.NextEntry = NextEntry;
             target.DeferredEntry = DeferredEntry;
+            target.HeldPitEntry = HeldPitEntry;
+            target.HeldFrontEntry = HeldFrontEntry;
             target.ApronEntryActive = ApronEntryActive;
             target.LastExit = LastExit;
             target.InPit = InPit;
@@ -361,6 +367,8 @@ internal sealed class TrackPitTraffic
 
     public void CallToStall(Car car, float stall)
     {
+        if (IsHoldingPitEntry(car))
+            return;
         float distance = car.TrackDistance;
         if (car.InPit)
         {
@@ -374,13 +382,15 @@ internal sealed class TrackPitTraffic
 
     public float NextEntryDistance(Car car)
     {
+        if (IsHoldingPitEntry(car))
+            return car.NextEntry;
         float entry = EntryFor(car);
         return entry + Mathf.Ceil((car.TrackDistance - entry) / lapLength) * lapLength;
     }
 
     public float DistanceToEntry(Car car) => Mathf.Repeat(EntryFor(car) - car.TrackDistance, lapLength);
 
-    internal bool EntranceClear(Car car, float clearance = 5.5f)
+    internal bool EntranceClear(Car car, float clearance = PitEntryClearance)
     {
         if (field == null || car.FieldIndex < 0) return true;
         bool front = UsesFrontEntry(car);
@@ -396,6 +406,22 @@ internal sealed class TrackPitTraffic
             if (physicalDistance < clearance) return false;
         }
         return true;
+    }
+
+    private static bool IsHoldingPitEntry(Car car) => !car.InPit && float.IsFinite(car.NextEntry) &&
+        car.HeldPitEntry == car.NextEntry && car.TrackDistance <= car.NextEntry;
+
+    internal bool QueuesAtEntry(Car car) => !car.InPit && !car.InGarage && !car.Retired &&
+        float.IsFinite(car.NextEntry) && car.TrackDistance <= car.NextEntry &&
+        (IsHoldingPitEntry(car) || QueueBlockedEntry?.Invoke(car) == true);
+
+    internal bool CanEnterPitRoad(Car car, float stepFraction) =>
+        EntranceClear(car) && EntryReady?.Invoke(car, stepFraction) != false;
+
+    internal void HoldPitEntry(Car car)
+    {
+        car.HeldFrontEntry = UsesFrontEntry(car);
+        car.HeldPitEntry = car.NextEntry;
     }
 
     internal void DeferEntry(Car car)
@@ -421,8 +447,9 @@ internal sealed class TrackPitTraffic
         backExitLength = exitLength;
     }
 
-    private bool UsesFrontEntry(Car car) =>
-        splitRoad && !CombinedRoute && car.FieldIndex >= 0 && stalls[car.FieldIndex] >= frontJoin;
+    private bool UsesFrontEntry(Car car) => IsHoldingPitEntry(car)
+        ? car.HeldFrontEntry
+        : splitRoad && !CombinedRoute && car.FieldIndex >= 0 && stalls[car.FieldIndex] >= frontJoin;
 
     internal bool TakesFrontEntry(Car car) => UsesFrontEntry(car);
 
@@ -1089,17 +1116,26 @@ internal sealed class TrackPitTraffic
                 float entryTime = toEntry / trackSpeed;
                 // Check the live field before entering the connector. The step
                 // snapshot cannot see a car admitted earlier in this same step.
-                if (!EntranceClear(car) || EntryReady?.Invoke(car, (predictionOffset + entryTime) / duration) == false)
+                if (!CanEnterPitRoad(car, (predictionOffset + entryTime) / duration))
                 {
+                    if (QueuesAtEntry(car))
+                    {
+                        // Retain this entrance while the preceding car clears or the driver finishes lining up.
+                        HoldPitEntry(car);
+                        car.Odometer += toEntry;
+                        car.TrackDistance = car.NextEntry;
+                        return;
+                    }
                     DeferEntry(car);
                     continue;
                 }
 
+                bool frontEntry = UsesFrontEntry(car);
                 seconds -= entryTime;
                 car.Odometer += toEntry;
                 car.TrackDistance = car.NextEntry;
                 car.NextEntry = float.PositiveInfinity;
-                car.DeferredEntry = float.NegativeInfinity;
+                car.DeferredEntry = car.HeldPitEntry = float.NegativeInfinity;
                 car.ApronEntryActive = false;
                 car.PitDistance = 0f;
                 car.PitLane = 0f;
@@ -1110,7 +1146,7 @@ internal sealed class TrackPitTraffic
                 car.ApproachingStall = false;
                 car.SecondTravelLane = false;
                 car.DepartureStart = float.NegativeInfinity;
-                car.FrontEntry = UsesFrontEntry(car);
+                car.FrontEntry = frontEntry;
                 car.BackExit = false;
                 car.ConnectorDistance = 0f;
                 car.CautionPitTailRequired = false;

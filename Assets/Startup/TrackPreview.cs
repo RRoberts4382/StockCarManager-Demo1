@@ -3398,7 +3398,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                     float brakingSpeed = currentTrafficSpeeds[i] - 4.5f * seconds;
                     stepSpeeds[i] = Mathf.Min(stepSpeeds[i], Mathf.Max(approachSpeed, brakingSpeed));
                 }
-                else if (!queuedStop && !(UsesSettledPlayerPitApproach && i == 0) && entryRemaining < 25f && laneRemaining > .25f)
+                else if (!queuedStop && !pitTraffic.QueuesAtEntry(exitCar) &&
+                    !(UsesSettledPlayerPitApproach && i == 0) && entryRemaining < 25f && laneRemaining > .25f)
                     pitTraffic.DeferEntry(exitCar);
                 continue;
             }
@@ -3417,6 +3418,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     trafficCars[index].ApronEntryActive,
                 minimumGap: 6f, openGaps: true);
         }
+        LimitQueuedPitEntries(seconds);
         for (int i = 0; i < cars.Length; i++)
         {
             bool trafficLimited = stepSpeeds[i] < freeRunningSpeeds[i] - .0001f;
@@ -4385,6 +4387,49 @@ public sealed partial class TrackPreview : MonoBehaviour
         float racingEdge = widths.x * .5f;
         float inwardLane = PitApronLane(anticipatedStation, handoff) * inside;
         return inside * Mathf.Clamp(inwardLane, racingEdge + carClearance, racingEdge + widths.y - carClearance);
+    }
+
+    private void LimitQueuedPitEntries(float seconds)
+    {
+        if (pitTraffic == null || trafficCars == null || seconds <= 0f)
+            return;
+
+        float approach = Mathf.Min(120f, lapLength * .45f);
+        bool IsQueued(int index) => cars[index].gameObject.activeSelf && !crashes[index].Active &&
+            pitTraffic.QueuesAtEntry(trafficCars[index]) && trafficCars[index].NextEntry - drivingDistances[index] <= approach;
+
+        bool hasMainQueue = false, hasFrontQueue = false;
+        for (int i = 0; i < cars.Length; i++)
+        {
+            if (!IsQueued(i))
+                continue;
+
+            var car = trafficCars[i];
+            float remaining = Mathf.Max(0f, car.NextEntry - drivingDistances[i]);
+            if (!pitTraffic.CanEnterPitRoad(car, 1f))
+            {
+                // Brake behind the mouth or while finishing the lateral approach, without giving up this lap.
+                float limit = TrackPitTraffic.ApproachLimit(0f, remaining, seconds);
+                stepSpeeds[i] = Mathf.Min(stepSpeeds[i], limit);
+                if (remaining <= 1f)
+                    pitTraffic.HoldPitEntry(car);
+            }
+            if (pitTraffic.TakesFrontEntry(car))
+                hasFrontQueue = true;
+            else
+                hasMainQueue = true;
+        }
+
+        // Include stopped cars so the next driver brakes behind them in the same entry queue.
+        if (hasMainQueue)
+            PreserveQueue(front: false);
+        if (hasFrontQueue)
+            PreserveQueue(front: true);
+
+        void PreserveQueue(bool front) =>
+            TrackState001Stages.PreserveOrder(lapLength, stepSpeeds, seconds, practiceCarAhead, practiceGapAhead,
+                index => drivingDistances[index], index => IsQueued(index) && pitTraffic.TakesFrontEntry(trafficCars[index]) == front,
+                minimumGap: TrackPitTraffic.PitEntryClearance);
     }
 
     private bool PitEntryReady(TrackPitTraffic.Car car, float stepFraction)
@@ -7380,6 +7425,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         pitTraffic.ConfigureField(isQualifying ? new[] { qualifying.Car } : trafficCars,
             practiceStallDistances, stallLanes, customLayout.InsideSign);
         pitTraffic.EntryReady = !isQualifying || definition.id == PhoenixTrackId || UsesEarlyLowLanePitApproach ? PitEntryReady : null;
+        pitTraffic.QueueBlockedEntry = car => car.FieldIndex >= 0 && !crashes[car.FieldIndex].Active &&
+            (car.CooldownParking || stages?.ControlsField == true || practice?.State == SessionTrackState.Caution);
         if (UsesWatkinsGlenGeometry)
         {
             pitTraffic.ExitMergeSetback = WatkinsExitHoldSetback;
