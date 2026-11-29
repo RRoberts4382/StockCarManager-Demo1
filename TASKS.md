@@ -98,7 +98,7 @@
 
 - [ ] Rebuild the pit stop setup form and add a track bar adjustment.
 
-- [ ] Add anti-aliasing to painted track lines.
+- [x] Add anti-aliasing to dashed track markings and tie it to the Track AA setting.
 
 - [ ] Fix the bar obstructing the Camaro in-car camera and check all car models for similar obstructions.
 

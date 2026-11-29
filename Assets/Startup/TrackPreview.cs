@@ -73,6 +73,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private readonly List<Mesh> roadMeshes = new List<Mesh>();
     private Mesh preferredLineMesh;
     private MeshRenderer preferredLineRenderer;
+    private Material dashedLaneMarkingMaterial;
+    private int markingAaSamples = 1;
     internal const int CarCount = 40;
     private Transform[] cars;
     private (Color HoodAndTrunk, Color RoofAndSides)[] renderedCarPaint;
@@ -1332,6 +1334,10 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     internal void SetTrackMsaaSamples(int requestedSamples)
     {
+        markingAaSamples = requestedSamples;
+        if (dashedLaneMarkingMaterial != null)
+            dashedLaneMarkingMaterial.SetFloat("_MarkingAaSamples", markingAaSamples);
+
         if (Image == null)
             return;
 
@@ -6085,7 +6091,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         int count = Mathf.Clamp(Mathf.RoundToInt(lapLength / targetSpacing), 1, 2048);
         float spacing = lapLength / count;
         float halfDash = Mathf.Min(dashLength, spacing * 0.5f) * 0.5f;
+        var shader = Resources.Load<Shader>("Startup/TrackLanePaint");
+        // Overscan gives the shader room to filter both long edges and end caps.
+        float widthExtent = shader != null ? 6f : 1f;
+        float lengthExtent = shader != null ? 1.8f : 1f;
         var vertices = new List<Vector3>();
+        var paintUv = shader != null ? new List<Vector2>() : null;
         var triangles = new List<int>();
         for (int dash = 0; dash < count; dash++)
         {
@@ -6115,19 +6126,24 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             for (int lane = firstRow; lane <= lastRow; lane++)
             {
-                for (int step = 0; step <= subdivisions; step++)
+                int paddingRows = shader != null ? 1 : 0;
+                for (int step = -paddingRows; step <= subdivisions + paddingRows; step++)
                 {
-                    float station = center + Mathf.Lerp(-halfDash, halfDash, step / (float)subdivisions);
+                    float dashPosition = step < 0 ? -lengthExtent : step > subdivisions ? lengthExtent
+                        : Mathf.Lerp(-1f, 1f, step / (float)subdivisions);
+                    float station = center + halfDash * dashPosition;
                     float width = RoadWidths(station).x;
                     float laneCenter = coverage == TrackLaneMarkingCoverage.BottomRow
                         ? lane * (width * 0.5f - bottomRowInset)
                         : lane * width * 0.25f;
                     int row = vertices.Count;
-                    Vector3 left = TrackPoint(station, laneCenter - halfPaintWidth, out _, out var leftUp);
-                    Vector3 right = TrackPoint(station, laneCenter + halfPaintWidth, out _, out var rightUp);
+                    Vector3 left = TrackPoint(station, laneCenter - halfPaintWidth * widthExtent, out _, out var leftUp);
+                    Vector3 right = TrackPoint(station, laneCenter + halfPaintWidth * widthExtent, out _, out var rightUp);
                     vertices.Add(left + leftUp * paintLift);
                     vertices.Add(right + rightUp * paintLift);
-                    if (step == 0)
+                    paintUv?.Add(new Vector2(-widthExtent, dashPosition));
+                    paintUv?.Add(new Vector2(widthExtent, dashPosition));
+                    if (step == -paddingRows)
                         continue;
 
                     triangles.Add(row - 2);
@@ -6140,8 +6156,19 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
         }
 
-        if (vertices.Count > 0)
-            AddRoadMesh("Dashed lane markings", paint, vertices.ToArray(), triangles.ToArray(), castShadows: false);
+        if (vertices.Count == 0)
+            return;
+
+        if (shader != null)
+        {
+            dashedLaneMarkingMaterial = new Material(shader) { color = paint.color };
+            dashedLaneMarkingMaterial.SetFloat("_Smoothness", paint.GetFloat("_Smoothness"));
+            dashedLaneMarkingMaterial.SetFloat("_MarkingAaSamples", markingAaSamples);
+            materials.Add(dashedLaneMarkingMaterial);
+            paint = dashedLaneMarkingMaterial;
+        }
+        AddRoadMesh("Dashed lane markings", paint, vertices.ToArray(), triangles.ToArray(),
+            paintUv?.ToArray(), castShadows: false);
     }
 
     private bool IsStraightForLaneMarking(float center, float halfDash)
