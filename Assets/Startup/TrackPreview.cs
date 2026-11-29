@@ -7720,17 +7720,26 @@ public sealed partial class TrackPreview : MonoBehaviour
         var colors = new List<Color32>();
         var triangles = new List<int>();
         int samples = Mathf.Clamp(Mathf.CeilToInt(lapLength), 128, 8192);
-        for (int i = 0; i <= samples; i++)
+        var cornerBuildup = new float[samples];
+        for (int i = 0; i < samples; i++)
         {
-            float station = (i % samples) * lapLength / samples;
+            float station = i * lapLength / samples;
             TrackPoint(station - 12f, 0f, out var before, out _);
             TrackPoint(station + 12f, 0f, out var after, out _);
-            float bend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.5f, 16f, Vector3.Angle(before, after)));
+            cornerBuildup[i] = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.5f, 16f, Vector3.Angle(before, after)));
+        }
+        float taperMeters = Mathf.Clamp(lapLength * .055f, 26f, 92f);
+        var buildupAlongLap = ExtendRubberBuildup(cornerBuildup, lapLength / samples, taperMeters);
+        for (int i = 0; i <= samples; i++)
+        {
+            int sample = i % samples;
+            float station = sample * lapLength / samples;
+            float buildup = buildupAlongLap[sample];
             float halfWidth = RoadWidths(station).x * .5f;
             float preferred = PreferredLaneOffset(0, halfWidth * 2f, float.PositiveInfinity, racingLine(station));
             float straightHalfWidth = Mathf.Min(1.7f, halfWidth * .4f);
             float cornerHalfWidth = Mathf.Min(3.2f, halfWidth * .7f);
-            float stripeHalfWidth = Mathf.Lerp(straightHalfWidth, cornerHalfWidth, bend);
+            float stripeHalfWidth = 1.5f * Mathf.Lerp(straightHalfWidth, cornerHalfWidth, cornerBuildup[sample]);
             // Fade to zero at both painted edges, including where the apron starts.
             const float edgeInset = .04f;
             float trackEdge = halfWidth - edgeInset;
@@ -7744,7 +7753,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 float lane = offset < 0f ? Mathf.Lerp(center, left, -offset) : Mathf.Lerp(center, right, offset);
                 Vector3 surface = TrackPoint(station, lane, out _, out var up);
                 vertices.Add(surface + up * .055f);
-                colors.Add(RubberVertex(.72f * bend * RubberStripeWeights[side]));
+                colors.Add(RubberVertex(.72f * buildup * RubberStripeWeights[side]));
             }
             if (i > 0) JoinRubberRows(triangles, row, RubberStripeWeights.Length, RubberStripeWeights.Length);
         }
@@ -7754,6 +7763,32 @@ public sealed partial class TrackPreview : MonoBehaviour
         rubberOverlayMesh.SetVertices(vertices);
         rubberOverlayMesh.SetColors(colors);
         rubberOverlayMesh.SetTriangles(triangles, 0);
+    }
+
+    private static float[] ExtendRubberBuildup(float[] corners, float sampleMeters, float taperMeters)
+    {
+        int count = corners.Length;
+        int reach = Mathf.Min(count / 2, Mathf.CeilToInt(taperMeters / sampleMeters));
+        var weights = new float[reach + 1];
+        for (int step = 1; step <= reach; step++)
+            weights[step] = Mathf.SmoothStep(1f, 0f, step * sampleMeters / taperMeters);
+
+        var buildup = new float[count];
+        for (int i = 0; i < count; i++)
+        {
+            float strength = corners[i];
+            // Carry nearby corner rubber onto both straights without adding to
+            // the corner peak or creating a discontinuity at the lap seam.
+            for (int step = 1; step <= reach && weights[step] > strength; step++)
+            {
+                int before = (i - step + count) % count;
+                int after = (i + step) % count;
+                float nearbyCorner = Mathf.Max(corners[before], corners[after]);
+                strength = Mathf.Max(strength, nearbyCorner * weights[step]);
+            }
+            buildup[i] = strength;
+        }
+        return buildup;
     }
 
     private void AddPitDepartureRubber(List<Vector3> vertices, List<Color32> colors, List<int> triangles)

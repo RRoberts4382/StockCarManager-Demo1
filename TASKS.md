@@ -104,7 +104,7 @@
 
 - [ ] Investigate and fix why too many cars miss pit-road entry during caution stops.
 
-- [ ] Extend rubber buildup farther onto the straights.
+- [x] Extend rubber buildup farther onto the straights and widen the racing groove by 50%.
 
 - [ ] Freeze the race standings after all cars have finished.
 
