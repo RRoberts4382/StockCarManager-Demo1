@@ -35,16 +35,20 @@ internal sealed class CarNumberEffects : MonoBehaviour
     private Mesh mesh;
     private Layer[] layers = System.Array.Empty<Layer>();
     private bool outline, shadow, atlasDirty;
+    private Color32? outlineColor;
+    private Color32? dropShadowColor;
 
     internal IReadOnlyList<Layer> Layers => layers;
     internal Vector2 Padding { get; private set; }
 
-    internal void Bind(TextMesh number, MeshRenderer renderer, bool drawOutline, bool drawShadow)
+    internal void Bind(TextMesh number, MeshRenderer renderer, bool drawOutline, bool drawShadow, Color32? outlineTint = null, Color32? shadowTint = null)
     {
         text = number;
         face = renderer;
         outline = drawOutline;
         shadow = drawShadow;
+        outlineColor = outlineTint;
+        dropShadowColor = shadowTint;
 
         var child = new GameObject(RendererName) { layer = gameObject.layer };
         child.transform.SetParent(transform, false);
@@ -105,14 +109,14 @@ internal sealed class CarNumberEffects : MonoBehaviour
         int index = 0;
         if (shadow)
         {
-            var shadowColor = contrast;
+            Color shadowColor = dropShadowColor ?? (Color32)contrast;
             shadowColor.a = .75f;
             layers[index++] = new Layer(new Vector2(.048f, -.048f) * em, shadowColor);
         }
         if (outline)
         {
             foreach (var direction in OutlineDirections)
-                layers[index++] = new Layer(direction * (.024f * em), contrast);
+                layers[index++] = new Layer(direction * (.024f * em), outlineColor ?? (Color32)contrast);
         }
         Padding = Vector2.one * ((shadow ? .048f : .024f) * em);
 

@@ -63,6 +63,11 @@ internal sealed partial class TrackBodyDamageSurface : MonoBehaviour
         if (!renderer.TryGetComponent<MeshFilter>(out var filter) || filter.sharedMesh == null || !filter.sharedMesh.isReadable)
             return;
         var mesh = filter.sharedMesh;
+        if (renderer.name == ContingencyStickers.RendererName)
+        {
+            BindMesh(filter, receiveScuffs: false);
+            return;
+        }
         if (modified)
         {
             if (renderer.name != "ModifiedMetal") return;

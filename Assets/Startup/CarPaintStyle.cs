@@ -16,9 +16,28 @@ internal enum CarPaintScheme
 
 internal static class CarNumberFonts
 {
-    public static readonly string[] Names = { "Google Sans", "Racing Sans One", "Story Script", "Open Sans" };
-    private static readonly string[] Paths =
-        { "Fonts/GoogleSans/GoogleSans-Regular", "Fonts/RacingSansOne-Regular", "Fonts/StoryScript-Regular", "Fonts/OpenSans/OpenSans-Regular" };
+    private static readonly (string Name, string Path)[] Faces =
+    {
+        ("Google Sans", "Fonts/GoogleSans/GoogleSans-Regular"),
+        ("Racing Sans One", "Fonts/RacingSansOne-Regular"),
+        ("Story Script", "Fonts/StoryScript-Regular"),
+        ("Open Sans", "Fonts/OpenSans/OpenSans-Regular"),
+        ("Alfa Slab One", "Fonts/AlfaSlabOne-Regular"),
+        ("Audiowide", "Fonts/Audiowide-Regular"),
+        ("Encode Sans Expanded", "Fonts/EncodeSansExpanded-Regular"),
+        ("Encode Sans Expanded Black", "Fonts/EncodeSansExpanded-Black"),
+        ("Encode Sans Expanded Bold", "Fonts/EncodeSansExpanded-Bold"),
+        ("Encode Sans Expanded Extra Bold", "Fonts/EncodeSansExpanded-ExtraBold"),
+        ("Encode Sans Expanded Extra Light", "Fonts/EncodeSansExpanded-ExtraLight"),
+        ("Encode Sans Expanded Light", "Fonts/EncodeSansExpanded-Light"),
+        ("Encode Sans Expanded Medium", "Fonts/EncodeSansExpanded-Medium"),
+        ("Encode Sans Expanded Semi Bold", "Fonts/EncodeSansExpanded-SemiBold"),
+        ("Encode Sans Expanded Thin", "Fonts/EncodeSansExpanded-Thin"),
+        ("Passion One", "Fonts/PassionOne-Regular"),
+        ("Passion One Black", "Fonts/PassionOne-Black"),
+        ("Passion One Bold", "Fonts/PassionOne-Bold"),
+    };
+    public static readonly string[] Names = Array.ConvertAll(Faces, face => face.Name);
     public static string Canonical(string name) => System.Array.IndexOf(Names, name) >= 0 ? name : Names[0];
     public static Font Load(string name, bool bold = false, bool italic = false)
     {
@@ -27,7 +46,7 @@ internal static class CarNumberFonts
             string face = bold ? (italic ? "BoldItalic" : "Bold") : (italic ? "Italic" : "Regular");
             return Resources.Load<Font>("Fonts/OpenSans/OpenSans-" + face);
         }
-        return Resources.Load<Font>(Paths[System.Array.IndexOf(Names, Canonical(name))]);
+        return Resources.Load<Font>(Faces[Array.IndexOf(Names, Canonical(name))].Path);
     }
     public static void Apply(Label label, CarPaintStyle? paint)
     {
@@ -74,18 +93,21 @@ internal readonly struct CarPaintStyle
     public readonly Color32 Trim;
     public readonly bool HasTrim;
     public readonly Color32? NumberColor;
+    public readonly Color32? NumberOutlineColor;
+    public readonly Color32? DropShadowColor;
+    public readonly bool ShowContingencyStickers;
     public readonly string NumberFont;
     public readonly bool NumberBold;
     public readonly bool NumberItalic;
     public readonly bool NumberOutline;
     public readonly bool NumberDropShadow;
-    public readonly bool HideRenderedNumber;
     public readonly CarPaintTemplateAssignment Template;
 
     public CarPaintStyle(CarPaintScheme scheme, Color32 primary, Color32 secondary, Color32 trim, bool hasTrim,
         Color32? numberColor = null, string numberFont = null, bool numberBold = true, bool numberItalic = false,
-        bool hideRenderedNumber = false, CarPaintTemplateAssignment template = default,
-        bool numberOutline = false, bool numberDropShadow = false)
+        CarPaintTemplateAssignment template = default,
+        bool numberOutline = false, bool numberDropShadow = false,
+        Color32? numberOutlineColor = null, bool showContingencyStickers = false, Color32? dropShadowColor = null)
     {
         Scheme = scheme;
         Primary = primary;
@@ -93,22 +115,20 @@ internal readonly struct CarPaintStyle
         Trim = trim;
         HasTrim = hasTrim;
         NumberColor = numberColor;
+        NumberOutlineColor = numberOutlineColor;
+        DropShadowColor = dropShadowColor;
+        ShowContingencyStickers = showContingencyStickers;
         NumberFont = CarNumberFonts.Canonical(numberFont);
         NumberBold = numberBold;
         NumberItalic = numberItalic;
         NumberOutline = numberOutline;
         NumberDropShadow = numberDropShadow;
-        HideRenderedNumber = hideRenderedNumber;
         Template = template;
     }
 
-    public CarPaintStyle WithRenderedNumberHidden(bool hidden) =>
-        new CarPaintStyle(Scheme, Primary, Secondary, Trim, HasTrim, NumberColor, NumberFont, NumberBold, NumberItalic,
-            hidden, Template, NumberOutline, NumberDropShadow);
-
     public CarPaintStyle WithTemplate(CarPaintTemplateAssignment template) =>
         new CarPaintStyle(Scheme, Primary, Secondary, Trim, HasTrim, NumberColor, NumberFont, NumberBold, NumberItalic,
-            HideRenderedNumber, template, NumberOutline, NumberDropShadow);
+            template, NumberOutline, NumberDropShadow, NumberOutlineColor, ShowContingencyStickers, DropShadowColor);
 
     public void ApplyTo(TeamCar car)
     {
@@ -117,12 +137,14 @@ internal readonly struct CarPaintStyle
         car.secondaryPaint = GameColorPicker.Hex(Secondary);
         car.trimPaint = HasTrim ? GameColorPicker.Hex(Trim) : null;
         car.numberPaint = NumberColor is Color32 numberColor ? GameColorPicker.Hex(numberColor) : null;
+        car.numberOutlinePaint = NumberOutlineColor is Color32 outlineColor ? GameColorPicker.Hex(outlineColor) : null;
+        car.showContingencyStickers = ShowContingencyStickers;
         car.numberFont = NumberFont;
         car.numberBold = NumberBold;
         car.numberItalic = NumberItalic;
         car.numberOutline = NumberOutline;
         car.numberDropShadow = NumberDropShadow;
-        car.hideRenderedNumber = HideRenderedNumber;
+        car.numberDropShadowPaint = DropShadowColor is Color32 shadowColor ? GameColorPicker.Hex(shadowColor) : null;
         car.paintTemplate = Template;
     }
 
@@ -331,13 +353,22 @@ internal readonly struct CarPaintStyle
 
 internal static class CarPaintEditor
 {
-    private const string PaintTemplateFolderKey = "CarPaint.LastTemplateFolder";
-
     public static void Open(VisualElement parent, TeamCar car, string[] sponsors,
         System.Func<TeamCar, string> savePaint, System.Action saved = null, bool careerDraft = false)
     {
         var paintPreviewThumbnails = CarThumbnails.CreateLargePreview();
         var original = car.PaintStyle;
+        string originalNumber = car.DisplayNumber;
+        var previewCar = car.CopyForEditing();
+        var number = SettingsFormStyle.StyleField(new TextField
+        {
+            value = originalNumber,
+            maxLength = TeamCar.MaximumNumberLength,
+            tooltip = "Enter up to three letters or digits."
+        });
+        number.AddToClassList("paint-scheme-number-input");
+        var showNumberError = SettingsFormStyle.InlineError(number);
+        bool validateNumber = false;
         var overlay = new VisualElement();
         SettingsFormStyle.Apply(overlay);
         var paintStyles = Resources.Load<StyleSheet>("Startup/Startup");
@@ -345,48 +376,48 @@ internal static class CarPaintEditor
         overlay.AddToClassList("settings-confirmation-overlay");
         var dialog = MakeDialog(careerDraft ? "Car Paint Scheme" : $"Paint Scheme · Chassis # {car.chassisNumber}");
         overlay.Add(dialog);
-        dialog.style.width = 700;
+        dialog.AddToClassList("paint-scheme-dialog");
         var content = new VisualElement();
-        content.AddToClassList("settings-row");
-        content.style.flexWrap = Wrap.NoWrap;
-        content.style.alignItems = Align.Center;
+        content.AddToClassList("paint-scheme-body");
         var previewColumn = new VisualElement();
-        previewColumn.style.flexGrow = 1;
-        previewColumn.style.flexBasis = 0;
-        previewColumn.style.minWidth = 0;
-        previewColumn.style.marginRight = 12;
+        previewColumn.AddToClassList("paint-scheme-car");
         content.Add(previewColumn);
         var preview = paintPreviewThumbnails.CreateOrbitPreview();
-        preview.style.height = 260;
-        preview.style.flexShrink = 0;
-        preview.style.alignSelf = Align.Center;
         previewColumn.Add(preview);
         var controls = new VisualElement();
-        controls.style.width = 312;
-        controls.style.flexShrink = 0;
+        controls.AddToClassList("paint-scheme-controls");
         content.Add(controls);
         dialog.Add(content);
         var error = SettingsFormStyle.Label("", "settings-validation-summary");
         var draft = car.PaintStyle;
+        Button saveButton = null;
+        saveButton = SettingsFormStyle.Button(careerDraft ? "Apply Paint Scheme" : "Save Paint Scheme", Save, primary: true);
         Action refreshAvailability = null;
-        var (schemeButton, updateAvailability) = BuildControls(controls, overlay, dialog, () => car, sponsors, draft, style =>
+        var (schemeButton, updateAvailability) = BuildControls(controls, overlay, dialog, () => previewCar, sponsors, draft, style =>
         {
             draft = style.WithTemplate(draft.Template);
             UpdatePreview();
-        }, error, () => draft.Template.IsAssigned, renderNumberHost: previewColumn);
+        }, error, () => draft.Template.IsAssigned, numberInput: number);
         refreshAvailability = updateAvailability;
-        var templatePicker = new TemplatePicker(error, selection =>
+        var templatePicker = new AssignedTemplateControl(selection =>
         {
             draft = draft.WithTemplate(selection);
             UpdatePreview();
         });
         templatePicker.SetSelection(draft.Template);
         controls.Add(templatePicker);
+        error.AddToClassList("paint-scheme-validation");
         dialog.Add(error);
         var footer = new VisualElement();
         footer.AddToClassList("settings-footer");
         footer.Add(SettingsFormStyle.Button("Cancel", RequestClose));
-        footer.Add(SettingsFormStyle.Button(careerDraft ? "Apply Paint Scheme" : "Save Paint Scheme", Save, primary: true));
+        footer.Add(saveButton);
+        number.RegisterValueChangedCallback(_ => UpdatePreview());
+        number.RegisterCallback<FocusOutEvent>(_ =>
+        {
+            validateNumber = true;
+            RefreshNumberValidation();
+        });
         dialog.Add(footer);
         parent.Add(overlay);
         overlay.RegisterCallback<KeyDownEvent>(evt =>
@@ -400,9 +431,18 @@ internal static class CarPaintEditor
 
         void UpdatePreview()
         {
+            if (RefreshNumberValidation())
+                previewCar.playerRaceNumberText = number.value.ToUpperInvariant();
             refreshAvailability?.Invoke();
-            preview.image = paintPreviewThumbnails.Get(car, sponsors, draft);
+            preview.image = paintPreviewThumbnails.Get(previewCar, sponsors, draft, transparentBackground: true);
             SettingsFormStyle.SetValidationMessage(error, null, false);
+        }
+        bool RefreshNumberValidation()
+        {
+            bool valid = TeamCar.IsValidCarNumber(number.value);
+            showNumberError(validateNumber && !valid ? TeamCar.NumberValidationMessage : null);
+            saveButton.SetEnabled(valid);
+            return valid;
         }
         void Close()
         {
@@ -411,7 +451,7 @@ internal static class CarPaintEditor
         }
         void RequestClose()
         {
-            bool changed = !draft.Equals(original);
+            bool changed = !draft.Equals(original) || !string.Equals(originalNumber, number.value, StringComparison.OrdinalIgnoreCase);
             if (!changed) { Close(); return; }
             var warning = new VisualElement();
             warning.AddToClassList("settings-confirmation-overlay");
@@ -421,10 +461,12 @@ internal static class CarPaintEditor
             actions.AddToClassList("settings-footer");
             actions.Add(SettingsFormStyle.Button("Keep Editing", () => { warning.RemoveFromHierarchy(); dialog.SetEnabled(true); }));
             actions.Add(SettingsFormStyle.Button("Discard and Go Back", Close));
-            actions.Add(SettingsFormStyle.Button("Save and Go Back", () =>
+            var saveAndBack = SettingsFormStyle.Button("Save and Go Back", () =>
             {
                 warning.RemoveFromHierarchy(); dialog.SetEnabled(true); Save();
-            }, primary: true));
+            }, primary: true);
+            saveAndBack.SetEnabled(TeamCar.IsValidCarNumber(number.value));
+            actions.Add(saveAndBack);
             box.Add(actions);
             warning.Add(box);
             dialog.SetEnabled(false);
@@ -438,16 +480,20 @@ internal static class CarPaintEditor
         }
         void Save()
         {
+            validateNumber = true;
+            if (!RefreshNumberValidation())
+                return;
             var previous = (car.primaryPaint, car.secondaryPaint, car.trimPaint, car.paintScheme, car.numberPaint,
                 car.numberFont, car.numberBold, car.numberItalic, car.numberOutline, car.numberDropShadow,
-                car.hideRenderedNumber, car.paintTemplate);
+                car.playerRaceNumberText, car.paintTemplate, car.numberOutlinePaint, car.showContingencyStickers, car.numberDropShadowPaint);
             draft.ApplyTo(car);
+            car.playerRaceNumberText = number.value.ToUpperInvariant();
             string saveError = savePaint(car);
             if (saveError != null)
             {
                 (car.primaryPaint, car.secondaryPaint, car.trimPaint, car.paintScheme, car.numberPaint,
                     car.numberFont, car.numberBold, car.numberItalic, car.numberOutline, car.numberDropShadow,
-                    car.hideRenderedNumber, car.paintTemplate) = previous;
+                    car.playerRaceNumberText, car.paintTemplate, car.numberOutlinePaint, car.showContingencyStickers, car.numberDropShadowPaint) = previous;
                 SettingsFormStyle.SetValidationMessage(error, saveError, true);
                 return;
             }
@@ -457,107 +503,79 @@ internal static class CarPaintEditor
 
     internal static (Button SchemeButton, Action RefreshAvailability) BuildControls(VisualElement controls, VisualElement popupHost, VisualElement underlay,
         Func<TeamCar> currentCar, string[] sponsors, CarPaintStyle original, Action<CarPaintStyle> changed, Label error,
-        Func<bool> templateSelected, Func<bool> numberHidden = null, bool compactLayout = false,
-        VisualElement renderNumberHost = null)
+        Func<bool> templateSelected, VisualElement numberInput = null)
     {
         var schemes = CarPaintStyle.Schemes;
         int schemeIndex = 0;
         for (int i = 0; i < schemes.Count; i++)
             if (schemes[i] == original.Scheme) { schemeIndex = i; break; }
-        var colors = new[] { original.Primary, original.Secondary, original.Trim, original.NumberColor ?? new Color32(255, 255, 255, 255) };
+        var face = original.NumberColor ?? (Color32)CarNumberFonts.ContrastColor(original.Secondary);
+        var contrast = (Color32)CarNumberFonts.ContrastColor(face);
+        var colors = new[]
+        {
+            original.Primary, original.Secondary, original.Trim, face,
+            original.NumberOutlineColor ?? contrast, original.DropShadowColor ?? contrast
+        };
         bool hasNumberColor = original.NumberColor.HasValue;
+        bool hasOutlineColor = original.NumberOutlineColor.HasValue;
+        bool hasShadowColor = original.DropShadowColor.HasValue;
+        bool showContingencyStickers = original.ShowContingencyStickers;
         string numberFont = original.NumberFont;
         bool numberBold = original.NumberBold;
         bool numberItalic = original.NumberItalic;
         bool numberOutline = original.NumberOutline;
         bool numberDropShadow = original.NumberDropShadow;
-        bool hideRenderedNumber = original.HideRenderedNumber;
         bool hasTrim = original.HasTrim;
-        var schemeField = new VisualElement();
-        schemeField.AddToClassList("settings-field");
-        schemeField.Add(SettingsFormStyle.Label("Paint scheme", "settings-note"));
+        var paintGroup = AddGroup(controls, "Paint Scheme");
         var schemeButton = SettingsFormStyle.Button(CarPaintStyle.SchemeName(schemes[schemeIndex]), null);
         schemeButton.name = "paint-scheme-selection";
         schemeButton.tooltip = "Preview and choose a paint scheme on this car.";
-        schemeField.Add(schemeButton);
-        controls.Add(schemeField);
-        var primary = AddColor("Primary color", 0);
-        var secondary = AddColor("Secondary color", 1);
-        VisualElement numberControls = controls;
-        if (compactLayout)
+        AddRow(paintGroup, "Style", schemeButton);
+
+        var primary = AddColor(paintGroup, "Primary Color", 0);
+        var secondary = AddColor(paintGroup, "Secondary Color", 1);
+        var trim = AddColor(paintGroup, "Trim Color", 2);
+        var stickers = SettingsFormStyle.PillSwitch("", showContingencyStickers);
+        stickers.name = "paint-contingency-stickers";
+        stickers.RegisterValueChangedCallback(evt =>
         {
-            numberControls = new VisualElement();
-            numberControls.AddToClassList("settings-row");
-            numberControls.AddToClassList("career-paint-color-actions");
-            numberControls.style.flexWrap = Wrap.NoWrap;
-        }
-        var trim = AddColor("Trim color", 2, numberControls);
-        var numberColor = AddColor("Car number color", 3, numberControls);
-        if (renderNumberHost != null)
+            showContingencyStickers = evt.newValue;
+            UpdatePreview();
+        });
+        AddRow(paintGroup, "Contingency Stickers", stickers, fixedWidth: false);
+
+        var numberGroup = AddGroup(controls, "Car Number");
+        Label number = null;
+        if (numberInput == null)
         {
-            var renderNumber = CreateRenderNumberSwitch(!hideRenderedNumber);
-            renderNumber.style.alignSelf = Align.Center;
-            renderNumber.RegisterValueChangedCallback(evt =>
-            {
-                hideRenderedNumber = !evt.newValue;
-                UpdatePreview();
-            });
-            renderNumberHost.Add(renderNumber);
+            number = SettingsFormStyle.Label("", "paint-scheme-number");
+            number.tooltip = "The race number assigned to this car.";
+            numberInput = number;
         }
-        if (compactLayout)
-            controls.Add(numberControls);
-        var fontField = new VisualElement();
-        fontField.AddToClassList("settings-field");
-        fontField.Add(SettingsFormStyle.Label("Car number font", "settings-note"));
+        AddRow(numberGroup, "Number", numberInput);
+
         var fontButton = SettingsFormStyle.Button(numberFont, null);
         fontButton.tooltip = "Choose a bundled, licensed font for the car numbers.";
-        if (!compactLayout)
-            fontField.Add(fontButton);
-        controls.Add(fontField);
-        var styles = new VisualElement();
-        styles.AddToClassList("settings-row");
-        var bold = SettingsFormStyle.Button("Bold", null);
-        var italic = SettingsFormStyle.Button("Italic", null);
-        bold.tooltip = "Toggle bold lettering for the car numbers.";
-        italic.tooltip = "Toggle italic lettering for the car numbers.";
-        bold.style.unityFontStyleAndWeight = FontStyle.Bold;
-        italic.style.unityFontStyleAndWeight = FontStyle.Italic;
-        bold.EnableInClassList("settings-tab-current", numberBold);
-        italic.EnableInClassList("settings-tab-current", numberItalic);
-        bold.clicked += () =>
-        {
-            numberBold = !numberBold;
-            bold.EnableInClassList("settings-tab-current", numberBold);
-            UpdatePreview();
-        };
-        italic.clicked += () =>
-        {
-            numberItalic = !numberItalic;
-            italic.EnableInClassList("settings-tab-current", numberItalic);
-            UpdatePreview();
-        };
-        if (compactLayout)
-        {
-            styles.AddToClassList("career-paint-font-actions");
-            styles.style.flexWrap = Wrap.NoWrap;
-            fontButton.style.flexGrow = 1;
-            fontButton.style.flexShrink = 1;
-            fontButton.style.minWidth = 0;
-            styles.Add(fontButton);
-        }
-        styles.Add(bold);
-        styles.Add(italic);
-        if (compactLayout)
-            fontField.Add(styles);
-        else
-            controls.Add(styles);
+        fontButton.style.width = 218;
+        fontButton.style.fontSize = 13;
+        AddRow(numberGroup, "Font", fontButton);
         var effects = new VisualElement();
         effects.AddToClassList("settings-row");
-        var outline = AddEffectToggle("Outline", "Toggle a contrasting border around the car numbers.",
+        effects.AddToClassList("paint-scheme-effects");
+        AddRow(numberGroup, "Effects", effects, fixedWidth: false);
+
+        AddEffectToggle(effects, "Bold", "Toggle bold lettering for the car numbers.",
+            numberBold, enabled => numberBold = enabled);
+        AddEffectToggle(effects, "Italic", "Toggle italic lettering for the car numbers.",
+            numberItalic, enabled => numberItalic = enabled);
+        AddEffectToggle(effects, "Outline", "Toggle a border around the car numbers.",
             numberOutline, enabled => numberOutline = enabled);
-        var dropShadow = AddEffectToggle("Drop shadow", "Toggle a contrasting drop shadow behind the car numbers.",
-            numberDropShadow, enabled => numberDropShadow = enabled);
-        controls.Add(effects);
+        AddEffectToggle(effects, "Drop Shadow",
+            "Toggle a drop shadow behind the car numbers.", numberDropShadow,
+            enabled => numberDropShadow = enabled);
+        AddColor(numberGroup, "Number Color", 3);
+        var outlineColor = AddColor(numberGroup, "Number Outline Color", 4);
+        var shadowColor = AddColor(numberGroup, "Drop Shadow Color", 5);
         fontButton.clicked += ChooseNumberFont;
         schemeButton.clicked += ChooseScheme;
         RefreshAvailability();
@@ -565,19 +583,21 @@ internal static class CarPaintEditor
 
         void RefreshAvailability()
         {
+            var car = currentCar();
+            bool hasFenders = ContingencyStickers.SupportsModel(car?.modelResource);
+            stickers.SetEnabled(hasFenders);
+            stickers.tooltip = hasFenders ? "Show the contingency sticker sheets on the front fenders."
+                : "This open-wheel car has no front fenders.";
+            if (number != null)
+                number.text = car?.DisplayNumber ?? "";
+
             bool useSchemeColors = !templateSelected();
             schemeButton.SetEnabled(useSchemeColors);
             primary.SetEnabled(useSchemeColors);
             secondary.SetEnabled(useSchemeColors);
             trim.SetEnabled(useSchemeColors);
-
-            bool renderNumber = !RenderedNumberHidden();
-            numberColor.SetEnabled(renderNumber);
-            fontButton.SetEnabled(renderNumber);
-            bold.SetEnabled(renderNumber);
-            italic.SetEnabled(renderNumber);
-            outline.SetEnabled(renderNumber);
-            dropShadow.SetEnabled(renderNumber);
+            outlineColor.SetEnabled(numberOutline);
+            shadowColor.SetEnabled(numberDropShadow);
         }
 
         void UpdatePreview()
@@ -589,9 +609,11 @@ internal static class CarPaintEditor
         CarPaintStyle CurrentStyle(CarPaintScheme scheme) =>
             new CarPaintStyle(scheme, colors[0], colors[1], colors[2], hasTrim,
                 hasNumberColor ? colors[3] : (Color32?)null, numberFont, numberBold, numberItalic,
-                RenderedNumberHidden(), numberOutline: numberOutline, numberDropShadow: numberDropShadow);
+                numberOutline: numberOutline, numberDropShadow: numberDropShadow,
+                numberOutlineColor: hasOutlineColor ? colors[4] : (Color32?)null,
+                showContingencyStickers: showContingencyStickers, dropShadowColor: hasShadowColor ? colors[5] : (Color32?)null);
 
-        Button AddEffectToggle(string label, string tooltip, bool enabled, Action<bool> update)
+        void AddEffectToggle(VisualElement container, string label, string tooltip, bool enabled, Action<bool> update)
         {
             var button = SettingsFormStyle.Button(label, null);
             button.tooltip = tooltip;
@@ -603,19 +625,23 @@ internal static class CarPaintEditor
                 button.EnableInClassList("settings-tab-current", enabled);
                 UpdatePreview();
             };
-            effects.Add(button);
-            return button;
+            container.Add(button);
         }
 
-        bool RenderedNumberHidden() => numberHidden?.Invoke() ?? hideRenderedNumber;
-
-        Button AddColor(string label, int index, VisualElement container = null)
+        Button AddColor(VisualElement container, string label, int index)
         {
-            var button = SettingsFormStyle.Button(label, null);
+            var button = SettingsFormStyle.Button(ColorLabel(), null);
             button.AddToClassList("car-paint-color-button");
             if (index == 2) button.name = "paint-trim-color";
             if (index == 3) button.name = "paint-number-color";
-            button.tooltip = "Choose the car's " + label.ToLowerInvariant() + ".";
+            if (index == 4) button.name = "paint-number-outline-color";
+            if (index == 5) button.name = "paint-drop-shadow-color";
+            button.tooltip = index switch
+            {
+                4 => "Choose the color used when Outline is enabled.",
+                5 => "Choose the color used when Drop Shadow is enabled.",
+                _ => "Choose the car's " + label.ToLowerInvariant() + "."
+            };
             var swatch = new VisualElement { pickingMode = PickingMode.Ignore };
             swatch.AddToClassList("car-paint-swatch");
             swatch.style.backgroundColor = (Color)colors[index];
@@ -624,45 +650,114 @@ internal static class CarPaintEditor
             {
                 try
                 {
-                    GameColorPicker.Open(popupHost, colors[index], chosen =>
-                    {
-                        colors[index] = chosen;
-                        hasTrim |= index == 2;
-                        hasNumberColor |= index == 3;
-                        swatch.style.backgroundColor = (Color)chosen;
-                        UpdatePreview();
-                    });
+                    GameColorPicker.Open(popupHost, colors[index], ApplyColor);
                 }
                 catch (System.InvalidOperationException ex)
                 {
                     SettingsFormStyle.SetValidationMessage(error, ex.Message, true);
                 }
             };
-            (container ?? controls).Add(button);
+            button.RegisterCallback<PointerUpEvent>(evt =>
+            {
+                if (evt.button != 1 || !button.enabledInHierarchy)
+                    return;
+                var menu = new GenericDropdownMenu();
+                menu.AddItem("Copy Color", false, () => GUIUtility.systemCopyBuffer = GameColorPicker.Hex(colors[index]));
+                if (GameColorPicker.TryHex(GUIUtility.systemCopyBuffer.Trim(), out _))
+                    menu.AddItem("Paste Color", false, PasteColor);
+                else
+                    menu.AddDisabledItem("Paste Color", false);
+                menu.DropDown(button.worldBound, button, DropdownMenuSizeMode.Auto);
+                evt.StopPropagation();
+            });
+
+            void PasteColor()
+            {
+                if (button.enabledInHierarchy && GameColorPicker.TryHex(GUIUtility.systemCopyBuffer.Trim(), out var pasted))
+                    ApplyColor(pasted);
+            }
+
+            AddRow(container, label, button);
             return button;
+
+            void ApplyColor(Color32 chosen)
+            {
+                colors[index] = chosen;
+                hasTrim |= index == 2;
+                hasNumberColor |= index == 3;
+                hasOutlineColor |= index == 4;
+                hasShadowColor |= index == 5;
+                swatch.style.backgroundColor = (Color)chosen;
+                button.text = ColorLabel();
+                UpdatePreview();
+            }
+
+            string ColorLabel() => (index == 3 && !hasNumberColor) || (index == 4 && !hasOutlineColor) ||
+                (index == 5 && !hasShadowColor) ? "Automatic" : GameColorPicker.Hex(colors[index]);
         }
         void ChooseNumberFont()
         {
             var picker = new VisualElement();
             picker.AddToClassList("settings-confirmation-overlay");
             var box = MakeDialog("Choose car number font");
+            box.style.maxHeight = new Length(85, LengthUnit.Percent);
+            var list = new ScrollView(ScrollViewMode.Vertical);
+            list.style.flexShrink = 1;
+            list.style.minHeight = 0;
+            list.style.maxHeight = 400;
+            box.Add(list);
+            string previewNumber = currentCar()?.DisplayNumber ?? "";
+            Color previewFill = hasNumberColor ? (Color)colors[3] : CarNumberFonts.ContrastColor(colors[1]);
+            Color effectContrast = CarNumberFonts.ContrastColor(previewFill);
+            Color previewOutline = hasOutlineColor ? (Color)colors[4] : effectContrast;
+            Color previewShadow = hasShadowColor ? (Color)colors[5] : effectContrast;
+            previewShadow.a = .75f;
             foreach (string name in CarNumberFonts.Names)
             {
-                var button = SettingsFormStyle.Button(name, () =>
+                var button = SettingsFormStyle.Button("", () =>
                 {
                     numberFont = name;
                     fontButton.text = name;
                     UpdatePreview();
                     ClosePicker();
                 });
-                button.style.unityFontDefinition = FontDefinition.FromFont(CarNumberFonts.Load(name, numberBold, numberItalic));
-                button.style.unityFontStyleAndWeight = name == "Open Sans" ? FontStyle.Normal : numberBold ?
+                button.style.flexDirection = FlexDirection.Row;
+                button.style.justifyContent = Justify.SpaceBetween;
+                button.style.alignItems = Align.Center;
+                button.style.minHeight = 43;
+                var sample = new Label(previewNumber) { pickingMode = PickingMode.Ignore };
+                sample.style.fontSize = 24;
+                sample.style.color = previewFill;
+                if (numberOutline)
+                {
+                    sample.style.unityTextOutlineWidth = 1;
+                    sample.style.unityTextOutlineColor = previewOutline;
+                }
+                if (numberDropShadow)
+                {
+                    sample.style.textShadow = new TextShadow
+                    {
+                        color = previewShadow,
+                        offset = new Vector2(2f, 2f),
+                        blurRadius = 0f
+                    };
+                }
+                sample.style.unityTextAlign = TextAnchor.MiddleLeft;
+                sample.style.unityFontDefinition = FontDefinition.FromFont(CarNumberFonts.Load(name, numberBold, numberItalic));
+                sample.style.unityFontStyleAndWeight = name == "Open Sans" ? FontStyle.Normal : numberBold ?
                     (numberItalic ? FontStyle.BoldAndItalic : FontStyle.Bold) :
                     (numberItalic ? FontStyle.Italic : FontStyle.Normal);
+                var fontName = new Label(name) { pickingMode = PickingMode.Ignore };
+                fontName.style.unityTextAlign = TextAnchor.MiddleRight;
+                button.Add(sample);
+                button.Add(fontName);
                 button.tooltip = "Use " + name + " for car numbers.";
-                box.Add(button);
+                list.Add(button);
             }
-            box.Add(SettingsFormStyle.Button("Cancel", ClosePicker));
+            var footer = new VisualElement();
+            footer.AddToClassList("settings-footer");
+            footer.Add(SettingsFormStyle.Button("Cancel", ClosePicker));
+            box.Add(footer);
             picker.Add(box);
             underlay.SetEnabled(false);
             popupHost.Add(picker);
@@ -756,107 +851,64 @@ internal static class CarPaintEditor
         }
     }
 
-    internal sealed class TemplatePicker : VisualElement
+    private static VisualElement AddGroup(VisualElement parent, string title)
     {
-        private const string EmptyLabel = "No paint template selected";
+        var group = new VisualElement();
+        group.AddToClassList("paint-scheme-group");
+        group.EnableInClassList("paint-scheme-group-following", parent.childCount > 0);
+        var heading = new VisualElement { pickingMode = PickingMode.Ignore };
+        heading.AddToClassList("paint-scheme-group-heading");
+        var start = new VisualElement();
+        start.AddToClassList("paint-scheme-rule-start");
+        heading.Add(start);
+        heading.Add(SettingsFormStyle.Label(title, "panel-title"));
+        var end = new VisualElement();
+        end.AddToClassList("paint-scheme-rule-end");
+        heading.Add(end);
+        group.Add(heading);
+        parent.Add(group);
+        return group;
+    }
+
+    private static void AddRow(VisualElement parent, string label, VisualElement control, bool fixedWidth = true)
+    {
+        var row = new VisualElement();
+        row.AddToClassList("paint-scheme-row");
+        row.Add(SettingsFormStyle.Label(label, "paint-scheme-label"));
+        if (fixedWidth)
+            control.AddToClassList("paint-scheme-value");
+        row.Add(control);
+        parent.Add(row);
+    }
+
+    internal sealed class AssignedTemplateControl : VisualElement
+    {
         private readonly Label fileName;
-        private readonly Button clear;
-        private readonly Label error;
-        private readonly Action<CarPaintTemplateAssignment> changed;
-        public CarPaintTemplateAssignment Selected { get; private set; }
 
-        public TemplatePicker(Label error, Action<CarPaintTemplateAssignment> changed)
+        public AssignedTemplateControl(Action<CarPaintTemplateAssignment> changed)
         {
-            this.error = error;
-            this.changed = changed;
-            AddToClassList("paint-template-picker");
-            style.alignItems = Align.FlexStart;
-            style.marginTop = 4;
-            style.flexShrink = 0;
-            var actions = new VisualElement();
-            actions.AddToClassList("settings-row");
-            var browse = SettingsFormStyle.Button("Browse for Paint Template", Browse);
-            browse.name = "browse-paint-template";
-            browse.tooltip = "Choose a paint template file for this car.";
-            actions.Add(browse);
-
-            clear = SettingsFormStyle.Button("", ClearSelection);
-            clear.name = "clear-paint-template";
+            AddToClassList("assigned-paint-template");
+            var clear = SettingsFormStyle.Button("Clear Template", () =>
+            {
+                SetSelection(default);
+                changed(default);
+            });
             clear.tooltip = "Remove the custom paint assignment from this car.";
-            clear.style.minWidth = 35;
-            clear.style.paddingLeft = 5;
-            clear.style.paddingRight = 5;
-            clear.style.justifyContent = Justify.Center;
-            clear.style.alignItems = Align.Center;
-            StartupMenu.DrawTrashButtonIcon(clear);
-            clear.SetEnabled(false);
-            actions.Add(clear);
-            Add(actions);
+            Add(clear);
 
-            fileName = SettingsFormStyle.Label(EmptyLabel, "settings-note");
-            fileName.name = "paint-template-file-name";
-            fileName.style.maxWidth = Length.Percent(100);
-            fileName.style.overflow = Overflow.Hidden;
+            fileName = SettingsFormStyle.Label("", "settings-note");
             fileName.style.whiteSpace = WhiteSpace.NoWrap;
+            fileName.style.overflow = Overflow.Hidden;
             fileName.style.textOverflow = TextOverflow.Ellipsis;
-            fileName.style.flexShrink = 0;
             Add(fileName);
         }
 
         public void SetSelection(CarPaintTemplateAssignment selection)
         {
-            Selected = selection;
-            fileName.text = selection.IsAssigned ? Path.GetFileName(selection.fileName) : EmptyLabel;
+            fileName.text = selection.IsAssigned ? Path.GetFileName(selection.fileName) : "";
             fileName.tooltip = selection.IsAssigned ? fileName.text : null;
-            clear.SetEnabled(selection.IsAssigned);
+            style.display = selection.IsAssigned ? DisplayStyle.Flex : DisplayStyle.None;
         }
-
-        private void ClearSelection()
-        {
-            SetSelection(default);
-            SettingsFormStyle.SetValidationMessage(error, null, false);
-            changed(Selected);
-        }
-
-        private void Browse()
-        {
-            string path;
-            CarPaintTemplateAssignment replacement;
-            try
-            {
-                string folder = PlayerPrefs.GetString(PaintTemplateFolderKey, "");
-                path = TrackImageFilePicker.Pick("Choose a paint template",
-                    Directory.Exists(folder) ? folder : "",
-                    "Paint template images", "tga,png,jpg,jpeg", "All files", "*");
-                if (string.IsNullOrEmpty(path))
-                    return;
-                replacement = CarPaintTemplate.Import(path);
-            }
-            catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
-            {
-                SettingsFormStyle.SetValidationMessage(error, ex.Message, true);
-                return;
-            }
-
-            SetSelection(replacement);
-            string selectedFolder = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(selectedFolder))
-            {
-                PlayerPrefs.SetString(PaintTemplateFolderKey, selectedFolder);
-                PlayerPrefs.Save();
-            }
-            SettingsFormStyle.SetValidationMessage(error, null, false);
-            changed(Selected);
-        }
-    }
-
-    internal static Toggle CreateRenderNumberSwitch(bool value)
-    {
-        var toggle = SettingsFormStyle.PillSwitch("Render number", value);
-        toggle.name = "render-car-number";
-        toggle.style.flexShrink = 0;
-        toggle.tooltip = "Show the game-rendered number on the car. Turn off if the paint already includes a number.";
-        return toggle;
     }
 
     private static VisualElement MakeDialog(string title)

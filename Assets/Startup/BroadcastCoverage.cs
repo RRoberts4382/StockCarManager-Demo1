@@ -65,7 +65,7 @@ internal static class BroadcastCoverage
         var player = race.playerSkipped ? null : standings.FirstOrDefault(result => result.carNumber == race.carNumber);
         string teamSummary = race.playerSkipped ? $"{career.teamName} did not start the race."
             : player == null ? $"A finishing position for {career.teamName} was unavailable."
-            : $"{career.teamName} finished P{player.position} of {standings.Length} in the No. {player.carNumber}, driven by {DriverName(player)}.";
+            : $"{career.teamName} finished P{player.position} of {standings.Length} in the No. {player.DisplayCarNumber}, driven by {DriverName(player)}.";
         string podium = standings.Length == 0 ? "The official finishing order was unavailable."
             : "Top finishers: " + string.Join(", ", standings.Take(3).Select(result => $"P{result.position} {DriverName(result)}")) + ".";
         string headline = winner == null ? $"Race coverage from {race.trackName}" : $"{DriverName(winner)} wins at {race.trackName}";

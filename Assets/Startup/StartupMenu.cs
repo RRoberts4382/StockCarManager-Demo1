@@ -4654,7 +4654,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             numberPaint = teamCar.numberPaint, numberFont = teamCar.numberFont,
             numberBold = teamCar.numberBold, numberItalic = teamCar.numberItalic,
             numberOutline = teamCar.numberOutline, numberDropShadow = teamCar.numberDropShadow,
-            hideRenderedNumber = teamCar.hideRenderedNumber
+            numberOutlinePaint = teamCar.numberOutlinePaint, showContingencyStickers = teamCar.showContingencyStickers,
+            numberDropShadowPaint = teamCar.numberDropShadowPaint, playerRaceNumberText = teamCar.playerRaceNumberText
         };
         RestoreNewChassisConfiguration();
         newChassisDraft.Initialize(new System.Random());
@@ -5173,7 +5174,9 @@ public sealed partial class StartupMenu : MonoBehaviour
             };
         }
         int previousNumber = car.number;
+        string previousNumberText = car.playerRaceNumberText;
         car.number = career.cars[0].number;
+        car.playerRaceNumberText = career.cars[0].playerRaceNumberText;
         career.teamBalance -= price;
         career.schedule.carPurchases += price;
         career.cars.Add(car);
@@ -5190,6 +5193,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             career.schedule.carPurchases -= price;
             career.cars.Remove(car);
             car.number = previousNumber;
+            car.playerRaceNumberText = previousNumberText;
             if (listingIndex >= 0)
                 career.usedCars.Insert(listingIndex, listing);
             RefreshCarMarket("Could not save the purchase. " + ex.Message);

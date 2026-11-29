@@ -41,7 +41,6 @@ internal static class RivalDriverEditor
         Action leave = null;
         Action pickMake = null;
         Action previewChanged = null;
-        Func<TeamCar> previewCar = null;
         Func<bool> saveChanges = null;
         var tabs = new VisualElement();
         tabs.AddToClassList("settings-tabs");
@@ -84,7 +83,7 @@ internal static class RivalDriverEditor
         paintBody.Add(controls);
         var paintStatus = SettingsFormStyle.Label("", "settings-validation-summary");
         Action refreshPaintControls = null;
-        CarPaintEditor.TemplatePicker templatePicker = new CarPaintEditor.TemplatePicker(paintStatus, template =>
+        var templatePicker = new CarPaintEditor.AssignedTemplateControl(template =>
         {
             paint = paint.WithTemplate(template);
             previewChanged();
@@ -92,12 +91,12 @@ internal static class RivalDriverEditor
         templatePicker.SetSelection(paint.Template);
         previewPanel.Add(templatePicker);
         previewPanel.Add(paintStatus);
-        (_, refreshPaintControls) = CarPaintEditor.BuildControls(controls, form, frame, () => previewCar(),
+        (_, refreshPaintControls) = CarPaintEditor.BuildControls(controls, form, frame, PreviewCar,
             Array.Empty<string>(), paint, updated =>
             {
                 paint = updated.WithTemplate(paint.Template);
                 previewChanged();
-            }, paintStatus, () => paint.Template.IsAssigned, () => paint.HideRenderedNumber, compactLayout: true);
+            }, paintStatus, () => paint.Template.IsAssigned);
 
         var footer = new VisualElement();
         footer.AddToClassList("settings-footer");
@@ -115,7 +114,6 @@ internal static class RivalDriverEditor
         leave = RequestLeave;
         pickMake = PickManufacturer;
         previewChanged = UpdatePaint;
-        previewCar = PreviewCar;
         saveChanges = Save;
         number.RegisterValueChangedCallback(_ => RefreshValidation());
         name.RegisterValueChangedCallback(_ => RefreshValidation());
@@ -148,7 +146,7 @@ internal static class RivalDriverEditor
                 return "Enter one to four letters or digits, such as 00 or 88BX.";
             value = value.ToUpperInvariant();
             bool taken = value != savedNumber && (career.cars.Any(other => other.number > 0 &&
-                other.number.ToString(System.Globalization.CultureInfo.InvariantCulture) == value) ||
+                string.Equals(other.DisplayNumber, value, StringComparison.OrdinalIgnoreCase)) ||
                 career.rivalCars.Any(other => other != car && other.RivalNumber == value));
             return taken ? "This car number is already in use." : null;
         }
@@ -186,7 +184,7 @@ internal static class RivalDriverEditor
             paintTab.EnableInClassList("settings-tab-current", paintSelected);
             RefreshValidation();
             if (paintSelected)
-                UpdatePreview();
+                UpdatePaint();
         }
 
         TeamCar PreviewCar()
@@ -252,7 +250,7 @@ internal static class RivalDriverEditor
             if (!IsDirty())
                 return true;
 
-            var updated = car.CopyForRivalEdit();
+            var updated = car.CopyForEditing();
             updated.SetRivalNumber(number.value.Trim());
             if (make != car.manufacturer)
             {

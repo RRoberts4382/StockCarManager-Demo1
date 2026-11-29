@@ -2158,6 +2158,143 @@
     border-color: var(--game-divider);
 }
 
+/* The car stays visible while the two control groups are stacked beside it. */
+.paint-scheme-dialog {
+    width: 832px;
+    max-width: 94%;
+    color: #f5f5f5;
+}
+.paint-scheme-dialog > .settings-group-heading {
+    color: #009bdd;
+    font-size: 25px;
+    margin-bottom: 13px;
+}
+.paint-scheme-body {
+    flex-direction: row;
+    align-items: stretch;
+    flex-shrink: 0;
+}
+.paint-scheme-car {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 16px 0 0;
+    background-color: #151e29;
+    border-width: 1px;
+    border-color: #253647;
+    border-radius: 8px;
+}
+.paint-scheme-car > .car-paint-preview {
+    width: 95%;
+    height: 245px;
+    max-height: 100%;
+    flex-shrink: 1;
+    margin: 0;
+}
+.paint-scheme-controls {
+    width: 410px;
+    flex-shrink: 0;
+}
+.paint-scheme-group {
+    margin-top: 8px;
+    padding: 12px 13px 8px;
+    border-width: 0 1px 1px;
+    border-color: #009bdd;
+    border-radius: 8px;
+    background-color: #141c27;
+}
+.paint-scheme-group.paint-scheme-group-following {
+    margin-top: 18px;
+}
+.paint-scheme-group-heading {
+    position: absolute;
+    top: -11px;
+    left: 0;
+    right: 0;
+    height: 22px;
+    flex-direction: row;
+    align-items: center;
+}
+.paint-scheme-group-heading > .panel-title {
+    color: #009bdd;
+    white-space: nowrap;
+    padding: 0 8px;
+    margin: 0;
+    font-size: 16px;
+}
+.paint-scheme-rule-start, .paint-scheme-rule-end {
+    height: 1px;
+    background-color: #009bdd;
+}
+.paint-scheme-rule-start { width: 12px; }
+.paint-scheme-rule-end { flex-grow: 1; }
+.paint-scheme-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 35px;
+    flex-shrink: 0;
+}
+.paint-scheme-label {
+    margin: 0;
+    white-space: nowrap;
+    color: #f5f5f5;
+}
+.paint-scheme-value {
+    width: 143px;
+    flex-shrink: 0;
+}
+.paint-scheme-row .settings-button, .paint-scheme-number {
+    height: 29px;
+    min-height: 29px;
+    margin: 0;
+    padding: 0 9px;
+    background-color: #182533;
+    border-width: 1px;
+    border-color: #395568;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+.paint-scheme-row .settings-button:hover, .paint-scheme-row .settings-tab-current {
+    background-color: #12374b;
+    border-color: #009bdd;
+}
+.paint-scheme-number { -unity-text-align: middle-center; }
+.paint-scheme-effects {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+.paint-scheme-effects .settings-button { margin-left: 5px; }
+.paint-scheme-row .car-paint-color-button { padding-left: 37px; }
+.paint-scheme-row .car-paint-swatch {
+    left: 9px;
+    width: 20px;
+    border-color: #ffffff;
+    border-radius: 3px;
+}
+.paint-scheme-row > .unity-toggle { margin: 0 -7px 0 0; }
+.paint-scheme-row > .paint-scheme-number-input {
+    min-width: 143px;
+    flex-grow: 0;
+    margin: 0;
+}
+.paint-scheme-number-input > .settings-error-slot { height: 20px; }
+.paint-scheme-validation {
+    height: 20px;
+    margin: 2px 0 0;
+}
+.paint-scheme-dialog > .settings-footer { margin-top: 0; }
+.paint-scheme-dialog > .settings-footer .settings-button-primary {
+    background-color: #009bdd;
+    border-color: #009bdd;
+    color: #10151e;
+}
+.paint-scheme-dialog > .settings-footer .settings-button-primary:hover {
+    background-color: #62c9f5;
+}
+
 .car-options-title {
     white-space: normal;
     flex-shrink: 0;
@@ -2725,48 +2862,22 @@
     min-height: 0;
 }
 .career-inline-paint .career-car-paint-controls {
-    width: 276px;
+    width: 410px;
     flex-shrink: 0;
+    align-self: flex-start;
+}
+.paint-scheme-number-input > .unity-base-field__input {
+    min-height: 29px;
+    border-radius: 6px;
+    -unity-text-align: middle-center;
+}
+.assigned-paint-template {
+    max-width: 100%;
     align-self: center;
-}
-.career-inline-paint .career-car-paint-controls .settings-button {
-    min-height: 30px;
-    margin-top: 2px;
-    margin-bottom: 2px;
-}
-.career-inline-paint .career-car-paint-controls .settings-field > .settings-note {
-    margin-top: 0;
-    margin-bottom: 2px;
-}
-.career-inline-paint .paint-template-picker #paint-template-file-name {
-    font-size: 13px;
-    margin: 2px 4px 0;
-}
-.career-inline-paint .career-paint-color-actions .car-paint-color-button {
-    font-size: 14px;
-    padding-left: 27px;
-    padding-right: 4px;
-    margin-left: 2px;
-    margin-right: 2px;
     flex-shrink: 0;
 }
-.career-paint-color-actions #paint-trim-color {
-    width: 108px;
-}
-.career-paint-color-actions #paint-number-color {
-    width: 158px;
-}
-.career-paint-color-actions .car-paint-swatch {
-    left: 6px;
-    width: 16px;
-}
-.career-inline-paint .career-paint-font-actions .settings-button {
-    padding-left: 6px;
-    padding-right: 6px;
-}
-.career-inline-paint .career-car-paint-controls .settings-field {
-    flex-grow: 0;
-    flex-shrink: 0;
+.assigned-paint-template > .settings-note {
+    margin: 0 4px;
 }
 
 .new-career-form.career-identity-page {
@@ -4430,14 +4541,6 @@
 .rival-manufacturer-choice:focus {
     background-color: #263e50;
     border-color: #009bdd;
-}
-.rival-driver-editor .career-paint-color-actions {
-    flex-direction: column;
-    align-items: stretch;
-}
-.rival-driver-editor .career-paint-color-actions .car-paint-color-button {
-    flex-grow: 0;
-    flex-basis: auto;
 }
 
 .rival-roster-selector {

@@ -991,10 +991,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         int playerLivery = Mathf.Clamp(playerCarNumber - 27, 0, cars.Length - 1);
-        int[] gridNumbers = GridNumbers(playerCarNumber, rivalCars);
+        int[] gridNumbers = GridNumbers(playerCarNumber, rivalCars, playerCar?.playerRaceNumberText);
         for (int i = 0; i < cars.Length; i++)
         {
-            cars[i] = CreateObject(i == 0 ? $"No. {playerCarNumber}" : $"Rival {i}", transform).transform;
+            cars[i] = CreateObject(i == 0 ? $"No. {playerCar?.DisplayNumber ?? playerCarNumber.ToString()}" : $"Rival {i}", transform).transform;
             int livery = i == 0 ? playerLivery : i == playerLivery ? 0 : i;
             int paintIndex = livery % Liveries.Length;
             int paintGroup = livery / Liveries.Length;
@@ -1014,7 +1014,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             renderedCarPaint[i] = (hoodAndTrunkPaint.color, bodyPaint.color);
             scoringPaint[i] = playerPaint;
-            string numberText = gridNumbers[i] > 99 ? liveryCar?.rivalRaceNumberText : null;
+            string numberText = i == 0 || gridNumbers[i] > 99 ? liveryCar?.RaceNumberText : null;
             InitializeCarVisualLods(i, modelResource, gridNumbers[i], numberText, hoodAndTrunkPaint, bodyPaint,
                 glass, rubber, i == 0 ? sponsorNames : null, playerPaint);
         }
@@ -1863,15 +1863,19 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     internal const int RivalCarsPerTeam = 3;
 
-    internal static int[] GridNumbers(int playerNumber, IReadOnlyList<TeamCar> rivals)
+    internal static int[] GridNumbers(int playerNumber, IReadOnlyList<TeamCar> rivals, string playerNumberText = null)
     {
         var numbers = new int[CarCount];
         numbers[0] = playerNumber;
         var used = new HashSet<int> { playerNumber };
+        if (int.TryParse(playerNumberText, out int displayed) && displayed is >= 1 and <= 99 &&
+            displayed.ToString(System.Globalization.CultureInfo.InvariantCulture) == playerNumberText)
+            used.Add(displayed);
         // Claim the saved numbers first so a fallback cannot displace another rival's number.
         foreach (var rival in rivals ?? System.Array.Empty<TeamCar>())
         {
-            if (rival.number <= 0 || rival.number >= numbers.Length || numbers[rival.number] != 0)
+            if (rival.number <= 0 || rival.number >= numbers.Length || numbers[rival.number] != 0 ||
+                string.Equals(playerNumberText, rival.RivalNumber, System.StringComparison.OrdinalIgnoreCase))
                 continue;
             // Numbers outside the legacy 1-99 format use a stable timing key per roster slot.
             if (rival.HasCustomRivalTimingKey)
@@ -1914,7 +1918,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private static SessionCarResult[] CreateTimingField(TeamCar playerCar, Career career, int count)
     {
         var entries = new SessionCarResult[count];
-        var numbers = GridNumbers(playerCar.number, career.rivalCars);
+        var numbers = GridNumbers(playerCar.number, career.rivalCars, playerCar.playerRaceNumberText);
         for (int i = 0; i < entries.Length; i++)
         {
             var car = i == 0 ? playerCar : career.rivalCars.Find(item => item.number == i);
@@ -1929,7 +1933,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 enginePowerRating = supplier?.power,
                 engineReliabilityRating = supplier?.reliability,
                 carNumber = numbers[i],
-                carNumberText = numbers[i] > 99 ? car?.rivalRaceNumberText : null,
+                carNumberText = i == 0 || numbers[i] > 99 ? car?.RaceNumberText : null,
                 driver = driver,
                 driverName = driver?.FullName ?? (i == 0 ? "Unassigned driver" : RivalNameForSlot(i)),
                 teamName = teamName,
@@ -8582,6 +8586,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         var model = CreateRaceCarModel(car, hoodAndTrunkPaint, bodyPaint, glass, rubber, visualResource, out float halfWidth,
             useFordAtlas ? template : null, templateAssets, referenceModel,
             carType.InteriorForVisualModel(typeResource, visualResource), carType.InteriorForVisualModel(typeResource, referenceModel));
+        if (model != null && paintStyle?.ShowContingencyStickers == true)
+            ContingencyStickers.Apply(car, model, visualResource, referenceModel);
         measureHalfWidth?.Invoke(halfWidth);
         if (model == null)
         {
@@ -8603,15 +8609,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         var decalMaterial = GetCarDecalMaterial(font);
 
         var modelNodes = model == null ? System.Array.Empty<Transform>() : model.GetComponentsInChildren<Transform>();
-        if (paintStyle?.HideRenderedNumber != true)
-        {
-            // Point the bottom of the roof number toward the driver's side (local -X).
-            var roofRotation = Quaternion.AngleAxis(carType.roofNumberPitch, Vector3.right) * Quaternion.Euler(90f, 90f, 0f);
-            AddNumber(carType.roofNumber.Resolve(car, modelNodes), roofRotation, carType.roofNumberScale,
-                carType.roofNumberMaxSize);
-            AddSideNumber(carType.rightNumber, carType.rightNumberYaw);
-            AddSideNumber(carType.leftNumber, carType.leftNumberYaw);
-        }
+        // Point the bottom of the roof number toward the driver's side (local -X).
+        var roofRotation = Quaternion.AngleAxis(carType.roofNumberPitch, Vector3.right) * Quaternion.Euler(90f, 90f, 0f);
+        AddNumber(carType.roofNumber.Resolve(car, modelNodes), roofRotation, carType.roofNumberScale,
+            carType.roofNumberMaxSize);
+        AddSideNumber(carType.rightNumber, carType.rightNumberYaw);
+        AddSideNumber(carType.leftNumber, carType.leftNumberYaw);
 
         if (sponsorNames?.Length > 0 && !string.IsNullOrEmpty(sponsorNames[0]))
         {
@@ -8671,8 +8674,11 @@ public sealed partial class TrackPreview : MonoBehaviour
                 label.transform.localScale = Vector3.one * fit;
                 label.transform.localPosition = position - rotation * (ink.center * fit);
             }
+            else if (text.text.Length > 2)
+                text.characterSize *= 2f / text.text.Length;
             if (paintStyle is CarPaintStyle style && (style.NumberOutline || style.NumberDropShadow))
-                label.AddComponent<CarNumberEffects>().Bind(text, renderer, style.NumberOutline, style.NumberDropShadow);
+                label.AddComponent<CarNumberEffects>().Bind(text, renderer, style.NumberOutline, style.NumberDropShadow,
+                    style.NumberOutlineColor, style.DropShadowColor);
         }
     }
 

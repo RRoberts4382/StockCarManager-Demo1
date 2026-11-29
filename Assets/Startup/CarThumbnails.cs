@@ -34,7 +34,7 @@ internal sealed class CarThumbnails : IDisposable
         string displayNumberText = null, bool frontDriverSide = false, bool lowerCamera = false)
     {
         int number = displayNumber ?? car.number;
-        string numberText = displayNumberText ?? car.rivalRaceNumberText;
+        string numberText = displayNumberText ?? car.RaceNumberText;
         string key = car.chassisNumber ?? number.ToString();
         if (cacheScope != null)
             key = cacheScope + "|" + key;
@@ -52,7 +52,7 @@ internal sealed class CarThumbnails : IDisposable
             CarTypeDefinition.ForModel(car.modelResource).ModelForLod(car.modelResource, 5);
         var livery = preview ?? car.PaintStyle;
         string liveryKey = $"{car.modelResource}|{highestModel}|{number}|{numberText}|{livery.Scheme}|{livery.Primary}|{livery.Secondary}|{livery.Trim}|{livery.HasTrim}|{livery.NumberColor}|{livery.NumberFont}|{livery.NumberBold}|{livery.NumberItalic}|" +
-            $"{livery.NumberOutline}|{livery.NumberDropShadow}|{livery.HideRenderedNumber}|{livery.Template.asset}|{string.Join("|", sponsorNames)}";
+            $"{livery.NumberOutline}|{livery.NumberOutlineColor}|{livery.NumberDropShadow}|{livery.DropShadowColor}|{livery.ShowContingencyStickers}|{livery.Template.asset}|{string.Join("|", sponsorNames)}";
         if (images.TryGetValue(key, out var cached))
         {
             if (cached.Livery == liveryKey)

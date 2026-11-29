@@ -796,6 +796,10 @@ internal sealed class TeamCar
     // The rival's number field continues to identify its stable roster slot.
     public int rivalRaceNumber;
     public string rivalRaceNumberText;
+    public string playerRaceNumberText;
+
+    internal string RaceNumberText => playerRaceNumberText ?? rivalRaceNumberText;
+    internal string DisplayNumber => RaceNumberText ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture);
     public string rivalDriverId;
     public string rivalTeamName;
     public bool rivalManufacturerAssigned;
@@ -806,6 +810,12 @@ internal sealed class TeamCar
 
     internal bool HasCustomRivalTimingKey => !string.IsNullOrEmpty(rivalRaceNumberText) &&
         (rivalRaceNumber < 1 || rivalRaceNumber > 99 || rivalRaceNumberText[0] == '0');
+
+    internal const int MaximumNumberLength = 3;
+    internal const string NumberValidationMessage = "Use 1-3 letters or digits.";
+
+    internal static bool IsValidCarNumber(string value) =>
+        value != null && value.Length <= MaximumNumberLength && IsValidRivalNumber(value);
 
     internal const int MaximumRivalNumberLength = 4;
 
@@ -820,18 +830,20 @@ internal sealed class TeamCar
             System.Globalization.CultureInfo.InvariantCulture, out rivalRaceNumber);
     }
 
-    internal TeamCar CopyForRivalEdit() => (TeamCar)MemberwiseClone();
+    internal TeamCar CopyForEditing() => (TeamCar)MemberwiseClone();
     public bool rivalLiveryAssigned;
     public string primaryPaint;
     public string secondaryPaint;
     public string trimPaint;
     public string numberPaint;
+    public string numberOutlinePaint;
+    public string numberDropShadowPaint;
+    public bool showContingencyStickers;
     public string numberFont;
     public bool numberBold = true;
     public bool numberItalic;
     public bool numberOutline;
     public bool numberDropShadow;
-    public bool hideRenderedNumber;
     public CarPaintTemplateAssignment paintTemplate;
     public CarPaintScheme paintScheme;
 
@@ -845,7 +857,10 @@ internal sealed class TeamCar
             return new CarPaintStyle(scheme, colors.HoodAndTrunk, colors.RoofAndSides,
                 hasTrim ? (Color32)trim : new Color32(240, 240, 240, 255), hasTrim,
                 ColorUtility.TryParseHtmlString(numberPaint, out var numberColor) ? (Color32?)numberColor : null,
-                numberFont, numberBold, numberItalic, hideRenderedNumber, paintTemplate, numberOutline, numberDropShadow);
+                numberFont, numberBold, numberItalic, paintTemplate, numberOutline, numberDropShadow,
+                ColorUtility.TryParseHtmlString(numberOutlinePaint, out var outlineColor) ? (Color32?)outlineColor : null,
+                showContingencyStickers,
+                ColorUtility.TryParseHtmlString(numberDropShadowPaint, out var shadowColor) ? (Color32?)shadowColor : null);
         }
     }
 
@@ -1213,16 +1228,20 @@ internal sealed class CareerSetup
     private readonly Label engineDetails = new Label();
     private readonly DropdownField manufacturer;
     private readonly DropdownField supplier = new DropdownField("Engine supplier");
-    private readonly IntegerField carNumber = new IntegerField("Car number");
-    private readonly CarPaintEditor.TemplatePicker inlineTemplatePicker;
+    private readonly TextField carNumber = new TextField("Car number")
+    {
+        maxLength = TeamCar.MaximumNumberLength,
+        tooltip = "Enter up to three letters or digits."
+    };
+    private readonly CarPaintEditor.AssignedTemplateControl inlineTemplatePicker;
     private Action refreshInlinePaintAvailability;
-    private readonly Toggle renderCarNumber = CarPaintEditor.CreateRenderNumberSwitch(true);
     private readonly Button schemeSelector;
     private CarPaintStyle draftPaint;
     private readonly VisualElement carSetupBody = new VisualElement();
     private readonly VisualElement carPreviewPanel = new VisualElement();
     private readonly VisualElement paintControls = new VisualElement();
     private readonly VisualElement inlinePaintControls = new VisualElement();
+    private readonly VisualElement carOptions = new VisualElement();
     private readonly Label paintStatus = SettingsFormStyle.Label("", "settings-validation-summary");
     private int[] manufacturers = ManufacturerCatalog.ActiveIds;
     private readonly IReadOnlyList<CarPaintScheme> schemes = CarPaintStyle.Schemes;
@@ -1317,7 +1336,7 @@ internal sealed class CareerSetup
         carSetupBody.Add(paintControls);
         carPreview = previewThumbnails.CreateOrbitPreview();
         carPreviewPanel.Add(carPreview);
-        inlineTemplatePicker = new CarPaintEditor.TemplatePicker(paintStatus, selection =>
+        inlineTemplatePicker = new CarPaintEditor.AssignedTemplateControl(selection =>
         {
             draftPaint = draftPaint.WithTemplate(selection);
             RefreshPaintPreview();
@@ -1334,18 +1353,8 @@ internal sealed class CareerSetup
                     ? $"Power {shownSuppliers[index].power:F2} - Reliability {shownSuppliers[index].reliability:F2} - {RaceFinances.Dollars(shownSuppliers[index].maintenancePerRace)} per race"
                     : ""));
         engineDetails.style.whiteSpace = WhiteSpace.Normal;
-        var carOptions = new VisualElement();
         carOptions.AddToClassList("settings-row");
         carOptions.Add(carNumber);
-        renderCarNumber.style.alignSelf = Align.Center;
-        renderCarNumber.RegisterValueChangedCallback(evt =>
-        {
-            if (draftPaint.HideRenderedNumber == !evt.newValue)
-                return;
-            draftPaint = draftPaint.WithRenderedNumberHidden(!evt.newValue);
-            RefreshPaintPreview();
-        });
-        carOptions.Add(renderCarNumber);
         paintControls.Add(carOptions);
         schemeSelector = Button(string.Empty, OpenPaintSchemePicker);
         schemeSelector.tooltip = "Edit the paint scheme, colors, and car number style.";
@@ -1353,7 +1362,7 @@ internal sealed class CareerSetup
         schemeSelector.style.marginBottom = 3;
         carOptions.Add(schemeSelector);
         paintControls.Add(inlinePaintControls);
-        paintControls.Add(inlineTemplatePicker);
+        carPreviewPanel.Add(inlineTemplatePicker);
         paintControls.Add(paintStatus);
         paintStatus.style.minHeight = 20;
         paintStatus.style.flexShrink = 0;
@@ -1398,8 +1407,7 @@ internal sealed class CareerSetup
         AddValidation(manufacturer, () => manufacturer.index < 0 ? "Choose a manufacturer." : null);
         AddValidation(supplier, () => shownSuppliers == null || supplier.index < 0 ||
             supplier.index >= shownSuppliers.Length ? "Choose an engine supplier." : null);
-        AddValidation(carNumber, () => carNumber.value < 1 || carNumber.value > 99 ?
-            "Use 1-99." : null);
+        AddValidation(carNumber, () => TeamCar.IsValidCarNumber(carNumber.value) ? null : TeamCar.NumberValidationMessage);
         RefreshValidation();
     }
 
@@ -1427,6 +1435,7 @@ internal sealed class CareerSetup
         CarPaintEditor.Open(View, car, Array.Empty<string>(), updated =>
         {
             draftPaint = updated.PaintStyle;
+            carNumber.value = updated.DisplayNumber;
             RefreshPaintPreview();
             return null;
         }, careerDraft: true);
@@ -1434,8 +1443,7 @@ internal sealed class CareerSetup
 
     private void RefreshPaintPreview()
     {
-        renderCarNumber.value = !draftPaint.HideRenderedNumber;
-        inlineTemplatePicker.SetSelection(draftPaint.Template);
+        inlineTemplatePicker.SetSelection(View.ClassListContains("career-inline-paint") ? draftPaint.Template : default);
         schemeSelector.text = $"Edit Paint Scheme   -   {CarPaintStyle.SchemeName(draftPaint.Scheme)}";
         UpdateCarPreview();
     }
@@ -1508,10 +1516,11 @@ internal sealed class CareerSetup
     private string DraftState() => string.Join("|", new[]
     {
         team.value, selectedSeries.ToString(), manufacturer.value, supplier.value,
-        carNumber.value.ToString(), draftPaint.Scheme.ToString(), draftPaint.Primary.ToString(),
+        carNumber.value, draftPaint.Scheme.ToString(), draftPaint.Primary.ToString(),
         draftPaint.Secondary.ToString(), draftPaint.Trim.ToString(), draftPaint.NumberColor.ToString(),
         draftPaint.NumberFont, draftPaint.NumberBold.ToString(), draftPaint.NumberItalic.ToString(),
-        draftPaint.NumberOutline.ToString(), draftPaint.NumberDropShadow.ToString(), draftPaint.HideRenderedNumber.ToString(),
+        draftPaint.NumberOutline.ToString(), draftPaint.NumberDropShadow.ToString(),
+        draftPaint.NumberOutlineColor.ToString(), draftPaint.DropShadowColor.ToString(), draftPaint.ShowContingencyStickers.ToString(),
         draftPaint.Template.asset, draftPaint.Template.fileName
     });
 
@@ -1716,7 +1725,7 @@ internal sealed class CareerSetup
         supplier.choices = new List<string>();
         supplier.SetValueWithoutNotify("");
         engineDetails.text = "";
-        carNumber.SetValueWithoutNotify(27);
+        carNumber.SetValueWithoutNotify("27");
         var paint = TrackPreview.TeamLivery(27);
         draftPaint = new CarPaintStyle(CarPaintSchemeForSeries(), paint.HoodAndTrunk, paint.RoofAndSides,
             new Color32(240, 240, 240, 255), true);
@@ -1738,14 +1747,14 @@ internal sealed class CareerSetup
         manufacturer.index = make >= 0 ? make : 0; RefreshSuppliers();
         int engine = Array.FindIndex(shownSuppliers, item => item.name == career.engineSupplier?.name);
         if (engine >= 0) supplier.index = engine;
-        carNumber.SetValueWithoutNotify(car.number);
+        carNumber.SetValueWithoutNotify(car.DisplayNumber);
         var paint = car.PaintStyle;
         draftPaint = new CarPaintStyle(paint.Scheme,
             PaintColor(career.primaryTeamColor ?? car.primaryPaint, "#009BDD"),
             PaintColor(career.secondaryTeamColor ?? car.secondaryPaint, "#FFFFFF"),
             PaintColor(car.trimPaint, "#F0F0F0"), true, paint.NumberColor, paint.NumberFont,
-            paint.NumberBold, paint.NumberItalic, paint.HideRenderedNumber, paint.Template,
-            paint.NumberOutline, paint.NumberDropShadow);
+            paint.NumberBold, paint.NumberItalic, paint.Template, paint.NumberOutline, paint.NumberDropShadow,
+            paint.NumberOutlineColor, paint.ShowContingencyStickers, paint.DropShadowColor);
         RefreshPaintPreview();
         saveButton.text = "Review Series Change";
         ShowTeamForm(false); RefreshValidation(); savedDraft = DraftState();
@@ -1762,12 +1771,16 @@ internal sealed class CareerSetup
         frame.style.maxWidth = inlinePaint ? 1600 : 720;
         schemeSelector.style.display = inlinePaint ? DisplayStyle.None : DisplayStyle.Flex;
         paintStatus.style.display = inlinePaint ? DisplayStyle.Flex : DisplayStyle.None;
-        inlineTemplatePicker.style.display = inlinePaint ? DisplayStyle.Flex : DisplayStyle.None;
-        carNumber.style.width = inlinePaint ? 96 : 150;
-        carNumber.style.minWidth = inlinePaint ? new StyleLength(96f) : new StyleLength(StyleKeyword.Null);
-        carNumber.style.flexBasis = carNumber.style.minWidth;
-        carNumber.style.marginLeft = carNumber.style.marginRight =
-            inlinePaint ? new StyleLength(3f) : new StyleLength(StyleKeyword.Null);
+        inlineTemplatePicker.SetSelection(inlinePaint ? draftPaint.Template : default);
+        carNumber.label = inlinePaint ? "" : "Car number";
+        carNumber.EnableInClassList("paint-scheme-number-input", inlinePaint);
+        carNumber.style.width = inlinePaint ? 143 : 150;
+        carNumber.style.alignSelf = inlinePaint ? Align.Center : Align.FlexStart;
+        var numberInput = carNumber.Q(className: "unity-base-field__input");
+        numberInput.style.width = inlinePaint ? 143 : 64;
+        numberInput.style.alignSelf = inlinePaint ? Align.Center : Align.FlexStart;
+        if (!inlinePaint)
+            carOptions.Insert(0, carNumber);
         refreshInlinePaintAvailability = null;
         inlinePaintControls.Clear();
         SettingsFormStyle.SetValidationMessage(paintStatus, null, false);
@@ -1777,7 +1790,7 @@ internal sealed class CareerSetup
                 {
                     draftPaint = updated.WithTemplate(draftPaint.Template);
                     RefreshPaintPreview();
-                }, paintStatus, () => draftPaint.Template.IsAssigned, () => draftPaint.HideRenderedNumber, compactLayout: true);
+                }, paintStatus, () => draftPaint.Template.IsAssigned, numberInput: carNumber);
         heading.text = show ? "Car Setup" : IsSeriesChangeSetup ? "Team and Series Setup" : "New Career";
         backButton.text = show ? (IsSeriesChangeSetup ? "Back to Team Setup" : "Back to New Career") : IsSeriesChangeSetup ? "Back to Team" : "Back to Startup";
         playerForm.style.display = show ? DisplayStyle.None : DisplayStyle.Flex;
@@ -1890,11 +1903,6 @@ internal sealed class CareerSetup
             ShowTeamForm(false);
             return;
         }
-        if (carNumber.value < 1 || carNumber.value > 99)
-        {
-            teamStatus.text = "Enter a car number from 1 to 99.";
-            return;
-        }
         if (supplier.index < 0 || supplier.index >= shownSuppliers.Length)
         {
             teamStatus.text = "Choose an engine supplier.";
@@ -1957,7 +1965,7 @@ internal sealed class CareerSetup
         dialog.Add(SettingsFormStyle.Label(source.seriesName + " to " + rules.name + " - " + transitionYear, "settings-note"));
         dialog.Add(SettingsFormStyle.Label("Sell current chassis:\n" + string.Join("\n", sales.Select(item =>
             "Chassis " + item.Car.chassisNumber + " - " + RaceFinances.Dollars(item.Value))), "settings-note"));
-        dialog.Add(SettingsFormStyle.Label("Purchase: " + replacement.manufacturer + " " + rules.name + " car #" + replacement.number +
+        dialog.Add(SettingsFormStyle.Label("Purchase: " + replacement.manufacturer + " " + rules.name + " car #" + replacement.DisplayNumber +
             " - " + RaceFinances.Dollars(rules.newChassisCost), "settings-note"));
         dialog.Add(SettingsFormStyle.Label(released.Count == 0 ? "Employees let go: None. All current employees and drivers stay with the team." :
             "Employees let go:\n" + string.Join("\n", released.GroupBy(employee => employee.role).Select(group =>
@@ -2029,12 +2037,16 @@ internal sealed class CareerSetup
     {
         if (manufacturer.index < 0 || manufacturer.index >= manufacturers.Length)
             return null;
-        if (!forPreview && (carNumber.value < 1 || carNumber.value > 99))
+        string numberText = TeamCar.IsValidCarNumber(carNumber.value) ? carNumber.value.ToUpperInvariant() : null;
+        if (!forPreview && numberText == null)
             return null;
 
         var car = new TeamCar
         {
-            number = Mathf.Clamp(carNumber.value, 1, 99),
+            number = int.TryParse(numberText, System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out var numeric) && numeric is >= 1 and <= 99
+                ? numeric : transitionSource?.cars.FirstOrDefault()?.number ?? 27,
+            playerRaceNumberText = numberText,
             manufacturer = manufacturers[manufacturer.index],
             modelResource = selectedSeries >= 0 ? series[selectedSeries].ModelFor(manufacturers[manufacturer.index]) : null
         };

@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -18,7 +17,6 @@ internal sealed class CarPaintTemplate : IDisposable
 {
     private const long MaximumFileBytes = 80L * 1024 * 1024;
     private static readonly Dictionary<string, CarPaintTemplate> ActiveTemplates = new();
-    private static readonly object ImportLock = new();
     private string assignedAsset;
     private int users;
     public readonly Texture2D Texture;
@@ -37,23 +35,6 @@ internal sealed class CarPaintTemplate : IDisposable
     public Texture2D FordBanner => fordBanner ??= MustangTemplatePreview.PrepareBanner(Texture);
 
     public static CarPaintTemplate Load(string path) => Decode(ReadFile(path), Path.GetFileName(path));
-
-    internal static CarPaintTemplateAssignment Import(string path)
-    {
-        string name = Path.GetFileName(path);
-        string extension = ImageExtension(name);
-        byte[] data = ReadFile(path);
-        using var verified = Decode(data, name);
-        using var sha = SHA256.Create();
-        string asset = BitConverter.ToString(sha.ComputeHash(data)).Replace("-", "").ToLowerInvariant() + extension;
-        string storePath = AssetPath(asset);
-        lock (ImportLock)
-        {
-            if (!File.Exists(storePath))
-                SeriesSettingsStore.AtomicWrite(storePath, temp => File.WriteAllBytes(temp, data));
-        }
-        return new CarPaintTemplateAssignment { asset = asset, fileName = name };
-    }
 
     internal static CarPaintTemplate AcquireAssigned(CarPaintTemplateAssignment assignment)
     {
@@ -75,7 +56,7 @@ internal sealed class CarPaintTemplate : IDisposable
         }
         catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException)
         {
-            // An unavailable library file can be cleared or replaced in Paint Scheme.
+            // An unavailable library file can be cleared in Paint Scheme.
             return null;
         }
     }
