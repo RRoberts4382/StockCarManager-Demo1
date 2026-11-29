@@ -257,7 +257,9 @@ internal sealed class RaceSessionRun
     private readonly bool finishOnCheckered;
     private int? stageEndOverride;
     private int[] frozenOrder;
-    private float checkeredTime = float.PositiveInfinity;
+    private double checkeredTime = double.PositiveInfinity;
+    private CarTiming[] checkeredFinishers;
+    internal bool HasCheckeredFinish => checkeredFinishers != null;
     private float stageCrossingTime = float.PositiveInfinity;
     private readonly int scheduledRaceLaps;
     internal DriverPaceMode DriverPace { get; private set; }
@@ -341,7 +343,8 @@ internal sealed class RaceSessionRun
         var order = RaceCarIndices();
         for (int position = 0; position < order.Length; position++)
             frozenOrder[order[position]] = position;
-        checkeredTime = Elapsed;
+        checkeredTime = PreciseElapsed;
+        TimingRevision++;
     }
     public float Progress(int index) => cars[index].Progress;
 
@@ -368,6 +371,11 @@ internal sealed class RaceSessionRun
 
     internal int PlayerRacePosition()
     {
+        if (frozenOrder != null)
+            return frozenOrder[0] + 1;
+        if (HasCheckeredFinish)
+            return Array.IndexOf(CheckeredStandings(), cars[0]) + 1;
+
         var player = RaceOrderKey(cars[0]);
         int position = 1;
         for (int i = 1; i < cars.Length; i++)
@@ -400,8 +408,10 @@ internal sealed class RaceSessionRun
         public bool LapStayedGreen = true;
         public float LastGreenLap;
         public double LastGreenCrossing;
-        public float FinishTime;
-        public float CrossingThisStep = float.NegativeInfinity;
+        public double FinishTime;
+        public double CrossingThisStep = double.NegativeInfinity;
+        public int CheckeredLapGroup;
+        public bool FinishPositionLocked;
         public float CrossingDistance;
         public float SpeedFactor;
         public bool Finished;
@@ -1009,7 +1019,7 @@ internal sealed class RaceSessionRun
         car.Transmission.Update(0.0);
         car.Retired = true;
         car.Finished = true;
-        car.FinishTime = float.PositiveInfinity;
+        car.FinishTime = double.PositiveInfinity;
     }
 
     public float LapLength => lapLength;
@@ -1175,6 +1185,11 @@ internal sealed class RaceSessionRun
             double fraction = Math.Max(0d, Math.Min(1d, (car.NextCrossing - before) / (after - before)));
             double preciseCrossing = PreciseElapsed + (double)seconds * fraction;
             float crossing = (float)preciseCrossing;
+            if (finishOnCheckered)
+            {
+                car.CrossingThisStep = preciseCrossing;
+                car.CrossingDistance = ScoredDistance(car, car.NextCrossing);
+            }
             if (car.LastCrossing >= 0f)
             {
                 float lapSeconds = (float)(preciseCrossing - car.LastCrossing);
@@ -1192,15 +1207,13 @@ internal sealed class RaceSessionRun
                 TimingRevision++;
                 if (finishOnCheckered)
                 {
-                    car.CrossingThisStep = crossing;
-                    car.CrossingDistance = ScoredDistance(car, car.NextCrossing);
                     if (!FinishSuspended && car.Result.CompletedLaps >= TargetLaps)
-                        checkeredTime = Math.Min(checkeredTime, crossing);
+                        checkeredTime = Math.Min(checkeredTime, preciseCrossing);
                 }
                 else if (session.laps > 0 && car.Result.CompletedLaps >= session.laps)
                 {
                     car.Finished = true;
-                    car.FinishTime = crossing;
+                    car.FinishTime = preciseCrossing;
                     if (IsRace)
                     {
                         car.Progress = ScoredDistance(car, car.NextCrossing);
@@ -1372,16 +1385,12 @@ internal sealed class RaceSessionRun
                 stageCrossingTime = float.PositiveInfinity;
             }
 
+            if (finishOnCheckered && !double.IsPositiveInfinity(checkeredTime))
+                RecordCheckeredFinishes();
+
             foreach (var car in cars)
             {
-                if (finishOnCheckered && !car.Finished && car.CrossingThisStep >= checkeredTime)
-                {
-                    car.Finished = true;
-                    car.FinishTime = car.CrossingThisStep;
-                    car.Progress = car.CrossingDistance;
-                }
-
-                car.CrossingThisStep = float.NegativeInfinity;
+                car.CrossingThisStep = double.NegativeInfinity;
                 car.StepStartProgress = car.Progress;
             }
             leaderProgress = cars.Max(car => car.Progress);
@@ -1396,14 +1405,92 @@ internal sealed class RaceSessionRun
         Weather.Advance(seconds, PreciseElapsed);
     }
 
-    private (int Status, int Laps, float FinishTime, float Distance, int Number) RaceOrderKey(CarTiming car) =>
+    private void RecordCheckeredFinishes()
+    {
+        bool anyNewFinisher = false;
+        if (frozenOrder == null && checkeredFinishers == null)
+        {
+            checkeredFinishers = new CarTiming[cars.Length];
+            foreach (var car in cars)
+            {
+                // A car a lap down can take the checkered before a lead-lap car.
+                // Reserve the lead-lap places for cars still completing that lap.
+                int nextLap = car.CrossingThisStep < checkeredTime && car.LastCrossing >= 0d ? 1 : 0;
+                car.CheckeredLapGroup = car.Retired ? -1 :
+                    Math.Max(0, car.Result.lapTimes.Count + nextLap - car.Result.pitPaceLapLosses);
+            }
+        }
+
+        foreach (var car in cars)
+        {
+            if (car.Finished || car.CrossingThisStep < checkeredTime)
+                continue;
+
+            car.Finished = true;
+            car.FinishTime = car.CrossingThisStep;
+            car.Progress = car.CrossingDistance;
+            anyNewFinisher = true;
+        }
+
+        if (!anyNewFinisher)
+            return;
+
+        if (frozenOrder == null)
+        {
+            // Resolve all crossings in this step together before freezing any new places.
+            var order = CheckeredStandings();
+            for (int position = 0; position < order.Length; position++)
+            {
+                var car = order[position];
+                if (car.FinishPositionLocked || !car.Finished || car.Retired)
+                    continue;
+
+                car.FinishPositionLocked = true;
+                checkeredFinishers[position] = car;
+            }
+        }
+        TimingRevision++;
+    }
+
+    private CarTiming[] CheckeredStandings()
+    {
+        var order = (CarTiming[])checkeredFinishers.Clone();
+        var unplaced = cars.Where(car => !car.FinishPositionLocked)
+            .OrderByDescending(car => car.CheckeredLapGroup)
+            .ThenBy(car => car.Retired ? 2 : car.Finished ? 0 : 1)
+            .ThenBy(car => car.Finished ? car.FinishTime : double.PositiveInfinity)
+            .ThenByDescending(car => car.Progress)
+            .ThenBy(car => car.Result.carNumber);
+        int next = 0;
+        foreach (var car in unplaced)
+        {
+            while (order[next] != null)
+                next++;
+            order[next++] = car;
+        }
+        return order;
+    }
+
+    private IEnumerable<CarTiming> RaceStandings()
+    {
+        if (frozenOrder != null)
+            return Enumerable.Range(0, cars.Length).OrderBy(index => frozenOrder[index]).Select(index => cars[index]);
+        return HasCheckeredFinish ? CheckeredStandings() : cars.OrderBy(RaceOrderKey);
+    }
+
+    private (int Status, int Laps, double FinishTime, float Distance, int Number) RaceOrderKey(CarTiming car) =>
         (car.Retired ? 2 : car.Finished ? 0 : 1,
             finishOnCheckered && car.Finished ? -car.Result.CompletedLaps : 0,
-            car.Finished ? car.FinishTime : float.PositiveInfinity,
+            car.Finished ? car.FinishTime : double.PositiveInfinity,
             -car.Progress, car.Result.carNumber);
 
     internal int RaceLeaderIndex()
     {
+        if (frozenOrder != null)
+            return Array.IndexOf(frozenOrder, 0);
+        if (HasCheckeredFinish)
+            return Array.IndexOf(cars, checkeredFinishers[0] ?? CheckeredStandings()[0]);
+
         int leader = 0;
         var best = RaceOrderKey(cars[leader]);
         for (int i = 1; i < cars.Length; i++)
@@ -1420,7 +1507,7 @@ internal sealed class RaceSessionRun
 
     public IEnumerable<(SessionCarResult Car, int LapsBehind, float SecondsBehind)> RunningOrder(bool compareToLeader = false)
     {
-        var ordered = cars.OrderBy(RaceOrderKey);
+        var ordered = RaceStandings();
         CarTiming ahead = null;
         CarTiming leader = null;
         foreach (var car in ordered)
@@ -1437,9 +1524,11 @@ internal sealed class RaceSessionRun
                 int laps = (int)(Math.Max(0f, leader.Progress - car.Progress) / lapLength);
                 if (car.Result.pitPaceLapLosses > leader.Result.pitPaceLapLosses)
                     laps = Math.Max(laps, car.Result.pitPaceLapLosses - leader.Result.pitPaceLapLosses);
-                float time = car.Finished && !car.Retired ? car.FinishTime : Elapsed;
+                float time = car.Finished && !car.Retired ? (float)car.FinishTime : Elapsed;
                 float offset = reference.Result.pitPaceLapLosses * lapLength;
-                float seconds = laps > 0 ? 0f : TimeGap(reference, car.Progress + offset, reference.Progress + offset, gap, time);
+                bool bothFinished = HasCheckeredFinish && car.FinishPositionLocked && reference.FinishPositionLocked;
+                float seconds = laps > 0 ? 0f : bothFinished ? (float)Math.Max(0d, car.FinishTime - reference.FinishTime) :
+                    TimeGap(reference, car.Progress + offset, reference.Progress + offset, gap, time);
                 yield return (car.Result, laps, seconds);
             }
             ahead = car;
@@ -1481,17 +1570,17 @@ internal sealed class RaceSessionRun
     public IEnumerable<SessionCarResult> FastestLaps() =>
         cars.Select(car => car.Result).OrderBy(result => result.FastestLap).ThenBy(result => result.carNumber);
 
-    private (bool Retired, int Laps, float FinishTime) RaceResultKey(CarTiming car) =>
+    private (bool Retired, int Laps, double FinishTime) RaceResultKey(CarTiming car) =>
         (car.Retired, finishOnCheckered || car.Retired ? -car.Result.CompletedLaps : 0, car.FinishTime);
 
     internal int FinishedWinnerIndex()
     {
-        if (!IsRace || (float.IsPositiveInfinity(checkeredTime) && !Complete))
+        if (!IsRace || (double.IsPositiveInfinity(checkeredTime) && !Complete))
             return -1;
 
         int winner = -1;
-        if (frozenOrder != null)
-            winner = Array.IndexOf(frozenOrder, 0);
+        if (frozenOrder != null || HasCheckeredFinish)
+            winner = RaceLeaderIndex();
         else
             for (int i = 0; i < cars.Length; i++)
                 if (cars[i].Finished && !cars[i].Retired &&
@@ -1503,11 +1592,10 @@ internal sealed class RaceSessionRun
 
     public List<SessionCarResult> Results()
     {
-        var ordered = session.kind == RaceSessionKind.Race
-            ? cars.OrderBy(RaceResultKey)
+        var ordered = IsRace
+            ? frozenOrder != null || HasCheckeredFinish ? RaceStandings() : cars.OrderBy(RaceResultKey)
             : cars.OrderBy(car => car.Result.FastestLap);
-        var results = frozenOrder == null ? ordered.Select(car => car.Result).ToList() :
-            Enumerable.Range(0, cars.Length).OrderBy(index => frozenOrder[index]).Select(index => cars[index].Result).ToList();
+        var results = ordered.Select(car => car.Result).ToList();
         for (int i = 0; i < results.Count; i++)
             results[i].position = i + 1;
         foreach (var car in cars)

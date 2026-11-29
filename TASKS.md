@@ -106,7 +106,7 @@
 
 - [x] Extend rubber buildup farther onto the straights and widen the racing groove by 50%.
 
-- [ ] Freeze the race standings after all cars have finished.
+- [x] Freeze each car's race position when it takes the checkered flag. Keep scoring cars still racing.
 
 - [ ] Add more spotter radio phrases.
 

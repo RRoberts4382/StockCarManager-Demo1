@@ -679,7 +679,7 @@ internal sealed class TrackState001Stages
     public void RequestCaution(RaceSessionRun run, TrackPitTraffic.Car[] cars, string reason = null,
         HashSet<int> incidentParticipants = null)
     {
-        if (!CanRequestCaution)
+        if (!CanRequestCaution || run.HasCheckeredFinish)
             return;
 
         cautionParticipants = incidentParticipants;

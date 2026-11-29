@@ -1727,7 +1727,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         pendingSessionTime = 0;
         SetSessionSpeed(1);
         ResetCarLodBudget();
-        SessionRun = new RaceSessionRun(session, lapLength, startLine, simulation, speedModel, simulationRandom, initialDistances: sessionDistances);
+        SessionRun = new RaceSessionRun(session, lapLength, startLine, simulation, speedModel, simulationRandom,
+            initialDistances: sessionDistances, finishOnCheckered: session.kind == RaceSessionKind.Race);
         BeginRaceOpening(session.kind == RaceSessionKind.Race);
         PrepareFormationTireWeaves();
         ResetBodySuspension();
@@ -2676,11 +2677,17 @@ public sealed partial class TrackPreview : MonoBehaviour
             trafficPaceSpeeds[i] = 0f;
             if (SessionRun?.Finished(i) == true)
             {
-                stepSpeeds[i] = stages != null && !SessionRun.Retired(i) && !trafficCars[i].InGarage
-                    ? i == winnerBurnoutCar
-                        ? pitTraffic.PlannedSpeed(trafficCars[i], 18f, float.PositiveInfinity, seconds)
-                        : stages.FinishedCarSpeed(trafficCars[i], seconds, practiceStallDistances[i])
-                    : 0f;
+                stepSpeeds[i] = 0f;
+                if (!SessionRun.Retired(i) && trafficCars?[i]?.InGarage != true)
+                {
+                    if (stages != null)
+                        stepSpeeds[i] = i == winnerBurnoutCar
+                            ? pitTraffic.PlannedSpeed(trafficCars[i], 18f, float.PositiveInfinity, seconds)
+                            : stages.FinishedCarSpeed(trafficCars[i], seconds, practiceStallDistances[i]);
+                    else if (SessionRun.IsRace && SessionRun.HasCheckeredFinish)
+                        stepSpeeds[i] = Mathf.Min(SessionRun.CurrentSpeed(i),
+                            Mathf.Max(TrackState001RaceStart.PaceSpeed, SessionRun.CurrentSpeed(i) - 3f * seconds));
+                }
                 continue;
             }
 
@@ -2735,6 +2742,26 @@ public sealed partial class TrackPreview : MonoBehaviour
                         stages.AdvanceFinishedCar(finishedCar, seconds, stepSpeeds[i], practiceStallDistances[i]);
                     SessionRun.RecordTravel(i, finishedCar.Odometer - beforeParking,
                         (finishedCar.Odometer - beforeParking) / seconds, finishedCar.PreciseTrackDistance, reducedBurn: true, onTrack: !finishedCar.InPit);
+                }
+                else if (stages == null && stepSpeeds[i] > 0f)
+                {
+                    // Basic Simulation has no cooldown controller. Roll past the line
+                    // so cars that are still racing do not run into a stopped finisher.
+                    if (pitTraffic != null)
+                    {
+                        var finishedCar = trafficCars[i];
+                        double before = finishedCar.Odometer;
+                        pitTraffic.Advance(finishedCar, seconds, stepSpeeds[i]);
+                        double travel = finishedCar.Odometer - before;
+                        SessionRun.RecordTravel(i, travel, travel / seconds, finishedCar.PreciseTrackDistance,
+                            reducedBurn: true, onTrack: !finishedCar.InPit);
+                    }
+                    else
+                    {
+                        float travel = stepSpeeds[i] * seconds;
+                        sessionDistances[i] += travel;
+                        SessionRun.RecordTravel(i, travel, stepSpeeds[i], sessionDistances[i], reducedBurn: true);
+                    }
                 }
                 continue;
             }
