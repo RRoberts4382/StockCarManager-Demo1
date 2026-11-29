@@ -10,6 +10,7 @@ internal sealed class TrackState001Stages
     private const float RowSpacing = 5f;
     private const float PacePositionVariation = .35f;
     private const float LeadPaceSpeedVariation = .30f;
+    private const float MaximumCatchUpGain = 25f * TrackDefinition.MetersPerMile / 3600f;
     private readonly TrackPitTraffic pit;
     private readonly float lapLength;
     private readonly float startLine;
@@ -20,7 +21,7 @@ internal sealed class TrackState001Stages
     private int nextCautionTailOrder;
     private TrackPitTraffic.Car[] cautionField;
     private readonly float[] lapOffsets, formationPositions;
-    private readonly float[] speeds;
+    private readonly float[] speeds, catchUpLimits;
     private readonly int[] carAhead;
     private readonly float[] gapAhead;
     private readonly float[] cautionPitEntry;
@@ -84,7 +85,7 @@ internal sealed class TrackState001Stages
     public bool CanEnterPits(int index, TrackPitTraffic.Car car) =>
         PitOpen && (!IsCaution || pit.NextEntryDistance(car) >= cautionPitEntry[index]);
     public bool ReducedFuelBurn => ControlsField || earlyStageEnd.HasValue || State == SessionTrackState.FinishUnderCaution;
-    internal bool UsesShortTrackCautionPace => shortTrack && (IsCaution || earlyStageEnd.HasValue);
+    private bool UsesShortTrackCautionPace => shortTrack && (IsCaution || earlyStageEnd.HasValue);
     public bool ControlsField => State == SessionTrackState.StageComplete || State == SessionTrackState.Caution;
     public bool CanRequestCaution => !earlyStageEnd.HasValue &&
         (State == SessionTrackState.TrackOpen || State == SessionTrackState.WhiteFlag);
@@ -129,13 +130,14 @@ internal sealed class TrackState001Stages
         lapOffsets = new float[count];
         formationPositions = new float[count];
         speeds = new float[count];
+        catchUpLimits = new float[count];
         carAhead = new int[count];
         gapAhead = new float[count];
         cautionPitEntry = new float[count];
         yielding = new bool[count];
         yieldLane = new float[count];
-        for (int i = 0; i < count; i++)
-            speeds[i] = cautionPaceSpeed;
+        Array.Fill(speeds, cautionPaceSpeed);
+        Array.Fill(catchUpLimits, cautionPaceSpeed);
     }
 
     public void BeforeStep(RaceSessionRun run, TrackPitTraffic.Car[] cars, float seconds, bool restartReady = true)
@@ -291,24 +293,27 @@ internal sealed class TrackState001Stages
     private float PitPaceSpeed(float seconds) =>
         PaceTrafficSpeed?.Invoke(true, pace.PitDistance, cautionPaceSpeed, seconds) ?? cautionPaceSpeed;
 
-    public float CarSpeed(int index, TrackPitTraffic.Car[] cars, float raceSpeed, float seconds)
+    public float CarSpeed(int index, TrackPitTraffic.Car[] cars, float raceSpeed, float seconds, RaceSessionRun run)
     {
+        bool pacing = ReducedFuelBurn;
+        float catchUpLimit = pacing ? CautionCatchUpLimit(cautionPaceSpeed, raceSpeed) : float.PositiveInfinity;
+        if (pacing) catchUpLimits[index] = catchUpLimit;
+
         if (IsCaution && paceWaveByLapOffsets[index].HasValue && !cars[index].InPit)
         {
-            const float catchUpGain = 15f * TrackDefinition.MetersPerMile / 3600f;
-            speeds[index] = Mathf.Min(raceSpeed, cautionPaceSpeed + catchUpGain);
+            speeds[index] = catchUpLimit;
             return speeds[index];
         }
 
         if ((IsCaution || earlyStageEnd.HasValue) && index == freePassCar && freePassInProgress && !cars[index].InPit)
         {
             float gap = cars[leader].TrackDistance - FormationOffset(index) - cars[index].TrackDistance;
-            speeds[index] = FreePassCatchUpSpeed(cautionPaceSpeed, raceSpeed, gap);
+            speeds[index] = CautionGapCatchUpSpeed(cautionPaceSpeed, raceSpeed, gap);
             return speeds[index];
         }
 
         float target = raceSpeed;
-        if (ReducedFuelBurn)
+        if (pacing)
         {
             float paceBlend = !cars[index].InPit && !cars[index].Retired ? paceVariationBlend : 0f;
             float lead = cars[leader].TrackDistance;
@@ -329,9 +334,16 @@ internal sealed class TrackState001Stages
                 }
                 else
                 {
+                    float followingSpeed = cautionPaceSpeed;
+                    if (TrySingleFileGap(index, cars, out int predecessor, out float followingGap))
+                    {
+                        gap = followingGap;
+                        followingSpeed = Mathf.Max(0f, run.CurrentSpeed(predecessor));
+                        catchUpLimit = CautionGapCatchUpSpeed(cautionPaceSpeed, raceSpeed, gap, followingSpeed);
+                    }
                     float positionVariation = TrackState001RaceStart.PaceSpeedVariation(index, paceVariationTime,
                         PacePositionVariation) * paceBlend;
-                    target = Mathf.Clamp(cautionPaceSpeed + (gap + positionVariation) * 0.65f, Mathf.Min(8f, cautionPaceSpeed), 55f);
+                    target = Mathf.Max(Mathf.Min(8f, cautionPaceSpeed), followingSpeed + (gap + positionVariation) * .65f);
                 }
             }
         }
@@ -341,32 +353,62 @@ internal sealed class TrackState001Stages
             // The early stage-ending caution stays yellow through its white-flag lap.
             if (!IsCaution)
             {
-                speeds[index] = cautionPaceSpeed;
+                speeds[index] = Mathf.Min(cautionPaceSpeed, catchUpLimit);
                 return speeds[index];
             }
 
-            // Close an open formation gap below racing pace, then settle at pace speed.
-            const float maximumCatchUpGain = 15f * TrackDefinition.MetersPerMile / 3600f;
-            float catchUpSpeed = cautionPaceSpeed + Mathf.Clamp(
-                (raceSpeed - cautionPaceSpeed) * .5f, 0f, maximumCatchUpGain);
             bool leaderCanCatchPaceCar = paceMerged && !paceReturning &&
                 paceDistance - cars[leader].TrackDistance > RowSpacing;
-            float ceiling = index == leader && !leaderCanCatchPaceCar ? cautionPaceSpeed : catchUpSpeed;
-            speeds[index] = Mathf.Clamp(target, 0f, ceiling);
+            if (index == leader && !leaderCanCatchPaceCar)
+                catchUpLimit = Mathf.Min(catchUpLimit, cautionPaceSpeed);
+            speeds[index] = Mathf.Clamp(target, 0f, catchUpLimit);
             return speeds[index];
         }
 
-        speeds[index] = Mathf.MoveTowards(speeds[index], target, (ControlsField ? 8f : 12f) * seconds);
+        // Cap the smoothed target too, since it can carry green-flag speed into yellow.
+        speeds[index] = Mathf.Min(catchUpLimit,
+            Mathf.MoveTowards(speeds[index], target, (ControlsField ? 8f : 12f) * seconds));
         return speeds[index];
     }
 
-    internal static float FreePassCatchUpSpeed(float paceSpeed, float raceSpeed, float gap)
+    internal static float CautionCatchUpLimit(float paceSpeed, float raceSpeed) =>
+        Mathf.Min(raceSpeed, paceSpeed + MaximumCatchUpGain);
+
+    internal static float CautionGapCatchUpSpeed(float paceSpeed, float raceSpeed, float gap, float? precedingSpeed = null)
     {
-        // Preserve enough distance to coast back to pace speed before rejoining.
+        // Leave enough room to match the car ahead by coasting. The overall cap still uses venue pace.
+        float followSpeed = precedingSpeed ?? paceSpeed;
         float remaining = Math.Max(0f, gap);
-        float coastLimit = Mathf.Sqrt(paceSpeed * paceSpeed + 2f * RaceSessionRun.CoastingDeceleration * remaining);
-        return Math.Min(raceSpeed, coastLimit);
+        float coastLimit = Mathf.Sqrt(followSpeed * followSpeed + 2f * RaceSessionRun.CoastingDeceleration * remaining);
+        return Mathf.Min(CautionCatchUpLimit(paceSpeed, raceSpeed), coastLimit);
     }
+
+    private bool TrySingleFileGap(int index, TrackPitTraffic.Car[] cars, out int predecessor, out float gap)
+    {
+        predecessor = -1;
+        gap = 0f;
+        if (!IsCaution || doubleFile || !InSingleFileCautionLine(index, cars[index]))
+            return false;
+
+        // The scored slot can be much farther back than this car's place on track.
+        float distance = cars[index].TrackDistance;
+        float nearest = lapLength;
+        for (int other = 0; other < cars.Length; other++)
+        {
+            if (other == index || !InSingleFileCautionLine(other, cars[other])) continue;
+            float ahead = Mathf.Repeat(cars[other].TrackDistance - distance, lapLength);
+            if (ahead >= nearest || ahead == 0f && other > index) continue;
+            nearest = ahead;
+            predecessor = other;
+        }
+        gap = nearest - RowSpacing;
+        return predecessor >= 0;
+    }
+
+    private bool InSingleFileCautionLine(int index, TrackPitTraffic.Car car) =>
+        CanWaveBy(car) && !yielding[index] && yieldLane[index] == 0f &&
+        !paceWaveByLapOffsets[index].HasValue && paceWaveByLaneBlend[index] == 0f &&
+        (index != freePassCar || !freePassInProgress && freePassLaneBlend == 0f);
 
     public void PreserveCautionOrder(TrackPitTraffic.Car[] cars, float[] stepSpeeds, float seconds, bool[] racingTraffic)
     {
@@ -386,7 +428,8 @@ internal sealed class TrackState001Stages
             index => cars[index].TrackDistance, index => racingTraffic[index] && HoldsCautionPosition(index, cars, stepSpeeds), minimumGap,
             openGaps: IsCaution && !doubleFile,
             paceLeaderToHold: paceMerged && !paceReturning && paceDistance - cars[leader].TrackDistance < 2f * RowSpacing
-                ? leader : -1);
+                ? leader : -1,
+            forwardGainSpeedLimits: catchUpLimits);
     }
 
     internal void HoldPitRejoinsBehindLine(TrackPitTraffic.Car[] cars, float[] stepSpeeds, float seconds, bool[] racingTraffic)
@@ -415,7 +458,8 @@ internal sealed class TrackState001Stages
 
     internal static void PreserveOrder(float lapLength, float[] stepSpeeds, float seconds,
         int[] carAhead, float[] gapAhead, Func<int, float> distance, Func<int, bool> participates,
-        float minimumGap = RowSpacing, bool openGaps = false, int paceLeaderToHold = -1)
+        float minimumGap = RowSpacing, bool openGaps = false, int paceLeaderToHold = -1,
+        float[] forwardGainSpeedLimits = null)
     {
         if (seconds <= 0f) return;
         for (int i = 0; i < stepSpeeds.Length; i++)
@@ -457,7 +501,9 @@ internal sealed class TrackState001Stages
                     if (carAhead[i] == ahead && gapAhead[i] < minimumGap && stepSpeeds[i] >= stepSpeeds[ahead])
                         gain = Math.Max(gain, Math.Min(maximumForwardGain, (minimumGap - gapAhead[i]) * .4f));
 
-                stepSpeeds[ahead] += gain;
+                float speedLimit = forwardGainSpeedLimits?[ahead] ?? float.PositiveInfinity;
+                float room = Math.Max(0f, speedLimit - stepSpeeds[ahead]);
+                stepSpeeds[ahead] += Math.Min(gain, room);
             }
         }
 

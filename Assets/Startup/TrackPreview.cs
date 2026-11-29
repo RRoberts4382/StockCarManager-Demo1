@@ -2701,18 +2701,17 @@ public sealed partial class TrackPreview : MonoBehaviour
             float preferredLineSpeedFactor = 1f;
             float speed = SessionRun == null ? CarSpeed(i)
                 : SpeedAt(i, trafficCars?[i]?.TrackDistance ?? sessionDistances[i], out preferredLineSpeedFactor);
-            float? paceSpeedCeiling = (definition.id is RichmondTrackId or NorthWilkesboroTrackId) &&
-                stages?.ControlsField == true && trafficCars[i].InPit == false ? speed : null;
+            bool coastUnderCaution = stages?.ReducedFuelBurn == true && !trafficCars[i].InPit;
+            float? paceSpeedCeiling = coastUnderCaution ? speed : null;
             if (stages != null)
             {
                 speed = raceStart.RacingSpeed(speed, SessionRun.Elapsed + seconds);
-                speed = stages.CarSpeed(i, trafficCars, speed, seconds);
+                speed = stages.CarSpeed(i, trafficCars, speed, seconds, SessionRun);
             }
             if (SessionRun != null)
             {
-                bool coastUnderCaution = stages?.UsesShortTrackCautionPace == true && !trafficCars[i].InPit;
-                speed = PitAdjustedSpeed(i, speed, seconds, coastUnderCaution ? 0f : TrackBrakingLimit(i),
-                    coastUnderCaution ? 1f : preferredLineSpeedFactor, coastUnderCaution ? null : paceSpeedCeiling, coastUnderCaution);
+                speed = PitAdjustedSpeed(i, speed, seconds, TrackBrakingLimit(i),
+                    coastUnderCaution ? 1f : preferredLineSpeedFactor, paceSpeedCeiling, coastUnderCaution);
             }
             if (pitStops != null)
                 speed = SessionRun.FlatTireSpeed(speed, SessionRun.FlatTireMask(i));

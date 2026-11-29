@@ -108,6 +108,9 @@
 
 - [x] Investigate and fix why too many cars miss pit-road entry during caution stops.
 
+- [x] Investigate and fix abnormally high speeds from cars trying to catch up to the pack when a caution comes out.
+  - Catch-up uses the car ahead's speed and caps requests at 25 mph above caution pace or the car's race pace, whichever is lower. The Orange County Unity replay bunched the field and reopened pit road.
+
 - [x] Extend rubber buildup farther onto the straights and widen the racing groove by 50%.
 
 - [x] Freeze each car's race position when it takes the checkered flag. Keep scoring cars still racing.
