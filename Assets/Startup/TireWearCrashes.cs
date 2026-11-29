@@ -125,7 +125,7 @@ public sealed partial class TrackPreview
             float damage = Mathf.Max(35f, nextSpeed * 1.75f);
             SessionRun.ApplyDamage(index, damage);
             OnWallBodyImpact(index, Vector2.up * VehicleCollision001.ContactLength, side: false,
-                damage: damage, speed: nextSpeed);
+                damage: damage, speed: nextSpeed, impactSpeed: nextSpeed);
         }
         if (hitWall || nextSpeed == 0f)
         {

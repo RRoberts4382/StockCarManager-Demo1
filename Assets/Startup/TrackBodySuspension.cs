@@ -353,11 +353,12 @@ public sealed partial class TrackPreview
             suspension.Pitch = Mathf.Lerp(suspension.Pitch, pitch, pitchResponse);
 
             suspension.Heave = 0f;
-
+            float peakBumpCompression = 0f;
             if (onTrack && speed > minimumBumpSpeed)
             {
                 float bumpLoad = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(minimumBumpSpeed, fullBumpCompressionSpeed, speed));
-                suspension.Heave = SampleTrackBumpHeave(distance) * bumpLoad;
+                suspension.Heave = SampleTrackBumpHeave(distance, out peakBumpCompression) * bumpLoad;
+                peakBumpCompression *= bumpLoad;
             }
 
             bool wasScraping = suspension.Scraping;
@@ -398,19 +399,23 @@ public sealed partial class TrackPreview
                 contactPressureDrop = pressureDrop;
             }
 
+            float remainingCompression = Mathf.Max(0f, peakBumpCompression + suspension.Heave);
             suspension.Heave -= contactPressureDrop;
             suspension.Scraping = lowestClearance <= 0f;
             if (!suspension.Scraping)
                 continue;
 
             suspension.Heave -= lowestClearance;
-            if (!wasScraping && TrackSkyIsNight && raceCamera.enabled)
+            if (!wasScraping)
             {
                 float yaw = looseSetupYawAngles[i];
                 Vector3 axle = visual.Wheels?.FrontAxleCenter ?? Vector3.forward * RearAxleHeading.CenterToRearAxle;
                 contact.y = 0f;
                 contact = axle + Quaternion.AngleAxis(yaw, Vector3.up) * (contact - axle);
-                EmitUnderbodySparks(cars[i], contact, speed, contactPressureLoss);
+                // The first touch can be shallow even when the car is still compressing.
+                PlayUnderbodyContactAudio(i, contact, remainingCompression - lowestClearance);
+                if (TrackSkyIsNight && raceCamera.enabled)
+                    EmitUnderbodySparks(cars[i], contact, speed, contactPressureLoss);
             }
         }
     }
@@ -421,8 +426,9 @@ public sealed partial class TrackPreview
         return 1.7f * brake - .65f * throttle * (1f - brake);
     }
 
-    private float SampleTrackBumpHeave(float distance)
+    private float SampleTrackBumpHeave(float distance, out float peakCompression)
     {
+        peakCompression = 0f;
         float station = Mathf.Repeat(distance, lapLength);
         foreach (var bump in trackBumps)
         {
@@ -433,6 +439,8 @@ public sealed partial class TrackPreview
             // A smooth compression followed by a smaller rebound, both returning to rest.
             const float reboundStart = .60f;
             bool compressing = progress < reboundStart;
+            if (compressing)
+                peakCompression = bump.CompressionMeters;
             float phase = compressing ? progress / reboundStart : (progress - reboundStart) / (1f - reboundStart);
             float envelope = Mathf.Sin(Mathf.PI * phase);
             return envelope * envelope * bump.CompressionMeters * (compressing ? -1f : .28f);

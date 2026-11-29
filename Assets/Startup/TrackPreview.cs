@@ -1658,6 +1658,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool fullBristolStands = false, string seriesId = null)
     {
         StopPitAudio();
+        StopContactAudio();
         ResetIowaFlagStandTiming();
         System.Array.Clear(looseSetupYawAngles, 0, looseSetupYawAngles.Length);
         ResetIowaWreckResponse();
@@ -2021,6 +2022,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             raceOpeningSource?.Stop();
             raceCrowdSource?.Stop();
             StopPitAudio();
+            StopContactAudio();
             tireSmoke?.Clear();
             watkinsGrassDust?.Clear();
             engineSmoke?.Clear();
@@ -2060,7 +2062,10 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         ApplyCarLodPlaybackOverride(speed);
         if (speed != sessionSpeed)
+        {
             ApplyPitAudioSpeed(speed);
+            ApplyContactAudioSpeed(speed);
+        }
         sessionSpeed = speed;
     }
 
@@ -2078,6 +2083,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         UpdateResponseVehicleWarningLights();
         UpdateRaceCrowdAudio();
         UpdatePitAudio();
+        UpdateContactAudio();
         if (raceCamera == null || !raceCamera.enabled || SessionRun == null ||
             !SessionRun.EnginesRunning || sessionSpeed == 0)
         {
@@ -3609,9 +3615,10 @@ public sealed partial class TrackPreview : MonoBehaviour
                 {
                     var outward = Quaternion.Euler(0f, -crash.Yaw, 0f) * (Vector3.right * outerSide);
                     bool side = Mathf.Abs(outward.x) >= Mathf.Abs(outward.z);
-                    float severity = Mathf.Clamp(Mathf.Abs(crash.SideSpeed) * 1.2f, .5f, 100f);
+                    float impactSpeed = Mathf.Abs(crash.SideSpeed);
+                    float severity = Mathf.Clamp(impactSpeed * 1.2f, .5f, 100f);
                     OnWallBodyImpact(index, new Vector2(outward.x, outward.z) * VehicleCollision001.ContactLength,
-                        side, severity, crash.ForwardSpeed);
+                        side, severity, crash.ForwardSpeed, impactSpeed);
                     crash.SideSpeed = 0f;
                 }
             }
@@ -8922,6 +8929,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         raceOpeningSource?.Stop();
         raceCrowdSource?.Stop();
         StopPitAudio();
+        StopContactAudio();
         DisableBristolLighting();
     }
 

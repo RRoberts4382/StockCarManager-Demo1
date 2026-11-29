@@ -209,7 +209,11 @@ public sealed partial class TrackPreview
         KickContactWiggle(impact);
         Vector3 point = RecordTrackPanelImpact(impact.First, impact.FirstOffset, impact.FirstSide, impact.Damage, impact.FirstPanelContact);
         if (impact.Second >= 0)
+        {
             RecordTrackPanelImpact(impact.Second, impact.SecondOffset, impact.SecondSide, impact.Damage, impact.SecondPanelContact);
+            if (!impact.FirstSide && !impact.SecondSide)
+                PlayBumpAudio(impact.First, point, impact.ClosingSpeed);
+        }
         if (!impact.SideToSide) return;
 
         float speed = SessionRun.CurrentSpeed(impact.First);
@@ -279,9 +283,10 @@ public sealed partial class TrackPreview
         bodyDamageDirty[target] = true;
     }
 
-    private void OnWallBodyImpact(int index, Vector2 offset, bool side, float damage, float speed)
+    private void OnWallBodyImpact(int index, Vector2 offset, bool side, float damage, float speed, float impactSpeed)
     {
         Vector3 point = RecordTrackPanelImpact(index, offset, side, damage);
+        PlayBumpAudio(index, point, impactSpeed);
         if (side)
             EmitBodyContactEffects(cars[index], point, damage, speed);
     }
@@ -289,7 +294,7 @@ public sealed partial class TrackPreview
     internal void PreviewWallScrape()
     {
         if (CanPreviewContactDamage)
-            OnWallBodyImpact(0, new Vector2(1f, -1.65f), side: true, damage: 2.5f, speed: 24f);
+            OnWallBodyImpact(0, new Vector2(1f, -1.65f), side: true, damage: 2.5f, speed: 24f, impactSpeed: 2f);
     }
 
     internal void PreviewSideImpact()
