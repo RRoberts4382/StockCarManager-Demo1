@@ -111,6 +111,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     private readonly List<MeshRenderer> hiddenCockpitGlass = new List<MeshRenderer>();
     private readonly Dictionary<MeshRenderer, Material[]> cockpitGlassOriginalMaterials = new();
     private Material cockpitInvisibleGlass;
+    private Transform mustangAPostTrim;
+    private Mesh mustangAPostTrimMesh;
     internal CameraAngle ViewAngle { get; private set; }
     internal bool CanZoom => ViewAngle is CameraAngle.Player or CameraAngle.Spotter or CameraAngle.TV;
     internal bool TrackSkyIsNight { get; private set; }
@@ -1300,11 +1302,18 @@ public sealed partial class TrackPreview : MonoBehaviour
                 entry.Key.sharedMaterials = entry.Value;
         cockpitGlassOriginalMaterials.Clear();
         cockpitGlassCar = subject;
+        if (mustangAPostTrim != null)
+        {
+            mustangAPostTrim.gameObject.SetActive(false);
+            mustangAPostTrim.SetParent(transform, false);
+        }
         if (subject == null)
             return;
 
-        var visuals = carVisualLods[SelectedCarIndex].Current.Root;
-        foreach (var renderer in visuals.GetComponentsInChildren<MeshRenderer>(true))
+        var visual = carVisualLods[SelectedCarIndex].Current;
+        if (visual.Resource.StartsWith("FordCupMustang", System.StringComparison.Ordinal))
+            ShowMustangAPostTrim(visual.Body);
+        foreach (var renderer in visual.Root.GetComponentsInChildren<MeshRenderer>(true))
         {
             var slots = renderer.sharedMaterials;
             if (!System.Array.Exists(slots, IsCockpitGlass))
@@ -1334,6 +1343,40 @@ public sealed partial class TrackPreview : MonoBehaviour
             renderer.sharedMaterials = slots;
         }
     }
+
+    private void ShowMustangAPostTrim(Transform body)
+    {
+        if (mustangAPostTrim == null)
+        {
+            // Interior face of the left A-post, fitted to the opening from the stock driver eye.
+            // Mount forward of the cockpit near plane, with the lower end tapered into the pillar.
+            const float trimDepth = .1825f;
+            mustangAPostTrimMesh = new Mesh
+            {
+                name = "Mustang left A-post trim",
+                vertices = new[]
+                {
+                    new Vector3(-.3391f, .6885f, trimDepth), new Vector3(-.3363f, .6885f, trimDepth),
+                    new Vector3(-.3265f, .6635f, trimDepth), new Vector3(-.3249f, .6635f, trimDepth),
+                    new Vector3(-.3255f, .6624f, trimDepth), new Vector3(-.3247f, .6624f, trimDepth)
+                },
+                triangles = new[] { 0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4 }
+            };
+            mustangAPostTrimMesh.RecalculateNormals();
+            var item = CreateObject("Mustang left A-post trim", body);
+            item.AddComponent<MeshFilter>().sharedMesh = mustangAPostTrimMesh;
+            var renderer = item.AddComponent<MeshRenderer>();
+            var trim = MakeMaterial(new Color(.022f, .025f, .030f));
+            trim.SetFloat("_Cull", (float)CullMode.Off);
+            renderer.sharedMaterial = trim;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            mustangAPostTrim = item.transform;
+        }
+
+        mustangAPostTrim.SetParent(body, false);
+        mustangAPostTrim.gameObject.SetActive(true);
+    }
+
 
     private bool IsCockpitGlass(Material material)
     {
@@ -1446,6 +1489,14 @@ public sealed partial class TrackPreview : MonoBehaviour
         var subject = ViewAngle == CameraAngle.Leader ? cars[leaderIndex] : CameraSubject;
         if (subject != null && ViewAngle is CameraAngle.Hood or CameraAngle.InCar)
         {
+            if (ViewAngle == CameraAngle.InCar)
+            {
+                string model = carVisualLods[SelectedCarIndex].Current.Resource;
+                // The forward Cup eye positions put the roof liner inside the usual near plane.
+                bool tightCockpit = model.StartsWith("ChevroletCupCamaro", System.StringComparison.Ordinal) ||
+                    model.StartsWith("ToyotaCupCamry", System.StringComparison.Ordinal);
+                raceCamera.nearClipPlane = tightCockpit ? 0.012f : 0.035f;
+            }
             var offsets = onboardCameraOffsets[SelectedCarIndex];
             Vector3 offset = ViewAngle == CameraAngle.Hood ? offsets.Hood : offsets.DriverEye;
             var body = carVisualLods[SelectedCarIndex].Current.Body;
@@ -8702,6 +8753,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (bristolAsphalt != null)
             Destroy(bristolAsphalt);
         ClearSkidMarkMeshes();
+        if (mustangAPostTrimMesh != null)
+            Destroy(mustangAPostTrimMesh);
         foreach (var mesh in roadMeshes)
             Destroy(mesh);
         foreach (var material in materials)
