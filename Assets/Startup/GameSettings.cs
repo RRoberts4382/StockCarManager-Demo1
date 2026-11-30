@@ -283,7 +283,7 @@ internal sealed class GameSettings
         volumeRow.AddToClassList("settings-row");
         masterVolume = AddVolumeSlider(volumeRow, "Master volume", "Adjust the volume of all game audio.");
         engineVolume = AddVolumeSlider(volumeRow, "Engine volume", "Adjust engine sounds independently of radio voices.");
-        carNoiseVolume = AddVolumeSlider(volumeRow, "Car Noise", "Adjust car bumps, wall hits, and bottoming-out sounds.");
+        carNoiseVolume = AddVolumeSlider(volumeRow, "Car Noise", "Adjust tire slide, bump, wall hit, and bottoming-out sounds.");
         audio.Add(volumeRow);
 
         savedTrackAnnouncer = LoadTrackAnnouncerEnabled();

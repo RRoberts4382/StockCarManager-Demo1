@@ -148,4 +148,4 @@
 
 - [x] Add Master Volume and Engine Volume sliders to the audio settings, plus separate Driver Voice, Spotter Voice, and Crew Chief Voice sliders. Allow each voice to be turned down independently without lowering engine volume. Rebalance the default mix so voices do not overpower the engine.
 - [x] Play the track announcer start command and engine starter during the race opening hold.
-- [ ] Add race sound effects for bumps, car scrapes, and bottoming out.
+- [x] Add race sound effects for bumps, car scrapes, tires skidding, and cars bottoming out.

@@ -2023,6 +2023,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (!visible)
         {
             engineAudio?.Stop();
+            StopTireSlideAudio();
             raceOpeningSource?.Stop();
             raceCrowdSource?.Stop();
             StopPitAudio();
@@ -2042,6 +2043,8 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     internal void SetSessionSpeed(int speed)
     {
+        if (speed != sessionSpeed)
+            ApplyTireSlideAudioSpeed(sessionSpeed, speed);
         if (speed == 0)
         {
             pausedAt ??= Time.unscaledTimeAsDouble;
@@ -2088,6 +2091,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         UpdateRaceCrowdAudio();
         UpdatePitAudio();
         UpdateContactAudio();
+        UpdateTireSlideAudio();
         if (raceCamera == null || !raceCamera.enabled || SessionRun == null ||
             !SessionRun.EnginesRunning || sessionSpeed == 0)
         {
@@ -8286,6 +8290,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         ResetTrackSmoke();
         ClearSkidMarkMeshes();
         previousSkidContacts = new (Vector3 Position, bool Loose)?[cars.Length, 4];
+        StopTireSlideAudio();
+        tireSlideSignals = new (float Strength, float Speed)[cars.Length];
+        PreloadTireSlideAudio();
     }
 
     private void ClearSkidMarkMeshes()
@@ -8333,6 +8340,13 @@ public sealed partial class TrackPreview : MonoBehaviour
             SampleTrackSmoke(i, traffic, spinning, lockup, emitSmoke, extremeSlip);
             // Keep tire-wear marks separate so the loose-setup visibility toggle only affects loose marks.
             float yawStrength = onPavement ? .61f * Mathf.Clamp01(Mathf.Abs(tireYawAngles[i]) / 20f) : 0f;
+            // Crash motion decelerates independently of the last speed reported by race timing.
+            float slideSpeed = crashes[i].Active
+                ? Mathf.Max(Mathf.Abs(crashes[i].ForwardSpeed), Mathf.Abs(crashes[i].SideSpeed))
+                : SessionRun.CurrentSpeed(i);
+            float slideStrength = spinning || lockup ? 1f
+                : Mathf.Max(Mathf.InverseLerp(.6f, 20f, Mathf.Abs(tireYawAngles[i])), .4f * extremeSlip);
+            tireSlideSignals[i] = onPavement ? (slideStrength, slideSpeed) : default;
             float looseStrength = LooseCarSkidMarksEnabled ? .07f * extremeSlip : 0f;
             for (int tire = 0; tire < 4; tire++)
             {
@@ -8934,6 +8948,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void OnDisable()
     {
         engineAudio?.Stop();
+        StopTireSlideAudio();
         raceOpeningSource?.Stop();
         raceCrowdSource?.Stop();
         StopPitAudio();
@@ -8953,6 +8968,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void OnDestroy()
     {
+        DestroyTireSlideAudio();
         if (raceCamera != null)
             raceCamera.targetTexture = null;
         if (rearViewCamera != null)
