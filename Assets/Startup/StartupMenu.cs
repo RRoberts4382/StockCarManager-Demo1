@@ -8591,6 +8591,11 @@ public sealed partial class StartupMenu : MonoBehaviour
         var menu = new GenericDropdownMenu();
         var contents = menu.contentContainer;
         var surface = contents.GetFirstAncestorOfType<ScrollView>()?.parent ?? contents;
+        // Native dropdown theme styles can paint the popup frame and its scrolling contents separately.
+        var background = (Color)new Color32(16, 21, 30, 255);
+        surface.style.backgroundColor = background;
+        surface.style.backgroundImage = StyleKeyword.None;
+        contents.style.backgroundColor = background;
         surface.AddToClassList("track-choice-menu");
         surface.AddToClassList("ui-default-font");
         surface.styleSheets.Add(Resources.Load<StyleSheet>("Startup/Startup"));
