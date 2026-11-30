@@ -522,8 +522,6 @@ internal static class CarPaintEditor
         string numberFont = original.NumberFont;
         bool numberBold = original.NumberBold;
         bool numberItalic = original.NumberItalic;
-        bool numberOutline = original.NumberOutline;
-        bool numberDropShadow = original.NumberDropShadow;
         bool hasTrim = original.HasTrim;
         var paintGroup = AddGroup(controls, "Paint Scheme");
         var schemeButton = SettingsFormStyle.Button(CarPaintStyle.SchemeName(schemes[schemeIndex]), null);
@@ -564,14 +562,9 @@ internal static class CarPaintEditor
             numberBold, enabled => numberBold = enabled);
         AddEffectToggle(effects, "Italic", "Toggle italic lettering for the car numbers.",
             numberItalic, enabled => numberItalic = enabled);
-        AddEffectToggle(effects, "Outline", "Toggle a border around the car numbers.",
-            numberOutline, enabled => numberOutline = enabled);
-        AddEffectToggle(effects, "Drop Shadow",
-            "Toggle a drop shadow behind the car numbers.", numberDropShadow,
-            enabled => numberDropShadow = enabled);
         AddColor(numberGroup, "Number Color", 3);
-        var outlineColor = AddColor(numberGroup, "Number Outline Color", 4);
-        var shadowColor = AddColor(numberGroup, "Drop Shadow Color", 5);
+        AddColor(numberGroup, "Number Outline Color", 4);
+        AddColor(numberGroup, "Drop Shadow Color", 5);
         fontButton.clicked += ChooseNumberFont;
         schemeButton.clicked += ChooseScheme;
         RefreshAvailability();
@@ -588,8 +581,6 @@ internal static class CarPaintEditor
             primary.SetEnabled(useSchemeColors);
             secondary.SetEnabled(useSchemeColors);
             trim.SetEnabled(useSchemeColors);
-            outlineColor.SetEnabled(numberOutline);
-            shadowColor.SetEnabled(numberDropShadow);
         }
 
         void UpdatePreview()
@@ -601,7 +592,7 @@ internal static class CarPaintEditor
         CarPaintStyle CurrentStyle(CarPaintScheme scheme) =>
             new CarPaintStyle(scheme, colors[0], colors[1], colors[2], hasTrim,
                 hasNumberColor ? colors[3] : (Color32?)null, numberFont, numberBold, numberItalic,
-                numberOutline: numberOutline, numberDropShadow: numberDropShadow,
+                numberOutline: true, numberDropShadow: true,
                 numberOutlineColor: hasOutlineColor ? colors[4] : (Color32?)null,
                 showContingencyStickers: true, dropShadowColor: hasShadowColor ? colors[5] : (Color32?)null);
 
@@ -630,8 +621,8 @@ internal static class CarPaintEditor
             if (index == 5) button.name = "paint-drop-shadow-color";
             button.tooltip = index switch
             {
-                4 => "Choose the color used when Outline is enabled.",
-                5 => "Choose the color used when Drop Shadow is enabled.",
+                4 => "Choose the outline color for the car numbers.",
+                5 => "Choose the drop shadow color for the car numbers.",
                 _ => "Choose the car's " + label.ToLowerInvariant() + "."
             };
             var swatch = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -720,20 +711,14 @@ internal static class CarPaintEditor
                 var sample = new Label(previewNumber) { pickingMode = PickingMode.Ignore };
                 sample.style.fontSize = 24;
                 sample.style.color = previewFill;
-                if (numberOutline)
+                sample.style.unityTextOutlineWidth = 1;
+                sample.style.unityTextOutlineColor = previewOutline;
+                sample.style.textShadow = new TextShadow
                 {
-                    sample.style.unityTextOutlineWidth = 1;
-                    sample.style.unityTextOutlineColor = previewOutline;
-                }
-                if (numberDropShadow)
-                {
-                    sample.style.textShadow = new TextShadow
-                    {
-                        color = previewShadow,
-                        offset = new Vector2(2f, 2f),
-                        blurRadius = 0f
-                    };
-                }
+                    color = previewShadow,
+                    offset = new Vector2(2f, 2f),
+                    blurRadius = 0f
+                };
                 sample.style.unityTextAlign = TextAnchor.MiddleLeft;
                 sample.style.unityFontDefinition = FontDefinition.FromFont(CarNumberFonts.Load(name, numberBold, numberItalic));
                 sample.style.unityFontStyleAndWeight = name == "Open Sans" ? FontStyle.Normal : numberBold ?

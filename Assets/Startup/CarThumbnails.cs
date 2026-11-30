@@ -55,7 +55,7 @@ internal sealed class CarThumbnails : IDisposable
             CarTypeDefinition.ForModel(car.modelResource).ModelForLod(car.modelResource, 5);
         var livery = preview ?? car.PaintStyle;
         string liveryKey = $"{car.modelResource}|{highestModel}|{number}|{numberText}|{livery.Scheme}|{livery.Primary}|{livery.Secondary}|{livery.Trim}|{livery.HasTrim}|{livery.NumberColor}|{livery.NumberFont}|{livery.NumberBold}|{livery.NumberItalic}|" +
-            $"{livery.NumberOutline}|{livery.NumberOutlineColor}|{livery.NumberDropShadow}|{livery.DropShadowColor}|{livery.ShowContingencyStickers}|{livery.Template.asset}|{string.Join("|", sponsorNames)}";
+            $"{livery.NumberOutlineColor}|{livery.DropShadowColor}|{livery.ShowContingencyStickers}|{livery.Template.asset}|{string.Join("|", sponsorNames)}";
         if (images.TryGetValue(key, out var cached))
         {
             if (cached.Livery == liveryKey)

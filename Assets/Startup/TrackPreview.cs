@@ -9044,19 +9044,22 @@ public sealed partial class TrackPreview : MonoBehaviour
             text.color = paintStyle?.NumberColor is Color32 numberColor ? (Color)numberColor : CarNumberFonts.ContrastColor(body);
             var renderer = label.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = GetCarDecalMaterial(text.font);
-            if (maxSize.x > 0f && maxSize.y > 0f)
+            bool hasSizeLimit = maxSize.x > 0f && maxSize.y > 0f;
+            if (!hasSizeLimit && text.text.Length > 2)
+                text.characterSize *= 2f / text.text.Length;
+
+            var effects = label.AddComponent<CarNumberEffects>();
+            effects.Bind(text, renderer, drawOutline: true, drawShadow: true,
+                outlineTint: paintStyle?.NumberOutlineColor, shadowTint: paintStyle?.DropShadowColor);
+            if (hasSizeLimit)
             {
                 Bounds ink = CarNumberInkBounds(text, renderer.localBounds);
+                ink.Expand(new Vector3(effects.Padding.x * 2f, effects.Padding.y * 2f, 0f));
                 float fit = Mathf.Min(1f, Mathf.Min(maxSize.x / Mathf.Max(.001f, ink.size.x),
                     maxSize.y / Mathf.Max(.001f, ink.size.y)));
                 label.transform.localScale = Vector3.one * fit;
                 label.transform.localPosition = position - rotation * (ink.center * fit);
             }
-            else if (text.text.Length > 2)
-                text.characterSize *= 2f / text.text.Length;
-            if (paintStyle is CarPaintStyle style && (style.NumberOutline || style.NumberDropShadow))
-                label.AddComponent<CarNumberEffects>().Bind(text, renderer, style.NumberOutline, style.NumberDropShadow,
-                    style.NumberOutlineColor, style.DropShadowColor);
         }
     }
 
