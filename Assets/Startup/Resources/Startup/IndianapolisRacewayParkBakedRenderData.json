@@ -1,0 +1,3130 @@
+{
+  "sourceBlend": "Indianapolis.blend",
+  "sourceCommit": "c5db8471106416242cb86fa51d0894ccd8a1bddc",
+  "sourceAxes": "X east, Y north, Z elevation, in source metres",
+  "unityOriginInSourceMetres": [
+    -2.3968734741210938,
+    0.4243927001953125,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 1.0000290870666504,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Indianapolis import orientation",
+    "sourcePosition": [
+      1,
+      2,
+      3
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Grass",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.059511229395866394,
+        0.1499597728252411,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "IRP asphalt",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.024515001103281975,
+        0.02373783476650715,
+        0.019836965948343277,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP bleacher",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.39312314987182617,
+        0.42003333568573,
+        0.42003333568573,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP body",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1473189741373062,
+        0.13286831974983215,
+        0.10048149526119232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP catch fence rail 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.22322791814804077,
+        0.2581828534603119,
+        0.2874408960342407,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "IRP concourse",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.06838484108448029,
+        0.07078760862350464,
+        0.06057470291852951,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP concrete",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.11928015947341919,
+        0.1206006109714508,
+        0.10167650133371353,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP dark roof",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.017389092594385147,
+        0.023227814584970474,
+        0.02611335925757885,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP drag asphalt",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0085403798148036,
+        0.009563538245856762,
+        0.010816376656293869,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP infield catch fence 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.22322791814804077,
+        0.2581828534603119,
+        0.2874408960342407,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "IRP interior oval boundary paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.6866854429244995,
+        0.4564109742641449,
+        0.042311400175094604,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "IRP light metal",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3069993555545807,
+        0.3303437829017639,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP mottled concrete",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0835351049900055,
+        0.09462962299585342,
+        0.08898153156042099,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP parking",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.03968190401792526,
+        0.03968190401792526,
+        0.031872112303972244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP racing asphalt",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "IRP steel",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.05087607726454735,
+        0.0592535100877285,
+        0.05087607726454735,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP tower canopy",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.09462962299585342,
+        0.15487247705459595,
+        0.2049018144607544,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP tread",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1259673684835434,
+        0.1473189741373062,
+        0.1473189741373062,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP walkway",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.17064493894577026,
+        0.16264718770980835,
+        0.1259673684835434,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP water",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0027089782524853945,
+        0.005208475980907679,
+        0.005422865506261587,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5600000023841858
+    },
+    {
+      "name": "IRP window",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0030959751456975937,
+        0.007850568741559982,
+        0.011143713258206844,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5600000023841858
+    },
+    {
+      "name": "Infield perimeter wall 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Outside track wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Pit stall side wall 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Start finish checker 0",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Grass",
+      "unitySourceName": "Grass",
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 12000
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 12000
+    },
+    {
+      "name": "IRP interior oval boundary paint",
+      "unitySourceName": "IRP interior oval boundary paint",
+      "category": "Driving surface",
+      "castsShadow": false,
+      "materials": [
+        "IRP interior oval boundary paint"
+      ],
+      "triangles": 12000
+    },
+    {
+      "name": "Outside track wall",
+      "unitySourceName": "Outside track wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside track wall"
+      ],
+      "triangles": 48000
+    },
+    {
+      "name": "IRP catch fence rail 1",
+      "unitySourceName": "IRP catch fence rail 1",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "IRP catch fence rail 2",
+      "unitySourceName": "IRP catch fence rail 2",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "IRP catch fence rail 3",
+      "unitySourceName": "IRP catch fence rail 3",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "IRP catch fence rail 4",
+      "unitySourceName": "IRP catch fence rail 4",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "IRP catch fence rail 5",
+      "unitySourceName": "IRP catch fence rail 5",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "IRP catch fence rail 6",
+      "unitySourceName": "IRP catch fence rail 6",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "IRP catch fence post",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.001",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.002",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.003",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.004",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.005",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.006",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.007",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.008",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.009",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.010",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.011",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.012",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.013",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.014",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.015",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.016",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.017",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.018",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.019",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.020",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.021",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.022",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.023",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.024",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.025",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.026",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.027",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.028",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.029",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.030",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.031",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.032",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.033",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.034",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.035",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.036",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.037",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.038",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.039",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.040",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.041",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.042",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.043",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.044",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.045",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.046",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.047",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.048",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.049",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.050",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.051",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.052",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.053",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.054",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.055",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.056",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.057",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.058",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.059",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.060",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.061",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.062",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.063",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.064",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.065",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.066",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.067",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.068",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.069",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.070",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.071",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.072",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.073",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.074",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.075",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.076",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.077",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.078",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.079",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.080",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.081",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.082",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.083",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.084",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.085",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.086",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.087",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.088",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.089",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.090",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.091",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.092",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.093",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.094",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.095",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.096",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.097",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.098",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.099",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.100",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.101",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.102",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.103",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.104",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.105",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.106",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.107",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.108",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.109",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.110",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.111",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.112",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.113",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.114",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.115",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.116",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.117",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.118",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.119",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.120",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.121",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.122",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.123",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.124",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.125",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.126",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.127",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.128",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.129",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.130",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.131",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.132",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.133",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.134",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.135",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.136",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.137",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.138",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.139",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.140",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.141",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.142",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.143",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.144",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.145",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.146",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.147",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.148",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.149",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.150",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.151",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.152",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.153",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.154",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.155",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.156",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.157",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.158",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.159",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.160",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.161",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.162",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.163",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.164",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.165",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.166",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.167",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.168",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP catch fence post.169",
+      "unitySourceName": "IRP catch fence post",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP catch fence rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 160
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 17328
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 6888
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 4800
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit apron frontage asphalt",
+      "unitySourceName": "Pit apron frontage asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 804
+    },
+    {
+      "name": "Pit stall working concrete",
+      "unitySourceName": "Pit stall working concrete",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 1382
+    },
+    {
+      "name": "Pit stall side wall 1",
+      "unitySourceName": "Pit stall side wall 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 2436
+    },
+    {
+      "name": "Pit stall side wall 2",
+      "unitySourceName": "Pit stall side wall 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 700
+    },
+    {
+      "name": "Pit stall side wall 3",
+      "unitySourceName": "Pit stall side wall 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 1004
+    },
+    {
+      "name": "Pit stall side wall 4",
+      "unitySourceName": "Pit stall side wall 4",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 36
+    },
+    {
+      "name": "Pit road apron divider",
+      "unitySourceName": "Pit road apron divider",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 5484
+    },
+    {
+      "name": "IRP painted pit boxes",
+      "unitySourceName": "IRP painted pit boxes",
+      "category": "Pit road",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 344
+    },
+    {
+      "name": "IRP Oval grandstand seating",
+      "unitySourceName": "IRP Oval grandstand seating",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "IRP bleacher",
+        "IRP tread",
+        "IRP steel",
+        "IRP window",
+        "IRP light metal"
+      ],
+      "triangles": 9516
+    },
+    {
+      "name": "IRP West drag grandstand and suite row",
+      "unitySourceName": "IRP West drag grandstand and suite row",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "IRP bleacher",
+        "IRP tread",
+        "IRP steel",
+        "IRP window",
+        "IRP light metal"
+      ],
+      "triangles": 12096
+    },
+    {
+      "name": "IRP East drag grandstand",
+      "unitySourceName": "IRP East drag grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "IRP bleacher",
+        "IRP tread",
+        "IRP steel",
+        "IRP window",
+        "IRP light metal"
+      ],
+      "triangles": 11328
+    },
+    {
+      "name": "IRP Oval grandstand rear access terrace",
+      "unitySourceName": "IRP Oval grandstand rear access terrace",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP concourse"
+      ],
+      "triangles": 968
+    },
+    {
+      "name": "IRP Infield parking and paddock",
+      "unitySourceName": "IRP Infield parking and paddock",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 117826
+    },
+    {
+      "name": "IRP Infield north apron near restrooms",
+      "unitySourceName": "IRP Infield north apron near restrooms",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 22335
+    },
+    {
+      "name": "IRP North accessible parking lot",
+      "unitySourceName": "IRP North accessible parking lot",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP parking"
+      ],
+      "triangles": 1814
+    },
+    {
+      "name": "IRP East infield crossing",
+      "unitySourceName": "IRP East infield crossing",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 200176
+    },
+    {
+      "name": "IRP North infield diagonal service road",
+      "unitySourceName": "IRP North infield diagonal service road",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 39970
+    },
+    {
+      "name": "IRP South infield access spur",
+      "unitySourceName": "IRP South infield access spur",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 66534
+    },
+    {
+      "name": "IRP North concourse access",
+      "unitySourceName": "IRP North concourse access",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP asphalt"
+      ],
+      "triangles": 752
+    },
+    {
+      "name": "IRP North parking to oval entrance connector",
+      "unitySourceName": "IRP North parking to oval entrance connector",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP asphalt"
+      ],
+      "triangles": 168
+    },
+    {
+      "name": "IRP North lot bypass walkway",
+      "unitySourceName": "IRP North lot bypass walkway",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP walkway"
+      ],
+      "triangles": 1930
+    },
+    {
+      "name": "IRP Drag strip paved surface",
+      "unitySourceName": "IRP Drag strip paved surface",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP drag asphalt"
+      ],
+      "triangles": 26454
+    },
+    {
+      "name": "IRP Drag strip concrete lane section",
+      "unitySourceName": "IRP Drag strip concrete lane section",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP mottled concrete"
+      ],
+      "triangles": 5930
+    },
+    {
+      "name": "IRP Drag paddock hardstand",
+      "unitySourceName": "IRP Drag paddock hardstand",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP concrete"
+      ],
+      "triangles": 18650
+    },
+    {
+      "name": "IRP West drag return lane",
+      "unitySourceName": "IRP West drag return lane",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP asphalt"
+      ],
+      "triangles": 2646
+    },
+    {
+      "name": "IRP West drag concourse road",
+      "unitySourceName": "IRP West drag concourse road",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP asphalt"
+      ],
+      "triangles": 1704
+    },
+    {
+      "name": "IRP South-east drag paddock crossroad",
+      "unitySourceName": "IRP South-east drag paddock crossroad",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP asphalt"
+      ],
+      "triangles": 810
+    },
+    {
+      "name": "IRP Oval grandstand trackside frontage",
+      "unitySourceName": "IRP Oval grandstand trackside frontage",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP concourse"
+      ],
+      "triangles": 2461
+    },
+    {
+      "name": "IRP North pit access",
+      "unitySourceName": "IRP North pit access",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 8071
+    },
+    {
+      "name": "IRP Center pit access",
+      "unitySourceName": "IRP Center pit access",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 18658
+    },
+    {
+      "name": "IRP South pit access",
+      "unitySourceName": "IRP South pit access",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 11307
+    },
+    {
+      "name": "IRP North pit access lower shoulder",
+      "unitySourceName": "IRP North pit access lower shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 282
+    },
+    {
+      "name": "IRP Center pit access lower shoulder",
+      "unitySourceName": "IRP Center pit access lower shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 2247
+    },
+    {
+      "name": "IRP Center pit access upper shoulder",
+      "unitySourceName": "IRP Center pit access upper shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 805
+    },
+    {
+      "name": "IRP South pit access upper shoulder",
+      "unitySourceName": "IRP South pit access upper shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 876
+    },
+    {
+      "name": "IRP South pit access lower shoulder",
+      "unitySourceName": "IRP South pit access lower shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 466
+    },
+    {
+      "name": "IRP North diagonal west shoulder",
+      "unitySourceName": "IRP North diagonal west shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 723
+    },
+    {
+      "name": "IRP North diagonal east shoulder",
+      "unitySourceName": "IRP North diagonal east shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 640
+    },
+    {
+      "name": "IRP South spur paddock shoulder",
+      "unitySourceName": "IRP South spur paddock shoulder",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP racing asphalt"
+      ],
+      "triangles": 466
+    },
+    {
+      "name": "IRP Oval grandstand suites roof",
+      "unitySourceName": "IRP Oval grandstand suites roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP dark roof"
+      ],
+      "triangles": 497
+    },
+    {
+      "name": "IRP Grandstand concourse amenity roof",
+      "unitySourceName": "IRP Grandstand concourse amenity roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP North grandstand utility roof",
+      "unitySourceName": "IRP North grandstand utility roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP North entrance long grey roof",
+      "unitySourceName": "IRP North entrance long grey roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP dark roof"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP North entrance smaller roof",
+      "unitySourceName": "IRP North entrance smaller roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP Oval infield pond",
+      "unitySourceName": "IRP Oval infield pond",
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "IRP water"
+      ],
+      "triangles": 17
+    },
+    {
+      "name": "IRP Drag paddock utility roof north",
+      "unitySourceName": "IRP Drag paddock utility roof north",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP Drag paddock utility roof south",
+      "unitySourceName": "IRP Drag paddock utility roof south",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP Drag paddock pavilion",
+      "unitySourceName": "IRP Drag paddock pavilion",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP West entrance administration roof",
+      "unitySourceName": "IRP West entrance administration roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP West concourse accessory roof",
+      "unitySourceName": "IRP West concourse accessory roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP West return lane north utility roof",
+      "unitySourceName": "IRP West return lane north utility roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP West return lane south utility roof",
+      "unitySourceName": "IRP West return lane south utility roof",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 28
+    },
+    {
+      "name": "IRP West return lane midcourse building",
+      "unitySourceName": "IRP West return lane midcourse building",
+      "category": "Venue scenery",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP light metal"
+      ],
+      "triangles": 18
+    },
+    {
+      "name": "IRP Wally Parks dragstrip tower",
+      "unitySourceName": "IRP Wally Parks dragstrip tower",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "IRP body",
+        "IRP window",
+        "IRP steel",
+        "IRP tower canopy"
+      ],
+      "triangles": 620
+    },
+    {
+      "name": "Infield perimeter wall 1",
+      "unitySourceName": "Infield perimeter wall 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 2876
+    },
+    {
+      "name": "IRP infield catch fence 1",
+      "unitySourceName": "IRP infield catch fence 1",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP infield catch fence 1"
+      ],
+      "triangles": 17556
+    },
+    {
+      "name": "Infield perimeter wall 2",
+      "unitySourceName": "Infield perimeter wall 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 5220
+    },
+    {
+      "name": "IRP infield catch fence 2",
+      "unitySourceName": "IRP infield catch fence 2",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP infield catch fence 1"
+      ],
+      "triangles": 31848
+    },
+    {
+      "name": "Infield perimeter wall 3",
+      "unitySourceName": "Infield perimeter wall 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 3940
+    },
+    {
+      "name": "IRP infield catch fence 3",
+      "unitySourceName": "IRP infield catch fence 3",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP infield catch fence 1"
+      ],
+      "triangles": 24036
+    },
+    {
+      "name": "Infield perimeter wall 4",
+      "unitySourceName": "Infield perimeter wall 4",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 940
+    },
+    {
+      "name": "IRP infield catch fence 4",
+      "unitySourceName": "IRP infield catch fence 4",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "IRP infield catch fence 1"
+      ],
+      "triangles": 5748
+    },
+    {
+      "name": "IRP procedural terrain",
+      "unitySourceName": "IRP procedural terrain",
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 395326
+    }
+  ],
+  "buildings": [
+    {
+      "name": "IRP Infield service hut",
+      "footing": {
+        "x": -16.154399871826172,
+        "y": -17.525999069213867,
+        "z": 1.3448486328125
+      },
+      "facade": {
+        "x": -16.154399871826172,
+        "y": -18.525999069213867,
+        "z": 1.3448486328125
+      },
+      "up": {
+        "x": -16.154399871826172,
+        "y": -17.525999069213867,
+        "z": 2.3448486328125
+      }
+    },
+    {
+      "name": "IRP South paddock modular garage",
+      "footing": {
+        "x": -22.0,
+        "y": -60.0,
+        "z": 1.2506103515625
+      },
+      "facade": {
+        "x": -23.0,
+        "y": -60.0,
+        "z": 1.2506103515625
+      },
+      "up": {
+        "x": -22.0,
+        "y": -60.0,
+        "z": 2.2506103515625
+      }
+    }
+  ],
+  "duplicateTrianglesRemoved": {
+    "IRP procedural terrain": 4
+  },
+  "fbxRoundTrip": {
+    "meshCount": 253,
+    "triangleCount": 1233865,
+    "maxVertexComponentErrorMetres": 0.00028500135347553357,
+    "maxUvComponentError": 0,
+    "maxWorldSpaceNormalComponentError": 0.0007570374900180248,
+    "sha256": "f724da1a72cf0cf94e08dbdcf79f2a109a23880d7677622509472efd80f91daf"
+  }
+}

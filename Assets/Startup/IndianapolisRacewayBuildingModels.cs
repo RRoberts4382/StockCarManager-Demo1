@@ -23,7 +23,8 @@ public sealed partial class TrackPreview
 
     private bool AddIndianapolisBuildingModel(IndianapolisSceneryFeature feature, Transform venue,
         Func<float, float, float> finishedHeight,
-        Dictionary<string, IndianapolisBuildingFinish> finishes, Dictionary<string, Material> palette)
+        Dictionary<string, IndianapolisBuildingFinish> finishes, Dictionary<string, Material> palette,
+        Vector3? bakedFooting = null)
     {
         var placement = feature.model;
         var asset = Resources.Load<GameObject>("Startup/" + placement.resource);
@@ -56,16 +57,23 @@ public sealed partial class TrackPreview
             return false;
         }
 
-        float grade = finishedHeight(placement.position.x, placement.position.y);
-        foreach (var corner in feature.points)
+        Vector3 position;
+        if (bakedFooting.HasValue)
+            position = bakedFooting.Value;
+        else
         {
-            float height = finishedHeight(corner.x, corner.y);
-            grade = placement.footingAtSlabBottom ? Mathf.Min(grade, height) : Mathf.Max(grade, height);
+            float grade = finishedHeight(placement.position.x, placement.position.y);
+            foreach (var corner in feature.points)
+            {
+                float height = finishedHeight(corner.x, corner.y);
+                grade = placement.footingAtSlabBottom ? Mathf.Min(grade, height) : Mathf.Max(grade, height);
+            }
+            // The hut's slab rises from its datum. The garage slab extends below the bay floor.
+            grade += placement.footingAtSlabBottom ? -.008f : .006f;
+            position = IndianapolisPosition(placement.position, grade);
         }
-        // The hut's slab rises from its datum. The garage slab extends below the bay floor.
-        grade += placement.footingAtSlabBottom ? -.008f : .006f;
         var anchor = CreateObject($"IRP {feature.name}", venue).transform;
-        anchor.localPosition = customLayout.ToTrackSpace(IndianapolisPosition(placement.position, grade));
+        anchor.localPosition = customLayout.ToTrackSpace(position);
         anchor.localRotation = Quaternion.LookRotation(IndianapolisPosition(placement.facing, 0f));
         float planScale = (customLayout.ToTrackSpace(Vector3.right) - customLayout.ToTrackSpace(Vector3.zero)).x;
         anchor.localScale = new Vector3(planScale, 1f, planScale);

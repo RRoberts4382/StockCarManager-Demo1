@@ -18,8 +18,10 @@ public sealed partial class TrackPreview
     private static readonly Vector3 IndianapolisStallFrontageStartSource = new(-87.721615f, 0f, 99.97460f);
     private float indianapolisPitStallFrontageStart;
 
-    private bool UsesIndianapolisProceduralGeometry =>
-        definition.id == LucasOilRacewayParkTrackId && customLayout != null;
+    private bool UsesIndianapolisLayout => customLayout != null &&
+        definition?.id is LucasOilRacewayParkTrackId or IndianapolisBakedTrackId;
+
+    private bool UsesIndianapolisProceduralGeometry => UsesIndianapolisLayout && definition.id == LucasOilRacewayParkTrackId;
 
     private Vector3 IndianapolisOuterEdge(float station, out Vector3 outward)
     {
@@ -148,7 +150,6 @@ public sealed partial class TrackPreview
         int segments = Mathf.Max(2, Mathf.CeilToInt(worldLength / .48f));
         int rows = segments + (through ? 3 : 1);
         var vertices = new Vector3[rows * stride];
-        var triangles = new List<int>((rows - 1) * strips * 6);
         var outline = new Vector2[rows * 2];
         for (int row = 0; row < rows; row++)
         {
@@ -187,6 +188,15 @@ public sealed partial class TrackPreview
             outline[row] = MapPoint(vertices[first]);
             outline[outline.Length - 1 - row] = MapPoint(vertices[first + strips]);
         }
+        mapPitRibbons.Add(outline);
+        if (mapEntryStation.HasValue)
+            AddMapPitJoin(outline[0], outline[outline.Length - 1], mapEntryStation.Value);
+        if (mapExitStation.HasValue)
+            AddMapPitJoin(outline[rows - 1], outline[rows], mapExitStation.Value);
+        if (!UsesIndianapolisProceduralGeometry)
+            return;
+
+        var triangles = new List<int>((rows - 1) * strips * 6);
         for (int row = 0; row < rows - 1; row++)
         {
             int start = row * stride;
@@ -197,11 +207,6 @@ public sealed partial class TrackPreview
                 AddIndianapolisPavingFace(vertices, triangles, a + 1, a + stride, a + stride + 1);
             }
         }
-        mapPitRibbons.Add(outline);
-        if (mapEntryStation.HasValue)
-            AddMapPitJoin(outline[0], outline[outline.Length - 1], mapEntryStation.Value);
-        if (mapExitStation.HasValue)
-            AddMapPitJoin(outline[rows - 1], outline[rows], mapExitStation.Value);
         AddRoadMesh(objectName + " asphalt", asphalt, vertices, triangles.ToArray());
     }
 
@@ -244,7 +249,6 @@ public sealed partial class TrackPreview
     {
         float half = pit.widthMeters * .5f;
         float frontageStart = spline.ClosestFraction(IndianapolisStallFrontageStartSource);
-        indianapolisPitStallFrontageStart = frontageStart * pitLengths[1];
         float stallStart = IndianapolisStallWallStartMeters / pitLengths[1];
         int padRows = Mathf.Max(2, Mathf.CeilToInt(pitLengths[1] / .5f) + 1);
         var padInside = new Vector3[padRows];
