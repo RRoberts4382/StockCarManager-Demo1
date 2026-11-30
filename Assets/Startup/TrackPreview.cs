@@ -54,6 +54,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal const int CotaTrackId = 21;
     internal const int CoronadoTrackId = 38;
     internal const int SouthernNationalTrackId = 39;
+    private const int TalladegaPracticeTrackId = 40;
     private const int BristolBaysPerRow = 20;
     private const float BristolBayPitch = 4f;
     private const float BristolBayCenterX = 9f;
@@ -931,6 +932,9 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         float groundSpan = Mathf.Max(2048f, raceCamera.farClipPlane * 3.5f);
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
+        bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
+        if (talladegaPractice)
+            groundHeight = customLayout.MinimumElevation;
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
             groundHeight = Mathf.Min(groundHeight, track.visualCoursePoints.Min(point => point.elevationMeters));
         if (UsesWatkinsGlenGeometry)
@@ -956,9 +960,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             NorthWilkesboroTrackId => AddImportedTrackGeometry("NorthWilkesboroSpeedway"),
             _ => false
         });
-        if (!importedTrackGeometry || track.id == KansasTrackId)
+        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice)
             Ring("Outer embankment", roadHalfWidth, roadHalfWidth + 3f, 0f, grass, outerEdgeAtGround: true);
-        if (!importedTrackGeometry)
+        if (!importedTrackGeometry && !talladegaPractice)
             Ring("Inner embankment", -roadHalfWidth - 3f, -roadHalfWidth, 0f, grass, innerEdgeAtGround: true);
         if (track.id == BristolTrackId && customLayout != null)
             AddBristolFloodlights();
@@ -997,6 +1001,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         AddDashedLaneMarkings(finishDistance, curb);
         if (track.pitRoad?.enabled == true && customLayout != null)
             DrawPitRoad(track.pitRoad, road, curb);
+        if (talladegaPractice)
+            AddTalladegaTerrainAndBarriers(grass, road, grassBase);
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
             DrawVisualCourse(track.visualCoursePoints, road, curb, grass);
         if (UsesWatkinsGlenGeometry && track.pitRoad?.enabled == true)
@@ -1696,7 +1702,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             ParkBristolHaulers(simulation);
         EnsureSoloTeamHauler();
         PaintVenueHaulers(simulation);
-        if (definition.pitRoad?.frontstretch != null)
+        if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
         if (simulation.Event != null && teamPitBoxes == null && practiceStallPositions != null)
             AddTeamPitBoxes(simulation);
@@ -6522,7 +6528,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         const float targetSpacing = 8f;
         const float dashLength = 2.5f;
-        const float halfPaintWidth = 0.10f;
+        const float halfPaintWidth = .10f;
         const float bottomRowInset = 0.9f;
         const int subdivisions = 4;
         // Paint sits above the pavement and below the rubber overlay (0.055 m).
@@ -6535,8 +6541,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         float halfDash = Mathf.Min(dashLength, spacing * 0.5f) * 0.5f;
         var shader = Resources.Load<Shader>("Startup/TrackLanePaint");
         // Overscan gives the shader room to filter both long edges and end caps.
-        float widthExtent = shader != null ? 6f : 1f;
-        float lengthExtent = shader != null ? 1.8f : 1f;
+        bool extendedFilter = definition.id == TalladegaPracticeTrackId;
+        float widthExtent = shader != null ? (extendedFilter ? 12f : 6f) : 1f;
+        float lengthExtent = shader != null ? (extendedFilter ? 4.2f : 1.8f) : 1f;
         var vertices = new List<Vector3>();
         var paintUv = shader != null ? new List<Vector2>() : null;
         var triangles = new List<int>();
@@ -6605,6 +6612,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             dashedLaneMarkingMaterial = new Material(shader) { color = paint.color };
             dashedLaneMarkingMaterial.SetFloat("_Smoothness", paint.GetFloat("_Smoothness"));
+            if (extendedFilter)
+                dashedLaneMarkingMaterial.SetVector("_DistanceFilterScale", new Vector4(2f, 3f, 0f, 0f));
             dashedLaneMarkingMaterial.SetFloat("_MarkingAaSamples", markingAaSamples);
             materials.Add(dashedLaneMarkingMaterial);
             paint = dashedLaneMarkingMaterial;
@@ -7377,7 +7386,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void DrawPitRoad(TrackPitRoad pit, Material pavement, Material markings)
     {
-        if (pit.frontstretch != null)
+        if (pit.Frontstretch != null)
         {
             DrawIndependentPitRoads(pit, pavement);
             return;
@@ -7529,8 +7538,6 @@ public sealed partial class TrackPreview : MonoBehaviour
                 position.y = PitPosition(spline, fraction, roadStart, roadEnd).y;
                 practiceStallPositions[i] = position;
             }
-            if (!importedTrackGeometry && !UsesWatkinsGlenGeometry)
-                Box("Pit stall", transform, position + Vector3.up * 0.055f, new Vector3(0.6f, 0.025f, 0.6f), markings);
         }
 
         pitWallSide = Mathf.Sign(Vector3.Dot(pitCenter - trackCenter,
@@ -7550,11 +7557,115 @@ public sealed partial class TrackPreview : MonoBehaviour
             FillPracticeStalls(spline, pit, markedStalls.Length);
         }
 
+        if (!importedTrackGeometry && !UsesWatkinsGlenGeometry)
+            DrawProceduralPitStallOutlines(spline, pit.widthMeters, markedStalls, roadStart, roadEnd, markings);
+
         if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
             AddInfieldGarageSite(spline, pit.widthMeters, roadStart, roadEnd);
         else if (definition.id != BristolTrackId && !importedTrackGeometry && !UsesWatkinsGlenGeometry &&
             (pitTraffic == null || !TryAddLargeTrackGarage(spline, pit.widthMeters, roadStart, roadEnd)))
             DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd);
+    }
+
+    private const float PitStallHalfLength = 3.7f;
+    private const float PitStallHalfWidth = 1.50f;
+
+    private void DrawProceduralPitStallOutlines(TrackPitSpline road, float roadWidth, TrackPitPoint[] markedStalls,
+        float roadStart, float roadEnd, Material paint)
+    {
+        int assigned = pitTraffic != null ? practiceStallPositions.Length : 0;
+        int count = Mathf.Max(assigned, markedStalls.Length);
+        float length = Vector3.Distance(customLayout.ToTrackSpace(Vector3.zero),
+            customLayout.ToTrackSpace(Vector3.right)) * road.Length;
+        if (count == 0 || length <= 0f)
+            return;
+
+        var stalls = new (Vector3 Position, float Station)[count];
+        for (int i = 0; i < count; i++)
+        {
+            if (i < assigned)
+                stalls[i] = (practiceStallPositions[i], practiceStallDistances[i] - pitLengths[0]);
+            else
+            {
+                Vector3 source = TrackPitSpline.Position(markedStalls[i]);
+                stalls[i] = (customLayout.ToTrackSpace(source), road.ClosestFraction(source) * length);
+            }
+        }
+
+        var vertices = new List<Vector3>(count * 16);
+        var triangles = new List<int>(count * 24);
+        for (int i = 0; i < count; i++)
+        {
+            var stall = stalls[i];
+            float fraction = Mathf.Clamp01(stall.Station / length);
+            Vector3 forward = PitTangent(road, fraction, roadStart, roadEnd);
+            forward.y = 0f;
+            forward.Normalize();
+            Vector3 right = Vector3.Cross(Vector3.up, forward);
+            float halfLength = PitStallHalfLength;
+            for (int j = 0; j < count; j++)
+            {
+                Vector3 delta = stalls[j].Position - stall.Position;
+                float gap = Mathf.Abs(stalls[j].Station - stall.Station);
+                if (gap > .02f && Mathf.Abs(Vector3.Dot(delta, right)) < 2f * PitStallHalfWidth)
+                    halfLength = Mathf.Min(halfLength, gap * .48f);
+            }
+
+            // Keep the parking position as the reference. Fit the outline to
+            // the pavement on narrow roads without shifting the car's stop.
+            var across = new Vector2(-PitStallHalfWidth, PitStallHalfWidth);
+            Vector3 roadCenter = PitPosition(road, fraction, roadStart, roadEnd);
+            float lane = Vector3.Dot(stall.Position - roadCenter, right);
+            float roadEdge = roadWidth * .5f - .05f;
+            if (Mathf.Abs(lane) <= roadEdge)
+            {
+                across.x = Mathf.Max(across.x, -roadEdge - lane);
+                across.y = Mathf.Min(across.y, roadEdge - lane);
+            }
+
+            AppendPitStallOutline(vertices, triangles, stall.Position, forward, across,
+                new Vector2(-halfLength, halfLength),
+                offset => PitHeight(roadStart, roadEnd, Mathf.Clamp01((stall.Station + offset) / length)) + .018f);
+        }
+
+        if (triangles.Count > 0)
+            AddRoadMesh("White rectangular pit stall outlines", paint, vertices.ToArray(), triangles.ToArray(), castShadows: false);
+    }
+
+    private static void AppendPitStallOutline(List<Vector3> vertices, List<int> triangles, Vector3 center,
+        Vector3 forward, Vector2 across, Vector2 along, System.Func<float, float> heightAt)
+    {
+        float stripe = Mathf.Min(.09f, (across.y - across.x) * .25f, (along.y - along.x) * .25f);
+        if (stripe <= 0f || forward.sqrMagnitude < .5f)
+            return;
+
+        Vector3 right = Vector3.Cross(Vector3.up, forward);
+        Paint(across.x, across.x + stripe, along.x, along.y);
+        Paint(across.y - stripe, across.y, along.x, along.y);
+        Paint(across.x + stripe, across.y - stripe, along.x, along.x + stripe);
+        Paint(across.x + stripe, across.y - stripe, along.y - stripe, along.y);
+
+        void Paint(float left, float rightEdge, float start, float end)
+        {
+            int i = vertices.Count;
+            Add(left, start);
+            Add(left, end);
+            Add(rightEdge, end);
+            Add(rightEdge, start);
+            triangles.Add(i);
+            triangles.Add(i + 1);
+            triangles.Add(i + 2);
+            triangles.Add(i);
+            triangles.Add(i + 2);
+            triangles.Add(i + 3);
+        }
+
+        void Add(float lane, float distance)
+        {
+            Vector3 vertex = center + right * lane + forward * distance;
+            vertex.y = heightAt(distance);
+            vertices.Add(vertex);
+        }
     }
 
     private float BristolMergeHeight(Vector3 source, float distance)
@@ -8244,7 +8355,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (pitTraffic == null || pitRoute == null || stallLanes == null || practiceStallDistances == null) return;
         var markedStalls = definition.pitRoad.stalls ?? System.Array.Empty<TrackPitPoint>();
         var routeCar = new TrackPitTraffic.Car { InPit = true };
-        bool independent = definition.pitRoad.frontstretch != null;
+        bool independent = definition.pitRoad.Frontstretch != null;
         const int samples = 32;
         const int departuresPerStall = 3;
         float length = TrackPitTraffic.StandardStallDepartureLength;

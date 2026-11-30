@@ -1,0 +1,1826 @@
+{
+  "id": 40,
+  "name": "Talladega Superspeedway (GIS Practice)",
+  "location": {
+    "city": "Lincoln",
+    "state": "AL"
+  },
+  "qualifyingReferenceMph": 212.809,
+  "lengthMiles": 2.66,
+  "majorStyle": "Oval",
+  "minorStyle": "Tri-Oval",
+  "surface": "Asphalt",
+  "restrictorPlate": true,
+  "practicePrototype": true,
+  "allowPrototypeTestRace": true,
+  "widthMeters": 14.6304,
+  "dashedLaneMarkings": 2,
+  "pitStalls": 40,
+  "raceLaps": 188,
+  "cautionSpeedMph": 70,
+  "banking": {
+    "turns12": 33.0,
+    "turns34": 33.0,
+    "frontStraight": 16.5,
+    "backStraight": 2.0
+  },
+  "layoutPoints": [
+    {
+      "x": -323.08374,
+      "z": -355.26089,
+      "elevationMeters": 1.74729,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -303.30371,
+      "z": -363.72364,
+      "elevationMeters": 1.75575,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -283.51218,
+      "z": -372.16676,
+      "elevationMeters": 1.76618,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -263.70327,
+      "z": -380.57865,
+      "elevationMeters": 1.77871,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -243.87108,
+      "z": -388.9477,
+      "elevationMeters": 1.79329,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -224.00804,
+      "z": -397.25517,
+      "elevationMeters": 1.81142,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -204.09529,
+      "z": -405.43474,
+      "elevationMeters": 1.837,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -184.10935,
+      "z": -413.40074,
+      "elevationMeters": 1.87482,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -164.02673,
+      "z": -421.0674,
+      "elevationMeters": 1.92713,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -143.8236,
+      "z": -428.34671,
+      "elevationMeters": 1.99094,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -123.47191,
+      "z": -435.12428,
+      "elevationMeters": 2.05746,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -102.94094,
+      "z": -441.26871,
+      "elevationMeters": 2.1143,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -82.19993,
+      "z": -446.64832,
+      "elevationMeters": 2.15026,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -61.21996,
+      "z": -451.13563,
+      "elevationMeters": 2.16057,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -40.01517,
+      "z": -454.69977,
+      "elevationMeters": 2.14919,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -18.64269,
+      "z": -457.40645,
+      "elevationMeters": 2.12631,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 2.83846,
+      "z": -459.32563,
+      "elevationMeters": 2.10306,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 24.3695,
+      "z": -460.52658,
+      "elevationMeters": 2.087,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 45.90568,
+      "z": -461.03888,
+      "elevationMeters": 2.08013,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 67.424,
+      "z": -460.83067,
+      "elevationMeters": 2.07999,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 88.90332,
+      "z": -459.86474,
+      "elevationMeters": 2.08239,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 110.32251,
+      "z": -458.10397,
+      "elevationMeters": 2.08347,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 131.65655,
+      "z": -455.52004,
+      "elevationMeters": 2.07971,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 152.87105,
+      "z": -452.10637,
+      "elevationMeters": 2.06785,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 173.93015,
+      "z": -447.85964,
+      "elevationMeters": 2.04546,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 194.79803,
+      "z": -442.77652,
+      "elevationMeters": 2.01149,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 215.44974,
+      "z": -436.87803,
+      "elevationMeters": 1.96706,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 235.904,
+      "z": -430.28258,
+      "elevationMeters": 1.91655,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 256.19041,
+      "z": -423.13289,
+      "elevationMeters": 1.86715,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 276.33859,
+      "z": -415.57172,
+      "elevationMeters": 1.82553,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 296.37741,
+      "z": -407.73299,
+      "elevationMeters": 1.79463,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 316.33083,
+      "z": -399.69214,
+      "elevationMeters": 1.77369,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 336.22083,
+      "z": -391.50072,
+      "elevationMeters": 1.76044,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 356.06935,
+      "z": -383.21023,
+      "elevationMeters": 1.75303,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 375.89739,
+      "z": -374.86991,
+      "elevationMeters": 1.75025,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 395.71483,
+      "z": -366.50326,
+      "elevationMeters": 1.75099,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 415.52434,
+      "z": -358.11707,
+      "elevationMeters": 1.75351,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 435.32851,
+      "z": -349.71789,
+      "elevationMeters": 1.75565,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 455.12982,
+      "z": -341.31213,
+      "elevationMeters": 1.75568,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 474.92949,
+      "z": -332.90299,
+      "elevationMeters": 1.75282,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 494.72739,
+      "z": -324.49045,
+      "elevationMeters": 1.74716,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 514.52334,
+      "z": -316.07437,
+      "elevationMeters": 1.73972,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 534.31716,
+      "z": -307.65457,
+      "elevationMeters": 1.73248,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 554.10826,
+      "z": -299.22826,
+      "elevationMeters": 1.72784,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 573.89537,
+      "z": -290.78863,
+      "elevationMeters": 1.72747,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 593.6772,
+      "z": -282.32851,
+      "elevationMeters": 1.73222,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 613.4524,
+      "z": -273.84072,
+      "elevationMeters": 1.74385,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 633.21324,
+      "z": -265.30852,
+      "elevationMeters": 1.76703,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 652.93626,
+      "z": -256.69173,
+      "elevationMeters": 1.80937,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 672.5956,
+      "z": -247.94667,
+      "elevationMeters": 1.87951,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 692.16544,
+      "z": -239.02966,
+      "elevationMeters": 1.98392,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 711.60023,
+      "z": -229.86522,
+      "elevationMeters": 2.12272,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 730.77564,
+      "z": -220.25085,
+      "elevationMeters": 2.285,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 749.54762,
+      "z": -209.95226,
+      "elevationMeters": 2.44768,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 767.77211,
+      "z": -198.73518,
+      "elevationMeters": 2.58238,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 785.31241,
+      "z": -186.39563,
+      "elevationMeters": 2.6691,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 802.08047,
+      "z": -172.93119,
+      "elevationMeters": 2.70784,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 818.00816,
+      "z": -158.42167,
+      "elevationMeters": 2.71853,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 833.02737,
+      "z": -142.94709,
+      "elevationMeters": 2.72834,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 847.06923,
+      "z": -126.58617,
+      "elevationMeters": 2.7566,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 860.05594,
+      "z": -109.40211,
+      "elevationMeters": 2.80786,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 871.90393,
+      "z": -91.44813,
+      "elevationMeters": 2.87369,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 882.52955,
+      "z": -72.77727,
+      "elevationMeters": 2.93853,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 891.85061,
+      "z": -53.44336,
+      "elevationMeters": 2.98719,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 899.81892,
+      "z": -33.51811,
+      "elevationMeters": 3.01128,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 906.42027,
+      "z": -13.09111,
+      "elevationMeters": 3.01161,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 911.64195,
+      "z": 7.74728,
+      "elevationMeters": 2.99607,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 915.47135,
+      "z": 28.90661,
+      "elevationMeters": 2.97499,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 917.90326,
+      "z": 50.29259,
+      "elevationMeters": 2.95666,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 918.94392,
+      "z": 71.8049,
+      "elevationMeters": 2.94567,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 918.60056,
+      "z": 93.34272,
+      "elevationMeters": 2.94411,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 916.88038,
+      "z": 114.80522,
+      "elevationMeters": 2.95233,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 913.78276,
+      "z": 136.09141,
+      "elevationMeters": 2.9672,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 909.28789,
+      "z": 157.09989,
+      "elevationMeters": 2.98036,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 903.37309,
+      "z": 177.72919,
+      "elevationMeters": 2.98023,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 896.01567,
+      "z": 197.87786,
+      "elevationMeters": 2.956,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 887.21265,
+      "z": 217.45047,
+      "elevationMeters": 2.90099,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 877.03995,
+      "z": 236.37583,
+      "elevationMeters": 2.81541,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 865.59319,
+      "z": 254.5888,
+      "elevationMeters": 2.70754,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 852.96798,
+      "z": 272.02422,
+      "elevationMeters": 2.5909,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 839.25543,
+      "z": 288.61533,
+      "elevationMeters": 2.47832,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 824.51651,
+      "z": 304.28455,
+      "elevationMeters": 2.377,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 808.7999,
+      "z": 318.94992,
+      "elevationMeters": 2.28782,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 792.15426,
+      "z": 332.52945,
+      "elevationMeters": 2.209,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 774.63075,
+      "z": 344.94506,
+      "elevationMeters": 2.14058,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 756.30966,
+      "z": 356.16424,
+      "elevationMeters": 2.0861,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 737.29007,
+      "z": 366.18384,
+      "elevationMeters": 2.05043,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 717.6714,
+      "z": 375.00121,
+      "elevationMeters": 2.03598,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 697.55269,
+      "z": 382.61466,
+      "elevationMeters": 2.03897,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 677.02505,
+      "z": 389.04436,
+      "elevationMeters": 2.04766,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 656.17159,
+      "z": 394.33239,
+      "elevationMeters": 2.04535,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 635.07509,
+      "z": 398.52174,
+      "elevationMeters": 2.01905,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 613.81799,
+      "z": 401.65647,
+      "elevationMeters": 1.96793,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 592.46097,
+      "z": 403.84251,
+      "elevationMeters": 1.90326,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 571.03108,
+      "z": 405.2817,
+      "elevationMeters": 1.84016,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 549.55246,
+      "z": 406.18414,
+      "elevationMeters": 1.78925,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 528.04923,
+      "z": 406.75981,
+      "elevationMeters": 1.75413,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 506.53957,
+      "z": 407.17179,
+      "elevationMeters": 1.73367,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 485.02707,
+      "z": 407.46835,
+      "elevationMeters": 1.72511,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 463.51312,
+      "z": 407.68046,
+      "elevationMeters": 1.72524,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 441.99911,
+      "z": 407.8391,
+      "elevationMeters": 1.73029,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 420.48615,
+      "z": 407.97085,
+      "elevationMeters": 1.73655,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 398.97412,
+      "z": 408.0847,
+      "elevationMeters": 1.74138,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 377.46263,
+      "z": 408.18523,
+      "elevationMeters": 1.74363,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 355.95126,
+      "z": 408.27704,
+      "elevationMeters": 1.74387,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 334.43966,
+      "z": 408.36434,
+      "elevationMeters": 1.74392,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 312.92776,
+      "z": 408.44882,
+      "elevationMeters": 1.74505,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 291.41561,
+      "z": 408.53111,
+      "elevationMeters": 1.74713,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 269.90328,
+      "z": 408.61187,
+      "elevationMeters": 1.74955,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 248.39082,
+      "z": 408.69171,
+      "elevationMeters": 1.75202,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 226.87828,
+      "z": 408.77093,
+      "elevationMeters": 1.75422,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 205.36569,
+      "z": 408.84961,
+      "elevationMeters": 1.75548,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 183.85311,
+      "z": 408.92781,
+      "elevationMeters": 1.75552,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 162.34057,
+      "z": 409.00563,
+      "elevationMeters": 1.75488,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 140.82809,
+      "z": 409.08311,
+      "elevationMeters": 1.7546,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 119.31562,
+      "z": 409.16025,
+      "elevationMeters": 1.75565,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 97.80314,
+      "z": 409.23707,
+      "elevationMeters": 1.75857,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 76.29061,
+      "z": 409.31358,
+      "elevationMeters": 1.76328,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 54.77803,
+      "z": 409.38979,
+      "elevationMeters": 1.76906,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 33.26545,
+      "z": 409.46568,
+      "elevationMeters": 1.7749,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": 11.7529,
+      "z": 409.54127,
+      "elevationMeters": 1.78008,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -9.75956,
+      "z": 409.61654,
+      "elevationMeters": 1.78436,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -31.27192,
+      "z": 409.69148,
+      "elevationMeters": 1.78778,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -52.78423,
+      "z": 409.76609,
+      "elevationMeters": 1.79015,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -74.29655,
+      "z": 409.84031,
+      "elevationMeters": 1.79119,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -95.80896,
+      "z": 409.91415,
+      "elevationMeters": 1.79095,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -117.32151,
+      "z": 409.98753,
+      "elevationMeters": 1.78983,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -138.83426,
+      "z": 410.06032,
+      "elevationMeters": 1.78823,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -160.34727,
+      "z": 410.13235,
+      "elevationMeters": 1.78657,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -181.86058,
+      "z": 410.20345,
+      "elevationMeters": 1.78557,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -203.37419,
+      "z": 410.27334,
+      "elevationMeters": 1.78616,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -224.88753,
+      "z": 410.34113,
+      "elevationMeters": 1.78899,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -246.39986,
+      "z": 410.40564,
+      "elevationMeters": 1.79419,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -267.91042,
+      "z": 410.46573,
+      "elevationMeters": 1.80211,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -289.41859,
+      "z": 410.51985,
+      "elevationMeters": 1.81421,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -310.92558,
+      "z": 410.56238,
+      "elevationMeters": 1.83282,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -332.43369,
+      "z": 410.58499,
+      "elevationMeters": 1.85939,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -353.94529,
+      "z": 410.57935,
+      "elevationMeters": 1.89347,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -375.46257,
+      "z": 410.53588,
+      "elevationMeters": 1.93433,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -396.98437,
+      "z": 410.41706,
+      "elevationMeters": 1.98428,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -418.50612,
+      "z": 410.15743,
+      "elevationMeters": 2.0498,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -440.02313,
+      "z": 409.69028,
+      "elevationMeters": 2.1389,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -461.53045,
+      "z": 408.94793,
+      "elevationMeters": 2.25655,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -483.00764,
+      "z": 407.80167,
+      "elevationMeters": 2.40105,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -504.41025,
+      "z": 406.02826,
+      "elevationMeters": 2.56035,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -525.69178,
+      "z": 403.39634,
+      "elevationMeters": 2.71038,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -546.80571,
+      "z": 399.67474,
+      "elevationMeters": 2.8209,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -567.69582,
+      "z": 394.69954,
+      "elevationMeters": 2.86919,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -588.28218,
+      "z": 388.47172,
+      "elevationMeters": 2.8519,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -608.48131,
+      "z": 381.01705,
+      "elevationMeters": 2.78626,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -628.20972,
+      "z": 372.3613,
+      "elevationMeters": 2.70103,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -647.3801,
+      "z": 362.52778,
+      "elevationMeters": 2.6226,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -665.88995,
+      "z": 351.52989,
+      "elevationMeters": 2.56369,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -683.63295,
+      "z": 339.37855,
+      "elevationMeters": 2.52118,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -700.50278,
+      "z": 326.08471,
+      "elevationMeters": 2.48328,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -716.39879,
+      "z": 311.66595,
+      "elevationMeters": 2.43929,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -731.25797,
+      "z": 296.1843,
+      "elevationMeters": 2.38458,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -745.03269,
+      "z": 279.71986,
+      "elevationMeters": 2.31958,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -757.67534,
+      "z": 262.35281,
+      "elevationMeters": 2.24678,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -769.14032,
+      "z": 244.16439,
+      "elevationMeters": 2.17029,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -779.40524,
+      "z": 225.24817,
+      "elevationMeters": 2.09726,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -788.46266,
+      "z": 205.70569,
+      "elevationMeters": 2.03689,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -796.30541,
+      "z": 185.63862,
+      "elevationMeters": 1.9968,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -802.92491,
+      "z": 165.14807,
+      "elevationMeters": 1.98089,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -808.28057,
+      "z": 144.32174,
+      "elevationMeters": 1.98938,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -812.29978,
+      "z": 123.23401,
+      "elevationMeters": 2.01849,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -814.90853,
+      "z": 101.95864,
+      "elevationMeters": 2.06044,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -816.03363,
+      "z": 80.56952,
+      "elevationMeters": 2.10612,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -815.65067,
+      "z": 59.14633,
+      "elevationMeters": 2.14969,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -813.81086,
+      "z": 37.7778,
+      "elevationMeters": 2.19196,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -810.57191,
+      "z": 16.55344,
+      "elevationMeters": 2.24082,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -805.99149,
+      "z": -4.43726,
+      "elevationMeters": 2.30868,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -800.11635,
+      "z": -25.10948,
+      "elevationMeters": 2.40715,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -792.96644,
+      "z": -45.38983,
+      "elevationMeters": 2.54105,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -784.55767,
+      "z": -65.20665,
+      "elevationMeters": 2.70561,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -774.90596,
+      "z": -84.48829,
+      "elevationMeters": 2.88753,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -764.02796,
+      "z": -103.14699,
+      "elevationMeters": 3.06585,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -751.94329,
+      "z": -121.03072,
+      "elevationMeters": 3.21126,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -738.67232,
+      "z": -137.97135,
+      "elevationMeters": 3.28874,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -724.23541,
+      "z": -153.80076,
+      "elevationMeters": 3.26883,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -708.6661,
+      "z": -168.37927,
+      "elevationMeters": 3.1429,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -692.08565,
+      "z": -181.75624,
+      "elevationMeters": 2.93051,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -674.65106,
+      "z": -194.05817,
+      "elevationMeters": 2.67219,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -656.51947,
+      "z": -205.41176,
+      "elevationMeters": 2.41316,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -637.84564,
+      "z": -215.94539,
+      "elevationMeters": 2.18883,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -618.75711,
+      "z": -225.80641,
+      "elevationMeters": 2.01736,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -599.36382,
+      "z": -235.15451,
+      "elevationMeters": 1.89862,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -579.77543,
+      "z": -244.14953,
+      "elevationMeters": 1.81905,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -560.09945,
+      "z": -252.9485,
+      "elevationMeters": 1.76249,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -540.39395,
+      "z": -261.64293,
+      "elevationMeters": 1.72038,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -520.66761,
+      "z": -270.25884,
+      "elevationMeters": 1.69232,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -500.92693,
+      "z": -278.8194,
+      "elevationMeters": 1.67909,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -481.17838,
+      "z": -287.34766,
+      "elevationMeters": 1.67806,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -461.42617,
+      "z": -295.85949,
+      "elevationMeters": 1.68448,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -441.67099,
+      "z": -304.35963,
+      "elevationMeters": 1.69426,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -421.91322,
+      "z": -312.85186,
+      "elevationMeters": 1.70491,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -402.15327,
+      "z": -321.33997,
+      "elevationMeters": 1.71517,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -382.39117,
+      "z": -329.82631,
+      "elevationMeters": 1.72446,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -362.62615,
+      "z": -338.3097,
+      "elevationMeters": 1.73262,
+      "apronWidthMeters": 3.6576
+    },
+    {
+      "x": -342.8573,
+      "z": -346.78846,
+      "elevationMeters": 1.73996,
+      "apronWidthMeters": 3.6576
+    }
+  ],
+  "bankingTransitions": [
+    {
+      "start": 0.021174200786973404,
+      "end": 0.06322187544965013,
+      "fromDegrees": 2.0,
+      "toDegrees": 16.5
+    },
+    {
+      "start": 0.09638039985502356,
+      "end": 0.13842807451770028,
+      "fromDegrees": 16.5,
+      "toDegrees": 2.0
+    },
+    {
+      "start": 0.20216281674397985,
+      "end": 0.283922184143629,
+      "fromDegrees": 2.0,
+      "toDegrees": 33.0
+    },
+    {
+      "start": 0.4302866180330713,
+      "end": 0.5120459854327205,
+      "fromDegrees": 33.0,
+      "toDegrees": 2.0
+    },
+    {
+      "start": 0.6713026095165535,
+      "end": 0.7530619769162028,
+      "fromDegrees": 2.0,
+      "toDegrees": 33.0
+    },
+    {
+      "start": 0.8671574984901935,
+      "end": 0.9570928026298076,
+      "fromDegrees": 33.0,
+      "toDegrees": 2.0
+    }
+  ],
+  "raceMarkers": {
+    "hasStartFinish": true,
+    "startFinish": 0.17584918856211526
+  },
+  "pitRoad": {
+    "enabled": true,
+    "widthMeters": 13.0,
+    "speedLimitMph": 55.0,
+    "speedLimitStart": 0.035,
+    "speedLimitEnd": 0.965,
+    "points": [
+      {
+        "x": -158.41988,
+        "z": -381.21608
+      },
+      {
+        "x": -144.52807,
+        "z": -381.19527
+      },
+      {
+        "x": -130.63625,
+        "z": -381.17446
+      },
+      {
+        "x": -116.74443,
+        "z": -381.15365
+      },
+      {
+        "x": -102.85262,
+        "z": -381.13284
+      },
+      {
+        "x": -88.9608,
+        "z": -381.11203
+      },
+      {
+        "x": -75.06898,
+        "z": -381.09122
+      },
+      {
+        "x": -61.17717,
+        "z": -381.07041
+      },
+      {
+        "x": -47.28535,
+        "z": -381.0496
+      },
+      {
+        "x": -33.39354,
+        "z": -381.02879
+      },
+      {
+        "x": -19.50172,
+        "z": -381.00798
+      },
+      {
+        "x": -5.6099,
+        "z": -380.98717
+      },
+      {
+        "x": 8.28191,
+        "z": -380.96636
+      },
+      {
+        "x": 22.17373,
+        "z": -380.94554
+      },
+      {
+        "x": 36.06554,
+        "z": -380.92473
+      },
+      {
+        "x": 49.95736,
+        "z": -380.90392
+      },
+      {
+        "x": 63.84918,
+        "z": -380.88311
+      },
+      {
+        "x": 77.74099,
+        "z": -380.8623
+      },
+      {
+        "x": 91.63281,
+        "z": -380.84149
+      },
+      {
+        "x": 105.52463,
+        "z": -380.82068
+      },
+      {
+        "x": 119.41644,
+        "z": -380.79987
+      },
+      {
+        "x": 133.30826,
+        "z": -380.77906
+      },
+      {
+        "x": 147.20007,
+        "z": -380.75825
+      },
+      {
+        "x": 161.09189,
+        "z": -380.73744
+      },
+      {
+        "x": 174.98371,
+        "z": -380.71663
+      },
+      {
+        "x": 188.87552,
+        "z": -380.69582
+      },
+      {
+        "x": 202.76734,
+        "z": -380.67501
+      },
+      {
+        "x": 216.65916,
+        "z": -380.6542
+      },
+      {
+        "x": 230.55097,
+        "z": -380.63339
+      },
+      {
+        "x": 244.44279,
+        "z": -380.61258
+      },
+      {
+        "x": 258.3346,
+        "z": -380.59177
+      },
+      {
+        "x": 272.22642,
+        "z": -380.57096
+      },
+      {
+        "x": 286.11824,
+        "z": -380.55014
+      }
+    ],
+    "entrance": [
+      {
+        "x": -308.77537,
+        "z": -351.44408
+      },
+      {
+        "x": -304.06065,
+        "z": -353.41945
+      },
+      {
+        "x": -299.31191,
+        "z": -355.32595
+      },
+      {
+        "x": -294.53061,
+        "z": -357.16369
+      },
+      {
+        "x": -289.71819,
+        "z": -358.93279
+      },
+      {
+        "x": -284.87611,
+        "z": -360.63336
+      },
+      {
+        "x": -280.00581,
+        "z": -362.26553
+      },
+      {
+        "x": -275.10874,
+        "z": -363.8294
+      },
+      {
+        "x": -270.18634,
+        "z": -365.32509
+      },
+      {
+        "x": -265.24008,
+        "z": -366.75272
+      },
+      {
+        "x": -260.27139,
+        "z": -368.11241
+      },
+      {
+        "x": -255.28173,
+        "z": -369.40426
+      },
+      {
+        "x": -250.27255,
+        "z": -370.6284
+      },
+      {
+        "x": -245.24528,
+        "z": -371.78495
+      },
+      {
+        "x": -240.20139,
+        "z": -372.87401
+      },
+      {
+        "x": -235.14232,
+        "z": -373.89571
+      },
+      {
+        "x": -230.06952,
+        "z": -374.85015
+      },
+      {
+        "x": -224.98443,
+        "z": -375.73747
+      },
+      {
+        "x": -219.88852,
+        "z": -376.55776
+      },
+      {
+        "x": -214.78322,
+        "z": -377.31115
+      },
+      {
+        "x": -209.66998,
+        "z": -377.99776
+      },
+      {
+        "x": -204.55026,
+        "z": -378.61769
+      },
+      {
+        "x": -199.4255,
+        "z": -379.17107
+      },
+      {
+        "x": -194.29714,
+        "z": -379.65802
+      },
+      {
+        "x": -189.16665,
+        "z": -380.07864
+      },
+      {
+        "x": -184.03547,
+        "z": -380.43305
+      },
+      {
+        "x": -178.90504,
+        "z": -380.72137
+      },
+      {
+        "x": -173.77682,
+        "z": -380.94372
+      },
+      {
+        "x": -168.65226,
+        "z": -381.10021
+      },
+      {
+        "x": -163.53279,
+        "z": -381.19096
+      },
+      {
+        "x": -158.41988,
+        "z": -381.21608
+      }
+    ],
+    "exit": [
+      {
+        "x": 286.11824,
+        "z": -380.55014
+      },
+      {
+        "x": 291.31883,
+        "z": -380.47363
+      },
+      {
+        "x": 296.50957,
+        "z": -380.26287
+      },
+      {
+        "x": 301.69018,
+        "z": -379.92262
+      },
+      {
+        "x": 306.86038,
+        "z": -379.45765
+      },
+      {
+        "x": 312.01988,
+        "z": -378.87272
+      },
+      {
+        "x": 317.16841,
+        "z": -378.1726
+      },
+      {
+        "x": 322.30567,
+        "z": -377.36207
+      },
+      {
+        "x": 327.4314,
+        "z": -376.44587
+      },
+      {
+        "x": 332.54531,
+        "z": -375.42878
+      },
+      {
+        "x": 337.64711,
+        "z": -374.31557
+      },
+      {
+        "x": 342.73653,
+        "z": -373.11099
+      },
+      {
+        "x": 347.81329,
+        "z": -371.81982
+      },
+      {
+        "x": 352.87709,
+        "z": -370.44682
+      },
+      {
+        "x": 357.92767,
+        "z": -368.99675
+      },
+      {
+        "x": 362.96474,
+        "z": -367.47439
+      },
+      {
+        "x": 367.98802,
+        "z": -365.8845
+      },
+      {
+        "x": 372.99723,
+        "z": -364.23184
+      },
+      {
+        "x": 377.99208,
+        "z": -362.52118
+      },
+      {
+        "x": 382.9723,
+        "z": -360.75728
+      },
+      {
+        "x": 387.9376,
+        "z": -358.94491
+      },
+      {
+        "x": 392.8877,
+        "z": -357.08884
+      },
+      {
+        "x": 397.82232,
+        "z": -355.19384
+      },
+      {
+        "x": 402.74118,
+        "z": -353.26466
+      },
+      {
+        "x": 407.644,
+        "z": -351.30607
+      },
+      {
+        "x": 412.53049,
+        "z": -349.32284
+      },
+      {
+        "x": 417.40038,
+        "z": -347.31974
+      },
+      {
+        "x": 422.25338,
+        "z": -345.30152
+      },
+      {
+        "x": 427.08921,
+        "z": -343.27297
+      },
+      {
+        "x": 431.9076,
+        "z": -341.23883
+      },
+      {
+        "x": 436.70825,
+        "z": -339.20388
+      }
+    ],
+    "stalls": [
+      {
+        "x": -136.42545,
+        "z": -377.48313
+      },
+      {
+        "x": -126.23216,
+        "z": -377.46786
+      },
+      {
+        "x": -116.03888,
+        "z": -377.45259
+      },
+      {
+        "x": -105.84559,
+        "z": -377.43732
+      },
+      {
+        "x": -95.6523,
+        "z": -377.42205
+      },
+      {
+        "x": -85.45902,
+        "z": -377.40678
+      },
+      {
+        "x": -75.26573,
+        "z": -377.39151
+      },
+      {
+        "x": -65.07244,
+        "z": -377.37624
+      },
+      {
+        "x": -54.87916,
+        "z": -377.36097
+      },
+      {
+        "x": -44.68587,
+        "z": -377.3457
+      },
+      {
+        "x": -34.49259,
+        "z": -377.33043
+      },
+      {
+        "x": -24.2993,
+        "z": -377.31516
+      },
+      {
+        "x": -14.10601,
+        "z": -377.29989
+      },
+      {
+        "x": -3.91273,
+        "z": -377.28462
+      },
+      {
+        "x": 6.28056,
+        "z": -377.26935
+      },
+      {
+        "x": 16.47385,
+        "z": -377.25408
+      },
+      {
+        "x": 26.66713,
+        "z": -377.23881
+      },
+      {
+        "x": 36.86042,
+        "z": -377.22354
+      },
+      {
+        "x": 47.05371,
+        "z": -377.20827
+      },
+      {
+        "x": 57.24699,
+        "z": -377.193
+      },
+      {
+        "x": 67.44028,
+        "z": -377.17773
+      },
+      {
+        "x": 77.63357,
+        "z": -377.16246
+      },
+      {
+        "x": 87.82685,
+        "z": -377.14719
+      },
+      {
+        "x": 98.02014,
+        "z": -377.13192
+      },
+      {
+        "x": 108.21343,
+        "z": -377.11665
+      },
+      {
+        "x": 118.40671,
+        "z": -377.10138
+      },
+      {
+        "x": 128.6,
+        "z": -377.08611
+      },
+      {
+        "x": 138.79328,
+        "z": -377.07084
+      },
+      {
+        "x": 148.98657,
+        "z": -377.05557
+      },
+      {
+        "x": 159.17986,
+        "z": -377.0403
+      },
+      {
+        "x": 169.37314,
+        "z": -377.02503
+      },
+      {
+        "x": 179.56643,
+        "z": -377.00976
+      },
+      {
+        "x": 189.75972,
+        "z": -376.99449
+      },
+      {
+        "x": 199.953,
+        "z": -376.97922
+      },
+      {
+        "x": 210.14629,
+        "z": -376.96395
+      },
+      {
+        "x": 220.33958,
+        "z": -376.94868
+      },
+      {
+        "x": 230.53286,
+        "z": -376.93341
+      },
+      {
+        "x": 240.72615,
+        "z": -376.91814
+      },
+      {
+        "x": 250.91944,
+        "z": -376.90287
+      },
+      {
+        "x": 261.11272,
+        "z": -376.8876
+      }
+    ]
+  }
+}

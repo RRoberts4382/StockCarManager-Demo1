@@ -5,6 +5,7 @@ Shader "StockCarManager/Track Lane Paint"
         [MainColor] _BaseColor("Paint color", Color) = (1,1,1,1)
         _Smoothness("Smoothness", Range(0,1)) = .5
         _MarkingAaSamples("Track AA samples", Float) = 1
+        _DistanceFilterScale("Distance filter scale", Vector) = (1,1,0,0)
     }
     SubShader
     {
@@ -39,6 +40,7 @@ Shader "StockCarManager/Track Lane Paint"
                 half4 _BaseColor;
                 half _Smoothness;
                 float _MarkingAaSamples;
+                float4 _DistanceFilterScale;
             CBUFFER_END
 
             struct Attributes
@@ -86,7 +88,7 @@ Shader "StockCarManager/Track Lane Paint"
                 float2 dy = ddy(uv);
                 float2 pixelWidth = max(abs(dx) + abs(dy), .0001);
                 float alpha;
-                if (_MarkingAaSamples < 2.0)
+                if (_MarkingAaSamples < 2.0 && _DistanceFilterScale.x <= 1.0)
                 {
                     alpha = step(max(abs(uv.x), abs(uv.y)), 1.0);
                 }
@@ -104,7 +106,8 @@ Shader "StockCarManager/Track Lane Paint"
                     }
 
                     // Fade before the outer mesh can clip the filter footprint in the distance.
-                    float2 fade = 1.0 - smoothstep(float2(7.0, 1.1), float2(10.0, 1.6), pixelWidth);
+                    float2 fade = 1.0 - smoothstep(float2(7.0, 1.1), float2(10.0, 1.6),
+                        pixelWidth / _DistanceFilterScale.xy);
                     alpha *= fade.x * fade.y;
                 }
                 clip(alpha - .001);

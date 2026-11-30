@@ -58,6 +58,8 @@ public sealed class TrackDefinition
     public float dashedLaneZoneEnd;
     public bool restrictorPlate;
     public bool practicePrototype;
+    public bool allowPrototypeTestRace;
+    internal bool IsPracticeOnly => practicePrototype && !allowPrototypeTestRace;
     internal ChassisType TrackCategory => majorStyle == "Road" ? ChassisType.RoadCourse
         : restrictorPlate ? ChassisType.SuperSpeedway
         : lengthMiles < 1f ? ChassisType.ShortTrack : ChassisType.IntermediateTrack;
@@ -67,7 +69,7 @@ public sealed class TrackDefinition
 
     internal int SessionFieldSize(int requested)
     {
-        int marked = (pitRoad?.stalls?.Length ?? 0) + (pitRoad?.frontstretch?.stalls?.Length ?? 0);
+        int marked = (pitRoad?.stalls?.Length ?? 0) + (pitRoad?.Frontstretch?.stalls?.Length ?? 0);
         // Legacy layouts can specify capacity without providing stall markers.
         int capacity = pitStalls > 0 ? pitStalls : marked;
         if (capacity == 0) return requested;
@@ -357,6 +359,13 @@ public sealed class TrackPitRoad
     public TrackPitPoint[] stalls = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] stallSetupPath = Array.Empty<TrackPitPoint>();
     public TrackPitRoadSection frontstretch;
+
+    // Unity creates an empty inline section when the JSON omits frontstretch.
+    // Keep authored partial sections visible to validation.
+    internal TrackPitRoadSection Frontstretch => frontstretch is { } section &&
+        (section.points is { Length: > 0 } || section.entrance is { Length: > 0 } ||
+         section.exit is { Length: > 0 } || section.stalls is { Length: > 0 } ||
+         section.stallSetupPath is { Length: > 0 }) ? section : null;
 }
 
 [Serializable]

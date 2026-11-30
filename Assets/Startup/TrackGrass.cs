@@ -31,6 +31,7 @@ public sealed partial class TrackPreview
         bool racing = surface == "Road surface";
         if (racing || surface is "Flat apron" or "Pit road" or "Pit entrance" or "Pit exit" or
             "Bristol Turn 4 entry" or "Bristol Turn 3 exit" or "Emergency vehicle paved bays" ||
+            surface.StartsWith(TalladegaInfieldAsphalt, StringComparison.Ordinal) ||
             surface.EndsWith(" garage motor court", StringComparison.Ordinal) ||
             surface.EndsWith(" garage entry road", StringComparison.Ordinal) ||
             surface.EndsWith(" garage exit road", StringComparison.Ordinal) ||

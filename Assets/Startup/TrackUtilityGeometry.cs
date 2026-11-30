@@ -37,7 +37,7 @@ internal static class TrackUtilityGeometry
         if (!ValidPoints(pit.points, 2, 256) || !ValidPoints(pit.entrance, 0, 256) ||
             !ValidPoints(pit.exit, 0, 256) || !ValidPoints(pit.stalls, 0, 1000))
             return "Pit road needs at least two distinct points. Pit coordinates must be finite.";
-        if (pit.frontstretch is TrackPitRoadSection front &&
+        if (pit.Frontstretch is TrackPitRoadSection front &&
             (!track.practicePrototype || !ValidPoints(pit.entrance, 2, 256) || !ValidPoints(pit.exit, 2, 256) ||
              !ValidPoints(pit.stalls, 1, 1000) || !ValidPoints(front.points, 2, 256) ||
              !ValidPoints(front.entrance, 2, 256) || !ValidPoints(front.exit, 2, 256) ||

@@ -697,9 +697,6 @@ public sealed partial class TrackPreview
             PitWallThickness * .5f, -.03f, .95f);
 
         var paint = MakeMaterial(new Color32(230, 229, 216, 255));
-        const float halfLength = 3.7f;
-        const float halfWidth = 1.50f;
-        const float stripe = .09f;
         var vertices = new List<Vector3>(pit.stalls.Length * 16);
         var triangles = new List<int>(pit.stalls.Length * 24);
         foreach (var stall in pit.stalls)
@@ -710,28 +707,9 @@ public sealed partial class TrackPreview
             Vector3 tangent = PitTangent(road, f, 0f, 0f);
             tangent.y = 0;
             tangent.Normalize();
-            Vector3 across = Vector3.Cross(Vector3.up, tangent);
-            Paint(-halfWidth, -halfWidth + stripe, -halfLength, halfLength);
-            Paint(halfWidth - stripe, halfWidth, -halfLength, halfLength);
-            Paint(-halfWidth + stripe, halfWidth - stripe, -halfLength, -halfLength + stripe);
-            Paint(-halfWidth + stripe, halfWidth - stripe, halfLength - stripe, halfLength);
-
-            void Paint(float left, float rightEdge, float start, float end)
-            {
-                int i = vertices.Count;
-                Add(left, start);
-                Add(left, end);
-                Add(rightEdge, end);
-                Add(rightEdge, start);
-                triangles.AddRange(new[] { i, i + 1, i + 2, i, i + 2, i + 3 });
-            }
-
-            void Add(float lane, float distance)
-            {
-                Vector3 vertex = center + across * lane + tangent * distance;
-                vertex.y = WatkinsPitHeight(road, Mathf.Clamp01(f + distance / pitLengths[1])) + .018f;
-                vertices.Add(vertex);
-            }
+            AppendPitStallOutline(vertices, triangles, center, tangent,
+                new Vector2(-PitStallHalfWidth, PitStallHalfWidth), new Vector2(-PitStallHalfLength, PitStallHalfLength),
+                distance => WatkinsPitHeight(road, Mathf.Clamp01(f + distance / pitLengths[1])) + .018f);
         }
         if (triangles.Count > 0)
             AddRoadMesh("White rectangular pit stall outlines", paint, vertices.ToArray(), triangles.ToArray());
@@ -841,13 +819,12 @@ public sealed partial class TrackPreview
                 castShadows: false, spans: spans);
         }
         if (catchFence)
-            DrawWatkinsCatchFence(name + " catch fence", centers, across, spans, offset);
+            DrawTrackCatchFence(name + " catch fence", centers, across, spans, offset, WatkinsRailHeight);
     }
 
-    private void DrawWatkinsCatchFence(string name, Vector3[] centers, Vector3[] across,
-        bool[] panelAfter, float offset)
+    private void DrawTrackCatchFence(string name, Vector3[] centers, Vector3[] across,
+        bool[] panelAfter, float offset, float bottom)
     {
-        const float bottom = WatkinsRailHeight;
         const float height = 2.62f;
         const float tile = .52f;
         var vertices = new List<Vector3>((centers.Length - 1) * 4);
@@ -908,7 +885,7 @@ public sealed partial class TrackPreview
         }
         if (faces.Count == 0)
             return;
-        watkinsFenceMaterial ??= MakeTrackFenceMaterial("Watkins Glen chain-link opacity");
+        watkinsFenceMaterial ??= MakeTrackFenceMaterial("Track chain-link opacity");
         if (watkinsFencePostSteel == null)
         {
             watkinsFencePostSteel = MakeMaterial(new Color32(156, 160, 162, 255));

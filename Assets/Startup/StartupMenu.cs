@@ -859,7 +859,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         var definition = track.Definition;
         bool testRace = kind == RaceSessionKind.Race;
-        if (testRace && definition.practicePrototype)
+        if (testRace && definition.IsPracticeOnly)
         {
             ShowDevelopmentTrackPicker("Choose Start Practice for this track.");
             return;
@@ -908,7 +908,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         int fieldSize = definition.practicePrototype ? definition.SessionFieldSize(TrackPreview.CarCount) : TrackPreview.CarCount;
         var entries = fromSchedule ? TrackPreview.CreateSoloTimingEntries(car, career)
             : TrackPreview.CreateTimingEntries(car, career, fieldSize);
-        if (definition.pitRoad?.frontstretch != null &&
+        if (definition.pitRoad?.Frontstretch != null &&
             !IndependentPitTeamAssignment.TryAssign(definition.pitRoad, entries, out _))
         {
             ShowDevelopmentTrackPicker("The practice teams do not fit the two pit roads.");

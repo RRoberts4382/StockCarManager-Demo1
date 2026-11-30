@@ -14,7 +14,7 @@ public sealed partial class TrackPreview
 
     private void DrawIndependentPitRoads(TrackPitRoad back, Material pavement)
     {
-        TrackPitRoadSection front = back.frontstretch;
+        TrackPitRoadSection front = back.Frontstretch;
         var backEntrance = new TrackPitSpline(back.entrance);
         var backRoad = new TrackPitSpline(back.points);
         var backDeparture = new TrackPitSpline(back.exit);
@@ -106,9 +106,9 @@ public sealed partial class TrackPreview
 
         // The team's equipment and crew use the original setup path through the fixed stalls.
         TrackPitSpline setupPath = back.stallSetupPath is { Length: > 1 } &&
-            back.frontstretch.stallSetupPath is { Length: > 1 }
+            back.Frontstretch.stallSetupPath is { Length: > 1 }
             ? new TrackPitSpline(new TrackPitSpline(back.stallSetupPath),
-                new TrackPitSpline(back.frontstretch.stallSetupPath), IndependentPitSectionSeparation)
+                new TrackPitSpline(back.Frontstretch.stallSetupPath), IndependentPitSectionSeparation)
             : null;
         independentPitStallSetups = setupPath == null ? null : new (Vector3, Vector3)[cars.Length];
 
@@ -116,7 +116,7 @@ public sealed partial class TrackPreview
         for (int i = 0; i < cars.Length; i++)
         {
             bool usesFront = frontByCar[i];
-            TrackPitPoint mark = usesFront ? back.frontstretch.stalls[frontIndex++] : back.stalls[backIndex++];
+            TrackPitPoint mark = usesFront ? back.Frontstretch.stalls[frontIndex++] : back.stalls[backIndex++];
             Vector3 source = TrackPitSpline.Position(mark);
             float fraction = pitRoute[1].ClosestFraction(source);
             practiceStallDistances[i] = pitLengths[0] + fraction * pitLengths[1];
@@ -154,7 +154,7 @@ internal static class IndependentPitTeamAssignment
     internal static bool TryAssign(TrackPitRoad back, IReadOnlyList<SessionCarResult> entries, out bool[] frontByCar)
     {
         frontByCar = new bool[entries.Count];
-        int frontCapacity = back.frontstretch.stalls.Length;
+        int frontCapacity = back.Frontstretch.stalls.Length;
         int backCapacity = back.stalls.Length;
         var teams = entries.Select((entry, index) => (entry.teamName, Index: index))
             .GroupBy(entry => entry.teamName, StringComparer.OrdinalIgnoreCase)
