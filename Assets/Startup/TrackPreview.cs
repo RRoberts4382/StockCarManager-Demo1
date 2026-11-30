@@ -13,6 +13,9 @@ public sealed partial class TrackPreview : MonoBehaviour
     private const float StartingViewSize = 25f;
     private const float CloseViewSize = 0.35f;
     private const float MouseWheelZoomRate = 0.055f;
+    private const float OverheadFramePadding = 1.22f;
+    private const float MinOverheadZoom = 0.05f;
+    private const float MaxOverheadZoom = 1.4f;
     private const float ClosestSpotterFieldOfView = 3f;
     private const int PreviewLayer = 31;
     private const int MainViewCarLayer = 29;
@@ -55,6 +58,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal const int CoronadoTrackId = 38;
     internal const int SouthernNationalTrackId = 39;
     private const int TalladegaPracticeTrackId = 40;
+    private const int LucasOilRacewayParkTrackId = 41;
     private const int BristolBaysPerRow = 20;
     private const float BristolBayPitch = 4f;
     private const float BristolBayCenterX = 9f;
@@ -100,9 +104,14 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private RaceWheelAnimation[] raceWheels;
     private RaceWheelAnimation paceWheels;
-    internal enum CameraAngle { Player, Chase, Hood, InCar, TV, Spotter, PitBox, Cycle, RearChase, Leader }
+    internal enum CameraAngle { Player, Chase, Hood, InCar, TV, Spotter, PitBox, Cycle, RearChase, Leader, Overhead }
 
     private Camera raceCamera;
+    private Bounds? overheadTrackBounds;
+    private float overheadViewportAspect;
+    private float overheadZoom = 1f;
+    private float orthographicSizeBeforeOverhead;
+    private float farClipBeforeOverhead;
     private TrackEngineAudio engineAudio;
     private Camera rearViewCamera;
     internal RenderTexture RearViewImage { get; private set; }
@@ -124,7 +133,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Transform mustangAPostTrim;
     private Mesh mustangAPostTrimMesh;
     internal CameraAngle ViewAngle { get; private set; }
-    internal bool CanZoom => ViewAngle is CameraAngle.Player or CameraAngle.Spotter or CameraAngle.TV;
+    internal bool CanZoom => ViewAngle is CameraAngle.Player or CameraAngle.Spotter or CameraAngle.TV or CameraAngle.Overhead;
     internal bool TrackSkyIsNight { get; private set; }
     internal bool SupportsRaceNightLighting => bristolFloodlightLens != null;
     internal bool CanUsePitBoxCamera => practiceStallPositions?.Length > 0;
@@ -962,9 +971,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             NorthWilkesboroTrackId => AddImportedTrackGeometry("NorthWilkesboroSpeedway"),
             _ => false
         });
-        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice)
+        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !UsesIndianapolisProceduralGeometry)
             Ring("Outer embankment", roadHalfWidth, roadHalfWidth + 3f, 0f, grass, outerEdgeAtGround: true);
-        if (!importedTrackGeometry && !talladegaPractice)
+        if (!importedTrackGeometry && !talladegaPractice && !UsesIndianapolisProceduralGeometry)
             Ring("Inner embankment", -roadHalfWidth - 3f, -roadHalfWidth, 0f, grass, innerEdgeAtGround: true);
         if (track.id == BristolTrackId && customLayout != null)
             AddBristolFloodlights();
@@ -973,7 +982,9 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         BuildRacingLine();
         float finishDistance = track.StartFinishFraction * lapLength;
-        if (!importedTrackGeometry)
+        if (UsesIndianapolisProceduralGeometry)
+            AddIndianapolisDrivingGeometry(racingSurface, curb);
+        else if (!importedTrackGeometry)
         {
             Ring("Road surface", -roadHalfWidth, roadHalfWidth, 0f, racingSurface);
             if (UsesBottomLanePitMerge(track.id) && customLayout != null)
@@ -1009,7 +1020,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawVisualCourse(track.visualCoursePoints, road, curb, grass);
         if (UsesWatkinsGlenGeometry && track.pitRoad?.enabled == true)
             DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
-        AddTrackScenery(track.id);
+        if (UsesIndianapolisProceduralGeometry)
+            AddIndianapolisTerrain(grass);
+        else
+            AddTrackScenery(track.id);
         AddSpecialtyGarageSite();
         if (track.id == BristolTrackId)
             AddBristolParkingLines();
@@ -1148,6 +1162,12 @@ public sealed partial class TrackPreview : MonoBehaviour
     public void Zoom(float wheelDelta, Vector2 anchor)
     {
         float scale = Mathf.Exp(wheelDelta * MouseWheelZoomRate);
+        if (ViewAngle == CameraAngle.Overhead)
+        {
+            overheadZoom = Mathf.Clamp(overheadZoom * scale, MinOverheadZoom, MaxOverheadZoom);
+            ApplyCameraPose();
+            return;
+        }
         if (ViewAngle == CameraAngle.TV)
         {
             tvFrameScale = Mathf.Clamp(tvFrameScale * scale, MinTvFrameScale, MaxTvFrameScale);
@@ -1465,11 +1485,22 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         bool available = System.Enum.IsDefined(typeof(CameraAngle), angle) && angle != CameraAngle.Cycle &&
             (angle != CameraAngle.PitBox || CanUsePitBoxCamera);
-        ViewAngle = available ? angle : CameraAngle.Player;
+        var selectedAngle = available ? angle : CameraAngle.Player;
+        if (ViewAngle == CameraAngle.Overhead && selectedAngle != CameraAngle.Overhead)
+        {
+            raceCamera.orthographicSize = orthographicSizeBeforeOverhead;
+            raceCamera.farClipPlane = farClipBeforeOverhead;
+        }
+        else if (selectedAngle == CameraAngle.Overhead && ViewAngle != CameraAngle.Overhead)
+        {
+            orthographicSizeBeforeOverhead = raceCamera.orthographicSize;
+            farClipBeforeOverhead = raceCamera.farClipPlane;
+        }
+        ViewAngle = selectedAngle;
         if (tvCameraPositions == null && ViewAngle is CameraAngle.TV or CameraAngle.Leader or CameraAngle.Spotter)
             ConfigureTracksideCameras();
         activeTvCamera = -1;
-        raceCamera.orthographic = ViewAngle == CameraAngle.Player;
+        raceCamera.orthographic = ViewAngle is CameraAngle.Player or CameraAngle.Overhead;
         raceCamera.nearClipPlane = ViewAngle is CameraAngle.Hood or CameraAngle.InCar ? 0.035f : 0.3f;
         raceCamera.fieldOfView = ViewAngle switch
         {
@@ -1500,6 +1531,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         if (ViewAngle == CameraAngle.TV)
             tvFrameScale = DefaultTvFrameScale;
+        if (ViewAngle == CameraAngle.Overhead)
+            overheadZoom = 1f;
 
         if (ViewAngle != CameraAngle.Player)
         {
@@ -1540,7 +1573,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         int leaderIndex = ViewAngle == CameraAngle.Leader ? SelectedCarIndex : 0;
         var subject = ViewAngle == CameraAngle.Leader ? cars[leaderIndex] : CameraSubject;
-        if (subject != null && ViewAngle is CameraAngle.Hood or CameraAngle.InCar)
+        if (ViewAngle == CameraAngle.Overhead)
+        {
+            ApplyOverheadCameraPose(cameraTransform);
+        }
+        else if (subject != null && ViewAngle is CameraAngle.Hood or CameraAngle.InCar)
         {
             if (ViewAngle == CameraAngle.InCar)
             {
@@ -1609,6 +1646,57 @@ public sealed partial class TrackPreview : MonoBehaviour
             Vector3 cameraPosition = cameraTransform.localPosition;
             grassGround.localPosition = new Vector3(cameraPosition.x, grassGround.localPosition.y, cameraPosition.z);
         }
+    }
+
+    internal void SetOverheadViewportAspect(float aspect)
+    {
+        if (!(aspect > 0f) || float.IsInfinity(aspect) || Mathf.Approximately(overheadViewportAspect, aspect))
+            return;
+
+        overheadViewportAspect = aspect;
+        if (ViewAngle == CameraAngle.Overhead)
+            ApplyCameraPose();
+    }
+
+    private void ApplyOverheadCameraPose(Transform cameraTransform)
+    {
+        overheadTrackBounds ??= MeasureOverheadTrackBounds();
+        Bounds bounds = overheadTrackBounds.Value;
+        float renderAspect = (float)Image.width / Image.height;
+        float viewportAspect = overheadViewportAspect > 0f ? overheadViewportAspect : renderAspect;
+        // The race viewport centers and crops the render texture to cover its full size.
+        float visibleWidth = Mathf.Min(renderAspect, viewportAspect);
+        float visibleHeight = Mathf.Min(1f, renderAspect / viewportAspect);
+        float fitSize = Mathf.Max(bounds.extents.x / visibleWidth, bounds.extents.z / visibleHeight);
+        raceCamera.orthographicSize = fitSize * OverheadFramePadding * overheadZoom;
+
+        Vector3 position = bounds.center;
+        position.y = bounds.max.y + 100f;
+        raceCamera.farClipPlane = Mathf.Max(farClipBeforeOverhead,
+            position.y - Mathf.Min(bounds.min.y, groundHeight) + 25f);
+        cameraTransform.localPosition = position;
+        cameraTransform.localRotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
+    }
+
+    private Bounds MeasureOverheadTrackBounds()
+    {
+        const int samples = 320;
+        float insideSign = customLayout?.InsideSign ?? -1f;
+        var bounds = new Bounds(TrackPoint(0f, 0f, out _, out _), Vector3.zero);
+        for (int i = 0; i < samples; i++)
+        {
+            float station = lapLength * i / samples;
+            Vector2 widths = RoadWidths(station);
+            float halfWidth = widths.x * .5f;
+            bounds.Encapsulate(TrackPoint(station, -insideSign * halfWidth, out _, out _));
+            bounds.Encapsulate(TrackPoint(station, insideSign * (halfWidth + widths.y), out _, out _));
+        }
+
+        float layoutHeight = bounds.center.y;
+        foreach (var ribbon in MapPitRibbons)
+            foreach (var point in ribbon)
+                bounds.Encapsulate(new Vector3(point.x, layoutHeight, -point.y));
+        return bounds;
     }
 
     private void ConfigureTracksideCameras()
@@ -1709,7 +1797,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PaintVenueHaulers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
-        if (simulation.Event != null && teamPitBoxes == null && practiceStallPositions != null)
+        if (!definition.omitPitWorkProps && simulation.Event != null && teamPitBoxes == null && practiceStallPositions != null)
             AddTeamPitBoxes(simulation);
         simulationModel = model;
         this.speedModel = speedModel;
@@ -2198,7 +2286,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentSessionSkids();
         PositionCars();
         paceWheels?.Present();
-        if (ViewAngle != CameraAngle.Player || followedCar != null)
+        if (ViewAngle != CameraAngle.Overhead && (ViewAngle != CameraAngle.Player || followedCar != null))
             ApplyCameraPose();
     }
 
@@ -2566,11 +2654,15 @@ public sealed partial class TrackPreview : MonoBehaviour
         else if (pitStops != null)
             stopAt = pitStops.StopTarget(index);
         float approachSpeed = LimitApronExitSpeed(car, freeSpeed);
+        if (UsesIndianapolisProceduralGeometry)
+            approachSpeed = LimitIndianapolisApronFollowingSpeed(index, car, approachSpeed, seconds);
         bool seekingPitLane = activeOnTrack && car.ApronEntryActive && pitStops?.IsRequested(index) == true &&
             !SessionRun.Finished(index) &&
             Mathf.Abs(drivingLanes[index] - PitApproachLane(index, car.TrackDistance, car.NextEntry)) > .25f;
         // Brake for pit-road speed once the car has secured the entry lane.
         float target = seekingPitLane ? freeSpeed : pitTraffic.PlannedSpeed(car, approachSpeed, stopAt, seconds);
+        if (activeOnTrack && UsesIndianapolisQueuedPitApproach(index) && float.IsFinite(car.NextEntry))
+            target = Mathf.Min(target, IndianapolisPitAlignmentSpeed(car, drivingLanes[index], seconds));
         if (target < freeSpeed)
         {
             braking = Mathf.Max(braking, TrackPitTraffic.PitApproachDeceleration);
@@ -4448,7 +4540,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private bool UsesAuthoredApronHandoffs =>
         definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
-        definition.id == SouthernNationalTrackId && importedTrackGeometry ||
+        definition.id == SouthernNationalTrackId && importedTrackGeometry || UsesIndianapolisProceduralGeometry ||
         (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
     private bool UsesKansasLowLanePitRoute => definition.id == KansasTrackId && importedTrackGeometry;
     private bool UsesAuthoredLowLanePitRoute => UsesKansasLowLanePitRoute || definition.id is DarlingtonTrackId or CoronadoTrackId || UsesWatkinsGlenGeometry;
@@ -4525,6 +4617,31 @@ public sealed partial class TrackPreview : MonoBehaviour
         float racingEdge = widths.x * .5f;
         float inwardLane = PitApronLane(anticipatedStation, handoff) * inside;
         return inside * Mathf.Clamp(inwardLane, racingEdge + carClearance, racingEdge + widths.y - carClearance);
+    }
+
+    private bool UsesIndianapolisQueuedPitApproach(int index) =>
+        index == 0 && UsesIndianapolisProceduralGeometry && SessionRun != null &&
+        pitStops?.CanCancelPlayerRequest(SessionRun) == true;
+
+    private float IndianapolisPitApproachStart(float entry)
+    {
+        // The fitted oval is on the backstretch tangent at 45% of the lap.
+        const float backstretchFraction = .45f;
+        return entry - Mathf.Repeat(entry, lapLength) + lapLength * backstretchFraction;
+    }
+
+    private float IndianapolisPitAlignmentSpeed(TrackPitTraffic.Car car, float lane, float seconds)
+    {
+        float entry = car.NextEntry;
+        float remainingLateral = Mathf.Abs(lane - PitApproachLane(0, entry, entry));
+        if (remainingLateral <= .25f) return float.PositiveInfinity;
+
+        // Reserve enough travel time to reach the pit lane after the backstretch begins.
+        float start = IndianapolisPitApproachStart(entry);
+        float crossingTime = remainingLateral / VehicleBehavior003.MaximumLateralSpeed + .35f;
+        float crossingRoom = entry - Mathf.Max(start, car.TrackDistance);
+        float crossingSpeed = Mathf.Max(5f, crossingRoom / crossingTime);
+        return TrackPitTraffic.ApproachLimit(crossingSpeed, start - car.TrackDistance, seconds);
     }
 
     private void LimitQueuedPitEntries(float seconds)
@@ -4634,6 +4751,13 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void AdvanceApronExitLane(int index, TrackPitTraffic.Car car, float distance,
         float startLane, float targetLane, float seconds)
     {
+        if (UsesIndianapolisProceduralGeometry)
+        {
+            drivingLanes[index] = targetLane;
+            if (car.ApronMergeGranted && distance >= car.ApronMergeEnd)
+                car.ApronExitActive = false;
+            return;
+        }
         bool phoenixConnectorDeparture = definition.id == PhoenixTrackId && !car.ApronMergeGranted &&
             distance - car.LastExit < PhoenixPitApronTransition;
         drivingLanes[index] = phoenixConnectorDeparture ? targetLane :
@@ -4731,6 +4855,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private float ApronExitTarget(int i, float distance, TrackPitTraffic.Car car)
     {
+        if (UsesIndianapolisProceduralGeometry) return IndianapolisApronExitTarget(i, distance, car);
         float departureLane = PitApronLane(distance, car.LastExit);
         if (!car.ApronMergeGranted)
         {
@@ -4783,7 +4908,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             bool continueApproach = (queuedStop || settledPitApproachPlayer || cooldown) && traffic.ApronEntryActive;
             traffic.ApronEntryActive = !traffic.InPit && !float.IsInfinity(traffic.NextEntry) &&
                 traffic.NextEntry >= distance && (continueApproach || traffic.NextEntry - distance <= approach) &&
-                (UsesEarlyLowLanePitApproach || ApronExitAvailable(traffic.NextEntry));
+                (UsesEarlyLowLanePitApproach || ApronExitAvailable(traffic.NextEntry)) &&
+                (!UsesIndianapolisQueuedPitApproach(i) || distance >= IndianapolisPitApproachStart(traffic.NextEntry));
             if (traffic.ApronEntryActive) return PitApproachLane(i, distance, traffic.NextEntry);
         }
         PrepareApronExit(traffic);
@@ -6456,8 +6582,16 @@ public sealed partial class TrackPreview : MonoBehaviour
         return center + crossSlope * lane + Vector3.up * (RoadWidths(distance).x * 0.5f * Mathf.Abs(crossSlope.y));
     }
 
-    private Vector2 RoadWidths(float distance) => customLayout?.Widths(Mathf.Repeat(distance, lapLength))
-        ?? new Vector2(roadHalfWidth * 2f, 0f);
+    private Vector2 RoadWidths(float distance)
+    {
+        if (customLayout == null)
+            return new Vector2(roadHalfWidth * 2f, 0f);
+        float station = Mathf.Repeat(distance, lapLength);
+        Vector2 widths = customLayout.Widths(station);
+        if (definition?.id == LucasOilRacewayParkTrackId)
+            widths.x = IndianapolisRacingWidth(station, widths.x);
+        return widths;
+    }
 
     internal bool HasPreferredLineOverlay => preferredLineRenderer != null;
     internal bool PreferredLineVisible { get; private set; } = true;
@@ -7398,7 +7532,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawIndependentPitRoads(pit, pavement);
             return;
         }
-        var spline = new TrackPitSpline(pit.points);
+        var spline = new TrackPitSpline(pit.points, UsesIndianapolisProceduralGeometry && pit.smoothConnectorEnds);
         Vector3 pitCenter = customLayout.ToTrackSpace(spline.Sample(0.5f));
         float nearestTrack = PitAttachment(spline.Sample(0.5f));
         Vector3 trackCenter = TrackPoint(nearestTrack, 0f, out var trackForward, out _);
@@ -7419,6 +7553,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             // Dover's authored pit lane stays level with its asphalt apron.
             roadStart = roadEnd = TrackPoint(nearestTrack, ApronLane(nearestTrack), out _, out _).y - PitSurfaceLift;
         }
+        if (pit.hasAuthoredElevation)
+        {
+            roadStart = pit.startElevationMeters - PitSurfaceLift;
+            roadEnd = pit.endElevationMeters - PitSurfaceLift;
+        }
         if (definition.id == SouthernNationalTrackId && importedTrackGeometry)
         {
             // The authored practice roads use the paved infield datum. The
@@ -7427,8 +7566,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             roadStart = roadEnd = southernNationalInfieldHeight - PitSurfaceLift;
         }
         DrawPitRibbon("Pit road", spline, pit.widthMeters, pavement, roadStart, roadEnd);
-        var entrance = pit.entrance?.Length >= 2 ? new TrackPitSpline(pit.entrance) : null;
-        var exit = pit.exit?.Length >= 2 ? new TrackPitSpline(pit.exit) : null;
+        var entrance = pit.entrance?.Length >= 2 ? new TrackPitSpline(pit.entrance, pit.smoothConnectorEnds) : null;
+        var exit = pit.exit?.Length >= 2 ? new TrackPitSpline(pit.exit, pit.smoothConnectorEnds) : null;
         float entryDistance = entrance == null ? 0f : PitAttachment(entrance.Sample(0f));
         float exitDistance = exit == null ? 0f : PitAttachment(exit.Sample(1f));
         // Match PitDrivingPosition's apron decision at the actual exit station.
@@ -7485,7 +7624,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             pitTraffic = new TrackPitTraffic(lapLength, entryDistance, exitDistance,
                 pitLengths[0], pitLengths[1], pitLengths[2], pit,
-                singleThroughLane: definition.id == GatewayTrackId,
+                singleThroughLane: definition.id is GatewayTrackId or LucasOilRacewayParkTrackId,
                 recoverStoppedQueueOverlap: definition.majorStyle == "Oval" &&
                     definition.id is not (BristolTrackId or RichmondTrackId or NorthWilkesboroTrackId),
                 allowCompactStallDeparture: definition.id == BowmanGrayTrackId);
@@ -7562,6 +7701,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (Mathf.Abs(stallSide) > 0.1f)
                 pitWallSide = Mathf.Sign(stallSide);
             FillPracticeStalls(spline, pit, markedStalls.Length);
+        }
+
+        if (UsesIndianapolisProceduralGeometry)
+        {
+            AddIndianapolisPitWorkArea(spline, pit, pavement, markings, roadStart, roadEnd);
+            return;
         }
 
         if (!importedTrackGeometry && !UsesWatkinsGlenGeometry)
@@ -7884,7 +8029,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             pitTraffic.ExitMergeSetback = WatkinsExitHoldSetback;
             pitTraffic.ExitGapClear = isQualifying ? null : WatkinsExitGapClear;
         }
-        else if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or SouthernNationalTrackId ||
+        else if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or SouthernNationalTrackId or LucasOilRacewayParkTrackId ||
             definition.id == MichiganTrackId && importedTrackGeometry)
         {
             pitTraffic.ExitGapClear = isQualifying || ApronExitAvailable(pitTraffic.ExitDistance) ? null : PitExitGapClear;
@@ -7918,7 +8063,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (!car.InPit)
         {
             float station = car.TrackDistance + travel;
-            if (definition.id == PhoenixTrackId && car.ApronExitActive && !car.ApronMergeGranted)
+            if (UsesIndianapolisProceduralGeometry && car.ApronExitActive)
+                lane = IndianapolisApronMergeLane(station, car, IndianapolisApronHoldLane(station, car.LastExit));
+            else if (definition.id == PhoenixTrackId && car.ApronExitActive && !car.ApronMergeGranted)
                 lane = PitApronLane(station, car.LastExit);
             return TrackPoint(station, lane, out _, out _);
         }
@@ -7938,7 +8085,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (distance > pitTraffic.RouteLength)
         {
             float station = pitTraffic.ExitDistance + distance - pitTraffic.RouteLength;
-            float exitLane = ApronExitAvailable(station) ? PitApronLane(station, pitTraffic.ExitDistance) : pitExitTrackLane;
+            float exitLane = UsesIndianapolisProceduralGeometry ? IndianapolisApronHoldLane(station, pitTraffic.ExitDistance) :
+                ApronExitAvailable(station) ? PitApronLane(station, pitTraffic.ExitDistance) : pitExitTrackLane;
             return TrackPoint(station, exitLane, out _, out _);
         }
         if (car.Maneuver) lane = TrackPitTraffic.ManeuverLane(distance, car.ManeuverStart, car.ManeuverLength,
@@ -8050,6 +8198,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool underMainTrack = false, bool useDrivingPath = false, bool widenForFormation = false, Vector3? startTangent = null,
         float? mapEntryStation = null, float? mapExitStation = null)
     {
+        if (UsesIndianapolisProceduralGeometry)
+        {
+            DrawIndianapolisPitRibbon(objectName, spline, width, material, startHeight, endHeight,
+                mapEntryStation, mapExitStation);
+            return;
+        }
         const int segments = PitRibbonSegments;
         int strips = underMainTrack || useDrivingPath ? PitConnectorStrips : 1;
         float tangentBlend = UsesWatkinsGlenGeometry ? .035f : .125f;

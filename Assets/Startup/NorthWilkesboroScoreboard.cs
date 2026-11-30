@@ -111,7 +111,11 @@ public sealed partial class TrackPreview
     {
         northWilkesboroScoreboard[0].text = Mathf.Max(0, pylonLap).ToString(CultureInfo.InvariantCulture);
         for (int i = 0; i < NorthWilkesboroLeaderboardPositions; i++)
-            SetTracksideRaceNumber(northWilkesboroScoreboard[i + 1], pylonOrder[i], TracksideScoringPaint(i),
+        {
+            bool hasStanding = i < pylonOrder.Length;
+            SetTracksideRaceNumber(northWilkesboroScoreboard[i + 1],
+                hasStanding ? pylonOrder[i] : null, hasStanding ? TracksideScoringPaint(i) : null,
                 tracksideNumberFont, new Vector2(1.18f * .84f, 1.12f * .90f));
+        }
     }
 }

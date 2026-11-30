@@ -34,6 +34,9 @@ internal static class TrackUtilityGeometry
             !(pit.speedLimitMph > 0f && pit.speedLimitMph <= 200f) ||
             !Fraction(pit.speedLimitStart) || !Fraction(pit.speedLimitEnd) || pit.speedLimitStart >= pit.speedLimitEnd)
             return "Enter a pit width of 3–100 m, a speed above 0 and up to 200 mph, and a speed-limit start before its end.";
+        if (pit.hasAuthoredElevation && !(Mathf.Abs(pit.startElevationMeters) <= 100000f &&
+            Mathf.Abs(pit.endElevationMeters) <= 100000f))
+            return "Authored pit elevations must be finite.";
         if (!ValidPoints(pit.points, 2, 256) || !ValidPoints(pit.entrance, 0, 256) ||
             !ValidPoints(pit.exit, 0, 256) || !ValidPoints(pit.stalls, 0, 1000))
             return "Pit road needs at least two distinct points. Pit coordinates must be finite.";
@@ -358,7 +361,7 @@ internal sealed class TrackPitSpline
         secondRoadStart = firstRoad.Length + stationSeparation;
     }
 
-    public TrackPitSpline(TrackPitPoint[] points)
+    public TrackPitSpline(TrackPitPoint[] points, bool smoothEndpoints = false)
     {
         for (int i = 0; i < points.Length - 1; i++)
         {
@@ -366,6 +369,12 @@ internal sealed class TrackPitSpline
             Vector3 c = Position(points[i + 1]);
             Vector3 a = i == 0 ? 2f * b - c : Position(points[i - 1]);
             Vector3 d = i + 2 == points.Length ? 2f * c - b : Position(points[i + 2]);
+            if (smoothEndpoints && points.Length >= 3)
+            {
+                // Quadratic continuation avoids reversing curvature at the capped ends.
+                if (i == 0) a = 3f * b - 3f * c + Position(points[2]);
+                if (i + 2 == points.Length) d = Position(points[i - 1]) - 3f * b + 3f * c;
+            }
             for (int j = 0; j < 16; j++)
             {
                 float t = j / 16f;

@@ -31,7 +31,8 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         TrackPreview.CameraAngle.Player, TrackPreview.CameraAngle.Chase, TrackPreview.CameraAngle.RearChase,
         TrackPreview.CameraAngle.Hood, TrackPreview.CameraAngle.InCar, TrackPreview.CameraAngle.TV,
-        TrackPreview.CameraAngle.Leader, TrackPreview.CameraAngle.Spotter, TrackPreview.CameraAngle.PitBox, TrackPreview.CameraAngle.Cycle
+        TrackPreview.CameraAngle.Leader, TrackPreview.CameraAngle.Spotter, TrackPreview.CameraAngle.PitBox,
+        TrackPreview.CameraAngle.Overhead, TrackPreview.CameraAngle.Cycle
     };
     private PanelSettings panel;
     private GameSettings settings;
@@ -520,6 +521,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         driverPaceIndicator.AddToClassList("track-icon-tooltip-target");
         drivingInputGear.parent.Insert(drivingInputGear.parent.IndexOf(drivingInputGear) + 1, driverPaceIndicator);
         UpdateDriverPaceIndicator(DriverPaceMode.Normal);
+        raceViewport.RegisterCallback<GeometryChangedEvent>(TrackViewportGeometryChanged);
         raceViewport.RegisterCallback<WheelEvent>(ZoomTrack);
         raceViewport.RegisterCallback<PointerDownEvent>(BeginTrackPointer);
         raceViewport.RegisterCallback<PointerMoveEvent>(MoveTrackPointer);
@@ -1207,6 +1209,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (raceViewport != null)
         {
             ReleaseTrackPointer();
+            raceViewport.UnregisterCallback<GeometryChangedEvent>(TrackViewportGeometryChanged);
             raceViewport.UnregisterCallback<WheelEvent>(ZoomTrack);
             raceViewport.UnregisterCallback<PointerDownEvent>(BeginTrackPointer);
             raceViewport.UnregisterCallback<PointerMoveEvent>(MoveTrackPointer);
@@ -6706,7 +6709,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             Time.unscaledTimeAsDouble >= nextTrackCameraCut)
         {
             ReleaseTrackPointer();
-            trackPreview.SetCameraAngle(NextAvailableCamera(trackPreview.ViewAngle, includeCycle: false));
+            trackPreview.SetCameraAngle(NextAvailableCamera(trackPreview.ViewAngle));
             nextTrackCameraCut = Time.unscaledTimeAsDouble + CameraCycleIntervalSeconds;
             UpdateTrackCameraLabel();
         }
@@ -6778,14 +6781,21 @@ public sealed partial class StartupMenu : MonoBehaviour
     private void SetTrackFpsVisible(bool visible)
     {
         showTrackFps = visible;
-        trackFpsLabel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-        trackFpsLabel.text = "FPS --";
+        trackFpsLabel ??= trackScreen?.Q<Label>("trackFpsLabel");
+        if (trackFpsLabel != null)
+        {
+            trackFpsLabel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            trackFpsLabel.text = "FPS --";
+        }
         fpsSampleStart = Time.unscaledTimeAsDouble;
         fpsSampleFrames = 0;
     }
 
     private void UpdateTrackFps()
     {
+        if (trackFpsLabel == null)
+            return;
+
         const double sampleSeconds = 0.5;
         if (Time.unscaledTimeAsDouble < trackFpsWarmupUntil)
         {
@@ -8261,9 +8271,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         SetTrackHeaderLogo("trackSeriesLogo", series.Logo);
         trackPreview.gameObject.SetActive(true);
         garageScreen.style.display = DisplayStyle.None;
-        fpsSampleStart = Time.unscaledTimeAsDouble;
-        fpsSampleFrames = 0;
-        trackFpsLabel.text = "FPS --";
+        SetTrackFpsVisible(showTrackFps);
         HideTrackIconTooltip();
         scoringFlagState = null;
         scoringFlag.style.backgroundColor = session.kind == RaceSessionKind.Race ? Color.clear : StyleKeyword.Null;
@@ -8289,6 +8297,18 @@ public sealed partial class StartupMenu : MonoBehaviour
         // Match the centered cover scaling used by the viewport background.
         float width = Mathf.Max(viewport.width, viewport.height * aspect);
         return new Rect(0f, 0f, width, width / aspect) { center = viewport.center };
+    }
+
+    private void TrackViewportGeometryChanged(GeometryChangedEvent evt) => UpdateOverheadViewportAspect();
+
+    private void UpdateOverheadViewportAspect()
+    {
+        if (trackPreview?.ViewAngle != TrackPreview.CameraAngle.Overhead)
+            return;
+
+        var viewport = raceViewport.contentRect;
+        if (viewport.width > 0f && viewport.height > 0f)
+            trackPreview.SetOverheadViewportAspect(viewport.width / viewport.height);
     }
 
     private void ZoomTrack(WheelEvent evt)
@@ -8394,7 +8414,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         System.Enum.IsDefined(typeof(TrackPreview.CameraAngle), angle) &&
         (angle != TrackPreview.CameraAngle.PitBox || trackPreview.CanUsePitBoxCamera);
 
-    private TrackPreview.CameraAngle NextAvailableCamera(TrackPreview.CameraAngle angle, bool includeCycle)
+    private TrackPreview.CameraAngle NextAvailableCamera(TrackPreview.CameraAngle angle)
     {
         int index = System.Array.IndexOf(TrackCameraChoices, angle);
         do
@@ -8402,7 +8422,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             index = (index + 1) % TrackCameraChoices.Length;
             angle = TrackCameraChoices[index];
         }
-        while ((!includeCycle && angle == TrackPreview.CameraAngle.Cycle) || !IsTrackCameraAvailable(angle));
+        while (angle is TrackPreview.CameraAngle.Cycle or TrackPreview.CameraAngle.Overhead ||
+            !IsTrackCameraAvailable(angle));
         return angle;
     }
 
@@ -8422,15 +8443,20 @@ public sealed partial class StartupMenu : MonoBehaviour
         usingFireworksSpotter = false;
         trackCameraSelection = IsTrackCameraAvailable(angle) ? angle : TrackPreview.CameraAngle.Player;
         if (trackCameraSelection == TrackPreview.CameraAngle.Cycle)
+        {
+            if (trackPreview.ViewAngle == TrackPreview.CameraAngle.Overhead)
+                trackPreview.SetCameraAngle(NextAvailableCamera(trackPreview.ViewAngle));
             nextTrackCameraCut = Time.unscaledTimeAsDouble + CameraCycleIntervalSeconds;
+        }
         else
             trackPreview.SetCameraAngle(trackCameraSelection);
+        UpdateOverheadViewportAspect();
         UpdateTrackCameraLabel();
     }
 
     private void UpdateTrackCameraLabel()
     {
-        cycleTrackCameraButton.tooltip = trackPreview.ViewAngle == TrackPreview.CameraAngle.TV
+        cycleTrackCameraButton.tooltip = trackPreview.ViewAngle is TrackPreview.CameraAngle.TV or TrackPreview.CameraAngle.Overhead
             ? "Choose a track camera. In the race view, Ctrl + mouse wheel zooms and middle-click resets."
             : "Choose a track camera";
         string activeAngle = TrackPreview.CameraAngleName(trackPreview.ViewAngle);
@@ -8491,7 +8517,7 @@ public sealed partial class StartupMenu : MonoBehaviour
                 if (trackScreen.style.display == DisplayStyle.Flex && trackPreview?.SessionRun == run)
                     SendDriverPaceCommand(run, choice.Mode, choice.Label);
             });
-            var icon = TrackIndicatorIcon(tireWear: true, size: 16f);
+            var icon = TrackIndicatorIcon(tireWear: true, size: RadioMenuIconSize);
             icon.style.color = new StyleColor(choice.Color);
             InsertRadioMenuIcon(menu, icon);
         }
@@ -8554,7 +8580,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
         else
             menu.AddDisabledItem(garageCommand, false);
-        AddRadioMenuIcon(menu, new Color32(245, 245, 245, 255), DrawGarageIcon);
+        AddRadioMenuIcon(menu, new Color32(245, 245, 245, 255), DrawGarageIcon, RadioMenuIconSlotSize);
         ShowTrackChoiceMenu(menu, driverRadioButton);
 
         void AddQuestion(string question, Color color, System.Func<RaceSessionRun, string> reply)
@@ -8746,22 +8772,68 @@ public sealed partial class StartupMenu : MonoBehaviour
         menu.contentContainer[menu.contentContainer.childCount - 1].AddToClassList("track-radio-menu-divider");
     }
 
-    private static void AddRadioMenuIcon(GenericDropdownMenu menu, Color color, System.Action<Painter2D> draw)
+    private const float RadioMenuIconSize = 16f;
+    private const float RadioMenuIconSlotSize = 22f;
+
+    private static void AddRadioMenuIcon(GenericDropdownMenu menu, Color color, System.Action<Painter2D> draw,
+        float size = RadioMenuIconSize)
     {
         var icon = new VisualElement();
         icon.style.color = color;
         DrawTrackIcon(icon, draw);
-        InsertRadioMenuIcon(menu, icon);
+        InsertRadioMenuIcon(menu, icon, size);
     }
 
-    private static void InsertRadioMenuIcon(GenericDropdownMenu menu, VisualElement icon)
+    private static void InsertRadioMenuIcon(GenericDropdownMenu menu, VisualElement icon, float size = RadioMenuIconSize)
     {
-        icon.pickingMode = PickingMode.Ignore;
-        icon.AddToClassList("track-radio-menu-icon");
         var row = menu.contentContainer[menu.contentContainer.childCount - 1];
         row.AddToClassList("track-radio-menu-item");
-        var label = row.Q<Label>();
-        label.parent.Insert(label.parent.IndexOf(label), icon);
+        var label = row.Q<Label>(className: GenericDropdownMenu.labelUssClassName);
+        var content = label?.parent;
+        if (content == null)
+            return;
+
+        // Set the layout on the native item content used to measure the dropdown.
+        const float checkmarkSize = 14f;
+        content.style.position = Position.Relative;
+        content.style.flexDirection = FlexDirection.Row;
+        content.style.alignItems = Align.Center;
+        content.style.justifyContent = Justify.FlexStart;
+        content.style.flexGrow = 1f;
+        content.style.paddingLeft = 0f;
+        content.style.paddingRight = checkmarkSize + 4f;
+
+        var iconSlot = new VisualElement { pickingMode = PickingMode.Ignore };
+        iconSlot.style.width = iconSlot.style.height = RadioMenuIconSlotSize;
+        iconSlot.style.flexShrink = 0f;
+        iconSlot.style.alignItems = Align.Center;
+        iconSlot.style.justifyContent = Justify.Center;
+        iconSlot.style.marginRight = 6f;
+        icon.pickingMode = PickingMode.Ignore;
+        icon.style.width = icon.style.height = size;
+        icon.style.flexShrink = 0f;
+        iconSlot.Add(icon);
+        content.Insert(content.IndexOf(label), iconSlot);
+
+        label.style.position = Position.Relative;
+        label.style.left = label.style.right = StyleKeyword.Auto;
+        label.style.flexGrow = 1f;
+        label.style.flexShrink = 0f;
+        label.style.marginLeft = label.style.marginRight = 0f;
+        label.style.paddingLeft = label.style.paddingRight = 0f;
+        label.style.unityTextAlign = TextAnchor.MiddleLeft;
+
+        var checkmark = content.Q(className: GenericDropdownMenu.checkmarkUssClassName);
+        if (checkmark != null)
+        {
+            checkmark.style.position = Position.Absolute;
+            checkmark.style.width = checkmark.style.height = checkmarkSize;
+            checkmark.style.left = checkmark.style.bottom = StyleKeyword.Auto;
+            checkmark.style.right = 0f;
+            checkmark.style.top = (RadioMenuIconSlotSize - checkmarkSize) * .5f;
+            checkmark.style.marginLeft = checkmark.style.marginRight = 0f;
+            checkmark.style.marginTop = checkmark.style.marginBottom = 0f;
+        }
     }
 
     private static string DriverTireConditionReply(RaceSessionRun run)
@@ -9228,9 +9300,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         trackScreen.style.display = DisplayStyle.Flex;
         trackPreview.SetTrackRendering(true);
         nextTrackCameraCut = Time.unscaledTimeAsDouble + CameraCycleIntervalSeconds;
-        fpsSampleStart = Time.unscaledTimeAsDouble;
-        fpsSampleFrames = 0;
-        trackFpsLabel.text = "FPS --";
+        SetTrackFpsVisible(showTrackFps);
         driverRadioButton.Focus();
     }
 

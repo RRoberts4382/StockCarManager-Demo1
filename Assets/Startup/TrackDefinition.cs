@@ -58,6 +58,7 @@ public sealed class TrackDefinition
     public float dashedLaneZoneEnd;
     public bool restrictorPlate;
     public bool practicePrototype;
+    public bool omitPitWorkProps;
     public bool allowPrototypeTestRace;
     internal bool IsPracticeOnly => practicePrototype && !allowPrototypeTestRace;
     internal ChassisType TrackCategory => majorStyle == "Road" ? ChassisType.RoadCourse
@@ -353,6 +354,12 @@ public sealed class TrackPitRoad
     public float speedLimitMph = 45f;
     public float speedLimitStart = 0.10f;
     public float speedLimitEnd = 0.90f;
+    // Through-lane surface elevations above the same datum as layoutPoints.
+    public bool hasAuthoredElevation;
+    public float startElevationMeters;
+    public float endElevationMeters;
+    // Continue the curve at the ends of the single-road entry and exit.
+    public bool smoothConnectorEnds;
     public TrackPitPoint[] points = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] entrance = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] exit = Array.Empty<TrackPitPoint>();
