@@ -859,6 +859,11 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         var definition = track.Definition;
         bool testRace = kind == RaceSessionKind.Race;
+        if (testRace && definition.practicePrototype)
+        {
+            ShowDevelopmentTrackPicker("Choose Start Practice for this track.");
+            return;
+        }
         if (testRace && definition.pitRoad?.enabled != true)
         {
             ShowDevelopmentTrackPicker("A test race requires a pit road with an entry and exit.");
@@ -900,6 +905,15 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         var definition = track.Definition;
         bool testRace = kind == RaceSessionKind.Race;
+        int fieldSize = definition.practicePrototype ? definition.SessionFieldSize(TrackPreview.CarCount) : TrackPreview.CarCount;
+        var entries = fromSchedule ? TrackPreview.CreateSoloTimingEntries(car, career)
+            : TrackPreview.CreateTimingEntries(car, career, fieldSize);
+        if (definition.pitRoad?.frontstretch != null &&
+            !IndependentPitTeamAssignment.TryAssign(definition.pitRoad, entries, out _))
+        {
+            ShowDevelopmentTrackPicker("The practice teams do not fit the two pit roads.");
+            return;
+        }
         var session = testRace
             ? new RaceSession { kind = RaceSessionKind.Race, name = "Test Race", laps = RaceSession.TestRaceLaps }
             : new RaceSession { kind = RaceSessionKind.Practice, name = fromSchedule ? "Test Session" : "Practice", minutes = RaceSession.PracticeMinutes };
@@ -938,7 +952,6 @@ public sealed partial class StartupMenu : MonoBehaviour
         OpenEventGarageView(race, definition, car, fromSchedule ? ActiveSponsorNames() : System.Array.Empty<string>());
         activeSession = session;
         raceEventView.SetRunningSession(session);
-        var entries = fromSchedule ? TrackPreview.CreateSoloTimingEntries(car, career) : TrackPreview.CreateTimingEntries(car, career);
         var simulation = new CarSimulationContext(definition, race, session, entries)
         {
             EqualConditionTesting = !testRace && settings.EqualConditionPractice

@@ -727,7 +727,8 @@ internal sealed class SeriesRaceCalendar
     }
 
     private bool Eligible(TrackDefinition track) =>
-        series.maximumTrackLengthMiles <= 0 || track.lengthMiles <= series.maximumTrackLengthMiles;
+        !track.practicePrototype &&
+        (series.maximumTrackLengthMiles <= 0 || track.lengthMiles <= series.maximumTrackLengthMiles);
 
     private static void SetupDialog(VisualElement overlay, VisualElement dialog, int width, Action close)
     {

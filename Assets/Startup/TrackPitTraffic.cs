@@ -358,12 +358,17 @@ internal sealed class TrackPitTraffic
 
     public Car CreateTrackCar(float distance) => new Car { TrackDistance = distance };
 
-    public Car CreateStalledCar(float stall) => new Car
+    public Car CreateStalledCar(float stall)
     {
-        TrackDistance = lapLength + entryDistance,
-        PitDistance = stall,
-        InPit = true
-    };
+        bool front = independentRoads && stall >= frontJoin;
+        return new Car
+        {
+            TrackDistance = lapLength + (front ? frontEntry : entryDistance),
+            PitDistance = stall,
+            FrontEntry = front,
+            InPit = true
+        };
+    }
 
     public void CallToStall(Car car, float stall)
     {
@@ -374,7 +379,9 @@ internal sealed class TrackPitTraffic
         {
             if (car.PitDistance <= stall)
                 return;
-            distance += bypassDistance;
+            distance += independentRoads
+                ? car.FrontEntry ? Mathf.Repeat(ExitDistance - frontEntry, lapLength) : Mathf.Repeat(backExit - entryDistance, lapLength)
+                : bypassDistance;
         }
         float entry = EntryFor(car);
         car.NextEntry = Mathf.Max(car.DeferredEntry, entry + Mathf.Ceil((distance - entry) / lapLength) * lapLength);
@@ -398,7 +405,7 @@ internal sealed class TrackPitTraffic
         foreach (var other in field)
         {
             if (SameCar(car, other) || !other.InPit || other.InGarage || other.BackExit ||
-                (splitRoad && front != other.FrontEntry && other.PitDistance < frontJoin)) continue;
+                (splitRoad && front != other.FrontEntry && (independentRoads || other.PitDistance < frontJoin))) continue;
 
             float physicalDistance = front
                 ? Mathf.Min(other.PitDistance, frontJoin) * frontEntryLength / frontJoin + Mathf.Max(0f, other.PitDistance - frontJoin)
@@ -433,12 +440,15 @@ internal sealed class TrackPitTraffic
 
     private float[] progressAlongRoute;
     private float frontEntryLength, frontEntry, frontJoin, backLeave, backExit, backExitLength;
-    private bool splitRoad;
+    private bool splitRoad, independentRoads;
+    private float[] independentBackProgress, independentFrontProgress;
     public bool CombinedRoute { get; set; }
 
-    public void ConfigureSplitRoad(float entry, float join, float leave, float exit, float exitLength, float entryLength)
+    public void ConfigureSplitRoad(float entry, float join, float leave, float exit, float exitLength, float entryLength,
+        bool independentRoads = false)
     {
         splitRoad = true;
+        this.independentRoads = independentRoads;
         frontEntry = entry;
         frontJoin = join;
         frontEntryLength = entryLength;
@@ -471,6 +481,26 @@ internal sealed class TrackPitTraffic
         progressAlongRoute[trackDistances.Length - 1] = bypassDistance;
     }
 
+    internal void SetIndependentRoadProgress(float[] backTrackDistances, float[] frontTrackDistances)
+    {
+        independentBackProgress = MapProgress(backTrackDistances, 0f, Mathf.Repeat(backExit - entryDistance, lapLength));
+        independentFrontProgress = MapProgress(frontTrackDistances, Mathf.Repeat(frontEntry - entryDistance, lapLength), bypassDistance);
+
+        float[] MapProgress(float[] distances, float minimum, float maximum)
+        {
+            var result = new float[distances.Length];
+            float previous = minimum;
+            for (int i = 0; i < distances.Length; i++)
+            {
+                float progress = Mathf.Repeat(distances[i] - entryDistance, lapLength);
+                if (progress > bypassDistance)
+                    progress = progress - bypassDistance < lapLength - progress ? bypassDistance : 0f;
+                result[i] = previous = Mathf.Clamp(progress, previous, maximum);
+            }
+            return result;
+        }
+    }
+
     public float RaceDistance(Car car)
     {
         if (!car.InPit)
@@ -495,13 +525,20 @@ internal sealed class TrackPitTraffic
 
     private float RouteProgress(float pitDistance)
     {
-        float fraction = Mathf.Clamp01(pitDistance / RouteLength);
-        if (progressAlongRoute == null)
-            return fraction * bypassDistance;
+        if (independentRoads && independentBackProgress != null)
+            return pitDistance < frontJoin
+                ? ProgressAt(independentBackProgress, pitDistance / backLeave)
+                : ProgressAt(independentFrontProgress, (pitDistance - frontJoin) / (RouteLength - frontJoin));
 
-        float sample = fraction * (progressAlongRoute.Length - 1);
-        int lower = System.Math.Min((int)sample, progressAlongRoute.Length - 2);
-        return Mathf.Lerp(progressAlongRoute[lower], progressAlongRoute[lower + 1], sample - lower);
+        float fraction = Mathf.Clamp01(pitDistance / RouteLength);
+        return progressAlongRoute == null ? fraction * bypassDistance : ProgressAt(progressAlongRoute, fraction);
+
+        static float ProgressAt(float[] samples, float progress)
+        {
+            float sample = Mathf.Clamp01(progress) * (samples.Length - 1);
+            int lower = System.Math.Min((int)sample, samples.Length - 2);
+            return Mathf.Lerp(samples[lower], samples[lower + 1], sample - lower);
+        }
     }
 
     public void ConfigureField(Car[] cars, float[] stalls, float[] stallLanes, float inside)
@@ -838,7 +875,7 @@ internal sealed class TrackPitTraffic
     private static readonly float[] StallArrivalLengths = { 6f, 5f, 4.5f, 8f, 10f, 12f, 16f, 24f, 40f };
 
     private bool SamePitRoute(Car a, Car b) => !SameCar(a, b) && b.InPit && !b.InGarage && !b.BackExit &&
-        !(a.FrontEntry != b.FrontEntry && Mathf.Min(a.PitDistance, b.PitDistance) < frontJoin);
+        !(a.FrontEntry != b.FrontEntry && (independentRoads || Mathf.Min(a.PitDistance, b.PitDistance) < frontJoin));
 
     // Center-to-center clearance includes the leader's rotated rear corner,
     // the follower's nose, and a small maneuver margin (about 15 feet total).
@@ -981,7 +1018,7 @@ internal sealed class TrackPitTraffic
         foreach (var other in AvoidanceField)
         {
             if (SameCar(other, car) || other.InGarage || !other.InPit || other.BackExit ||
-                (other.FrontEntry != car.FrontEntry && Mathf.Min(other.PitDistance, car.PitDistance) < frontJoin) ||
+                (other.FrontEntry != car.FrontEntry && (independentRoads || Mathf.Min(other.PitDistance, car.PitDistance) < frontJoin)) ||
                 parkedOnly && other.ActualPitSpeed > .05f) continue;
             float gap = other.PitDistance + other.ActualPitSpeed * aheadSeconds - distance;
             if (Mathf.Abs(gap) > 4f || Mathf.Abs(other.PitLane - lane) > 4f) continue;

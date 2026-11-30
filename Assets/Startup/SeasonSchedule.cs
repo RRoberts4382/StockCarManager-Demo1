@@ -141,7 +141,8 @@ internal sealed class SeasonSchedule
             sundayCount = date <= end ? 1 + (end - date).Days / 7 : 0;
         }
 
-        var rotation = tracks.Where(track => maximumTrackLengthMiles <= 0f || track.lengthMiles <= maximumTrackLengthMiles)
+        var rotation = tracks.Where(track => !track.practicePrototype &&
+            (maximumTrackLengthMiles <= 0f || track.lengthMiles <= maximumTrackLengthMiles))
             .GroupBy(track => track.id).Select(group => group.First()).ToArray();
         int eventsPerSeason = Math.Max(minimumEvents, rotation.Length);
         if (sundayCount.HasValue)
@@ -169,7 +170,7 @@ internal sealed class SeasonSchedule
         foreach (var entry in series.calendarRaces.OrderBy(race => race.date, StringComparer.Ordinal))
         {
             var track = findTrack(entry.trackId);
-            if (track == null || !TryScheduleDate(entry.date, year, out var date))
+            if (track == null || track.practicePrototype || !TryScheduleDate(entry.date, year, out var date))
                 continue;
             schedule.races.Add(CreateRace(date, track, random, series.usesStages, series.stagePercentages, series, entry.laps, entry.startTime));
         }

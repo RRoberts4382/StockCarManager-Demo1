@@ -37,6 +37,12 @@ internal static class TrackUtilityGeometry
         if (!ValidPoints(pit.points, 2, 256) || !ValidPoints(pit.entrance, 0, 256) ||
             !ValidPoints(pit.exit, 0, 256) || !ValidPoints(pit.stalls, 0, 1000))
             return "Pit road needs at least two distinct points. Pit coordinates must be finite.";
+        if (pit.frontstretch is TrackPitRoadSection front &&
+            (!track.practicePrototype || !ValidPoints(pit.entrance, 2, 256) || !ValidPoints(pit.exit, 2, 256) ||
+             !ValidPoints(pit.stalls, 1, 1000) || !ValidPoints(front.points, 2, 256) ||
+             !ValidPoints(front.entrance, 2, 256) || !ValidPoints(front.exit, 2, 256) ||
+             !ValidPoints(front.stalls, 1, 1000)))
+            return "Independent practice pit roads each need a through lane, entrance, exit and marked stalls.";
         return null;
     }
 
@@ -340,7 +346,17 @@ internal sealed class TrackPitSpline
     private readonly List<Vector3> samples = new List<Vector3>();
     private readonly List<float> distances = new List<float>();
 
-    public float Length => distances[distances.Count - 1];
+    private readonly TrackPitSpline firstRoad, secondRoad;
+    private readonly float secondRoadStart;
+
+    public float Length => secondRoad == null ? distances[distances.Count - 1] : secondRoadStart + secondRoad.Length;
+
+    public TrackPitSpline(TrackPitSpline firstRoad, TrackPitSpline secondRoad, float stationSeparation)
+    {
+        this.firstRoad = firstRoad;
+        this.secondRoad = secondRoad;
+        secondRoadStart = firstRoad.Length + stationSeparation;
+    }
 
     public TrackPitSpline(TrackPitPoint[] points)
     {
@@ -360,8 +376,23 @@ internal sealed class TrackPitSpline
         Add(Position(points[points.Length - 1]));
     }
 
+    internal TrackPitSpline SectionAt(ref float fraction)
+    {
+        if (secondRoad == null) return this;
+        float distance = Length * Mathf.Clamp01(fraction);
+        if (distance < secondRoadStart - .0001f)
+        {
+            fraction = Mathf.Clamp01(distance / firstRoad.Length);
+            return firstRoad;
+        }
+        fraction = Mathf.Clamp01((distance - secondRoadStart) / secondRoad.Length);
+        return secondRoad;
+    }
+
     public Vector3 Sample(float fraction)
     {
+        if (secondRoad != null)
+            return SectionAt(ref fraction).Sample(fraction);
         float distance = Length * Mathf.Clamp01(fraction);
         int index = distances.BinarySearch(distance);
         if (index >= 0)
@@ -380,6 +411,15 @@ internal sealed class TrackPitSpline
 
     public float ClosestFraction(Vector3 point)
     {
+        if (secondRoad != null)
+        {
+            float first = firstRoad.ClosestFraction(point);
+            float second = secondRoad.ClosestFraction(point);
+            float firstDistance = (firstRoad.Sample(first) - point).sqrMagnitude;
+            float secondDistance = (secondRoad.Sample(second) - point).sqrMagnitude;
+            return (firstDistance <= secondDistance ? first * firstRoad.Length
+                : secondRoadStart + second * secondRoad.Length) / Length;
+        }
         float bestDistance = float.PositiveInfinity;
         float along = 0f;
         for (int i = 1; i < samples.Count; i++)

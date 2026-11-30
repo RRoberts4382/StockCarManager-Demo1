@@ -57,6 +57,7 @@ public sealed class TrackDefinition
     public float dashedLaneZoneStart;
     public float dashedLaneZoneEnd;
     public bool restrictorPlate;
+    public bool practicePrototype;
     internal ChassisType TrackCategory => majorStyle == "Road" ? ChassisType.RoadCourse
         : restrictorPlate ? ChassisType.SuperSpeedway
         : lengthMiles < 1f ? ChassisType.ShortTrack : ChassisType.IntermediateTrack;
@@ -66,7 +67,7 @@ public sealed class TrackDefinition
 
     internal int SessionFieldSize(int requested)
     {
-        int marked = pitRoad?.stalls?.Length ?? 0;
+        int marked = (pitRoad?.stalls?.Length ?? 0) + (pitRoad?.frontstretch?.stalls?.Length ?? 0);
         // Legacy layouts can specify capacity without providing stall markers.
         int capacity = pitStalls > 0 ? pitStalls : marked;
         if (capacity == 0) return requested;
@@ -354,6 +355,18 @@ public sealed class TrackPitRoad
     public TrackPitPoint[] entrance = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] exit = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] stalls = Array.Empty<TrackPitPoint>();
+    public TrackPitPoint[] stallSetupPath = Array.Empty<TrackPitPoint>();
+    public TrackPitRoadSection frontstretch;
+}
+
+[Serializable]
+public sealed class TrackPitRoadSection
+{
+    public TrackPitPoint[] points = Array.Empty<TrackPitPoint>();
+    public TrackPitPoint[] entrance = Array.Empty<TrackPitPoint>();
+    public TrackPitPoint[] exit = Array.Empty<TrackPitPoint>();
+    public TrackPitPoint[] stalls = Array.Empty<TrackPitPoint>();
+    public TrackPitPoint[] stallSetupPath = Array.Empty<TrackPitPoint>();
 }
 
 [Serializable]
@@ -442,7 +455,9 @@ public sealed class TrackCatalog
             }
             if (Entries.Count > 0)
             {
-                float shortest = Entries.Min(entry => entry.Definition.lengthMiles);
+                float shortest = Entries.Where(entry => !entry.Definition.practicePrototype)
+                    .Select(entry => entry.Definition.lengthMiles)
+                    .DefaultIfEmpty(Entries.Min(entry => entry.Definition.lengthMiles)).Min();
                 foreach (var entry in Entries)
                 {
                     TrackRatings.Apply(entry.Definition, shortest);
@@ -588,7 +603,8 @@ public sealed class TrackCatalog
         if (error != null)
             throw new ArgumentException(error);
 
-        var otherLengths = Entries.Where(entry => entry != existing).Select(entry => entry.Definition.lengthMiles);
+        var otherLengths = Entries.Where(entry => entry != existing && !entry.Definition.practicePrototype)
+            .Select(entry => entry.Definition.lengthMiles);
         var lengths = otherLengths.Append(definition.lengthMiles).ToArray();
         TrackRatings.Apply(definition, lengths.Min());
 
