@@ -583,7 +583,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         crashes[0].SideSpeed = 2f * direction;
         playerFireRemaining = PlayerFireSeconds;
         if (stages != null)
-            stages.RequestCaution(SessionRun, trafficCars, reason, incidentParticipants: new HashSet<int> { 0 });
+            stages.RequestCaution(SessionRun, trafficCars, reason, incidentParticipants: new HashSet<int> { 0 },
+                wreckCall: SpotterCall.CautionWreckPlayer);
         else
             RequestPracticeCaution(reason);
     }
@@ -600,9 +601,32 @@ public sealed partial class TrackPreview : MonoBehaviour
             (practice?.State is SessionTrackState.TrackOpen or SessionTrackState.Caution && !trafficCars[0].InPit)) &&
         pitStops?.CanRequest(SessionRun) == true;
     internal int PlayerCompletedPitStops => pitStops?.PlayerCompletedStops ?? 0;
+    internal event System.Action<RaceSessionRun> PlayerRacePitDeparting;
 
-    internal bool PlayerOnRacingSurface => trafficCars?[0] is
+    internal bool PlayerOnRacingSurface => OnRacingSurface(0);
+
+    private bool OnRacingSurface(int index) => trafficCars?[index] is
         { InPit: false, InGarage: false, ApronEntryActive: false, ApronExitActive: false };
+
+    internal (ulong Ahead, ulong Behind) RacingOpponentsByProgress()
+    {
+        // Track Preview has at most 40 cars. Bit indices match their stable race indices.
+        ulong ahead = 0;
+        ulong behind = 0;
+        float playerProgress = SessionRun.Progress(0);
+        for (int index = 1; index < trafficCars.Length; index++)
+        {
+            if (!OnRacingSurface(index) || crashes[index].Active || SessionRun.Retired(index) ||
+                SessionRun.Finished(index) || SessionRun.HasTerminalFailure(index))
+                continue;
+
+            if (SessionRun.Progress(index) >= playerProgress)
+                ahead |= 1UL << index;
+            else
+                behind |= 1UL << index;
+        }
+        return (ahead, behind);
+    }
 
     internal bool CanEditQueuedPlayerPit => SessionRun != null && pitStops?.CanEditPlayerRequest(SessionRun) == true;
     internal bool CanCancelQueuedPlayerPit =>
@@ -1824,7 +1848,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (pitTraffic != null)
         {
             ConfigurePitField();
-            pitStops = new SessionPitStops(pitTraffic, trafficCars, practiceStallDistances);
+            pitStops = new SessionPitStops(pitTraffic, trafficCars, practiceStallDistances,
+                () => PlayerRacePitDeparting?.Invoke(SessionRun));
             LoadPitAudio(seriesId, simulation.Cars[0].car?.modelResource);
             ConfigureNorthWilkesboroHaulerGarage();
         }
@@ -3006,6 +3031,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         int incident = -1;
         HashSet<int> incidentParticipants = null;
+        bool playerInWreck = false;
+        float nearestWreckGap = float.PositiveInfinity;
         for (int i = 0; i < cars.Length; i++)
         {
             var car = trafficCars[i];
@@ -3023,7 +3050,13 @@ public sealed partial class TrackPreview : MonoBehaviour
                     incidentParticipants.UnionWith(crashes[i].ContactParticipants);
                 AddTrackImpactPartners(i, incidentParticipants);
                 if (crashes[i].Active)
+                {
+                    playerInWreck |= PlayerWasInWreck(i);
+                    float gap = SpotterTrackGap(pitTraffic.RaceDistance(trafficCars[0]), car.TrackDistance);
+                    if (Mathf.Abs(gap) < Mathf.Abs(nearestWreckGap))
+                        nearestWreckGap = gap;
                     QueueIowaWreckResponse(i);
+                }
             }
             stoppedCarTime[i] += seconds;
             if (stoppedCarTime[i] >= 10f && cars[i].gameObject.activeSelf && !IsIowaWreckAwaitingRecovery(i))
@@ -3034,8 +3067,25 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         if (incident >= 0)
-            stages?.RequestCaution(SessionRun, trafficCars, reason: CautionReasonForCar(incident), incidentParticipants: incidentParticipants);
+        {
+            SpotterCall wreckCall = playerInWreck ? SpotterCall.CautionWreckPlayer :
+                float.IsPositiveInfinity(nearestWreckGap) ? SpotterCall.None :
+                nearestWreckGap < 0f ? SpotterCall.CautionWreckBehind : SpotterCall.CautionWreckAhead;
+            stages?.RequestCaution(SessionRun, trafficCars, reason: CautionReasonForCar(incident),
+                incidentParticipants: incidentParticipants, wreckCall: wreckCall);
+        }
         return ClearStalledPitTraffic(seconds);
+    }
+
+    private bool PlayerWasInWreck(int index)
+    {
+        if (index == 0)
+            return true;
+
+        var wreckContacts = crashes[index].ContactParticipants;
+        var playerContacts = crashes[0].Active ? crashes[0].ContactParticipants : null;
+        return wreckContacts?.Contains(0) == true || playerContacts?.Contains(index) == true ||
+            (wreckContacts != null && playerContacts?.Overlaps(wreckContacts) == true);
     }
 
     private bool ClearStalledPitTraffic(float seconds)

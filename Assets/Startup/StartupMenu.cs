@@ -141,7 +141,7 @@ public sealed partial class StartupMenu : MonoBehaviour
     private ScrollView trackRadioLog;
     private readonly PlayerSpotter playerSpotter = new();
     private TrackDriverRadioAudio driverRadioAudio;
-    private (string Message, string CrewMessage)? pendingDriverSpeech;
+    private readonly Queue<(RaceSessionRun Run, double Deadline, System.Action Play)> pendingRadioMessages = new();
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
     private DriverRadioSpeech driverRadioSpeech;
 #endif
@@ -176,13 +176,13 @@ public sealed partial class StartupMenu : MonoBehaviour
         "Got it. I'll bring it in.",
         "Roger that. Coming to you next lap."
     };
-    private const double DriverComplaintCooldown = 45d;
-    private const double DriverPositionLossWindow = 20d;
-    private readonly Queue<(double Time, int Position)> driverPositionSamples = new();
+    private const double DriverPerformanceCallCooldown = 45d;
+    private const double DriverPositionWindow = 20d;
+    private readonly Queue<(double Time, int Position, ulong PassedCars)> driverPositionSamples = new();
     private RaceSessionRun driverPaceRun;
     private double nextDriverPositionSample;
-    private double nextDriverComplaint;
-    private double nextRealTimeDriverComplaint;
+    private double nextDriverPerformanceCall;
+    private double nextRealTimeDriverPerformanceCall;
     private int observedDriverGreenLaps;
     private int observedDriverPitStops;
     private int slowDriverLaps;
@@ -7417,6 +7417,9 @@ public sealed partial class StartupMenu : MonoBehaviour
         bool underCaution = trackPreview.IsUnderCaution;
         ReportDriverIncidents(run);
         ReportSpotter(run);
+        trackPreview.UpdateRaceStatusAnnouncement();
+        ReportInitialRolloutRadioCheck(run);
+        ReportInitialGreenDriverCall();
         ReportRoutineDriverHandling(run);
         if (settings.DriverFrequency != GameSettings.DriverCallFrequency.Low &&
             underCaution && !driverWasUnderCaution && run.PlayerCompletedGreenFlagLap &&
@@ -7440,13 +7443,15 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (!spotter.Enabled || spotter.Volume <= 0 || sessionPlaybackSpeed > 1)
             return;
 
-        driverRadioAudio ??= new TrackDriverRadioAudio(transform);
-        if (driverRadioAudio.TryPlaySpotter(run, call, spotter.Voice, spotter.Volume / 100f))
+        bool caution = call == SpotterCall.Yellow || PlayerSpotter.IsWreckCautionCall(call);
+        PlayOrQueueRadio(run, () =>
         {
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-            driverRadioSpeech?.Stop();
-#endif
-        }
+            if (caution && !trackPreview.IsUnderCaution)
+                return;
+
+            driverRadioAudio ??= new TrackDriverRadioAudio(transform);
+            driverRadioAudio.TryPlaySpotter(run, call, spotter.Voice, spotter.Volume / 100f);
+        }, waitSeconds: caution ? 8d : 0d);
     }
 
     private void ReportDriverPace(RaceSessionRun run)
@@ -7455,7 +7460,11 @@ public sealed partial class StartupMenu : MonoBehaviour
         {
             driverPaceRun = run;
             driverPositionSamples.Clear();
-            nextDriverPositionSample = nextDriverComplaint = nextRealTimeDriverComplaint = 0d;
+            nextDriverPositionSample = nextDriverPerformanceCall = nextRealTimeDriverPerformanceCall = 0d;
+            driverOpponentsAhead = 0;
+            driverLeadingSince = null;
+            driverAnnouncedLead = false;
+            fastDriverLaps = 0;
             observedDriverGreenLaps = observedDriverPitStops = slowDriverLaps = driverPostStopLaps = 0;
             latestDriverGreenLap = driverPreStopLap = driverPostStopLapTotal = 0f;
         }
@@ -7466,12 +7475,19 @@ public sealed partial class StartupMenu : MonoBehaviour
             observedDriverPitStops = stops;
             driverPreStopLap = latestDriverGreenLap;
             latestDriverGreenLap = driverPostStopLapTotal = 0f;
-            driverPostStopLaps = slowDriverLaps = 0;
+            driverPostStopLaps = slowDriverLaps = fastDriverLaps = 0;
         }
 
         double now = run.PreciseElapsed;
         bool racing = trackPreview.IsUnderGreen && trackPreview.PlayerOnRacingSurface &&
             !run.Finished(0) && !run.Retired(0) && !run.HasTerminalFailure(0) && run.FlatTireMask(0) == 0;
+        bool positiveConditions = racing && run.IsRace && run.DriverPaceActive;
+        if (!positiveConditions)
+        {
+            driverOpponentsAhead = 0;
+            driverLeadingSince = null;
+            fastDriverLaps = 0;
+        }
         if (!racing)
         {
             driverPositionSamples.Clear();
@@ -7479,14 +7495,17 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
 
         bool losingPositions = false;
+        bool gainingPositions = false;
         if (racing && run.IsRace && now >= nextDriverPositionSample)
         {
             nextDriverPositionSample = now + 1d;
-            while (driverPositionSamples.Count > 0 && now - driverPositionSamples.Peek().Time > DriverPositionLossWindow)
+            while (driverPositionSamples.Count > 0 && now - driverPositionSamples.Peek().Time > DriverPositionWindow)
                 driverPositionSamples.Dequeue();
             int position = run.PlayerRacePosition();
             losingPositions = driverPositionSamples.Any(sample => position - sample.Position >= 4);
-            driverPositionSamples.Enqueue((now, position));
+            gainingPositions = driverPositionSamples.Any(sample => sample.Position - position >= 4);
+            ulong passedCars = positiveConditions ? ObservePositiveDriverPosition(position, now) : 0;
+            driverPositionSamples.Enqueue((now, position, passedCars));
         }
 
         bool worseAfterStop = false;
@@ -7498,6 +7517,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             {
                 float fieldLap = run.RecentFieldGreenLap();
                 slowDriverLaps = fieldLap > 0f && latestDriverGreenLap >= fieldLap * 1.05f ? slowDriverLaps + 1 : 0;
+                fastDriverLaps = positiveConditions && fieldLap > 0f && latestDriverGreenLap <= fieldLap * .98f
+                    ? fastDriverLaps + 1 : 0;
 
                 if (driverPreStopLap > 0f)
                 {
@@ -7511,20 +7532,27 @@ public sealed partial class StartupMenu : MonoBehaviour
             }
         }
 
-        if (settings.DriverFrequency != GameSettings.DriverCallFrequency.High || !racing || now < nextDriverComplaint || Time.unscaledTimeAsDouble < nextRealTimeDriverComplaint ||
+        if (settings.DriverFrequency != GameSettings.DriverCallFrequency.High || !racing ||
+            now < nextDriverPerformanceCall || Time.unscaledTimeAsDouble < nextRealTimeDriverPerformanceCall ||
             now - lastDriverIncidentTime <= 5d)
             return;
 
         var lines = worseAfterStop ? WorseAfterStopRadioLines :
             losingPositions ? LosingPositionsRadioLines : slowDriverLaps >= 2 ? SlowPaceRadioLines : null;
+        if (lines == null && positiveConditions && !sessionPaused && TrackRadioReady)
+        {
+            lines = PositiveDriverLines(run, now, gainingPositions);
+            if (lines != null)
+                nextRoutineDriverComment = now + driverRadioRandom.Next(45, 91);
+        }
         if (lines == null)
             return;
 
         ShowDriverMessage("Driver: " + lines[driverRadioRandom.Next(lines.Length)]);
-        nextDriverComplaint = now + DriverComplaintCooldown;
-        nextRealTimeDriverComplaint = Time.unscaledTimeAsDouble + 8d;
+        nextDriverPerformanceCall = now + DriverPerformanceCallCooldown;
+        nextRealTimeDriverPerformanceCall = Time.unscaledTimeAsDouble + 8d;
         driverPositionSamples.Clear();
-        slowDriverLaps = 0;
+        slowDriverLaps = fastDriverLaps = 0;
     }
 
     private void ReportDriverIncidents(RaceSessionRun run)
@@ -7885,6 +7913,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             trackTimingRows.Clear();
             raceStartFireworksWereActive = false;
             trackPreview = preview.AddComponent<TrackPreview>();
+            trackPreview.CanPlayAnnouncerSpeech = () => TrackRadioReady;
+            trackPreview.PlayerRacePitDeparting += ReportPlayerRacePitDeparture;
             trackPreview.SetCollisionsEnabled(true);
             trackPreview.TrafficLaneChangesEnabled = true;
             trackPreview.SetPreferredLineVisible(PlayerPrefs.GetInt(PreferredLinePreference, 1) != 0);
@@ -7916,6 +7946,8 @@ public sealed partial class StartupMenu : MonoBehaviour
         cycleTrackCameraButton.SetEnabled(trackPreview.Image != null);
         driverRadioButton.SetEnabled(trackPreview.Image != null);
         StopDriverSpeech();
+        if (session.kind == RaceSessionKind.Race)
+            PreparePitReleaseRadio();
         nextRoutineDriverComment = 0d;
         trackRadioLog.contentContainer.Clear();
         trackRadioLog.scrollOffset = Vector2.zero;
@@ -8324,10 +8356,30 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
     }
 
+    private bool TrackSpeechPlaying => driverRadioAudio?.IsBusy == true ||
+        trackPreview?.AnnouncerSpeechPlaying == true
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+        || driverRadioSpeech?.IsSpeaking == true
+#endif
+        ;
+
+    private bool TrackRadioReady => !TrackSpeechPlaying && pendingRadioMessages.Count == 0;
+
+    private void PlayOrQueueRadio(RaceSessionRun run, System.Action play, double waitSeconds)
+    {
+        if (sessionPaused || PitSettingsOpen || sessionPlaybackSpeed > 1)
+            return;
+
+        if (TrackRadioReady)
+            play();
+        else if (waitSeconds > 0d && pendingRadioMessages.Count < 8)
+            pendingRadioMessages.Enqueue((run, Time.unscaledTimeAsDouble + waitSeconds, play));
+    }
+
     private void PlayDriverMessageAudio(string message, bool urgent, IReadOnlyList<string> spokenLines = null,
         string crewMessage = null)
     {
-        if (sessionPlaybackSpeed > 1)
+        if (trackPreview?.SessionRun is not RaceSessionRun run)
             return;
 
         var driver = settings.DriverRadio;
@@ -8337,56 +8389,45 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (!playDriver && !playCrew)
             return;
 
-        if (!urgent && driverRadioAudio?.IsPlayingUrgent == true)
-        {
-            if (crewMessage != null || pendingDriverSpeech?.CrewMessage == null)
-                pendingDriverSpeech = (message, crewMessage);
-            return;
-        }
+        PlayOrQueueRadio(run, Play, waitSeconds: urgent ? 6d : 10d);
 
-        pendingDriverSpeech = null;
-        string spokenText = message;
-        if (trackPreview?.SessionRun is RaceSessionRun run)
+        void Play()
         {
             driverRadioAudio ??= new TrackDriverRadioAudio(transform);
             IReadOnlyList<string> driverLines = playDriver
-                ? spokenLines ?? spokenText.Split('\n') : System.Array.Empty<string>();
-            if (driverRadioAudio.TryPlay(run, driverLines, urgent, driver.Volume / 100f,
+                ? spokenLines ?? message.Split('\n') : System.Array.Empty<string>();
+            if (driverRadioAudio.TryPlay(run, driverLines, driver.Volume / 100f,
                 playCrew ? crewMessage : null, crew.Voice, crew.Volume / 100f))
-            {
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-                driverRadioSpeech?.Stop();
-#endif
                 return;
-            }
-        }
 
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-        // Windows speech plays outside Unity's listener mix.
-        int speechVolume = Mathf.RoundToInt(driver.Volume * AudioListener.volume * TrackDriverRadioAudio.VoiceGain);
-        if (playDriver && speechVolume > 0)
-        {
-            driverRadioAudio?.Stop();
-            driverRadioSpeech ??= new DriverRadioSpeech();
-            driverRadioSpeech.Speak(spokenText.Replace("\n", " "), urgent, speechVolume);
-        }
+            // Windows speech plays outside Unity's listener mix.
+            int speechVolume = Mathf.RoundToInt(driver.Volume * AudioListener.volume * TrackDriverRadioAudio.VoiceGain);
+            if (playDriver && speechVolume > 0)
+            {
+                driverRadioSpeech ??= new DriverRadioSpeech();
+                driverRadioSpeech.Speak(message.Replace("\n", " "), speechVolume);
+            }
 #endif
+        }
     }
 
     private void UpdateDriverRadioAudio()
     {
-        driverRadioAudio?.Update(trackPreview?.SessionRun);
-        if (pendingDriverSpeech is { } pending && driverRadioAudio?.IsPlayingUrgent != true)
-        {
-            pendingDriverSpeech = null;
-            PlayDriverMessageAudio(pending.Message, urgent: false, crewMessage: pending.CrewMessage);
-        }
+        var run = trackPreview?.SessionRun;
+        driverRadioAudio?.Update(run);
+        if (sessionPaused || PitSettingsOpen || sessionPlaybackSpeed > 1)
+            return;
+
+        while (!TrackSpeechPlaying && pendingRadioMessages.TryDequeue(out var pending))
+            if (pending.Run == run && Time.unscaledTimeAsDouble <= pending.Deadline)
+                pending.Play();
     }
 
     private void StopDriverSpeech()
     {
         driverRadioAudio?.Stop();
-        pendingDriverSpeech = null;
+        pendingRadioMessages.Clear();
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         driverRadioSpeech?.Stop();
 #endif
@@ -8535,10 +8576,12 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         HideTrackIconTooltip();
         var menu = new GenericDropdownMenu();
-        menu.contentContainer.AddToClassList("track-choice-menu");
-        menu.contentContainer.AddToClassList("ui-default-font");
-        menu.contentContainer.styleSheets.Add(Resources.Load<StyleSheet>("Startup/Startup"));
-        menu.contentContainer.styleSheets.Add(Resources.Load<StyleSheet>("Fonts/GoogleSans/SettingsTypography"));
+        var contents = menu.contentContainer;
+        var surface = contents.GetFirstAncestorOfType<ScrollView>()?.parent ?? contents;
+        surface.AddToClassList("track-choice-menu");
+        surface.AddToClassList("ui-default-font");
+        surface.styleSheets.Add(Resources.Load<StyleSheet>("Startup/Startup"));
+        surface.styleSheets.Add(Resources.Load<StyleSheet>("Fonts/GoogleSans/SettingsTypography"));
         return menu;
     }
 

@@ -8,6 +8,8 @@ internal sealed class SessionPitStops
     private readonly float[] stalls;
     private readonly Stop[] stops;
     private readonly double[] nextRivalReview;
+    private readonly Action beforePlayerRacePitDeparture;
+    private bool playerRacePitReleasePending;
     private bool holdPlayerInGarage;
     private float garageVisitTarget;
 
@@ -32,8 +34,16 @@ internal sealed class SessionPitStops
         public Action CompleteSetup;
     }
 
-    public SessionPitStops(TrackPitTraffic pit, TrackPitTraffic.Car[] cars, float[] stalls)
+    public SessionPitStops(TrackPitTraffic pit, TrackPitTraffic.Car[] cars, float[] stalls,
+        Action onPlayerRacePitDeparture = null)
     {
+        if (onPlayerRacePitDeparture != null)
+            beforePlayerRacePitDeparture = () =>
+            {
+                playerRacePitReleasePending = false;
+                onPlayerRacePitDeparture();
+            };
+
         this.pit = pit;
         this.cars = cars;
         this.stalls = stalls;
@@ -355,7 +365,11 @@ internal sealed class SessionPitStops
 
         double before = car.Odometer;
         if (!car.InGarage)
-            pit.Advance(car, seconds, speed, StopTarget(index));
+        {
+            Action beforeMovement = index == 0 && playerRacePitReleasePending && car.InPit && car.PitDistance == stalls[0]
+                ? beforePlayerRacePitDeparture : null;
+            pit.Advance(car, seconds, speed, StopTarget(index), beforeMovement);
+        }
         run.RecordFlatTireDamage(index, flatTires, car.Odometer - before);
         if (stop.Requested && car.InPit)
         {
@@ -414,6 +428,7 @@ internal sealed class SessionPitStops
                     if (index == 0)
                     {
                         PlayerCompletedStops++;
+                        playerRacePitReleasePending = run.IsRace;
                         PlayerStatus = "Pit stop complete";
                     }
                 }

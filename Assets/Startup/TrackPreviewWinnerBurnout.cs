@@ -204,7 +204,7 @@ public sealed partial class TrackPreview
         if (definition.majorStyle != "Oval" || !LoadFireworkMaterial())
             return;
 
-        var (first, last) = LocateFireworksBackstretch();
+        var (first, last) = LocateBackstretch();
         var sites = FindFireworkSites(first, last, 0f, new OutsideBillboardObstacles(transform, cars));
         if (sites == null)
             return;

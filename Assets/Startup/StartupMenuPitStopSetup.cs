@@ -196,7 +196,9 @@ public sealed partial class StartupMenu
         var heading = PitSetupElement("corner-heading");
         heading.Add(CreatePitSetupIcon(PitSetupIcon.Tire));
         heading.Add(PitSetupLabel(tire, "corner-name"));
-        heading.Add(PitSetupLabel($"{wear * 100f:F0}% worn", "corner-wear"));
+        var wearLabel = PitSetupLabel($"<b>{wear * 100f:F0}%</b> worn", "corner-wear");
+        wearLabel.enableRichText = true;
+        heading.Add(wearLabel);
         card.Add(heading);
 
         var choices = PitSetupElement("choice");

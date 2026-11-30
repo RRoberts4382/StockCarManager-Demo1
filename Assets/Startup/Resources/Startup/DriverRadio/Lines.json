@@ -343,6 +343,74 @@
     {
       "text": "The motor just let go.",
       "id": "Engine"
+    },
+    {
+      "text": "We're picking them off one at a time. This thing's hooked up!",
+      "id": "a7fc4cf826c887e5"
+    },
+    {
+      "text": "That's a few more behind us. Keep 'em coming!",
+      "id": "4fddd4108ff0448d"
+    },
+    {
+      "text": "I can put this car anywhere. We're driving right through this pack.",
+      "id": "86b43929751e56a6"
+    },
+    {
+      "text": "This thing gets off the corner so good. That's where I'm getting them.",
+      "id": "e4c3bf833d6e630b"
+    },
+    {
+      "text": "Clean air, finally! Let's keep it up front.",
+      "id": "e75aea42dfec1c47"
+    },
+    {
+      "text": "We're out front! Nice work on this car, guys.",
+      "id": "aa83b6ce40519b72"
+    },
+    {
+      "text": "It feels good to see nothing but track up here.",
+      "id": "1ac75a15df68dccc"
+    },
+    {
+      "text": "We've got the lead. Let's make them come get us.",
+      "id": "557f781bed3bf97e"
+    },
+    {
+      "text": "This thing's turning right where I want it. Great job, guys.",
+      "id": "f6305ec7adb4768b"
+    },
+    {
+      "text": "We've got some speed in this thing. I can keep running these laps.",
+      "id": "683f57dbc213d940"
+    },
+    {
+      "text": "I'm hitting my marks and the car's doing everything I ask.",
+      "id": "61c4d5e9a8431d8b"
+    },
+    {
+      "text": "The balance is right there. This is fun to drive.",
+      "id": "8e9f81fa771cd65b"
+    },
+    {
+      "text": "All right, guys. I appreciate all the work you put into this car this week. Let's have a great race.",
+      "id": "c360c689cad63de1"
+    },
+    {
+      "text": "Hey, everybody back there, thanks for getting this thing ready. Let's go have ourselves a good race.",
+      "id": "9799027094377372"
+    },
+    {
+      "text": "I know how hard you all worked on this car. I appreciate it. Now let's go racing.",
+      "id": "d8ef586eda42d382"
+    },
+    {
+      "text": "One more thing before we go green. Thanks for all the hours you put in this week. Let's make 'em count.",
+      "id": "87d0627016e1573d"
+    },
+    {
+      "text": "Thanks for giving me a good car, everybody. I know what went into it. Let's go have some fun.",
+      "id": "d3fcb3c7ee1e25b8"
     }
   ],
   "crewLines": [
@@ -385,6 +453,52 @@
     {
       "text": "Bring it to the garage",
       "id": "Garage"
+    },
+    {
+      "id": "RolloutCheck1",
+      "text": "Radio check, spotter."
+    },
+    {
+      "id": "RolloutCheck2",
+      "text": "Spotter, how do you copy?"
+    },
+    {
+      "id": "RolloutCheck3",
+      "text": "You got me up there, spotter?"
+    },
+    {
+      "id": "RolloutCheck4",
+      "text": "Spotter, give me a radio check."
+    },
+    {
+      "id": "RolloutCheck5",
+      "text": "Checking in, spotter. You hear me okay?"
+    },
+    {
+      "text": "GO! GO! GO!",
+      "id": "PitRelease"
+    }
+  ],
+  "spotterLines": [
+    {
+      "id": "RolloutCheck1",
+      "text": "Loud and clear."
+    },
+    {
+      "id": "RolloutCheck2",
+      "text": "I copy you. Coming through clear."
+    },
+    {
+      "id": "RolloutCheck3",
+      "text": "Got you five by five."
+    },
+    {
+      "id": "RolloutCheck4",
+      "text": "Yep, I hear you just fine."
+    },
+    {
+      "id": "RolloutCheck5",
+      "text": "Copy. I've got you clear up here."
     }
   ]
 }

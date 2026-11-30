@@ -7,7 +7,8 @@ internal enum SpotterOverlap { None = 0, Low = 1, High = 2, Both = Low | High }
 internal enum SpotterCall
 {
     None, Inside, Outside, Left, Right, Middle, ClearLow, ClearHigh, ClearLeft, ClearRight, ClearBoth,
-    StillInside, StillOutside, StillLeft, StillRight, StillMiddle, Closing, Wreck, Slow, Green, Yellow, Merge, PitMerge
+    StillInside, StillOutside, StillLeft, StillRight, StillMiddle, Closing, Wreck, Slow, Green, Yellow, Merge, PitMerge,
+    PaceCarOff, CautionWreckAhead, CautionWreckBehind, CautionWreckPlayer
 }
 
 internal struct SpotterTraffic
@@ -34,6 +35,22 @@ internal sealed class PlayerSpotter
             reportedHazard = SpotterCall.None;
             observedOverlap = calledOverlap = SpotterOverlap.None;
             nextSample = overlapChangedAt = nextReminder = nextClosing = 0d;
+        }
+
+        var flagCall = track.ConsumeRaceFlagSpotterCall();
+        if (flagCall != SpotterCall.None)
+        {
+            if (flagCall == SpotterCall.Green)
+                wasGreen = true;
+            else if (IsWreckCautionCall(flagCall))
+            {
+                wasYellow = true;
+                wasGreen = false;
+                // The caution call already warned about the wreck ahead.
+                if (flagCall == SpotterCall.CautionWreckAhead && track.SampleSpotterTraffic().Hazard == SpotterCall.Wreck)
+                    reportedHazard = SpotterCall.Wreck;
+            }
+            return flagCall;
         }
 
         double now = run.PreciseElapsed;
@@ -122,14 +139,8 @@ internal sealed class PlayerSpotter
         _ => repeated ? SpotterCall.StillOutside : SpotterCall.Outside
     };
 
-    internal static int Priority(SpotterCall call) => call switch
-    {
-        SpotterCall.Wreck or SpotterCall.Slow or SpotterCall.Yellow or SpotterCall.Green or
-            SpotterCall.Merge or SpotterCall.PitMerge => 2,
-        SpotterCall.StillInside or SpotterCall.StillOutside or SpotterCall.StillLeft or SpotterCall.StillRight or
-            SpotterCall.StillMiddle or SpotterCall.Closing => 0,
-        _ => 1
-    };
+    internal static bool IsWreckCautionCall(SpotterCall call) => call is
+        SpotterCall.CautionWreckAhead or SpotterCall.CautionWreckBehind or SpotterCall.CautionWreckPlayer;
 
     internal static string Text(SpotterCall call) => call switch
     {
@@ -151,8 +162,12 @@ internal sealed class PlayerSpotter
         SpotterCall.Closing => "Car closing fast behind you.",
         SpotterCall.Wreck => "Wreck ahead! Check up!",
         SpotterCall.Slow => "Slow car ahead! Check up!",
-        SpotterCall.Green => "Green, green, green!",
+        SpotterCall.Green => "Green! Green! Green!",
+        SpotterCall.PaceCarOff => "Coming to green here, be ready.",
         SpotterCall.Yellow => "Yellow's out. Check up.",
+        SpotterCall.CautionWreckAhead => "Wreckin' ahead of you!",
+        SpotterCall.CautionWreckBehind => "Wreckin' behind you!",
+        SpotterCall.CautionWreckPlayer => "We're in it!",
         SpotterCall.Merge => "Hold the apron. Traffic coming.",
         SpotterCall.PitMerge => "Hold there. Traffic coming.",
         _ => string.Empty
@@ -161,6 +176,9 @@ internal sealed class PlayerSpotter
 
 public sealed partial class TrackPreview
 {
+    private float SpotterTrackGap(float from, float to) =>
+        Mathf.Repeat(to - from + lapLength * .5f, lapLength) - lapLength * .5f;
+
     internal SpotterTraffic SampleSpotterTraffic()
     {
         bool roadCourse = definition.majorStyle == "Road";
@@ -198,8 +216,7 @@ public sealed partial class TrackPreview
                 !cars[i].gameObject.activeSelf)
                 continue;
 
-            float ahead = Mathf.Repeat(other.TrackDistance - player.TrackDistance + lapLength * .5f, lapLength) -
-                lapLength * .5f;
+            float ahead = SpotterTrackGap(player.TrackDistance, other.TrackDistance);
             float lateral = drivingLanes[i] - lane;
             float laneSeparation = Mathf.Abs(lateral);
             float width = VehicleCollision001.TrackContactWidth(raceCarHalfWidths, 0, i);

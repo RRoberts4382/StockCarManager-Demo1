@@ -43,6 +43,7 @@ internal sealed class TrackState001Stages
     private TrackPitTraffic.Car pace;
     private bool paceMerged;
     private bool paceReturning;
+    private SpotterCall pendingFlagSpotterCall;
     private readonly float?[] paceWaveByLapOffsets;
     private readonly float[] paceWaveByLaneBlend;
     internal bool PaceWaveByActive { get; private set; }
@@ -112,6 +113,22 @@ internal sealed class TrackState001Stages
     public int FreePassCarIndex => freePassCar;
     public bool HasPaceCar => pace != null;
     internal bool PaceReturning => paceReturning;
+
+    internal SpotterCall ConsumeFlagSpotterCall()
+    {
+        var call = pendingFlagSpotterCall;
+        pendingFlagSpotterCall = SpotterCall.None;
+        return call switch
+        {
+            SpotterCall.PaceCarOff when IsCaution && !RecoveryRedFlag => call,
+            SpotterCall.Green when State == SessionTrackState.TrackOpen => call,
+            _ when PlayerSpotter.IsWreckCautionCall(call) && !RecoveryRedFlag &&
+                (State is SessionTrackState.Caution or SessionTrackState.StageEndingUnderCaution or
+                    SessionTrackState.FinishUnderCaution || StageWhiteOverriddenByCaution) => call,
+            _ => SpotterCall.None
+        };
+    }
+
     internal float PaceExitStation => paceExitStation;
     internal Func<bool, float, float, float, float> PaceTrafficSpeed { get; set; }
     internal float PacePitEntry => peelOffAt;
@@ -274,6 +291,7 @@ internal sealed class TrackState001Stages
             {
                 pace = new TrackPitTraffic.Car { TrackDistance = peelOffAt, InPit = true };
                 paceReturning = true;
+                pendingFlagSpotterCall = SpotterCall.PaceCarOff;
                 float pitSeconds = Mathf.Clamp((paceDistance - peelOffAt) / speed, 0f, seconds);
                 pit.Advance(pace, pitSeconds, PitPaceSpeed(pitSeconds), pit.ParkingDistance);
             }
@@ -668,6 +686,7 @@ internal sealed class TrackState001Stages
         if (lead >= restartAt && paceReturning && caughtUp && fieldSingleFile && RestartRowsReady && restartReady)
         {
             State = SessionTrackState.TrackOpen;
+            pendingFlagSpotterCall = SpotterCall.Green;
             CautionReason = null;
             ReleasingRestartLanes = widenRestartFormationFirst;
             pit.CombinedRoute = false;
@@ -762,7 +781,7 @@ internal sealed class TrackState001Stages
     }
 
     public void RequestCaution(RaceSessionRun run, TrackPitTraffic.Car[] cars, string reason = null,
-        HashSet<int> incidentParticipants = null)
+        HashSet<int> incidentParticipants = null, SpotterCall wreckCall = SpotterCall.None)
     {
         if (!CanRequestCaution || run.HasCheckeredFinish)
             return;
@@ -776,7 +795,7 @@ internal sealed class TrackState001Stages
             earlyStageEnd = Math.Min(run.StageEnd, run.LeaderLaps + 2);
             run.EndStageAt(earlyStageEnd.Value);
             PrepareFormation(run, cars);
-            BeginYellow(NextMarker(cars[leader].TrackDistance + .01f, startLine), run, cars);
+            BeginYellow(NextMarker(cars[leader].TrackDistance + .01f, startLine), run, cars, wreckCall);
             State = SessionTrackState.StageEndingUnderCaution;
             PitOpen = false;
             StageWhiteOverriddenByCaution = remaining == 1;
@@ -790,6 +809,7 @@ internal sealed class TrackState001Stages
             run.FreezeFinish();
             PitOpen = false;
             State = SessionTrackState.FinishUnderCaution;
+            pendingFlagSpotterCall = wreckCall;
             return;
         }
 
@@ -799,10 +819,11 @@ internal sealed class TrackState001Stages
 
         PitOpen = false;
         PrepareFormation(run, cars);
-        BeginYellow(NextMarker(cars[leader].TrackDistance + 0.01f, startLine), run, cars);
+        BeginYellow(NextMarker(cars[leader].TrackDistance + 0.01f, startLine), run, cars, wreckCall);
     }
 
-    private void BeginYellow(float lapAnchor, RaceSessionRun run, TrackPitTraffic.Car[] cars)
+    private void BeginYellow(float lapAnchor, RaceSessionRun run, TrackPitTraffic.Car[] cars,
+        SpotterCall wreckCall = SpotterCall.None)
     {
         pit.CombinedRoute = true;
         cautionField = cars;
@@ -839,6 +860,7 @@ internal sealed class TrackState001Stages
         pace = pit.CreateStalledCar(pit.ParkingDistance);
         paceMerged = false;
         paceReturning = false;
+        pendingFlagSpotterCall = wreckCall;
         PaceWaveByActive = false;
         Array.Clear(paceWaveByLapOffsets, 0, paceWaveByLapOffsets.Length);
         Array.Clear(paceWaveByLaneBlend, 0, paceWaveByLaneBlend.Length);

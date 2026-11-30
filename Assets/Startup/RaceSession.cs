@@ -309,6 +309,7 @@ internal sealed class RaceSessionRun
     public int BonusStageCount => Math.Max(0, stageEndLaps.Length - 1);
     public int StageStartLap { get; private set; }
     internal bool SetupLocked => simulationContext.Event?.SetupLocked == true;
+    internal RaceSession Session => session;
     public bool IsRace => session.kind == RaceSessionKind.Race;
     public double PreciseElapsed { get; private set; }
     public float Elapsed => (float)PreciseElapsed;

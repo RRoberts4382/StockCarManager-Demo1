@@ -1081,12 +1081,13 @@ internal sealed class TrackPitTraffic
         return true;
     }
 
-    public void Advance(Car car, float seconds, float trackSpeed, float stopAt = float.PositiveInfinity)
+    public void Advance(Car car, float seconds, float trackSpeed, float stopAt = float.PositiveInfinity,
+        System.Action beforePitMovement = null)
     {
         float before = car.PitDistance, lane = car.PitLane;
         bool wasInPit = car.InPit;
         UpdateExitClearance(car, stopAt, 0f);
-        AdvanceCore(car, seconds, trackSpeed, stopAt);
+        AdvanceCore(car, seconds, trackSpeed, stopAt, beforePitMovement);
         predictionOffset = 0f;
         // Release the arrival reservation at the stall, even on a zero-speed step.
         if (car.InPit && car.Maneuver && car.ArrivalManeuver && car.FieldIndex >= 0 &&
@@ -1105,7 +1106,7 @@ internal sealed class TrackPitTraffic
         else { car.PitYaw = 0f; car.ActualPitSpeed = 0f; }
     }
 
-    private void AdvanceCore(Car car, float seconds, float trackSpeed, float stopAt)
+    private void AdvanceCore(Car car, float seconds, float trackSpeed, float stopAt, System.Action beforePitMovement)
     {
         float duration = seconds;
         while (seconds > 0f && trackSpeed > 0f)
@@ -1237,6 +1238,13 @@ internal sealed class TrackPitTraffic
                 target = nextSpeedBoundary;
 
             float remaining = (target - car.PitDistance) * distanceScale;
+            // TrafficSpeed and the hold points have cleared this movement. Notify before committing it.
+            if (beforePitMovement != null && speed > 0f && remaining > 0f)
+            {
+                beforePitMovement();
+                beforePitMovement = null;
+            }
+
             if (remaining > speed * seconds)
             {
                 car.Odometer += speed * seconds;

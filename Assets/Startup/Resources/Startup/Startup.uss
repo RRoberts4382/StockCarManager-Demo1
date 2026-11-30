@@ -216,15 +216,15 @@
     background-color: #10151e;
     padding: 3px;
 }
-.track-choice-menu .unity-generic-dropdown-menu__item {
+.track-choice-menu .unity-base-dropdown__item {
     min-height: 24px;
     padding: 2px 8px;
     background-color: #10151e;
 }
-.track-choice-menu .unity-generic-dropdown-menu__item:hover {
+.track-choice-menu .unity-base-dropdown__item:hover {
     background-color: #263e50;
 }
-.track-choice-menu .unity-generic-dropdown-menu__item:disabled {
+.track-choice-menu .unity-base-dropdown__item:disabled {
     opacity: 0.65;
 }
 
@@ -1340,7 +1340,9 @@
 .track-content {
     flex-direction: row;
     justify-content: space-between;
+    align-items: stretch;
     flex-grow: 1;
+    flex-basis: 0;
     min-height: 0;
     padding: 8px 12px 0;
 }
@@ -1379,14 +1381,10 @@
     border-width: 3px;
     border-radius: 7px;
 }
-.in-car-view .track-standings {
-    margin-bottom: 152px;
-}
 .track-standings {
     width: 220px;
     min-height: 0;
     flex-shrink: 0;
-    margin-bottom: 10px;
 }
 .track-standings.standings-collapsed {
     width: 34px;
@@ -1573,6 +1571,7 @@
 }
 .timing-rows {
     flex-grow: 1;
+    flex-basis: 0;
     min-height: 0;
     background-color: rgba(16, 21, 30, 0.82);
 }

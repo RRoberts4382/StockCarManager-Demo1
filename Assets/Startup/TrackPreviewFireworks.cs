@@ -168,7 +168,7 @@ public sealed partial class TrackPreview
         if (!LoadFireworkMaterial())
             return;
 
-        var (first, last) = LocateFireworksBackstretch();
+        var (first, last) = LocateBackstretch();
         // Choose the final complete pass along this backstretch before the initial green.
         float lapOffset = lapLength * Mathf.Floor((raceStart.GreenDistance - last) / lapLength);
         var obstacles = new OutsideBillboardObstacles(transform, cars);
@@ -219,7 +219,7 @@ public sealed partial class TrackPreview
         return sites.Count > 0 ? sites.ToArray() : null;
     }
 
-    private (float First, float Last) LocateFireworksBackstretch()
+    private (float First, float Last) LocateBackstretch()
     {
         // Find the long stretch headed away from the start/finish direction. Use chord
         // headings over several control points so individual spline knots do not break it.
