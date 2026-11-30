@@ -2157,10 +2157,15 @@
     border-color: var(--game-divider);
 }
 
-/* The car stays visible while the two control groups are stacked beside it. */
-.paint-scheme-dialog {
-    width: 832px;
-    max-width: 94%;
+/* The paint editor uses the same frame in the garage and in New Career. */
+.settings-confirmation-dialog.paint-scheme-dialog,
+.career-inline-paint > .settings-frame {
+    width: 100%;
+    max-width: 1600px;
+    height: 100%;
+}
+.settings-confirmation-dialog.paint-scheme-dialog {
+    padding: 12px 28px 8px;
     color: #f5f5f5;
 }
 .paint-scheme-dialog > .settings-group-heading {
@@ -2168,33 +2173,37 @@
     font-size: 25px;
     margin-bottom: 13px;
 }
-.paint-scheme-body {
+.paint-scheme-body,
+.career-inline-paint .career-car-setup-body {
     flex-direction: row;
-    align-items: stretch;
-    flex-shrink: 0;
+    flex-grow: 1;
+    min-height: 0;
 }
-.paint-scheme-car {
+.paint-scheme-car,
+.career-inline-paint .career-car-preview-panel {
     flex-grow: 1;
     flex-basis: 0;
+    min-height: 0;
     min-width: 0;
+    margin-right: 12px;
     justify-content: center;
+}
+.paint-scheme-car {
     align-items: center;
-    margin: 8px 16px 0 0;
+    margin-top: 8px;
     background-color: #151e29;
     border-width: 1px;
     border-color: #253647;
     border-radius: 8px;
 }
 .paint-scheme-car > .car-paint-preview {
-    width: 95%;
-    height: 245px;
-    max-height: 100%;
-    flex-shrink: 1;
     margin: 0;
 }
-.paint-scheme-controls {
+.paint-scheme-controls,
+.career-inline-paint .career-car-paint-controls {
     width: 410px;
     flex-shrink: 0;
+    align-self: flex-start;
 }
 .paint-scheme-group {
     margin-top: 8px;
@@ -2841,29 +2850,12 @@
     height: 110px;
     min-height: 80px;
 }
-.career-inline-paint .career-car-setup-body {
-    flex-direction: row;
-    flex-grow: 1;
-    min-height: 0;
-}
-.career-inline-paint .career-car-preview-panel {
-    flex-grow: 1;
-    flex-basis: 0;
-    min-height: 0;
-    min-width: 0;
-    margin-right: 12px;
-    justify-content: center;
-}
+.paint-scheme-car > .car-paint-preview,
 .career-inline-paint .career-car-preview-panel > .car-paint-preview {
     flex-grow: 1;
     flex-basis: 0;
     height: auto;
     min-height: 0;
-}
-.career-inline-paint .career-car-paint-controls {
-    width: 410px;
-    flex-shrink: 0;
-    align-self: flex-start;
 }
 .paint-scheme-number-input > .unity-base-field__input {
     min-height: 29px;

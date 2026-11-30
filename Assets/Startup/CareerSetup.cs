@@ -800,7 +800,17 @@ internal sealed class TeamCar
     public string rivalRaceNumberText;
     public string playerRaceNumberText;
 
-    internal string RaceNumberText => playerRaceNumberText ?? rivalRaceNumberText;
+    internal string RaceNumberText
+    {
+        get
+        {
+            // Older saves can store an empty string for an unset number override.
+            if (!string.IsNullOrWhiteSpace(playerRaceNumberText))
+                return playerRaceNumberText;
+            return string.IsNullOrWhiteSpace(rivalRaceNumberText) ? null : rivalRaceNumberText;
+        }
+    }
+
     internal string DisplayNumber => RaceNumberText ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture);
     public string rivalDriverId;
     public string rivalTeamName;
@@ -1770,7 +1780,7 @@ internal sealed class CareerSetup
         bool inlinePaint = show && !IsSeriesChangeSetup;
         View.EnableInClassList("career-identity-page", !show);
         View.EnableInClassList("career-inline-paint", inlinePaint);
-        frame.style.maxWidth = inlinePaint ? 1600 : 720;
+        frame.style.maxWidth = inlinePaint ? new StyleLength(StyleKeyword.Null) : new StyleLength(720);
         schemeSelector.style.display = inlinePaint ? DisplayStyle.None : DisplayStyle.Flex;
         paintStatus.style.display = inlinePaint ? DisplayStyle.Flex : DisplayStyle.None;
         inlineTemplatePicker.SetSelection(inlinePaint ? draftPaint.Template : default);

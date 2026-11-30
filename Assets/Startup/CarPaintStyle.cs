@@ -356,7 +356,7 @@ internal static class CarPaintEditor
     public static void Open(VisualElement parent, TeamCar car, string[] sponsors,
         System.Func<TeamCar, string> savePaint, System.Action saved = null, bool careerDraft = false)
     {
-        var paintPreviewThumbnails = CarThumbnails.CreateLargePreview();
+        var paintPreviewThumbnails = CarThumbnails.CreateLargePreview(tighterOrbit: true);
         var original = car.PaintStyle;
         string originalNumber = car.DisplayNumber;
         var previewCar = car.CopyForEditing();
@@ -405,7 +405,7 @@ internal static class CarPaintEditor
             UpdatePreview();
         });
         templatePicker.SetSelection(draft.Template);
-        controls.Add(templatePicker);
+        previewColumn.Add(templatePicker);
         error.AddToClassList("paint-scheme-validation");
         dialog.Add(error);
         var footer = new VisualElement();
