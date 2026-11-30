@@ -30,6 +30,12 @@
                     <ui:Label name="cautionReasonLabel" class="track-caution-reason" picking-mode="Ignore" style="display: none;" />
                 </ui:VisualElement>
                 <ui:VisualElement class="track-header-right">
+                    <ui:VisualElement class="track-header-camera">
+                        <ui:Button name="cycleTrackCameraButton" tooltip="Choose a track camera" class="track-header-icon">
+                            <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Label name="trackCameraAngle" text="Player" class="garage-detail track-camera-angle" picking-mode="Ignore" />
+                    </ui:VisualElement>
                     <ui:Button name="returnToGarageButton" class="track-header-icon" tooltip="Leave and end the current session">
                         <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
                     </ui:Button>
@@ -84,56 +90,64 @@
             </ui:VisualElement>
             <ui:VisualElement class="track-footer-row">
                 <ui:VisualElement class="track-footer-driving">
-                    <ui:VisualElement name="footerThrottle" class="driving-meter track-icon-tooltip-target" tooltip="Throttle 0%">
-                        <ui:VisualElement class="driving-meter-bar"><ui:VisualElement name="footerThrottleFill" class="driving-meter-fill throttle-fill" /></ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="footerBrake" class="driving-meter track-icon-tooltip-target" tooltip="Brake 0%">
-                        <ui:VisualElement class="driving-meter-bar"><ui:VisualElement name="footerBrakeFill" class="driving-meter-fill brake-fill" /></ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="footerFuel" class="driving-meter track-icon-tooltip-target" tooltip="Fuel">
-                        <ui:VisualElement class="driving-meter-bar"><ui:VisualElement name="footerFuelFill" class="driving-meter-fill fuel-fill" /></ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement style="flex-shrink: 0; margin-right: 3px;">
-                        <ui:VisualElement style="flex-direction: row; margin-bottom: 2px;">
-                            <ui:VisualElement name="footerTireLeftFront" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px; margin-right: 2px;">
-                                <ui:VisualElement name="footerTireLeftFrontFill" class="driving-meter-fill" picking-mode="Ignore" />
+                    <ui:VisualElement name="trackDrivingInstruments" class="track-driving-instruments">
+                        <ui:VisualElement class="track-driving-readouts">
+                            <ui:VisualElement class="track-driving-meters">
+                                <ui:VisualElement name="footerThrottle" class="driving-meter track-icon-tooltip-target" tooltip="Throttle 0%">
+                                    <ui:VisualElement class="driving-meter-bar"><ui:VisualElement name="footerThrottleFill" class="driving-meter-fill throttle-fill" /></ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement name="footerBrake" class="driving-meter track-icon-tooltip-target" tooltip="Brake 0%">
+                                    <ui:VisualElement class="driving-meter-bar"><ui:VisualElement name="footerBrakeFill" class="driving-meter-fill brake-fill" /></ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement name="footerFuel" class="driving-meter track-icon-tooltip-target" tooltip="Fuel">
+                                    <ui:VisualElement class="driving-meter-bar"><ui:VisualElement name="footerFuelFill" class="driving-meter-fill fuel-fill" /></ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement style="flex-shrink: 0; margin-right: 3px;">
+                                    <ui:VisualElement style="flex-direction: row; margin-bottom: 2px;">
+                                        <ui:VisualElement name="footerTireLeftFront" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px; margin-right: 2px;">
+                                            <ui:VisualElement name="footerTireLeftFrontFill" class="driving-meter-fill" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="footerTireRightFront" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px;">
+                                            <ui:VisualElement name="footerTireRightFrontFill" class="driving-meter-fill" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement style="flex-direction: row;">
+                                        <ui:VisualElement name="footerTireLeftRear" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px; margin-right: 2px;">
+                                            <ui:VisualElement name="footerTireLeftRearFill" class="driving-meter-fill" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="footerTireRightRear" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px;">
+                                            <ui:VisualElement name="footerTireRightRearFill" class="driving-meter-fill" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
                             </ui:VisualElement>
-                            <ui:VisualElement name="footerTireRightFront" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px;">
-                                <ui:VisualElement name="footerTireRightFrontFill" class="driving-meter-fill" picking-mode="Ignore" />
+                            <ui:Label name="footerMph" text="0.0 MPH" class="track-footer-mph" />
+                            <ui:VisualElement class="track-driving-engine">
+                                <ui:Label name="footerRpm" text="RPM 900" class="track-footer-engine" />
+                                <ui:Label name="footerGear" text="Gear 1" class="track-footer-engine track-footer-gear" />
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:VisualElement style="flex-direction: row;">
-                            <ui:VisualElement name="footerTireLeftRear" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px; margin-right: 2px;">
-                                <ui:VisualElement name="footerTireLeftRearFill" class="driving-meter-fill" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="footerTireRightRear" class="driving-meter-bar track-icon-tooltip-target" style="height: 14px;">
-                                <ui:VisualElement name="footerTireRightRearFill" class="driving-meter-fill" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                        </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Label name="footerMph" text="0.0 MPH" class="track-footer-mph" />
-                    <ui:Label name="footerRpm" text="RPM 900" class="track-footer-engine" />
-                    <ui:Label name="footerGear" text="Gear 1" class="track-footer-engine" />
+                    <ui:Button name="pitSettingsButton" tooltip="Open Pit Stop Setup" class="track-header-icon pit-settings-button">
+                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
+                    </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="driverMessagePanel" class="track-driver-message-panel">
                     <ui:ScrollView name="trackRadioLog" class="track-radio-log"
                                    horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
                 </ui:VisualElement>
-                <ui:Button name="trackAudioButton" text="&#x2699;" tooltip="Adjust Track View audio and radio messages"
-                           class="track-header-icon track-icon-tooltip-target track-audio-button" />
-                <ui:VisualElement class="track-footer-pit">
-                    <ui:Button name="driverRadioButton" tooltip="Send a message to the driver" class="track-header-icon track-driver-radio">
-                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Label text="Radio" class="garage-detail track-driver-radio-label" />
-                    <ui:Button name="cycleTrackCameraButton" tooltip="Choose a track camera" class="track-header-icon">
-                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Label name="trackCameraAngle" text="Player" class="garage-detail" />
-                    <ui:Label name="playerPitStatus" class="garage-detail" />
-                    <ui:Button name="pitSettingsButton" tooltip="Open Pit Stop Setup" class="track-header-icon pit-settings-button">
-                        <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
-                    </ui:Button>
+                <ui:VisualElement class="track-footer-right">
+                    <ui:VisualElement class="track-message-actions">
+                        <ui:VisualElement class="track-footer-radio">
+                            <ui:Button name="driverRadioButton" tooltip="Send a message to the driver" class="track-header-icon">
+                                <ui:VisualElement class="track-icon-art" picking-mode="Ignore" />
+                            </ui:Button>
+                            <ui:Label text="Radio" class="garage-detail track-driver-radio-label" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Button name="trackAudioButton" text="&#x2699;" tooltip="Adjust Track View audio and radio messages"
+                                   class="track-header-icon track-icon-tooltip-target track-audio-button" />
+                    </ui:VisualElement>
+                    <ui:Label name="playerPitStatus" class="garage-detail track-footer-pit-status" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

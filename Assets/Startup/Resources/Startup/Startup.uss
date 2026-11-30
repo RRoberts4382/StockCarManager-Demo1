@@ -145,6 +145,17 @@
     flex-shrink: 0;
     justify-content: flex-end;
 }
+.track-header-camera {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+.track-camera-angle {
+    width: 160px;
+    flex-shrink: 0;
+    margin: 0 0 0 8px;
+    white-space: nowrap;
+}
 .track-playback-area {
     align-items: center;
     flex-shrink: 0;
@@ -269,7 +280,7 @@
 }
 .track-footer-row {
     flex-direction: row;
-    align-items: center;
+    align-items: stretch;
 }
 .track-driver-message-panel {
     width: 33.333%;
@@ -282,12 +293,11 @@
     border-radius: 5px;
 }
 .track-audio-button.track-header-icon {
-    align-self: flex-end;
     width: 26px;
     height: 26px;
     min-width: 26px;
     min-height: 26px;
-    margin: 0 0 1px 5px;
+    margin: 0;
     padding: 0;
     font-size: 16px;
 }
@@ -319,19 +329,59 @@
     overflow: hidden;
     white-space: normal;
 }
-.track-footer-pit > .track-driver-radio {
-    margin: 0 4px 0 0;
-}
-.track-footer-pit > .track-driver-radio-label {
-    flex-shrink: 0;
-    margin-right: 12px;
-}
-.track-footer-driving, .track-footer-pit {
+.track-footer-driving, .track-footer-right {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     flex-grow: 1;
     flex-basis: 0;
     min-width: 0;
+}
+.track-footer-driving {
+    justify-content: space-between;
+}
+.track-driving-instruments, .track-driving-meters, .track-driving-engine {
+    flex-direction: row;
+    align-items: center;
+}
+.track-driving-instruments {
+    flex-shrink: 0;
+}
+.track-driving-readouts {
+    align-items: flex-start;
+}
+.track-driving-meters {
+    align-items: flex-start;
+}
+.track-driving-engine > .track-footer-gear {
+    margin-left: 8px;
+}
+.track-footer-driving > .pit-settings-button {
+    margin: 0 6px 0 8px;
+}
+.track-message-actions {
+    align-self: stretch;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-left: 6px;
+}
+.track-footer-radio {
+    flex-direction: row;
+    align-items: center;
+}
+.track-footer-radio > .track-header-icon {
+    margin: 0 5px 0 0;
+}
+.track-driver-radio-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.track-footer-pit-status {
+    flex-grow: 1;
+    min-width: 0;
+    align-self: center;
+    margin-left: 8px;
+    -unity-text-align: middle-right;
 }
 .driving-meter {
     align-items: center;
@@ -360,33 +410,24 @@
     background-color: #ffcf55;
 }
 .track-footer-mph {
-    min-width: 86px;
-    margin-left: 4px;
+    margin: 2px 0 0;
+    padding: 0;
     font-size: 16px;
     -unity-font-style: bold;
+    white-space: nowrap;
 }
 .track-footer-engine {
-    margin-left: 8px;
+    margin: 0;
+    padding: 0;
     color: #c9d3e0;
     font-size: 13px;
+    white-space: nowrap;
 }
 .track-driver-pace-indicator {
     width: 30px;
     height: 30px;
     flex-shrink: 0;
-    margin-left: 6px;
-}
-.track-footer-pit {
-    justify-content: flex-end;
-}
-.track-footer-pit > Label {
-    margin-right: 8px;
-}
-#cycleTrackCameraButton {
-    margin: 0 12px 0 0;
-}
-.track-footer-pit > .pit-settings-button {
-    margin: 0;
+    margin-right: 6px;
 }
 .track-icon-tooltip {
     display: none;
@@ -1378,6 +1419,8 @@
     width: 220px;
     min-height: 0;
     flex-shrink: 0;
+    margin-bottom: 6px;
+    overflow: hidden;
 }
 .track-standings.standings-collapsed {
     width: 34px;
@@ -1564,8 +1607,10 @@
 }
 .timing-rows {
     flex-grow: 1;
+    flex-shrink: 1;
     flex-basis: 0;
     min-height: 0;
+    overflow: hidden;
     background-color: rgba(16, 21, 30, 0.82);
 }
 .timing-row {

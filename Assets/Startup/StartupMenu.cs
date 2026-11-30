@@ -519,7 +519,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         driverPaceIndicator = TrackIndicatorIcon(tireWear: true, size: 30f);
         driverPaceIndicator.AddToClassList("track-driver-pace-indicator");
         driverPaceIndicator.AddToClassList("track-icon-tooltip-target");
-        drivingInputGear.parent.Insert(drivingInputGear.parent.IndexOf(drivingInputGear) + 1, driverPaceIndicator);
+        trackScreen.Q("trackDrivingInstruments").Insert(0, driverPaceIndicator);
         UpdateDriverPaceIndicator(DriverPaceMode.Normal);
         raceViewport.RegisterCallback<GeometryChangedEvent>(TrackViewportGeometryChanged);
         raceViewport.RegisterCallback<WheelEvent>(ZoomTrack);
