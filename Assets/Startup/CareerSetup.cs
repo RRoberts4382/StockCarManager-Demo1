@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -2069,30 +2071,67 @@ internal sealed class CareerSetup
             definition.scheduleStartDate, definition.scheduleEndDate, definition);
     }
 
-    public void SaveProgress(Career career)
+    public void SaveProgress(Career career) => SaveProgress(career, folder, default, Debug.LogWarning);
+
+    internal async Task SavePreparedCareerAsync(PreparedCareer prepared, bool careerChanged, CancellationToken cancellation)
     {
+        // The caller owns this detached career until the worker finishes writing it.
+        string saveFolder = folder;
+        var warnings = new List<string>();
+        try
+        {
+            await Task.Run(() =>
+            {
+                var current = new FileInfo(prepared.Career.savePath);
+                if (!current.Exists || current.Length != prepared.FileLength || current.LastWriteTimeUtc != prepared.Timestamp)
+                    throw new InvalidOperationException("The save changed while the career was loading. Please try again.");
+                if (careerChanged)
+                    SaveProgress(prepared.Career, saveFolder, cancellation, warnings.Add);
+                else
+                    WriteNormalizedCareerJson(current.FullName, prepared.NormalizedJson, prepared.Timestamp, cancellation);
+            }, cancellation);
+        }
+        finally
+        {
+            foreach (string warning in warnings)
+                Debug.LogWarning(warning);
+        }
+    }
+
+    private static void SaveProgress(Career career, string saveFolder, CancellationToken cancellation,
+        Action<string> reportWarning)
+    {
+        cancellation.ThrowIfCancellationRequested();
         var unassigned = career.AllCars.Where(car => string.IsNullOrEmpty(car.chassisNumber)).ToArray();
         if (unassigned.Length == 0)
         {
-            WriteCareer(career);
+            WriteCareer(career, cancellation);
             return;
         }
 
-        using var allocationLock = new System.Threading.Mutex(false, "StockCarManagerCareerChassis");
+        using var allocationLock = new Mutex(false, "StockCarManagerCareerChassis");
         try
         {
-            allocationLock.WaitOne();
+            if (cancellation.CanBeCanceled)
+            {
+                if (WaitHandle.WaitAny(new[] { allocationLock, cancellation.WaitHandle }) == 1)
+                    cancellation.ThrowIfCancellationRequested();
+            }
+            else
+                allocationLock.WaitOne();
         }
-        catch (System.Threading.AbandonedMutexException)
+        catch (AbandonedMutexException)
         {
             // Ownership transfers to this process when the previous owner exits.
         }
 
         try
         {
+            cancellation.ThrowIfCancellationRequested();
             int lastSequence = career.AllCars.Select(ChassisSequence).DefaultIfEmpty().Max();
-            foreach (string file in Directory.EnumerateFiles(folder, "*.json"))
+            foreach (string file in Directory.EnumerateFiles(saveFolder, "*.json"))
             {
+                cancellation.ThrowIfCancellationRequested();
                 ChassisRoster roster;
                 try
                 {
@@ -2100,7 +2139,7 @@ internal sealed class CareerSetup
                 }
                 catch (ArgumentException ex)
                 {
-                    Debug.LogWarning($"Could not read chassis numbers in {Path.GetFileName(file)}. {ex.Message}");
+                    reportWarning($"Could not read chassis numbers in {Path.GetFileName(file)}. {ex.Message}");
                     continue;
                 }
                 if (roster == null)
@@ -2118,7 +2157,7 @@ internal sealed class CareerSetup
 
             try
             {
-                WriteCareer(career);
+                WriteCareer(career, cancellation);
             }
             catch
             {
@@ -2154,10 +2193,11 @@ internal sealed class CareerSetup
     [Serializable]
     private sealed class NameValue { public string value; }
 
-    private static string NormalizeCareerNames(string json) =>
+    private static string NormalizeCareerNames(string json, CancellationToken cancellation = default) =>
         System.Text.RegularExpressions.Regex.Replace(json,
             @"""(?<key>teamName|seriesName)""\s*:\s*(?<value>""(?:\\.|[^""\\])*"")", match =>
             {
+                cancellation.ThrowIfCancellationRequested();
                 string value = JsonUtility.FromJson<NameValue>("{\"value\":" + match.Groups["value"].Value + "}").value;
                 if (value == LimitName(value)) return match.Value;
                 string encoded = JsonUtility.ToJson(new NameValue { value = LimitName(value) });
@@ -2169,16 +2209,25 @@ internal sealed class CareerSetup
         string json = File.ReadAllText(file);
         string normalized = NormalizeCareerNames(json);
         if (normalized != json)
-        {
-            var timestamp = File.GetLastWriteTimeUtc(file);
-            SeriesSettingsStore.AtomicWrite(file, temporary => File.WriteAllText(temporary, normalized));
-            File.SetLastWriteTimeUtc(file, timestamp);
-        }
+            WriteNormalizedCareerJson(file, normalized, File.GetLastWriteTimeUtc(file), default);
         return normalized;
     }
 
-    private static void WriteCareer(Career career)
+    private static void WriteNormalizedCareerJson(string file, string normalized, DateTime timestamp,
+        CancellationToken cancellation)
     {
+        SeriesSettingsStore.AtomicWrite(file, temporary =>
+        {
+            cancellation.ThrowIfCancellationRequested();
+            File.WriteAllText(temporary, normalized);
+            cancellation.ThrowIfCancellationRequested();
+        });
+        File.SetLastWriteTimeUtc(file, timestamp);
+    }
+
+    private static void WriteCareer(Career career, CancellationToken cancellation)
+    {
+        cancellation.ThrowIfCancellationRequested();
         if (string.IsNullOrWhiteSpace(career.savePath))
             throw new InvalidOperationException("The career has no save-file destination.");
         career.teamName = LimitName(career.teamName);
@@ -2186,7 +2235,8 @@ internal sealed class CareerSetup
         string temporary = career.savePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            File.WriteAllText(temporary, NormalizeCareerNames(JsonUtility.ToJson(career, true)));
+            File.WriteAllText(temporary, NormalizeCareerNames(JsonUtility.ToJson(career, true), cancellation));
+            cancellation.ThrowIfCancellationRequested();
             if (File.Exists(career.savePath))
                 File.Replace(temporary, career.savePath, null);
             else
@@ -2214,6 +2264,7 @@ internal sealed class CareerSetup
 
         [NonSerialized] public string Path;
         [NonSerialized] public DateTime LastSaved;
+        [NonSerialized] public long FileLength;
     }
 
 
@@ -2228,14 +2279,14 @@ internal sealed class CareerSetup
             try
             {
                 var entry = JsonUtility.FromJson<SavedCareer>(ReadCareerJson(file));
-                if (entry == null ||
-                    string.IsNullOrWhiteSpace(entry.teamName) || string.IsNullOrWhiteSpace(entry.seriesId) ||
-                    string.IsNullOrWhiteSpace(entry.seriesName))
+                if (entry == null || !HasSavedCareerIdentity(entry.teamName, entry.seriesId, entry.seriesName))
                     continue;
                 entry.seriesId = RacingSeries.CanonicalId(entry.seriesId);
                 entry.seriesName = RacingSeries.DisplayName(entry.seriesId, entry.seriesName);
-                entry.Path = file;
-                entry.LastSaved = File.GetLastWriteTimeUtc(file);
+                var info = new FileInfo(file);
+                entry.Path = info.FullName;
+                entry.LastSaved = info.LastWriteTimeUtc;
+                entry.FileLength = info.Length;
                 careers.Add(entry);
             }
             catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is UnauthorizedAccessException)
@@ -2247,28 +2298,136 @@ internal sealed class CareerSetup
     }
 
     [Serializable]
-    private sealed class LegacyCareerIdentity
+    private sealed class CareerFileHeader
     {
+        public string teamName;
+        public string seriesId;
+        public string seriesName;
         public string playerName;
+    }
+
+    internal sealed class PreparedCareer
+    {
+        internal PreparedCareer(Career career, string normalizedJson, DateTime timestamp, long fileLength)
+        {
+            Career = career;
+            NormalizedJson = normalizedJson;
+            Timestamp = timestamp;
+            FileLength = fileLength;
+        }
+
+        internal Career Career { get; }
+        internal string NormalizedJson { get; }
+        internal DateTime Timestamp { get; }
+        internal long FileLength { get; }
+    }
+
+    internal Task<PreparedCareer> PrepareLatestCareerAsync(SavedCareer preferred, CancellationToken cancellation,
+        IProgress<float> progress = null)
+    {
+        // Capture only save metadata. The worker never accesses the setup UI or the series catalog.
+        string saveFolder = folder;
+        string preferredPath = preferred?.Path;
+        DateTime preferredTimestamp = preferred?.LastSaved ?? default;
+        long preferredLength = preferred?.FileLength ?? 0;
+        return Task.Run(() => PrepareLatestCareer(saveFolder, preferredPath, preferredTimestamp, preferredLength,
+            cancellation, progress), cancellation);
+    }
+
+    private static async Task<PreparedCareer> PrepareLatestCareer(string saveFolder, string preferredPath,
+        DateTime preferredTimestamp, long preferredLength, CancellationToken cancellation, IProgress<float> progress)
+    {
+        cancellation.ThrowIfCancellationRequested();
+        if (!Directory.Exists(saveFolder))
+            return null;
+
+        var files = new List<FileInfo>();
+        foreach (string path in Directory.EnumerateFiles(saveFolder, "*.json"))
+        {
+            cancellation.ThrowIfCancellationRequested();
+            var file = new FileInfo(path);
+            if (file.Exists)
+                files.Add(file);
+        }
+        progress?.Report(.08f);
+
+        Exception preferredFailure = null;
+        foreach (var file in files.OrderByDescending(item => item.LastWriteTimeUtc)
+                     .ThenBy(item => item.FullName, StringComparer.Ordinal))
+        {
+            cancellation.ThrowIfCancellationRequested();
+            bool isPreferred = string.Equals(file.FullName, preferredPath, StringComparison.OrdinalIgnoreCase);
+            try
+            {
+                DateTime timestamp = file.LastWriteTimeUtc;
+                long length = file.Length;
+                bool verified = isPreferred && timestamp == preferredTimestamp && length == preferredLength;
+                string original = await File.ReadAllTextAsync(file.FullName, cancellation).ConfigureAwait(false);
+                string json = NormalizeCareerNames(original, cancellation);
+                CareerFileHeader header = null;
+                if (!verified)
+                {
+                    // Validate the same identity fields as the career picker without
+                    // deserializing the season and roster of every candidate.
+                    header = JsonUtility.FromJson<CareerFileHeader>(json);
+                    if (header == null || !HasSavedCareerIdentity(header.teamName, header.seriesId, header.seriesName))
+                        continue;
+                }
+                progress?.Report(.32f);
+                var career = ParseCareer(file.FullName, json, header, cancellation, progress);
+                return new PreparedCareer(career, json == original ? null : json, timestamp, length);
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is UnauthorizedAccessException)
+            {
+                if (isPreferred)
+                    preferredFailure = ex;
+            }
+        }
+
+        if (preferredFailure != null)
+            throw new IOException("Could not read the most recent career.", preferredFailure);
+        return null;
     }
 
     public Career LoadSavedCareer(SavedCareer entry)
     {
         string file = GetSavePath(entry);
-        string json = ReadCareerJson(file);
+        return CompleteCareerLoad(ParseCareer(file, ReadCareerJson(file), null, default, null));
+    }
+
+    internal Career CompletePreparedCareer(PreparedCareer prepared) => CompleteCareerLoad(prepared.Career);
+
+    private static Career CompleteCareerLoad(Career career)
+    {
+        career.seriesId = RacingSeries.CanonicalId(career.seriesId);
+        career.seriesName = RacingSeries.DisplayName(career.seriesId, career.seriesName);
+        return career;
+    }
+
+    private static bool HasSavedCareerIdentity(string teamName, string seriesId, string seriesName) =>
+        !string.IsNullOrWhiteSpace(teamName) && !string.IsNullOrWhiteSpace(seriesId) && !string.IsNullOrWhiteSpace(seriesName);
+
+    private static Career ParseCareer(string file, string json, CareerFileHeader header, CancellationToken cancellation,
+        IProgress<float> progress)
+    {
+        cancellation.ThrowIfCancellationRequested();
         var career = JsonUtility.FromJson<Career>(json);
-        if (career == null ||
-            string.IsNullOrWhiteSpace(career.teamName) || string.IsNullOrWhiteSpace(career.seriesId) ||
-            string.IsNullOrWhiteSpace(career.seriesName))
+        if (career == null || !HasSavedCareerIdentity(career.teamName, career.seriesId, career.seriesName))
             throw new IOException("The file does not contain a valid career.");
 
         if ((career.cars?.Count ?? 0) == 0)
             career.cars = new List<TeamCar> { new TeamCar { number = 27 } };
 
         // Read the retired field only while upgrading old result identities and mail.
-        string legacyName = JsonUtility.FromJson<LegacyCareerIdentity>(json)?.playerName;
+        string legacyName = (header ?? JsonUtility.FromJson<CareerFileHeader>(json))?.playerName;
+        var seasons = (career.completedSeasons ?? Enumerable.Empty<SeasonSchedule>()).Append(career.schedule);
+        int total = progress == null ? 0 : (career.inbox?.Count ?? 0) + seasons.Sum(season => season?.races?.Count ?? 0);
+        int done = 0;
+        float lastReport = .55f;
+        progress?.Report(lastReport);
         foreach (var message in career.inbox ?? Enumerable.Empty<TeamMailMessage>())
         {
+            CheckMigrationProgress();
             if (message?.body?.StartsWith("Hi ", StringComparison.Ordinal) != true ||
                 (message.eventId != "driver-welcome" &&
                  message.eventId?.StartsWith("morale-complaint/", StringComparison.Ordinal) != true))
@@ -2279,17 +2438,20 @@ internal sealed class CareerSetup
                 message.body = "Hi team" + message.body.Substring(greetingEnd);
         }
 
-        foreach (var season in (career.completedSeasons ?? Enumerable.Empty<SeasonSchedule>()).Append(career.schedule))
+        foreach (var season in seasons)
         {
+            cancellation.ThrowIfCancellationRequested();
             if (season?.races == null)
                 continue;
             foreach (var race in season.races)
             {
+                CheckMigrationProgress();
                 race?.EnsureStages();
                 if (race?.sessions == null)
                     continue;
                 foreach (var session in race.sessions)
                 {
+                    cancellation.ThrowIfCancellationRequested();
                     if (session == null)
                         continue;
                     MigratePlayerResult(career, race, session, legacyName);
@@ -2299,10 +2461,22 @@ internal sealed class CareerSetup
                 }
             }
         }
-        career.seriesId = RacingSeries.CanonicalId(career.seriesId);
-        career.seriesName = RacingSeries.DisplayName(career.seriesId, career.seriesName);
+        cancellation.ThrowIfCancellationRequested();
         career.savePath = file;
+        progress?.Report(1f);
         return career;
+
+        void CheckMigrationProgress()
+        {
+            cancellation.ThrowIfCancellationRequested();
+            if (total == 0)
+                return;
+            float next = .55f + .44f * ++done / total;
+            if (next - lastReport < .02f)
+                return;
+            progress.Report(next);
+            lastReport = next;
+        }
     }
 
     private static void MigratePlayerResult(Career career, ScheduledRace race, RaceSession session, string legacyName)

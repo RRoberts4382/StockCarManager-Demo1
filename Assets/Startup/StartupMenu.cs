@@ -40,6 +40,9 @@ public sealed partial class StartupMenu : MonoBehaviour
     private Button settingsReturnButton;
     private Button loadCareerButton;
     private Button continueCareerButton;
+    private CareerSetup.SavedCareer latestSavedCareer;
+    private VisualElement continueCareerError;
+    private bool continuingCareer;
     private ScrollView savedCareerList;
     private VisualElement careerPickerDialog;
     private Button newCareerButton;
@@ -1214,7 +1217,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             Destroy(panel);
     }
 
-    private void DisplayGaragePage(int selected, ScheduledRace resultsEvent = null, TeamMailMessage mailMessage = null)
+    private void DisplayGaragePage(int selected, ScheduledRace resultsEvent = null, TeamMailMessage mailMessage = null,
+        bool homeReady = false)
     {
         if (selected < 0)
             return;
@@ -1235,7 +1239,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         bool fitBody = isHome || pageName == "financesPage" || pageName == "shopPage" || pageName == "resultsPage" || pageName == "standingsPage";
         body.contentContainer.style.flexGrow = fitBody ? 1 : 0;
         body.verticalScrollerVisibility = fitBody ? ScrollerVisibility.Hidden : ScrollerVisibility.Auto;
-        if (isHome) RefreshHomeDashboard();
+        if (isHome && !homeReady) RefreshHomeDashboard();
         UpdateGarageBackground(pageName);
         if (pageName == "shopPage" && activeCareer != null)
             RefreshShopCarPicker();
@@ -1268,11 +1272,19 @@ public sealed partial class StartupMenu : MonoBehaviour
     private void RefreshHomeDashboard()
     {
         RefreshMailFooterBadge();
-        if (activeCareer?.schedule == null) return;
+        foreach (var _ in BuildHomeDashboard(activeCareer)) { }
+    }
+
+    private IEnumerable<float> BuildHomeDashboard(Career career)
+    {
+        if (career?.schedule == null) yield break;
         var todo = garageScreen.Q<ScrollView>("homeTodoRows");
         todo.Clear();
-        foreach (var mail in activeCareer.inbox ?? new List<TeamMailMessage>())
+        int mailCount = career.inbox?.Count ?? 0;
+        for (int i = 0; i < mailCount; i++)
         {
+            yield return .18f * i / mailCount;
+            var mail = career.inbox[i];
             if (mail == null || !string.IsNullOrWhiteSpace(mail.mediaOutletId) ||
                 (mail.isRead && !mail.NeedsResponse)) continue;
             var task = AddTask(mail.subject, "mailPage", DrawTodoEmailIcon, navigateOnClick: false);
@@ -1298,12 +1310,12 @@ public sealed partial class StartupMenu : MonoBehaviour
                 task.Add(alert);
             }
         }
-        var nextRace = activeCareer.schedule.races?.FirstOrDefault(race => !race.completed);
+        var nextRace = career.schedule.races?.FirstOrDefault(race => !race.completed);
         var nextTrack = nextRace == null ? null :
             catalog.Find(nextRace.trackId)?.Definition;
         if (nextTrack != null)
         {
-            var bestChassis = RecommendedHomeChassis(nextTrack);
+            var bestChassis = RecommendedHomeChassis(career, nextTrack);
             if (bestChassis != null)
             {
                 var task = AddTask($"Chassis {bestChassis.chassisNumber} for race at {nextRace.trackName}",
@@ -1335,15 +1347,17 @@ public sealed partial class StartupMenu : MonoBehaviour
                 task.tooltip = $"No suitable chassis: your team needs a {type} chassis for {nextRace.trackName}. Open Cars to purchase one.";
             }
         }
-        RefreshHomeNextRacePanels(nextRace, nextTrack);
-        if (!HasDriver(activeCareer)) AddTask("Hire a driver for your team.", "employeesPage");
+        yield return .19f;
+        RefreshHomeNextRacePanels(career, nextRace, nextTrack);
+        if (!HasDriver(career)) AddTask("Hire a driver for your team.", "employeesPage");
         if (todo.childCount == 0)
             todo.Add(SettingsFormStyle.Label("You're all caught up.", "team-home-note"));
 
+        yield return .35f;
         var recent = garageScreen.Q("homeRecentRaceRows");
         recent.Clear();
-        var seasons = (activeCareer.completedSeasons ?? Enumerable.Empty<SeasonSchedule>())
-            .Where(season => season != activeCareer.schedule).Append(activeCareer.schedule);
+        var seasons = (career.completedSeasons ?? Enumerable.Empty<SeasonSchedule>())
+            .Where(season => season != career.schedule).Append(career.schedule);
         var races = seasons.SelectMany(season => season.races ?? Enumerable.Empty<ScheduledRace>())
             .Where(race => race.completed).OrderByDescending(race =>
                 Career.TryReadDate(race.date, out var date) ? date : System.DateTime.MinValue).Take(3);
@@ -1380,14 +1394,14 @@ public sealed partial class StartupMenu : MonoBehaviour
             recent.Add(SettingsFormStyle.Label("No completed races yet.", "team-home-note"));
 
         garageScreen.Q<Label>("homeStandingsHeading").text =
-            careerSetup.SeriesName(activeCareer) + " Points Standings";
+            careerSetup.SeriesName(career) + " Points Standings";
         var rows = garageScreen.Q<ScrollView>("homeStandingsRows");
         var scroll = rows.scrollOffset;
         rows.Clear();
         var totals = new Dictionary<(string Driver, string Team), long>();
         var numbers = new Dictionary<(string Driver, string Team), string>();
         var numberPaint = new Dictionary<(string Driver, string Team), CarPaintStyle>();
-        var roster = TrackPreview.CreateTimingEntries(activeCareer.cars[0], activeCareer);
+        var roster = TrackPreview.CreateTimingEntries(career.cars[0], career);
         foreach (var entry in roster)
         {
             var key = (entry.driverName ?? "Unknown driver", entry.teamName ?? "");
@@ -1395,8 +1409,12 @@ public sealed partial class StartupMenu : MonoBehaviour
             numbers[key] = entry.DisplayCarNumber;
             if (entry.car != null) numberPaint[key] = entry.car.PaintStyle;
         }
-        foreach (var race in activeCareer.schedule.races ?? Enumerable.Empty<ScheduledRace>())
+        var seasonRaces = career.schedule.races;
+        int raceCount = seasonRaces?.Count ?? 0;
+        for (int i = 0; i < raceCount; i++)
         {
+            yield return .45f + .25f * i / raceCount;
+            var race = seasonRaces[i];
             if (!race.completed) continue;
             var results = race.sessions?.Find(session => session.kind == RaceSessionKind.Race)?.results;
             if (results == null) continue;
@@ -1413,9 +1431,10 @@ public sealed partial class StartupMenu : MonoBehaviour
         foreach (var entry in totals.OrderByDescending(entry => entry.Value)
             .ThenBy(entry => entry.Key.Driver, System.StringComparer.OrdinalIgnoreCase))
         {
+            yield return .70f + .29f * position / totals.Count;
             var row = new VisualElement();
             row.AddToClassList("team-home-row");
-            row.EnableInClassList("team-home-player", entry.Key.Team == activeCareer.teamName);
+            row.EnableInClassList("team-home-player", entry.Key.Team == career.teamName);
             position++;
             row.Add(SettingsFormStyle.Label(position.ToString(), "team-home-position"));
             var carNumber = SettingsFormStyle.Label(numbers.TryGetValue(entry.Key, out string number)
@@ -1428,6 +1447,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             rows.Add(row);
         }
         rows.schedule.Execute(() => rows.scrollOffset = scroll);
+        yield return 1f;
 
         Button AddTask(string text, string pageName, System.Action<Painter2D> drawIcon = null, bool navigateOnClick = true)
         {
@@ -1450,12 +1470,12 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
     }
 
-    private TeamCar RecommendedHomeChassis(TrackDefinition track) => track == null ? null :
-        activeCareer.cars.Where(car => car.chassisType == track.TrackCategory)
+    private static TeamCar RecommendedHomeChassis(Career career, TrackDefinition track) => track == null ? null :
+        career.cars.Where(car => car.chassisType == track.TrackCategory)
             .OrderByDescending(car => CrewChiefMail.TrackScore(car, track))
             .ThenBy(car => car.chassisNumber, System.StringComparer.Ordinal).FirstOrDefault();
 
-    private void RefreshHomeNextRacePanels(ScheduledRace race, TrackDefinition track)
+    private void RefreshHomeNextRacePanels(Career career, ScheduledRace race, TrackDefinition track)
     {
         var carPanel = garageScreen.Q("homeSuggestedCarPanel");
         var trackPanel = garageScreen.Q("homeNextRacePanel");
@@ -1470,7 +1490,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             trackPanel.Add(SettingsFormStyle.Label("No upcoming race.", "team-home-note"));
             return;
         }
-        var car = RecommendedHomeChassis(track) ?? activeCareer.cars
+        var car = RecommendedHomeChassis(career, track) ?? career.cars
             .OrderByDescending(candidate => CrewChiefMail.TrackScore(candidate, track))
             .ThenBy(candidate => candidate.chassisNumber, System.StringComparer.Ordinal).FirstOrDefault();
         if (car == null)
@@ -1481,7 +1501,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         {
             var image = new Image
             {
-                image = carThumbnails.Get(car, ActiveSponsorNames(), transparentBackground: true),
+                image = carThumbnails.Get(car, SponsorNames(career), transparentBackground: true),
                 scaleMode = ScaleMode.ScaleToFit,
                 tooltip = $"Double-click to open chassis {car.chassisNumber} in Shop."
             };
@@ -1811,7 +1831,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             next.inbox.Find(mail => mail.eventId == message.eventId).scenarioResponse = option;
             if (next.schedule.season < message.seriesChangeYear)
             {
-                var ranking = SeasonSponsorRanking(activeCareer.schedule);
+                var ranking = SeasonSponsorRanking(activeCareer, activeCareer.schedule);
                 next.previousSeasonRankingYear = next.schedule.season;
                 next.previousSeasonRank = ranking.Rank; next.previousSeasonFieldSize = ranking.FieldSize;
                 catalog.Refresh();
@@ -2395,54 +2415,213 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void RefreshLoadCareerButton()
     {
-        var details = titleScreen.Q<Label>("continueCareerDetails");
+        SetContinueCareerError(null);
         try
         {
-            var latest = careerSetup.ReadSavedCareers().OrderByDescending(entry => entry.LastSaved).FirstOrDefault();
-            var visibility = latest == null ? DisplayStyle.None : DisplayStyle.Flex;
-            titleScreen.Q("continueCareerControls").style.display = visibility;
-            details.style.display = visibility;
-            loadCareerButton.style.display = visibility;
-            loadCareerButton.SetEnabled(latest != null);
-            continueCareerButton.SetEnabled(latest != null);
-            int seasonYear = latest?.SeasonYear ?? 0;
-            string season = seasonYear > 0 ? seasonYear.ToString() : "Season unknown";
-            details.text = latest == null ? string.Empty : $"{latest.teamName} - {season} {latest.seriesName}";
-            continueCareerButton.tooltip = latest == null ? "No saved career to continue." :
-                $"Continue {latest.teamName}, your most recently saved career.";
+            DisplayLatestCareer(careerSetup.ReadSavedCareers().FirstOrDefault());
         }
         catch (System.Exception ex) when (ex is IOException || ex is System.UnauthorizedAccessException)
         {
-            titleScreen.Q("continueCareerControls").style.display = DisplayStyle.None;
-            details.style.display = DisplayStyle.None;
+            DisplayLatestCareer(null);
             loadCareerButton.style.display = DisplayStyle.Flex;
             loadCareerButton.SetEnabled(true);
-            continueCareerButton.SetEnabled(false);
             Debug.LogWarning("Could not list saved careers. " + ex.Message);
         }
     }
 
-    private void ContinueCareer()
+    private void DisplayLatestCareer(CareerSetup.SavedCareer latest)
     {
+        latestSavedCareer = latest;
+        var details = titleScreen.Q<Label>("continueCareerDetails");
+        var visibility = latest == null ? DisplayStyle.None : DisplayStyle.Flex;
+        titleScreen.Q("continueCareerControls").style.display = visibility;
+        details.style.display = visibility;
+        loadCareerButton.style.display = visibility;
+        loadCareerButton.SetEnabled(latest != null);
+        continueCareerButton.SetEnabled(latest != null);
+        int seasonYear = latest?.SeasonYear ?? 0;
+        string season = seasonYear > 0 ? seasonYear.ToString() : "Season unknown";
+        details.text = latest == null ? string.Empty : $"{latest.teamName} - {season} {latest.seriesName}";
+        continueCareerButton.tooltip = latest == null ? "No saved career to continue." :
+            $"Continue {latest.teamName}, your most recently saved career.";
+    }
+
+    private void SetContinueCareerError(string message)
+    {
+        continueCareerError?.RemoveFromHierarchy();
+        continueCareerError = message == null ? null : SettingsFormStyle.ErrorSlot(message);
+        if (continueCareerError != null)
+        {
+            var details = titleScreen.Q<Label>("continueCareerDetails");
+            details.parent.Insert(details.parent.IndexOf(details) + 1, continueCareerError);
+        }
+    }
+
+    private async void ContinueCareer()
+    {
+        if (continuingCareer)
+            return;
+        continuingCareer = true;
+        SetContinueCareerError(null);
+
+        var lifetime = destroyCancellationToken;
+        using var cancellation = System.Threading.CancellationTokenSource.CreateLinkedTokenSource(lifetime);
+        var token = cancellation.Token;
+        var overlay = new VisualElement { name = "continueCareerProgress" };
+        SettingsFormStyle.Apply(overlay);
+        overlay.AddToClassList("settings-confirmation-overlay");
+        var dialog = new VisualElement();
+        dialog.AddToClassList("settings-confirmation-dialog");
+        dialog.AddToClassList("used-car-filter-dialog");
+        dialog.style.width = 360;
+        dialog.Add(SettingsFormStyle.Label("Loading Career", "settings-group-heading"));
+        var wheel = TrackIndicatorIcon(tireWear: true);
+        wheel.style.width = wheel.style.height = 40;
+        wheel.style.alignSelf = Align.Center;
+        dialog.Add(wheel);
+        var status = SettingsFormStyle.Label("Reading saved career...", "settings-operation-session");
+        status.style.whiteSpace = WhiteSpace.Normal;
+        dialog.Add(status);
+        var progress = new ProgressBar { lowValue = 0, highValue = 100 };
+        progress.AddToClassList("settings-operation-progress");
+        dialog.Add(progress);
+        var actions = new VisualElement();
+        actions.AddToClassList("settings-footer");
+        var cancel = SettingsFormStyle.Button("Cancel", null);
+        cancel.tooltip = "Stop loading and return to the startup screen.";
+        cancel.clicked += Cancel;
+        actions.Add(cancel);
+        dialog.Add(actions);
+        overlay.Add(dialog);
+        overlay.RegisterCallback<KeyDownEvent>(evt =>
+        {
+            if (evt.keyCode != KeyCode.Escape) return;
+            Cancel();
+            evt.StopPropagation();
+        }, TrickleDown.TrickleDown);
+        titleScreen.parent.Add(overlay);
+        titleScreen.SetEnabled(false);
+        cancel.Focus();
+        float rotation = 0f;
+        var animation = wheel.schedule.Execute(() =>
+        {
+            rotation = (rotation + 12f) % 360f;
+            wheel.style.rotate = new Rotate(new Angle(rotation));
+        }).Every(30);
+
+        bool opened = false;
+        bool reading = true;
+        var previousCareer = activeCareer;
+        var preferred = latestSavedCareer;
         try
         {
-            var latest = careerSetup.ReadSavedCareers().OrderByDescending(entry => entry.LastSaved).FirstOrDefault();
-            if (latest == null)
+            await Awaitable.NextFrameAsync(token);
+            var readProgress = new System.Progress<float>(fraction =>
             {
-                RefreshLoadCareerButton();
+                if (reading && !token.IsCancellationRequested)
+                    progress.value = Mathf.Max(progress.value, 32f * fraction);
+            });
+            var prepared = await careerSetup.PrepareLatestCareerAsync(preferred, token, readProgress);
+            reading = false;
+            token.ThrowIfCancellationRequested();
+            if (prepared == null)
+            {
+                DisplayLatestCareer(null);
+                SetContinueCareerError("No saved career is available to continue.");
                 return;
             }
-            LoadSavedCareer(latest);
-            if (garageScreen.style.display.value != DisplayStyle.Flex)
+
+            var career = careerSetup.CompletePreparedCareer(prepared);
+            bool careerChanged = false;
+            var prepareSteps = PrepareTeam(career, changed => careerChanged = changed, text => status.text = text);
+            await RunCareerLoadBatches(prepareSteps, progress, 32f, 76f, token);
+            token.ThrowIfCancellationRequested();
+
+            var finishToken = token;
+            if (careerChanged || prepared.NormalizedJson != null)
             {
-                titleScreen.SetEnabled(false);
-                careerPickerDialog.style.display = DisplayStyle.Flex;
+                status.text = "Saving career updates...";
+                progress.value = 77f;
+                try
+                {
+                    await careerSetup.SavePreparedCareerAsync(prepared, careerChanged, token);
+                    // Once the update is saved, finish opening that career.
+                    cancel.SetEnabled(false);
+                    finishToken = lifetime;
+                }
+                catch (System.Exception ex) when (ex is IOException || ex is System.UnauthorizedAccessException)
+                {
+                    Debug.LogWarning("Could not save the updated career. " + ex.Message);
+                }
+            }
+
+            status.text = "Building Team Home...";
+            await RunCareerLoadBatches(BuildHomeDashboard(career), progress, 78f, 98f, finishToken);
+            finishToken.ThrowIfCancellationRequested();
+            cancel.SetEnabled(false);
+            OpenTeamHome(career, homeReady: true);
+            progress.value = 100f;
+            opened = true;
+        }
+        catch (System.OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogException(ex);
+            if (this != null)
+                SetContinueCareerError("Could not continue the career. " + ex.Message);
+        }
+        finally
+        {
+            reading = false;
+            animation.Pause();
+            overlay.RemoveFromHierarchy();
+            continuingCareer = false;
+            if (this != null)
+            {
+                titleScreen.SetEnabled(true);
+                if (opened)
+                    garageTabs[0].Focus();
+                else
+                {
+                    activeCareer = previousCareer;
+                    garageScreen.style.display = DisplayStyle.None;
+                    titleScreen.style.display = DisplayStyle.Flex;
+                    (continueCareerButton.enabledSelf ? continueCareerButton : newCareerButton).Focus();
+                }
             }
         }
-        catch (System.Exception ex) when (ex is IOException || ex is System.UnauthorizedAccessException)
+
+        void Cancel()
         {
-            ToggleSavedCareers();
-            ShowSavedCareers("Could not continue the career. " + ex.Message);
+            if (!cancel.enabledSelf)
+                return;
+            cancel.SetEnabled(false);
+            status.text = "Cancelling...";
+            cancellation.Cancel();
+        }
+    }
+
+    private static async Awaitable RunCareerLoadBatches(IEnumerable<float> steps, ProgressBar progress,
+        float start, float end, System.Threading.CancellationToken cancellation)
+    {
+        var budget = System.Diagnostics.Stopwatch.StartNew();
+        progress.value = start;
+        using var batch = steps.GetEnumerator();
+        while (true)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            if (!batch.MoveNext())
+            {
+                progress.value = end;
+                return;
+            }
+            if (budget.Elapsed.TotalMilliseconds < 5.0)
+                continue;
+            progress.value = Mathf.Lerp(start, end, batch.Current);
+            await Awaitable.NextFrameAsync(cancellation);
+            budget.Restart();
         }
     }
 
@@ -2682,24 +2861,43 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void ShowTeam(Career career)
     {
-        largeCarPreviews.Dispose();
+        bool careerChanged = false;
+        foreach (var _ in PrepareTeam(career, changed => careerChanged = changed)) { }
+        if (careerChanged)
+        {
+            try
+            {
+                careerSetup.SaveProgress(career);
+            }
+            catch (System.Exception ex) when (ex is IOException || ex is System.UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Could not save the updated career. " + ex.Message);
+            }
+        }
+        OpenTeamHome(career);
+        garageTabs[0].Focus();
+    }
+
+    private IEnumerable<float> PrepareTeam(Career career, System.Action<bool> completed,
+        System.Action<string> reportStatus = null)
+    {
+        reportStatus?.Invoke("Preparing cars and staff...");
         var random = new System.Random();
         bool careerChanged = career.InitializeCars(random);
+        yield return .04f;
         careerChanged |= career.InitializeEmployees(random);
         careerChanged |= career.AllCars.Any(car => string.IsNullOrEmpty(car.chassisNumber));
-        careerSetup.View.style.display = DisplayStyle.None;
-        chassisManufacturers = career.SeriesRules.ManufacturerChoices;
-        CancelFireEmployee();
-        SetEmployeeStatus(null);
-        RefreshDriverLabel(career);
-        activeCareer = career;
+        yield return .08f;
         careerChanged |= ScenarioMail.RefreshSeriesChangeChoices(career);
         careerChanged |= RivalRosterStore.ApplyToCareer(career);
         ApplyCareerCarModels(career);
         careerChanged |= career.MigrateSponsorship();
-        DisplayEmployees(career);
-        catalog.Refresh();
-        selectedEvent = null;
+
+        reportStatus?.Invoke("Loading track information...");
+        foreach (float fraction in catalog.RefreshSteps())
+            yield return .14f + .56f * fraction;
+
+        reportStatus?.Invoke("Updating the season schedule...");
         careerChanged |= InitializeFinances(career);
         if (career.schedule == null || career.schedule.season <= 0 ||
             ((career.schedule.races?.Count ?? 0) == 0 && catalog.Entries.Count > 0))
@@ -2708,36 +2906,38 @@ public sealed partial class StartupMenu : MonoBehaviour
                 ? career.schedule.season : System.DateTime.Today.Year);
             careerChanged = true;
         }
-        if (career.schedule.races != null)
+        var races = career.schedule.races;
+        int raceCount = races?.Count ?? 0;
+        var rules = career.SeriesRules;
+        bool noStages = !rules.usesStages;
+        for (int i = 0; i < raceCount; i++)
         {
-            foreach (var race in career.schedule.races)
+            yield return .72f + .16f * i / raceCount;
+            var race = races[i];
+            if (race == null)
+                continue;
+            var track = catalog.Find(race.trackId);
+            var trackName = track?.Definition.name;
+            if (trackName != null && race.trackName != trackName)
             {
-                if (race == null) continue;
-                var trackName = catalog.Find(race.trackId)?.Definition.name;
-                if (trackName == null || race.trackName == trackName) continue;
                 race.trackName = trackName;
                 careerChanged = true;
             }
-
-            bool noStages = !career.SeriesRules.usesStages;
-            foreach (var race in career.schedule.races.Where(race => !race.completed && race.noStages != noStages))
+            if (!race.completed && race.noStages != noStages)
             {
                 race.noStages = noStages;
-                race.EnsureStages(career.SeriesRules.stagePercentages);
+                race.EnsureStages(rules.stagePercentages);
                 careerChanged = true;
             }
-            foreach (var race in career.schedule.races.Where(race => !race.completed || race.purse <= 0))
+            if (track != null && (!race.completed || race.purse <= 0))
             {
-                var track = catalog.Find(race.trackId);
-                if (track == null)
-                    continue;
-                var rules = race.completed ? null : career.SeriesRules;
                 long purse = RaceFinances.PurseForTrack(track.Definition.lengthMiles,
-                    track.Definition.SessionFieldSize(TrackPreview.CarCount), rules);
-                if (race.purse == purse)
-                    continue;
-                race.purse = purse;
-                careerChanged = true;
+                    track.Definition.SessionFieldSize(TrackPreview.CarCount), race.completed ? null : rules);
+                if (race.purse != purse)
+                {
+                    race.purse = purse;
+                    careerChanged = true;
+                }
             }
         }
 
@@ -2751,6 +2951,8 @@ public sealed partial class StartupMenu : MonoBehaviour
             careerChanged = true;
         }
 
+        reportStatus?.Invoke("Preparing team messages...");
+        yield return .89f;
         if (Career.TryReadDate(career.currentDate, out var offerDate) && offerDate.DayOfYear == 1)
             careerChanged |= Merchandising.SendOffer(career, offerDate);
 
@@ -2761,31 +2963,32 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
         careerChanged |= TeamCommunications.AddDriverWelcome(career);
         careerChanged |= CrewChiefMail.SendPreview(career, catalog, RaceCarBlockReason);
+        yield return .95f;
         careerChanged |= ScenarioMail.SendTestToExistingCareer(career);
         if (career.schedule?.races != null)
         {
-            var (rank, fieldSize) = PreviousSeasonSponsorRanking();
+            var (rank, fieldSize) = PreviousSeasonSponsorRanking(career);
             careerChanged |= ScenarioMail.SendSeasonSponsorship(career, rank, fieldSize, test: true);
         }
-        if (careerChanged)
-        {
-            try
-            {
-                careerSetup.SaveProgress(career);
-            }
-            catch (System.Exception ex) when (ex is IOException || ex is System.UnauthorizedAccessException)
-            {
-                Debug.LogWarning("Could not save the updated career. " + ex.Message);
-            }
-        }
-        RefreshTeamCars();
-        RefreshCareerDate();
+        completed(careerChanged);
+        yield return 1f;
+    }
+
+    private void OpenTeamHome(Career career, bool homeReady = false)
+    {
+        largeCarPreviews.Dispose();
+        chassisManufacturers = career.SeriesRules.ManufacturerChoices;
+        CancelFireEmployee();
+        SetEmployeeStatus(null);
+        RefreshDriverLabel(career);
+        activeCareer = career;
+        RefreshCareerDate(refreshHome: false);
         RefreshTeamBalance();
-        RefreshSchedule();
+        RefreshScheduleHeader(selectNext: true);
+        DisplayGaragePage(0, homeReady: homeReady);
+        careerSetup.View.style.display = DisplayStyle.None;
         titleScreen.style.display = DisplayStyle.None;
         garageScreen.style.display = DisplayStyle.Flex;
-        DisplayGaragePage(0);
-        garageTabs[0].Focus();
     }
 
     private void DisplayEmployees(Career career)
@@ -3680,7 +3883,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             var previousCareer = activeCareer;
             try
             {
-                var ranking = SeasonSponsorRanking(activeCareer.schedule);
+                var ranking = SeasonSponsorRanking(activeCareer, activeCareer.schedule);
                 var next = activeCareer.CopyForTransaction();
                 next.previousSeasonRankingYear = next.schedule.season;
                 next.previousSeasonRank = ranking.Rank; next.previousSeasonFieldSize = ranking.FieldSize;
@@ -3789,23 +3992,23 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         if (date.Year < activeCareer.schedule.season || ScenarioMail.HasSeasonSponsorship(activeCareer))
             return;
-        var (rank, fieldSize) = PreviousSeasonSponsorRanking();
+        var (rank, fieldSize) = PreviousSeasonSponsorRanking(activeCareer);
         ScenarioMail.SendSeasonSponsorship(activeCareer, rank, fieldSize);
     }
 
-    private (int Rank, int FieldSize) PreviousSeasonSponsorRanking()
+    private static (int Rank, int FieldSize) PreviousSeasonSponsorRanking(Career career)
     {
-        if (activeCareer.previousSeasonRankingYear == activeCareer.schedule.season - 1)
-            return (activeCareer.previousSeasonRank, activeCareer.previousSeasonFieldSize);
-        var previous = activeCareer.completedSeasons?.Where(season => season.season < activeCareer.schedule.season)
+        if (career.previousSeasonRankingYear == career.schedule.season - 1)
+            return (career.previousSeasonRank, career.previousSeasonFieldSize);
+        var previous = career.completedSeasons?.Where(season => season.season < career.schedule.season)
             .OrderByDescending(season => season.season).FirstOrDefault();
-        return SeasonSponsorRanking(previous);
+        return SeasonSponsorRanking(career, previous);
     }
 
-    private (int Rank, int FieldSize) SeasonSponsorRanking(SeasonSchedule previous)
+    private static (int Rank, int FieldSize) SeasonSponsorRanking(Career career, SeasonSchedule previous)
     {
-        if (previous == null || activeCareer.cars.Count == 0) return (0, 0);
-        var standings = GetStandings(previous);
+        if (previous == null || career.cars.Count == 0) return (0, 0);
+        var standings = GetStandings(career, previous);
         var best = standings.FirstOrDefault(entry => entry.Key.IsPlayer);
         int rank = best.Value > 0 ? standings.FindIndex(entry => entry.Value == best.Value) + 1 : standings.Count;
         return (rank, standings.Count);
@@ -5216,11 +5419,22 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private ScheduledRace NextScheduleEvent => activeCareer?.schedule?.races?.FirstOrDefault(race => !race.completed);
 
+    private ScheduledRace RefreshScheduleHeader(bool selectNext)
+    {
+        var races = activeCareer.schedule.races;
+        var next = NextScheduleEvent;
+        garageScreen.Q<Label>("teamHeaderTrack").text = next == null ? "No upcoming race" : next.trackName;
+        garageScreen.Q<Label>("teamHeaderRaceDate").text = next == null ? string.Empty : RaceDate(next);
+        if (selectNext || selectedEvent == null || races == null || !races.Contains(selectedEvent))
+            selectedEvent = next ?? races?.LastOrDefault();
+        return next;
+    }
+
     private void RefreshSchedule(bool selectNext = false)
     {
         var schedule = activeCareer.schedule;
         var races = schedule.races;
-        var next = NextScheduleEvent;
+        var next = RefreshScheduleHeader(selectNext);
         var nextTrack = next == null ? null : catalog.Find(next.trackId)?.Definition;
         string trackType = nextTrack switch
         {
@@ -5231,11 +5445,6 @@ public sealed partial class StartupMenu : MonoBehaviour
             _ => " (Intermediate)"
         };
         string trackWithType = next == null ? string.Empty : next.trackName + trackType;
-        garageScreen.Q<Label>("teamHeaderTrack").text = next == null ? "No upcoming race" : next.trackName;
-        garageScreen.Q<Label>("teamHeaderRaceDate").text = next == null ? string.Empty : RaceDate(next);
-        if (selectNext || selectedEvent == null || races == null || !races.Contains(selectedEvent))
-            selectedEvent = next ?? races?.LastOrDefault();
-
         garageScreen.Q<Label>("seasonLabel").text = $"{schedule.season} season";
         var rows = garageScreen.Q<ScrollView>("scheduleRows");
         Vector2 scroll = rows.scrollOffset;
@@ -5405,13 +5614,14 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
     }
 
-    private List<KeyValuePair<(int Number, string Team, bool IsPlayer), long>> GetStandings(SeasonSchedule schedule)
+    private static List<KeyValuePair<(int Number, string Team, bool IsPlayer), long>> GetStandings(Career career,
+        SeasonSchedule schedule)
     {
-        string playerTeam = activeCareer.teamName;
-        var roster = TrackPreview.CreateTimingEntries(activeCareer.cars[0], activeCareer);
+        string playerTeam = career.teamName;
+        var roster = TrackPreview.CreateTimingEntries(career.cars[0], career);
         var rivalNumbers = roster.Skip(1).ToDictionary(car => car.ownerEntryId, car => car.carNumber);
         var totals = roster.Skip(1).ToDictionary(car => (Number: car.carNumber, Team: car.teamName, IsPlayer: false), _ => 0L);
-        foreach (var car in activeCareer.cars)
+        foreach (var car in career.cars)
             totals[(car.number, playerTeam, true)] = 0;
 
         if (schedule.races != null)
@@ -7798,7 +8008,7 @@ public sealed partial class StartupMenu : MonoBehaviour
                     (!Career.TryReadDate(activeCareer.currentDate, out var rolloverDate) || rolloverDate < nextSeasonStart))
                     undoRolloverMerchandising = activeCareer.SetSeasonStartDate();
                 ScenarioMail.SendSeasonStart(activeCareer);
-                var ranking = SeasonSponsorRanking(season);
+                var ranking = SeasonSponsorRanking(activeCareer, season);
                 activeCareer.previousSeasonRankingYear = season.season;
                 activeCareer.previousSeasonRank = ranking.Rank;
                 activeCareer.previousSeasonFieldSize = ranking.FieldSize;
@@ -7890,13 +8100,17 @@ public sealed partial class StartupMenu : MonoBehaviour
         garageTabs[shop].Focus();
     }
 
-    private string[] ActiveSponsorNames()
+    private string[] ActiveSponsorNames() => SponsorNames(activeCareer);
+
+    private static string[] SponsorNames(Career career)
     {
-        string sponsor = ActiveSponsorName();
+        string sponsor = SponsorName(career);
         return sponsor == null ? System.Array.Empty<string>() : new[] { sponsor };
     }
 
-    private string ActiveSponsorName() => activeCareer?.PrimarySponsor is SponsorContract contract
+    private string ActiveSponsorName() => SponsorName(activeCareer);
+
+    private static string SponsorName(Career career) => career?.PrimarySponsor is SponsorContract contract
         ? Sponsorships.CompanyName(contract.offer.companyId) : null;
 
     private void OpenTrack(TrackCatalog.Entry track, RaceSession session, bool restart, int carNumber, bool night = false, TeamCar playerCar = null)

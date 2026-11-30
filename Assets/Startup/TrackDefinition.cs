@@ -426,8 +426,15 @@ public sealed class TrackCatalog
 
     public void Refresh()
     {
-        Entries.Clear();
+        foreach (float _ in RefreshSteps()) { }
+    }
+
+    internal IEnumerable<float> RefreshSteps()
+    {
+        // Keep the current catalog available until a complete refresh is ready to publish.
+        var tracks = new List<Entry>();
         var errors = new List<string>();
+        string[] files;
         try
         {
             bool firstRun = !Directory.Exists(Folder);
@@ -439,38 +446,54 @@ public sealed class TrackCatalog
                     File.WriteAllText(Path.Combine(Folder, "1.json"), sample.text);
             }
 
-            var ids = new HashSet<int>();
-            foreach (string file in Directory.EnumerateFiles(Folder, "*.json").OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
+            files = Directory.EnumerateFiles(Folder, "*.json")
+                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+        {
+            errors.Add(ex.Message);
+            files = Array.Empty<string>();
+        }
+
+        yield return .05f;
+
+        var ids = new HashSet<int>();
+        for (int i = 0; i < files.Length; i++)
+        {
+            string file = files[i];
+            try
+            {
+                string json = File.ReadAllText(file);
+                var definition = new TrackDefinition();
+                JsonUtility.FromJsonOverwrite(json, definition);
+                string error = definition.Validate();
+                if (error == null && !ids.Add(definition.id))
+                    error = $"Duplicate ID {definition.id}.";
+                if (error == null)
+                    tracks.Add(new Entry(file, definition, json));
+                else
+                    errors.Add($"{Path.GetFileName(file)}: {error}");
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is UnauthorizedAccessException)
+            {
+                errors.Add($"{Path.GetFileName(file)}: {ex.Message}");
+            }
+
+            yield return .05f + .45f * (i + 1) / files.Length;
+        }
+
+        bool settingsLoaded = true;
+        if (tracks.Count > 0)
+        {
+            float shortest = tracks.Where(entry => !entry.Definition.practicePrototype)
+                .Select(entry => entry.Definition.lengthMiles)
+                .DefaultIfEmpty(tracks.Min(entry => entry.Definition.lengthMiles)).Min();
+            for (int i = 0; i < tracks.Count; i++)
             {
                 try
                 {
-                    string json = File.ReadAllText(file);
-                    var definition = new TrackDefinition();
-                    JsonUtility.FromJsonOverwrite(json, definition);
-                    string error = definition.Validate();
-                    if (error == null && !ids.Add(definition.id))
-                        error = $"Duplicate ID {definition.id}.";
-                    if (error == null)
-                    {
-                        Entries.Add(new Entry(file, definition, json));
-                    }
-                    else
-                        errors.Add($"{Path.GetFileName(file)}: {error}");
-                }
-                catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is UnauthorizedAccessException)
-                {
-                    errors.Add($"{Path.GetFileName(file)}: {ex.Message}");
-                }
-            }
-            if (Entries.Count > 0)
-            {
-                float shortest = Entries.Where(entry => !entry.Definition.practicePrototype)
-                    .Select(entry => entry.Definition.lengthMiles)
-                    .DefaultIfEmpty(Entries.Min(entry => entry.Definition.lengthMiles)).Min();
-                foreach (var entry in Entries)
-                {
-                    TrackRatings.Apply(entry.Definition, shortest);
-                    var track = entry.Definition;
+                    var track = tracks[i].Definition;
+                    TrackRatings.Apply(track, shortest);
                     var saved = ReadTrackSettings(track.id);
                     track.name = saved?.name ?? ReadDisplayName(track.id) ?? track.name;
                     if (saved != null)
@@ -479,14 +502,23 @@ public sealed class TrackCatalog
                     if (weights != null)
                         track.weights = weights;
                 }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    errors.Add(ex.Message);
+                    settingsLoaded = false;
+                    break;
+                }
+
+                yield return .50f + .47f * (i + 1) / tracks.Count;
             }
-            Entries.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.Definition.name, b.Definition.name));
         }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-        {
-            errors.Add(ex.Message);
-        }
+
+        if (settingsLoaded)
+            tracks.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.Definition.name, b.Definition.name));
+        Entries.Clear();
+        Entries.AddRange(tracks);
         Status = string.Join("\n", errors);
+        yield return 1f;
     }
 
     private static string AttributeOverridePath(int id) =>
