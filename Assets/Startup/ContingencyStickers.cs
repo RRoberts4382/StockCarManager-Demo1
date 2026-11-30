@@ -11,18 +11,26 @@ internal static class ContingencyStickers
     private static readonly Dictionary<(string Visual, string Reference), Mesh[]> Meshes = new();
     private static readonly Material[] Materials = new Material[2];
 
-    internal static bool SupportsModel(string model) =>
-        model?.StartsWith("TourModified", StringComparison.Ordinal) != true;
-
     internal static void Apply(Transform car, GameObject model, string visualResource, string referenceModel)
     {
-        if (!SupportsModel(visualResource))
-            return;
-        var key = (visualResource, referenceModel);
+        var key = (model == null ? "" : visualResource ?? model.name, referenceModel);
         if (!Meshes.TryGetValue(key, out var meshes))
         {
-            var renderers = model.GetComponentsInChildren<MeshRenderer>();
-            meshes = new[] { Build(car, renderers, -1), Build(car, renderers, 1) };
+            var renderers = (model == null ? car : model.transform).GetComponentsInChildren<MeshRenderer>();
+            bool openWheel = visualResource?.StartsWith("TourModified", StringComparison.Ordinal) == true;
+            meshes = new Mesh[2];
+            for (int index = 0; index < meshes.Length; index++)
+            {
+                int side = index == 0 ? -1 : 1;
+                if (!openWheel)
+                    meshes[index] = Build(car, renderers, side);
+                if (meshes[index] == null)
+                {
+                    var artwork = openWheel ? MaterialForSide(index)?.mainTexture : null;
+                    float aspect = artwork == null ? 1f : (float)artwork.width / artwork.height;
+                    meshes[index] = SponsorCarDecals.BuildContingencyFallback(car, renderers, side, openWheel, aspect);
+                }
+            }
             Meshes.Add(key, meshes);
         }
 
@@ -33,7 +41,7 @@ internal static class ContingencyStickers
             var material = MaterialForSide(i);
             if (material == null)
                 continue;
-            var decal = new GameObject(RendererName) { layer = model.layer };
+            var decal = new GameObject(RendererName) { layer = model == null ? car.gameObject.layer : model.layer };
             decal.transform.SetParent(car, false);
             decal.AddComponent<MeshFilter>().sharedMesh = meshes[i];
             var renderer = decal.AddComponent<MeshRenderer>();

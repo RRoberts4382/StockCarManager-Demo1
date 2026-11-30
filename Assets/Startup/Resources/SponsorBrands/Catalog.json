@@ -1,0 +1,535 @@
+{
+  "brands": [
+    {
+      "id": "cinder-orchard",
+      "name": "Cinder Orchard",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "sunwake-soda",
+      "name": "Sunwake Soda",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "crackle-stack",
+      "name": "Crackle Stack",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "copper-crumb",
+      "name": "Copper Crumb",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "volt-badger",
+      "name": "Volt Badger",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "gritbeak-tools",
+      "name": "Gritbeak Tools",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "sunspoke-wheels",
+      "name": "Sunspoke Wheels",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "patch-rocket",
+      "name": "Patch Rocket",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "trailcap-supply",
+      "name": "Trailcap Supply",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "moss-kite",
+      "name": "Moss Kite",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "gull-current",
+      "name": "Gull Current",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "cedar-crest-fuel",
+      "name": "Cedar Crest Fuel",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "rivet-rodeo",
+      "name": "Rivet Rodeo",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "meadow-coil",
+      "name": "Meadow Coil",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "wild-spur-feed",
+      "name": "Wild Spur Feed",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "gravel-bloom",
+      "name": "Gravel Bloom",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "parcel-finch",
+      "name": "Parcel Finch",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "prism-wire",
+      "name": "Prism Wire",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "pulse-forge",
+      "name": "Pulse Forge",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "pixel-otter",
+      "name": "Pixel Otter",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "bristle-brush",
+      "name": "Bristle Brush",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "ember-current",
+      "name": "Ember Current",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "fallow-ridge-oil",
+      "name": "Fallow Ridge Oil",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "lantern-stitch",
+      "name": "Lantern Stitch",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "octane-finch",
+      "name": "Octane Finch",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "river-parcel",
+      "name": "River Parcel",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "copper-gauge",
+      "name": "Copper Gauge",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "summit-crate",
+      "name": "Summit Crate",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "lumen-loop",
+      "name": "Lumen Loop",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "bay-birch-soap",
+      "name": "Bay Birch Soap",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "drift-pike",
+      "name": "Drift Pike",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "bramble-spark",
+      "name": "Bramble Spark",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "iron-nest",
+      "name": "Iron Nest",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "tidebound-salt",
+      "name": "Tidebound Salt",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "lime-quarry",
+      "name": "Lime Quarry",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "atlas-tread",
+      "name": "Atlas Tread",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "clover-valve",
+      "name": "Clover Valve",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "shatterglass",
+      "name": "Shatterglass",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "mango-mile",
+      "name": "Mango Mile",
+      "seriesId": "",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "apex-beacon",
+      "name": "Apex Beacon",
+      "seriesId": "nascar-cup",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "cobalt-crown",
+      "name": "Cobalt Crown",
+      "seriesId": "nascar-cup",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "asphalt-ember",
+      "name": "Asphalt Ember",
+      "seriesId": "oreilly-auto-parts",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "relay-rail",
+      "name": "Relay Rail",
+      "seriesId": "oreilly-auto-parts",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "towhorn",
+      "name": "Towhorn",
+      "seriesId": "craftsman-truck",
+      "companyId": -1,
+      "primary": "#123152",
+      "secondary": "#03ABAE",
+      "trim": "#F58225"
+    },
+    {
+      "id": "boxbolt",
+      "name": "Boxbolt",
+      "seriesId": "craftsman-truck",
+      "companyId": -1,
+      "primary": "#4F286B",
+      "secondary": "#EE4140",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "arc-lantern",
+      "name": "Arc Lantern",
+      "seriesId": "tour-modified",
+      "companyId": -1,
+      "primary": "#154A38",
+      "secondary": "#01A761",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "dash-birch",
+      "name": "Dash Birch",
+      "seriesId": "tour-modified",
+      "companyId": -1,
+      "primary": "#3E1E5A",
+      "secondary": "#A1258F",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "barn-ember",
+      "name": "Barn Ember",
+      "seriesId": "cars-tour",
+      "companyId": -1,
+      "primary": "#163C73",
+      "secondary": "#0267B4",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "creek-spool",
+      "name": "Creek Spool",
+      "seriesId": "cars-tour",
+      "companyId": -1,
+      "primary": "#6A1D2F",
+      "secondary": "#ED1F27",
+      "trim": "#71BD44"
+    },
+    {
+      "id": "summit-volt",
+      "name": "Summit Volt",
+      "seriesId": "",
+      "companyId": 1000,
+      "primary": "#134847",
+      "secondary": "#8CD52B",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "crimson-kettle",
+      "name": "Crimson Kettle",
+      "seriesId": "",
+      "companyId": 1001,
+      "primary": "#B51A32",
+      "secondary": "#F8EFE4",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "alder-torque",
+      "name": "Alder Torque",
+      "seriesId": "",
+      "companyId": 1002,
+      "primary": "#077443",
+      "secondary": "#222632",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "blue-mesa-freight",
+      "name": "Blue Mesa Freight",
+      "seriesId": "",
+      "companyId": 1003,
+      "primary": "#22419B",
+      "secondary": "#F1F1F1",
+      "trim": "#F58225"
+    },
+    {
+      "id": "limecrest-energy",
+      "name": "Limecrest Energy",
+      "seriesId": "",
+      "companyId": 1004,
+      "primary": "#203139",
+      "secondary": "#71BD44",
+      "trim": "#EE4140"
+    },
+    {
+      "id": "pine-peak-gear",
+      "name": "Pine Peak Gear",
+      "seriesId": "",
+      "companyId": 1005,
+      "primary": "#5D2F93",
+      "secondary": "#2D7669",
+      "trim": "#F8A61B"
+    },
+    {
+      "id": "amber-arc",
+      "name": "Amber Arc",
+      "seriesId": "",
+      "companyId": 1006,
+      "primary": "#C3530C",
+      "secondary": "#263B4A",
+      "trim": "#FEDE1A"
+    },
+    {
+      "id": "nightjar-wireless",
+      "name": "Nightjar Wireless",
+      "seriesId": "",
+      "companyId": 1007,
+      "primary": "#271B48",
+      "secondary": "#F8A61B",
+      "trim": "#03ABAE"
+    },
+    {
+      "id": "tangerine-trail",
+      "name": "Tangerine Trail",
+      "seriesId": "",
+      "companyId": 1008,
+      "primary": "#EF721F",
+      "secondary": "#00747B",
+      "trim": "#A1258F"
+    },
+    {
+      "id": "iron-orchard",
+      "name": "Iron Orchard",
+      "seriesId": "",
+      "companyId": 1009,
+      "primary": "#543276",
+      "secondary": "#242C36",
+      "trim": "#EE4140"
+    }
+  ]
+}

@@ -826,14 +826,16 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     public void Initialize(TrackDefinition track, int playerCarNumber) => Initialize(track, playerCarNumber, null);
 
-    internal void Initialize(TrackDefinition track, int playerCarNumber, string[] sponsorNames, TeamCar playerCar = null, bool night = false, IReadOnlyList<TeamCar> rivalCars = null) =>
-        InitializeTrack(track, playerCarNumber, sponsorNames, playerCar, night, rivalCars, track.SessionFieldSize(CarCount));
+    internal void Initialize(TrackDefinition track, int playerCarNumber, string[] sponsorNames, TeamCar playerCar = null, bool night = false, IReadOnlyList<TeamCar> rivalCars = null, string rivalSeriesId = null) =>
+        InitializeTrack(track, playerCarNumber, sponsorNames, playerCar, night, rivalCars, track.SessionFieldSize(CarCount),
+            rivalSeriesId: rivalSeriesId);
 
     internal void InitializeSolo(TrackDefinition track, string[] sponsorNames, TeamCar playerCar, bool night) =>
         InitializeTrack(track, playerCar.number, sponsorNames, playerCar, night, null, 1, soloTestSession: true);
 
     private void InitializeTrack(TrackDefinition track, int playerCarNumber, string[] sponsorNames, TeamCar playerCar,
-        bool night, IReadOnlyList<TeamCar> rivalCars, int fieldSize, bool soloTestSession = false)
+        bool night, IReadOnlyList<TeamCar> rivalCars, int fieldSize, bool soloTestSession = false,
+        string rivalSeriesId = null)
     {
         surfaceMaterial = Resources.Load<Material>("Startup/TrackSurface");
         if (surfaceMaterial == null)
@@ -1024,6 +1026,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         int playerLivery = Mathf.Clamp(playerCarNumber - 27, 0, cars.Length - 1);
         int[] gridNumbers = GridNumbers(playerCarNumber, rivalCars, playerCar?.playerRaceNumberText);
+        string sponsorSeries = rivalSeriesId ?? RacingSeries.ForId(null).id;
         for (int i = 0; i < cars.Length; i++)
         {
             cars[i] = CreateObject(i == 0 ? $"No. {playerCar?.DisplayNumber ?? playerCarNumber.ToString()}" : $"Rival {i}", transform).transform;
@@ -1047,8 +1050,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             renderedCarPaint[i] = (hoodAndTrunkPaint.color, bodyPaint.color);
             scoringPaint[i] = playerPaint;
             string numberText = i == 0 || gridNumbers[i] > 99 ? liveryCar?.RaceNumberText : null;
+            var rivalSponsor = i == 0 ? null : SponsorBrandCatalog.RivalFor(sponsorSeries, i);
+            var carSponsors = i == 0 ? sponsorNames : rivalSponsor == null ? null : new[] { rivalSponsor.Id };
             InitializeCarVisualLods(i, modelResource, gridNumbers[i], numberText, hoodAndTrunkPaint, bodyPaint,
-                glass, rubber, i == 0 ? sponsorNames : null, playerPaint);
+                glass, rubber, carSponsors, playerPaint);
         }
         carGlass = glass;
         for (int i = 0; i < cars.Length; i++)
@@ -7122,7 +7127,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         var matteMaterials = new Dictionary<Material, Material>();
         var scoreboardPaint = definition.id == NorthWilkesboroTrackId
             ? Resources.Load<Material>("Startup/NorthWilkesboroSign") : null;
-        foreach (var renderer in scenery.GetComponentsInChildren<Renderer>())
+        var sceneryRenderers = scenery.GetComponentsInChildren<Renderer>();
+        ApplyAuthoredSponsorBillboards(sceneryRenderers);
+        foreach (var renderer in sceneryRenderers)
         {
             if (renderer.name.StartsWith("Catch fence", System.StringComparison.Ordinal))
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -8796,8 +8803,6 @@ public sealed partial class TrackPreview : MonoBehaviour
         var model = CreateRaceCarModel(car, hoodAndTrunkPaint, bodyPaint, glass, rubber, visualResource, out float halfWidth,
             useFordAtlas ? template : null, templateAssets, referenceModel,
             carType.InteriorForVisualModel(typeResource, visualResource), carType.InteriorForVisualModel(typeResource, referenceModel));
-        if (model != null && paintStyle?.ShowContingencyStickers == true)
-            ContingencyStickers.Apply(car, model, visualResource, referenceModel);
         measureHalfWidth?.Invoke(halfWidth);
         if (model == null)
         {
@@ -8809,6 +8814,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             Box("Front tires", car, new Vector3(0f, 0.22f, 0.87f), new Vector3(1.8f, 0.41f, 0.5f), rubber);
             Box("Rear tires", car, new Vector3(0f, 0.22f, -0.87f), new Vector3(1.8f, 0.41f, 0.5f), rubber);
         }
+        ContingencyStickers.Apply(car, model, visualResource, referenceModel);
+        // Paint wrapping installs meshes with no readable vertex data. Project decals first.
+        string sponsorName = sponsorNames is { Length: > 0 } ? sponsorNames[0] : null;
+        var sponsorBrand = string.IsNullOrWhiteSpace(sponsorName) ? null : SponsorBrandCatalog.Find(sponsorName);
+        bool branded = sponsorBrand != null && SponsorCarDecals.Apply(car, model, visualResource, referenceModel, sponsorBrand);
         bool wrapped = !useFordAtlas && paintStyle.HasValue &&
             CarPaintStyle.Apply(car, hoodAndTrunkPaint, bodyPaint, paintStyle.Value, retainPaint,
                 template?.Texture, generatedPaintTexture);
@@ -8826,11 +8836,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         AddSideNumber(carType.rightNumber, carType.rightNumberYaw);
         AddSideNumber(carType.leftNumber, carType.leftNumberYaw);
 
-        if (sponsorNames?.Length > 0 && !string.IsNullOrEmpty(sponsorNames[0]))
+        if (!branded && !string.IsNullOrWhiteSpace(sponsorName))
         {
             var anchor = System.Array.Find(modelNodes, node => node.name == "HoodSponsor");
             var position = anchor == null ? new Vector3(0f, 0.686f, 0.975f) : car.InverseTransformPoint(anchor.position);
-            AddSponsor(sponsorNames[0], position, hoodAndTrunkPaint);
+            AddSponsor(sponsorBrand?.Name ?? sponsorName, position, hoodAndTrunkPaint);
         }
 
         void AddSideNumber(CarModelPosition placement, float yawOffset)

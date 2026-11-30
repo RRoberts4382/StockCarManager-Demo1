@@ -64,7 +64,11 @@ internal static class Sponsorships
         "Systems", "Lubricants"
     };
 
-    public static string CompanyName(int id) => Brands[id / Industries.Length] + " " + Industries[id % Industries.Length];
+    public static string CompanyName(int id) => SponsorBrandCatalog.PlayerFor(id)?.Name ??
+        (id >= 0 && id < Brands.Length * Industries.Length
+            ? Brands[id / Industries.Length] + " " + Industries[id % Industries.Length]
+            : "Unknown Sponsor");
+
     // Replace contracts so callers can restore the previous state if writing the save fails.
     public static SponsorContract Settle(SponsorContract contract,
         int finishPosition, int seasonYear, out long income, out List<SponsorRacePayment> payments)
@@ -90,7 +94,8 @@ internal static class Sponsorships
         int raceCount, int rank, int fieldSize, Random random, RacingSeries series, Driver driver = null)
     {
         int? signedCompany = contract?.offer?.companyId;
-        var companies = Enumerable.Range(0, Brands.Length * Industries.Length).Where(id => id != signedCompany).ToList();
+        var companies = SponsorBrandCatalog.PlayerBrands.Select(company => company.CompanyId)
+            .Where(id => id != signedCompany).ToList();
         double standing = fieldSize > 1 ? Math.Clamp((fieldSize - rank) / (double)(fieldSize - 1), 0, 1) : 0;
         double audience = (Math.Clamp(driver?.SocialMediaXp ?? .5f, 0f, 1f) +
             Math.Clamp(driver?.Charisma ?? .5f, 0f, 1f)) / 2d;

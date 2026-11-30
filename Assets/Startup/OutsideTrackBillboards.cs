@@ -7,6 +7,11 @@ public sealed partial class TrackPreview
 {
     private const float BillboardWidth = 15.5f;
     private const float BillboardSetback = 4.5f;
+    private readonly Dictionary<Texture2D, Material> sponsorBillboardArtMaterials = new();
+    private readonly Dictionary<Color32, Material> sponsorBillboardPaints = new();
+    private Shader sponsorBillboardShader;
+    private Mesh sponsorBillboardQuad;
+    private int authoredSponsorBillboardCount;
 
     private static readonly (string Name, Color32 Panel, Color32 Accent)[] BillboardSponsors =
     {
@@ -108,8 +113,11 @@ public sealed partial class TrackPreview
             int theme = index % BillboardSponsors.Length;
             var sponsor = BillboardSponsors[theme];
             string product = BillboardProducts[(theme + index / BillboardSponsors.Length) % BillboardProducts.Length];
-            Material panel = backgrounds[theme] ??= MakeBillboardPaint(sponsor.Panel, .36f);
-            Material accent = accents[theme] ??= MakeBillboardPaint(sponsor.Accent, .52f);
+            int sponsorIndex = authoredSponsorBillboardCount + index;
+            var brand = GetBillboardBrand(sponsorIndex);
+            Material panel = brand != null
+                ? GetSponsorBillboardPaint(SponsorBillboardFaceColor(brand, sponsorIndex))
+                : (backgrounds[theme] ??= MakeBillboardPaint(sponsor.Panel, .36f));
             var board = CreateObject($"{venue} track-facing billboard {index + 1:00}", transform).transform;
             board.SetLocalPositionAndRotation(foot, Quaternion.LookRotation(outward, Vector3.up));
             sites.Add(new IowaParkingSpace(foot, board.localRotation, BillboardWidth * .5f, 3.7f));
@@ -129,16 +137,368 @@ public sealed partial class TrackPreview
                 if (!float.IsNegativeInfinity(cap))
                     height = cap - foot.y + 1.9f + .15f;
             }
-            Box("Billboard panel", board, Vector3.up * height, new Vector3(BillboardWidth, 3.8f, .27f), panel);
-            Box("Billboard accent stripe", board, new Vector3(0f, height - 1.70f, -.145f),
-                new Vector3(BillboardWidth - .36f, .24f, .06f), accent);
+            const float panelHeight = 3.8f;
+            Box("Billboard panel", board, Vector3.up * height, new Vector3(BillboardWidth, panelHeight, .27f), panel);
             for (int side = -1; side <= 1; side += 2)
                 Box("Billboard support", board, new Vector3(side * 4.65f, (height - 1.4f) * .5f, .22f),
                     new Vector3(.31f, height - 1.4f, .40f), steel);
+            if (brand != null)
+            {
+                AddSponsorBillboardArtwork(board, brand, sponsorIndex,
+                    new Vector3(0f, height, -.18f), BillboardWidth, panelHeight);
+                return;
+            }
+            Material accent = accents[theme] ??= MakeBillboardPaint(sponsor.Accent, .52f);
             AddBillboardLogo(board, height, index, accent, paper, panel);
             AddBillboardText(board, "Billboard sponsor", sponsor.Name, new Vector3(1.55f, height + .43f, -.187f), 1.18f, Color.white, font);
             AddBillboardText(board, "Billboard product", product, new Vector3(1.55f, height - .67f, -.187f), .48f, sponsor.Accent, font);
         }
+    }
+
+    private void ApplyAuthoredSponsorBillboards(Renderer[] renderers)
+    {
+        // Some imported boards have a separate accent mesh in front of the face.
+        foreach (var renderer in renderers)
+        {
+            string name = renderer.name;
+            if (name.Contains("billboard", StringComparison.OrdinalIgnoreCase) &&
+                name.Contains("accent stripe", StringComparison.OrdinalIgnoreCase))
+                renderer.enabled = false;
+        }
+
+        if (customLayout == null || SponsorBrandCatalog.All.Count == 0)
+            return;
+
+        var lettering = Array.FindAll(renderers, renderer =>
+        {
+            string name = renderer.name;
+            return name.Contains("billboard", StringComparison.OrdinalIgnoreCase) &&
+                name.Contains("lettering", StringComparison.OrdinalIgnoreCase) ||
+                name.StartsWith("Michigan ad ", StringComparison.OrdinalIgnoreCase);
+        });
+
+        foreach (var renderer in renderers)
+        {
+            string name = renderer.name;
+            if (renderer is not MeshRenderer || !renderer.enabled ||
+                (!name.Contains("billboard", StringComparison.OrdinalIgnoreCase) &&
+                    !name.StartsWith("Backstretch fictional ad", StringComparison.OrdinalIgnoreCase)))
+                continue;
+
+            var filter = renderer.GetComponent<MeshFilter>();
+            var mesh = filter != null ? filter.sharedMesh : null;
+            if (mesh == null)
+                continue;
+
+            Matrix4x4 toTrack = transform.worldToLocalMatrix * renderer.transform.localToWorldMatrix;
+            string baseName = WithoutBillboardImportSuffix(name);
+            bool isPanel = baseName.EndsWith(" panel", StringComparison.OrdinalIgnoreCase) ||
+                baseName.EndsWith(" face", StringComparison.OrdinalIgnoreCase) ||
+                baseName.Equals("Backstretch fictional ad", StringComparison.OrdinalIgnoreCase);
+            if (isPanel)
+            {
+                if (mesh.isReadable)
+                    AddPanel(Array.ConvertAll(mesh.vertices, toTrack.MultiplyPoint3x4), mesh.triangles);
+                else
+                    AddBoundsPanel(mesh.bounds, toTrack);
+                continue;
+            }
+
+            if (!mesh.isReadable)
+                continue;
+
+            var slots = renderer.sharedMaterials;
+            Vector3[] vertices = null;
+            for (int slot = 0; slot < Mathf.Min(slots.Length, mesh.subMeshCount); slot++)
+            {
+                string materialName = slots[slot] != null ? slots[slot].name : string.Empty;
+                if (!materialName.StartsWith("Michigan ad panel ", StringComparison.OrdinalIgnoreCase) &&
+                    !materialName.StartsWith("Billboard ad panel ", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                vertices ??= Array.ConvertAll(mesh.vertices, toTrack.MultiplyPoint3x4);
+                foreach (var panel in SplitBillboardPanels(vertices, mesh.GetTriangles(slot)))
+                    AddPanel(vertices, panel);
+            }
+        }
+
+        void AddBoundsPanel(Bounds bounds, Matrix4x4 toTrack)
+        {
+            // Some single-board FBX meshes, including Dover, discard their vertex arrays at import.
+            Vector3 min = bounds.min;
+            Vector3 max = bounds.max;
+            var corners = new[]
+            {
+                new Vector3(min.x, min.y, min.z), new Vector3(min.x, max.y, min.z),
+                new Vector3(max.x, max.y, min.z), new Vector3(max.x, min.y, min.z),
+                new Vector3(min.x, min.y, max.z), new Vector3(min.x, max.y, max.z),
+                new Vector3(max.x, max.y, max.z), new Vector3(max.x, min.y, max.z)
+            };
+            AddPanel(Array.ConvertAll(corners, toTrack.MultiplyPoint3x4),
+                new[] { 0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7,
+                    0, 4, 5, 0, 5, 1, 3, 7, 6, 3, 6, 2 });
+        }
+
+        void AddPanel(Vector3[] vertices, IReadOnlyList<int> triangles)
+        {
+            float largestFace = 0f;
+            Vector3 normal = Vector3.zero;
+            Vector3 faceSample = Vector3.zero;
+            for (int i = 0; i < triangles.Count; i += 3)
+            {
+                Vector3 a = vertices[triangles[i]];
+                Vector3 b = vertices[triangles[i + 1]];
+                Vector3 c = vertices[triangles[i + 2]];
+                Vector3 cross = Vector3.Cross(b - a, c - a);
+                if (cross.sqrMagnitude <= largestFace || Mathf.Abs(cross.normalized.y) > .15f)
+                    continue;
+
+                largestFace = cross.sqrMagnitude;
+                normal = Vector3.ProjectOnPlane(cross, Vector3.up).normalized;
+                faceSample = (a + b + c) / 3f;
+            }
+            if (largestFace == 0f)
+                return;
+
+            float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, faceSample);
+            Vector3 trackPosition = TrackPoint(station, 0f, out _, out _);
+            if (Vector3.Dot(trackPosition - faceSample, normal) < 0f)
+                normal = -normal;
+            Vector3 right = Vector3.Cross(normal, Vector3.up);
+            float low = float.PositiveInfinity;
+            float high = float.NegativeInfinity;
+            float left = float.PositiveInfinity;
+            float rightEdge = float.NegativeInfinity;
+            float front = float.NegativeInfinity;
+            float back = float.PositiveInfinity;
+            foreach (int vertex in triangles)
+            {
+                Vector3 point = vertices[vertex];
+                low = Mathf.Min(low, point.y);
+                high = Mathf.Max(high, point.y);
+                float horizontal = Vector3.Dot(point, right);
+                left = Mathf.Min(left, horizontal);
+                rightEdge = Mathf.Max(rightEdge, horizontal);
+                float depth = Vector3.Dot(point, normal);
+                front = Mathf.Max(front, depth);
+                back = Mathf.Min(back, depth);
+            }
+            float width = rightEdge - left;
+            float height = high - low;
+            if (width < 1f || height < .45f || front - back > Mathf.Min(width, height) * .35f)
+                return;
+
+            int index = authoredSponsorBillboardCount++;
+            var brand = GetBillboardBrand(index);
+            if (brand == null)
+                return;
+            Vector3 center = right * ((left + rightEdge) * .5f) +
+                Vector3.up * ((low + high) * .5f) + normal * front;
+            var sign = CreateObject($"Authored sponsor billboard {index + 1:00}", transform).transform;
+            sign.SetLocalPositionAndRotation(center, Quaternion.LookRotation(-normal, Vector3.up));
+            const float faceScale = .995f;
+            var face = CreateSponsorBillboardQuad("Sponsor billboard face", sign);
+            face.transform.localPosition = new Vector3(0f, 0f, -.012f);
+            face.transform.localScale = new Vector3(width * faceScale, height * faceScale, 1f);
+            face.sharedMaterial = GetSponsorBillboardPaint(SponsorBillboardFaceColor(brand, index));
+            AddSponsorBillboardArtwork(sign, brand, index,
+                new Vector3(0f, 0f, -.024f), width * faceScale, height * faceScale);
+
+            foreach (var detail in lettering)
+            {
+                if (!detail.enabled)
+                    continue;
+                Vector3 local = sign.InverseTransformPoint(detail.bounds.center);
+                if (Mathf.Abs(local.x) <= width * .52f && Mathf.Abs(local.y) <= height * .56f &&
+                    Mathf.Abs(local.z) <= Mathf.Max(.14f, height * .09f))
+                    detail.enabled = false;
+            }
+        }
+    }
+
+    private static string WithoutBillboardImportSuffix(string name)
+    {
+        // Imported Blender duplicates conventionally carry a numeric suffix such as .001.
+        int dot = name.LastIndexOf('.');
+        if (dot < 0 || dot == name.Length - 1)
+            return name;
+        for (int i = dot + 1; i < name.Length; i++)
+            if (!char.IsDigit(name[i]))
+                return name;
+        return name.Substring(0, dot);
+    }
+
+    private static IEnumerable<List<int>> SplitBillboardPanels(Vector3[] vertices, int[] triangles)
+    {
+        // UV and normal seams can give the same physical corner several imported vertex indices.
+        var cornerOwners = new Dictionary<Vector3, int>();
+        int[] parents = new int[triangles.Length / 3];
+        for (int triangle = 0; triangle < parents.Length; triangle++)
+        {
+            parents[triangle] = triangle;
+            for (int i = 0; i < 3; i++)
+            {
+                Vector3 corner = vertices[triangles[triangle * 3 + i]];
+                if (cornerOwners.TryGetValue(corner, out int owner))
+                    parents[FindRoot(triangle)] = FindRoot(owner);
+                else
+                    cornerOwners.Add(corner, triangle);
+            }
+        }
+
+        var panels = new Dictionary<int, List<int>>();
+        for (int triangle = 0; triangle < parents.Length; triangle++)
+        {
+            int root = FindRoot(triangle);
+            if (!panels.TryGetValue(root, out var panel))
+            {
+                panel = new List<int>();
+                panels.Add(root, panel);
+            }
+            for (int i = 0; i < 3; i++)
+                panel.Add(triangles[triangle * 3 + i]);
+        }
+        return panels.Values;
+
+        int FindRoot(int triangle)
+        {
+            while (parents[triangle] != triangle)
+            {
+                parents[triangle] = parents[parents[triangle]];
+                triangle = parents[triangle];
+            }
+            return triangle;
+        }
+    }
+
+    private SponsorBrand GetBillboardBrand(int index)
+    {
+        var brands = SponsorBrandCatalog.All;
+        if (brands.Count == 0 ||
+            (sponsorBillboardShader ??= Resources.Load<Shader>("Startup/ContingencyDecal")) == null)
+            return null;
+
+        uint venue = unchecked((uint)definition.id);
+        var players = SponsorBrandCatalog.PlayerBrands;
+        var brand = players.Count != 0 && index % 6 == 0
+            ? players[(int)((venue + (uint)(index / 6)) % (uint)players.Count)]
+            : brands[(int)((venue + (uint)index) % (uint)brands.Count)];
+        return brand.Logo != null || brand.Wordmark != null ? brand : null;
+    }
+
+    private static Color32 SponsorBillboardFaceColor(SponsorBrand brand, int index)
+    {
+        // Prefer a vivid company color for the solid billboard face.
+        bool primaryFace = index % 3 == 1;
+        Color32 face = primaryFace ? brand.Primary : brand.Secondary;
+        if (ChannelSpread(face) < 48)
+            face = primaryFace ? brand.Secondary : brand.Primary;
+        return ChannelSpread(face) < 48 ? brand.Trim : face;
+
+        static int ChannelSpread(Color32 color) =>
+            Mathf.Max(Mathf.Max(color.r, color.g), color.b) -
+            Mathf.Min(Mathf.Min(color.r, color.g), color.b);
+    }
+
+    private Material GetSponsorBillboardPaint(Color32 color)
+    {
+        if (!sponsorBillboardPaints.TryGetValue(color, out var material))
+        {
+            material = MakeBillboardPaint(color, .30f);
+            sponsorBillboardPaints.Add(color, material);
+        }
+        return material;
+    }
+
+    private void AddSponsorBillboardArtwork(Transform board, SponsorBrand brand, int index, Vector3 center,
+        float width, float height)
+    {
+        int layout = (int)((unchecked((uint)definition.id * 3) + (uint)index + (uint)(index / 8)) % 8);
+        Texture2D logo = brand.Logo;
+        Texture2D wordmark = brand.Wordmark;
+        Vector2 area = new Vector2(width, height) * .98f;
+        if (wordmark == null || layout == 0 && logo != null)
+        {
+            Place("Sponsor logo", logo, Vector2.zero, FitArtwork(logo, area));
+            return;
+        }
+        if (logo == null || layout == 4)
+        {
+            Place("Sponsor name", wordmark, Vector2.zero, FitArtwork(wordmark, area));
+            return;
+        }
+
+        float gap = Mathf.Min(area.x, area.y) * .025f;
+        // Use the full panel proportions to keep the existing stacked and side-by-side layouts.
+        if (width < height * 2.27f)
+        {
+            float logoAbove = layout < 4 ? 1f : -1f;
+            float stackHeight = area.y - gap;
+            // Leave room for the shorter wordmark, then give unused height to whichever image can fill it.
+            float nameHeight = FitArtwork(wordmark, new Vector2(area.x, stackHeight * .40f)).y;
+            Vector2 logoSize = FitArtwork(logo, new Vector2(area.x, stackHeight - nameHeight));
+            Vector2 nameSize = FitArtwork(wordmark, new Vector2(area.x, stackHeight - logoSize.y));
+            Place("Sponsor logo", logo, new Vector2(0f, (nameSize.y + gap) * .5f * logoAbove), logoSize);
+            Place("Sponsor name", wordmark, new Vector2(0f, -(logoSize.y + gap) * .5f * logoAbove), nameSize);
+            return;
+        }
+
+        float nameSide = layout < 4 ? 1f : -1f;
+        float nameRise = (layout % 3 - 1) * area.y * .035f;
+        float rowHeight = area.y - 2f * Mathf.Abs(nameRise);
+        float rowWidth = area.x - gap;
+        float logoAspect = (float)logo.width / logo.height;
+        float nameAspect = (float)wordmark.width / wordmark.height;
+        // Keep the name at least three quarters of the logo's height if the pair is width limited.
+        float logoHeight = Mathf.Min(rowHeight, rowWidth / (logoAspect + nameAspect * .75f));
+        var rowLogo = new Vector2(logoAspect * logoHeight, logoHeight);
+        Vector2 rowName = FitArtwork(wordmark, new Vector2(rowWidth - rowLogo.x, rowHeight));
+        Place("Sponsor logo", logo, new Vector2(-(rowName.x + gap) * .5f * nameSide, -nameRise), rowLogo);
+        Place("Sponsor name", wordmark, new Vector2((rowLogo.x + gap) * .5f * nameSide, nameRise), rowName);
+
+        static Vector2 FitArtwork(Texture2D texture, Vector2 bounds)
+        {
+            float aspect = (float)texture.width / texture.height;
+            float fittedHeight = Mathf.Min(bounds.y, bounds.x / aspect);
+            return new Vector2(fittedHeight * aspect, fittedHeight);
+        }
+
+        void Place(string objectName, Texture2D texture, Vector2 offset, Vector2 size)
+        {
+            var art = CreateSponsorBillboardQuad(objectName, board);
+            art.transform.localPosition = center + new Vector3(offset.x, offset.y, 0f);
+            art.transform.localScale = new Vector3(size.x, size.y, 1f);
+            if (!sponsorBillboardArtMaterials.TryGetValue(texture, out var material))
+            {
+                material = new Material(sponsorBillboardShader) { mainTexture = texture };
+                materials.Add(material);
+                sponsorBillboardArtMaterials.Add(texture, material);
+            }
+            art.sharedMaterial = material;
+        }
+    }
+
+    private MeshRenderer CreateSponsorBillboardQuad(string objectName, Transform parent)
+    {
+        if (sponsorBillboardQuad == null)
+        {
+            sponsorBillboardQuad = new Mesh
+            {
+                name = "Sponsor billboard face",
+                vertices = new[] { new Vector3(-.5f, -.5f), new Vector3(-.5f, .5f), new Vector3(.5f, .5f), new Vector3(.5f, -.5f) },
+                uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right },
+                triangles = new[] { 0, 1, 2, 0, 2, 3 }
+            };
+            sponsorBillboardQuad.RecalculateNormals();
+            sponsorBillboardQuad.RecalculateBounds();
+            roadMeshes.Add(sponsorBillboardQuad);
+        }
+        var quad = CreateObject(objectName, parent);
+        quad.AddComponent<MeshFilter>().sharedMesh = sponsorBillboardQuad;
+        var renderer = quad.AddComponent<MeshRenderer>();
+        renderer.shadowCastingMode = ShadowCastingMode.Off;
+        renderer.receiveShadows = false;
+        return renderer;
     }
 
     private Material MakeBillboardPaint(Color color, float glow)

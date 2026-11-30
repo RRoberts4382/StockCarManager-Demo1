@@ -1253,7 +1253,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             ? DisplayStyle.None : DisplayStyle.Flex;
         if (pageName == "mailPage" && activeCareer != null)
             teamMail.Show(garagePages[selected], activeCareer, settings.RestorePalette, DeleteSocialPosts,
-                MarkMailRead, DeleteMail, RespondToScenario, SocialDriverPortrait, mailMessage);
+                MarkMailRead, DeleteMail, RespondToScenario, SocialDriverPortrait, garageScreen, mailMessage);
         if (pageName == "schedulePage")
             RefreshSchedule(selectNext: true);
 
@@ -1710,9 +1710,9 @@ public sealed partial class StartupMenu : MonoBehaviour
         });
     }
 
-    private string RespondToScenario(TeamMailMessage message, string option)
+    private string RespondToScenario(TeamMailMessage message, string option, bool useSponsorPaint)
     {
-        if (!activeCareer.inbox.Contains(message) || !message.NeedsResponse || !message.scenarioOptions.Contains(option))
+        if (activeCareer?.inbox?.Contains(message) != true || !message.NeedsResponse || !message.scenarioOptions.Contains(option))
             return "This scenario response is no longer available.";
 
         if (message.seriesChangeYear > 0 && (option == "Change Series" || option == "Yes"))
@@ -1731,9 +1731,16 @@ public sealed partial class StartupMenu : MonoBehaviour
         }
 
         int choice = System.Array.IndexOf(message.scenarioOptions, option);
-        if (message.scenarioSponsorOffers is { Length: > 0 } availableOffers &&
-            (choice >= availableOffers.Length || availableOffers[choice] == null))
-            return "This sponsor offer is no longer available.";
+        SponsorOffer sponsorOffer = null;
+        if (message.scenarioSponsorOffers is { Length: > 0 } offers)
+        {
+            if (choice >= offers.Length || offers[choice] == null)
+                return "This sponsor offer is no longer available.";
+            sponsorOffer = offers[choice];
+        }
+        var sponsorPaint = useSponsorPaint && sponsorOffer != null ? SponsorBrandCatalog.PlayerFor(sponsorOffer.companyId) : null;
+        if (useSponsorPaint && sponsorPaint == null)
+            return "This sponsor's paint scheme is no longer available.";
 
         long previousBalance = activeCareer.teamBalance;
         System.Action undoPurchase;
@@ -1748,27 +1755,28 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (responseError != null) return responseError;
 
         message.scenarioResponse = option;
-        var previousSponsor = activeCareer.PrimarySponsor;
+        var previousSponsor = activeCareer.primarySponsor;
         var season = activeCareer.schedule;
         long previousIncome = season.sponsorIncome;
         long previousSigningIncome = season.sponsorSigningIncome;
-        if (message.scenarioSponsorOffers is { Length: > 0 } offers)
+        if (sponsorOffer != null)
         {
-            var offer = offers[choice];
             activeCareer.primarySponsor = new SponsorContract
             {
-                offer = offer,
+                offer = sponsorOffer,
                 racesRemaining = season.races.Count(race => !race.completed),
-                paid = offer.signingPayment
+                paid = sponsorOffer.signingPayment
             };
-            activeCareer.teamBalance += offer.signingPayment;
-            season.sponsorIncome += offer.signingPayment;
-            season.sponsorSigningIncome += offer.signingPayment;
+            activeCareer.teamBalance += sponsorOffer.signingPayment;
+            season.sponsorIncome += sponsorOffer.signingPayment;
+            season.sponsorSigningIncome += sponsorOffer.signingPayment;
         }
+        var undoSponsorPaint = sponsorPaint != null ? ApplySponsorPaint(activeCareer.cars, sponsorPaint) : null;
         string error = SaveMailChange(() =>
         {
             message.scenarioResponse = null;
             undoPurchase?.Invoke();
+            undoSponsorPaint?.Invoke();
             activeCareer.primarySponsor = previousSponsor;
             activeCareer.teamBalance = previousBalance;
             season.sponsorIncome = previousIncome;
@@ -1785,6 +1793,53 @@ public sealed partial class StartupMenu : MonoBehaviour
             }
         }
         return error;
+    }
+
+    private static System.Action ApplySponsorPaint(List<TeamCar> cars, SponsorBrand brand)
+    {
+        var scheme = brand.CompanyId switch
+        {
+            1000 => CarPaintScheme.SpeedStripe,
+            1001 => CarPaintScheme.Wave,
+            1002 => CarPaintScheme.Gridlock,
+            1003 => CarPaintScheme.Horizon,
+            1004 => CarPaintScheme.TailFin,
+            1005 => CarPaintScheme.Beltline,
+            1006 => CarPaintScheme.Chevron,
+            1007 => CarPaintScheme.ReverseDiagonal,
+            1008 => CarPaintScheme.Sweep,
+            1009 => CarPaintScheme.SideFlash,
+            _ => CarPaintScheme.SpeedStripe
+        };
+        string primary = GameColorPicker.Hex(brand.Primary);
+        string secondary = GameColorPicker.Hex(brand.Secondary);
+        string trim = GameColorPicker.Hex(brand.Trim);
+        var previous = cars.Where(car => car != null)
+            .Select(car => (Car: car, car.paintScheme, car.primaryPaint, car.secondaryPaint, car.trimPaint,
+                car.paintTemplate, car.showContingencyStickers)).ToArray();
+        foreach (var entry in previous)
+        {
+            var car = entry.Car;
+            car.paintScheme = scheme;
+            car.primaryPaint = primary;
+            car.secondaryPaint = secondary;
+            car.trimPaint = trim;
+            car.paintTemplate = default;
+            car.showContingencyStickers = true;
+        }
+        return () =>
+        {
+            foreach (var entry in previous)
+            {
+                var car = entry.Car;
+                car.paintScheme = entry.paintScheme;
+                car.primaryPaint = entry.primaryPaint;
+                car.secondaryPaint = entry.secondaryPaint;
+                car.trimPaint = entry.trimPaint;
+                car.paintTemplate = entry.paintTemplate;
+                car.showContingencyStickers = entry.showContingencyStickers;
+            }
+        };
     }
 
     private void ConfirmStayInCurrentSeries(TeamMailMessage message, string option)
@@ -3726,7 +3781,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (garageScreen.Q("financesPage").style.display == DisplayStyle.Flex) DisplayFinances();
         if (garageScreen.Q("mailPage").style.display == DisplayStyle.Flex)
             teamMail.Show(garageScreen.Q("mailPage"), activeCareer, settings.RestorePalette, DeleteSocialPosts,
-                MarkMailRead, DeleteMail, RespondToScenario, SocialDriverPortrait);
+                MarkMailRead, DeleteMail, RespondToScenario, SocialDriverPortrait, garageScreen);
         return true;
     }
 
@@ -3953,7 +4008,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (mailPage.style.display == DisplayStyle.Flex)
         {
             teamMail.Show(mailPage, activeCareer, settings.RestorePalette, DeleteSocialPosts,
-                MarkMailRead, DeleteMail, RespondToScenario, SocialDriverPortrait);
+                MarkMailRead, DeleteMail, RespondToScenario, SocialDriverPortrait, garageScreen);
             settings.RestorePalette();
         }
         // Rebuild Home after all daily repair, mail, and visible-page updates are finished.
@@ -8152,7 +8207,7 @@ public sealed partial class StartupMenu : MonoBehaviour
                 trackPreview.InitializeSolo(track.Definition, ActiveSponsorNames(), playerCar, night);
             else
                 trackPreview.Initialize(track.Definition, carNumber, ActiveSponsorNames(), playerCar ?? EventCar(activeRace), night,
-                    rivalCars: EventServiceCareer?.rivalCars);
+                    rivalCars: EventServiceCareer?.rivalCars, rivalSeriesId: EventServiceCareer?.SeriesRules.id);
             previewTrack = track;
             previewCarNumber = carNumber;
             trackSessionMap.SetPreview(trackPreview.Image != null ? trackPreview : null);

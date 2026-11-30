@@ -70,7 +70,8 @@ internal static class ScenarioMail
             basis += " Your driver's Charisma and Social Media XP also affect the signing payment and per-race rate.";
         Send(career, id, test ? "Test scenario · Primary sponsorship offers" : $"{year} primary sponsorship offers",
             $"Two companies are offering to become your primary sponsor for {period}. Select one agreement.\n\n" +
-            $"{basis}\n\n{terms}\n\nBoth agreements pay regardless of the team's results.", names);
+            $"{basis}\n\n{terms}\n\nBoth agreements pay regardless of the team's results. " +
+            "When you sign, you can keep your current paint or switch to the sponsor's paint scheme.", names);
         career.inbox.Last().scenarioSponsorOffers = offers;
         return true;
     }

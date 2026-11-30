@@ -10,8 +10,8 @@ internal sealed class TeamMailView
 
     public void Show(VisualElement page, Career career, Action repaint, Func<IEnumerable<string>, string> deletePosts,
         Func<TeamMailMessage, string> markMailRead, Func<TeamMailMessage[], string> deleteMail,
-        Func<TeamMailMessage, string, string> respond,
-        Func<DriverContact, Texture2D> driverPortrait, TeamMailMessage openMessage = null)
+        Func<TeamMailMessage, string, bool, string> respond,
+        Func<DriverContact, Texture2D> driverPortrait, VisualElement garageScreen, TeamMailMessage openMessage = null)
     {
         page.Clear();
         page.AddToClassList("google-sans");
@@ -205,24 +205,148 @@ internal sealed class TeamMailView
                 var responseActions = new VisualElement();
                 responseActions.AddToClassList("mail-response-actions");
                 message.Add(responseActions);
-                foreach (string option in scenario.scenarioOptions)
+                for (int index = 0; index < scenario.scenarioOptions.Length; index++)
                 {
-                    var choice = new Button(() =>
+                    string option = scenario.scenarioOptions[index];
+                    var offer = scenario.scenarioSponsorOffers is { } offers && index < offers.Length
+                        ? offers[index] : null;
+                    var brand = offer != null ? SponsorBrandCatalog.PlayerFor(offer.companyId) : null;
+                    var choice = new Button { text = option };
+                    choice.clicked += () =>
                     {
-                        string error = respond(scenario, option);
-                        ShowMailStatus(error);
-                        if (error != null)
+                        if (brand != null)
+                        {
+                            OpenSponsorPaintChoice(garageScreen, choice, brand,
+                                useSponsorPaint => respond(scenario, option, useSponsorPaint), ResponseSaved);
                             return;
-                        DrawInbox();
-                        Read();
-                        repaint();
-                    }) { text = option };
+                        }
+                        string error = respond(scenario, option, false);
+                        ShowMailStatus(error);
+                        if (error == null)
+                            ResponseSaved();
+                    };
                     choice.AddToClassList("settings-button");
                     choice.AddToClassList("mail-scenario-choice");
-                    choice.tooltip = "Respond to this scenario: " + option;
+                    choice.tooltip = brand != null ? "Review the " + option + " sponsorship and paint choices."
+                        : "Respond to this scenario: " + option;
+                    if (brand?.Logo is Texture2D sponsorLogo)
+                    {
+                        choice.text = string.Empty;
+                        choice.style.flexDirection = FlexDirection.Row;
+                        choice.style.alignItems = Align.Center;
+                        var logoImage = new Image
+                        {
+                            image = sponsorLogo, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore,
+                            style = { width = 34, height = 28, marginRight = 7, flexShrink = 0 }
+                        };
+                        choice.Add(logoImage);
+                        choice.Add(new Label(option) { pickingMode = PickingMode.Ignore });
+                    }
                     responseActions.Add(choice);
                 }
             }
+        }
+
+        void ResponseSaved()
+        {
+            DrawInbox();
+            Read();
+            repaint();
+        }
+    }
+
+    private static void OpenSponsorPaintChoice(VisualElement garageScreen, Button source, SponsorBrand brand,
+        Func<bool, string> save, Action saved)
+    {
+        bool wasEnabled = garageScreen.enabledSelf;
+        var overlay = new VisualElement();
+        SettingsFormStyle.Apply(overlay);
+        overlay.AddToClassList("settings-confirmation-overlay");
+
+        var dialog = new VisualElement();
+        dialog.AddToClassList("settings-confirmation-dialog");
+        dialog.style.width = 488;
+        dialog.style.backgroundColor = (Color)new Color32(16, 21, 30, 255);
+        var trim = new StyleColor(new Color32(0, 155, 221, 255));
+        dialog.style.borderTopColor = dialog.style.borderBottomColor =
+            dialog.style.borderLeftColor = dialog.style.borderRightColor = trim;
+        dialog.Add(SettingsFormStyle.Label("Sign with " + brand.Name, "settings-group-heading"));
+
+        var preview = new VisualElement { style = { flexDirection = FlexDirection.Row, alignItems = Align.Center } };
+        if ((brand.Logo ?? brand.Wordmark) is Texture2D brandTexture)
+        {
+            preview.Add(new Image
+            {
+                image = brandTexture, scaleMode = ScaleMode.ScaleToFit,
+                style = { width = 112, height = 72, marginRight = 14, flexShrink = 0 }
+            });
+        }
+        var description = new VisualElement { style = { flexGrow = 1, flexShrink = 1, minWidth = 0 } };
+        description.Add(SettingsFormStyle.Label(
+            "Keep your team's colors and design, or apply the sponsor's paint scheme. Both choices add the sponsor decals.",
+            "settings-note"));
+        var colors = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 7 } };
+        foreach (Color32 paintColor in new[] { brand.Primary, brand.Secondary, brand.Trim })
+        {
+            colors.Add(new VisualElement
+            {
+                style = { width = 30, height = 13, marginRight = 4, backgroundColor = (Color)paintColor }
+            });
+        }
+        description.Add(colors);
+        preview.Add(description);
+        dialog.Add(preview);
+
+        var errorSlot = SettingsFormStyle.ErrorSlot(null);
+        var errorLabel = errorSlot.Q<Label>();
+        dialog.Add(errorSlot);
+
+        var actions = new VisualElement();
+        actions.AddToClassList("settings-confirmation-actions");
+        actions.style.borderTopWidth = 1;
+        actions.style.borderTopColor = trim;
+        actions.style.paddingTop = 7;
+        var cancel = SettingsFormStyle.Button("Cancel", () => Close(restoreFocus: true));
+        cancel.tooltip = "Return to the email without signing.";
+        var keep = SettingsFormStyle.Button("Keep Current Paint", () => Accept(false));
+        keep.tooltip = "Sign and keep the existing colors and designs on your cars.";
+        var apply = SettingsFormStyle.Button("Apply Sponsor Paint", () => Accept(true), primary: true);
+        apply.tooltip = "Sign and apply the sponsor's paint scheme to your team's cars.";
+        actions.Add(cancel);
+        actions.Add(keep);
+        actions.Add(apply);
+        dialog.Add(actions);
+        overlay.Add(dialog);
+
+        garageScreen.parent.Add(overlay);
+        garageScreen.SetEnabled(false);
+        cancel.Focus();
+        overlay.RegisterCallback<KeyDownEvent>(evt =>
+        {
+            if (evt.keyCode != KeyCode.Escape)
+                return;
+            Close(restoreFocus: true);
+            evt.StopPropagation();
+        });
+
+        void Accept(bool useSponsorPaint)
+        {
+            string error = save(useSponsorPaint);
+            if (error != null)
+            {
+                SettingsFormStyle.SetValidationMessage(errorLabel, error, true);
+                return;
+            }
+            Close(restoreFocus: false);
+            saved();
+        }
+
+        void Close(bool restoreFocus)
+        {
+            overlay.RemoveFromHierarchy();
+            garageScreen.SetEnabled(wasEnabled);
+            if (restoreFocus)
+                source.Focus();
         }
     }
 

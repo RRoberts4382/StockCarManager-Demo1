@@ -34,6 +34,8 @@ internal sealed class CarThumbnails : IDisposable
         bool transparentBackground = false, bool retainOrbitScene = true, int? displayNumber = null, TrackDefinition track = null,
         string displayNumberText = null, bool frontDriverSide = false, bool lowerCamera = false)
     {
+        if (sponsorNames is not { Length: > 0 } && SponsorCarDecals.ForRival(car) is SponsorBrand rivalSponsor)
+            sponsorNames = new[] { rivalSponsor.Id };
         int number = displayNumber ?? car.number;
         string numberText = displayNumberText ?? car.RaceNumberText;
         string key = car.chassisNumber ?? number.ToString();

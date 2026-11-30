@@ -519,7 +519,6 @@ internal static class CarPaintEditor
         bool hasNumberColor = original.NumberColor.HasValue;
         bool hasOutlineColor = original.NumberOutlineColor.HasValue;
         bool hasShadowColor = original.DropShadowColor.HasValue;
-        bool showContingencyStickers = original.ShowContingencyStickers;
         string numberFont = original.NumberFont;
         bool numberBold = original.NumberBold;
         bool numberItalic = original.NumberItalic;
@@ -535,14 +534,11 @@ internal static class CarPaintEditor
         var primary = AddColor(paintGroup, "Primary Color", 0);
         var secondary = AddColor(paintGroup, "Secondary Color", 1);
         var trim = AddColor(paintGroup, "Trim Color", 2);
-        var stickers = SettingsFormStyle.PillSwitch("", showContingencyStickers);
+        var stickers = SettingsFormStyle.PillSwitch("", true);
         stickers.name = "paint-contingency-stickers";
-        stickers.RegisterValueChangedCallback(evt =>
-        {
-            showContingencyStickers = evt.newValue;
-            UpdatePreview();
-        });
+        stickers.SetEnabled(false);
         AddRow(paintGroup, "Contingency Stickers", stickers, fixedWidth: false);
+        stickers.parent.tooltip = "Every car displays the contingency decals.";
 
         var numberGroup = AddGroup(controls, "Car Number");
         Label number = null;
@@ -584,10 +580,6 @@ internal static class CarPaintEditor
         void RefreshAvailability()
         {
             var car = currentCar();
-            bool hasFenders = ContingencyStickers.SupportsModel(car?.modelResource);
-            stickers.SetEnabled(hasFenders);
-            stickers.tooltip = hasFenders ? "Show the contingency sticker sheets on the front fenders."
-                : "This open-wheel car has no front fenders.";
             if (number != null)
                 number.text = car?.DisplayNumber ?? "";
 
@@ -611,7 +603,7 @@ internal static class CarPaintEditor
                 hasNumberColor ? colors[3] : (Color32?)null, numberFont, numberBold, numberItalic,
                 numberOutline: numberOutline, numberDropShadow: numberDropShadow,
                 numberOutlineColor: hasOutlineColor ? colors[4] : (Color32?)null,
-                showContingencyStickers: showContingencyStickers, dropShadowColor: hasShadowColor ? colors[5] : (Color32?)null);
+                showContingencyStickers: true, dropShadowColor: hasShadowColor ? colors[5] : (Color32?)null);
 
         void AddEffectToggle(VisualElement container, string label, string tooltip, bool enabled, Action<bool> update)
         {
