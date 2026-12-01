@@ -1,5 +1,5 @@
 {
-  "sourceBlend": "Indianapolis placed vehicles.blend",
+  "sourceBlend": "IRP Turn 4 unpaved parking.blend",
   "sourceCommit": "c5db8471106416242cb86fa51d0894ccd8a1bddc",
   "sourceAxes": "X east, Y north, Z elevation, in source metres",
   "unityOriginInSourceMetres": [
@@ -7358,6 +7358,1791 @@
         "IRP emergency amber lens"
       ],
       "triangles": 5722
+    },
+    {
+      "name": "IRP T4 grass car 001",
+      "unitySourceName": "IRP T4 grass car 001",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 002",
+      "unitySourceName": "IRP T4 grass car 002",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 003",
+      "unitySourceName": "IRP T4 grass pickup 003",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 004",
+      "unitySourceName": "IRP T4 grass car 004",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 005",
+      "unitySourceName": "IRP T4 grass car 005",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 006",
+      "unitySourceName": "IRP T4 grass pickup 006",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 007",
+      "unitySourceName": "IRP T4 grass car 007",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 008",
+      "unitySourceName": "IRP T4 grass pickup 008",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 009",
+      "unitySourceName": "IRP T4 grass pickup 009",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 010",
+      "unitySourceName": "IRP T4 grass pickup 010",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 011",
+      "unitySourceName": "IRP T4 grass car 011",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 012",
+      "unitySourceName": "IRP T4 grass car 012",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 013",
+      "unitySourceName": "IRP T4 grass pickup 013",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 014",
+      "unitySourceName": "IRP T4 grass pickup 014",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 015",
+      "unitySourceName": "IRP T4 grass car 015",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 016",
+      "unitySourceName": "IRP T4 grass car 016",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 017",
+      "unitySourceName": "IRP T4 grass pickup 017",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 018",
+      "unitySourceName": "IRP T4 grass car 018",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 019",
+      "unitySourceName": "IRP T4 grass car 019",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 020",
+      "unitySourceName": "IRP T4 grass car 020",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 021",
+      "unitySourceName": "IRP T4 grass pickup 021",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 022",
+      "unitySourceName": "IRP T4 grass car 022",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 023",
+      "unitySourceName": "IRP T4 grass car 023",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 024",
+      "unitySourceName": "IRP T4 grass car 024",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 025",
+      "unitySourceName": "IRP T4 grass car 025",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 026",
+      "unitySourceName": "IRP T4 grass pickup 026",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 027",
+      "unitySourceName": "IRP T4 grass pickup 027",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 028",
+      "unitySourceName": "IRP T4 grass car 028",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 029",
+      "unitySourceName": "IRP T4 grass car 029",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 030",
+      "unitySourceName": "IRP T4 grass pickup 030",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 031",
+      "unitySourceName": "IRP T4 grass car 031",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 032",
+      "unitySourceName": "IRP T4 grass car 032",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 033",
+      "unitySourceName": "IRP T4 grass car 033",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 034",
+      "unitySourceName": "IRP T4 grass car 034",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 035",
+      "unitySourceName": "IRP T4 grass pickup 035",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 036",
+      "unitySourceName": "IRP T4 grass pickup 036",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 037",
+      "unitySourceName": "IRP T4 grass pickup 037",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 038",
+      "unitySourceName": "IRP T4 grass pickup 038",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 039",
+      "unitySourceName": "IRP T4 grass pickup 039",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 040",
+      "unitySourceName": "IRP T4 grass pickup 040",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 041",
+      "unitySourceName": "IRP T4 grass car 041",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 042",
+      "unitySourceName": "IRP T4 grass car 042",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 043",
+      "unitySourceName": "IRP T4 grass car 043",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 044",
+      "unitySourceName": "IRP T4 grass pickup 044",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 045",
+      "unitySourceName": "IRP T4 grass car 045",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 046",
+      "unitySourceName": "IRP T4 grass car 046",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 047",
+      "unitySourceName": "IRP T4 grass car 047",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 048",
+      "unitySourceName": "IRP T4 grass pickup 048",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 049",
+      "unitySourceName": "IRP T4 grass car 049",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 050",
+      "unitySourceName": "IRP T4 grass car 050",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 051",
+      "unitySourceName": "IRP T4 grass car 051",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 052",
+      "unitySourceName": "IRP T4 grass car 052",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 053",
+      "unitySourceName": "IRP T4 grass car 053",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 054",
+      "unitySourceName": "IRP T4 grass pickup 054",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 055",
+      "unitySourceName": "IRP T4 grass car 055",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 056",
+      "unitySourceName": "IRP T4 grass car 056",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 057",
+      "unitySourceName": "IRP T4 grass car 057",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 058",
+      "unitySourceName": "IRP T4 grass pickup 058",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 059",
+      "unitySourceName": "IRP T4 grass car 059",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 060",
+      "unitySourceName": "IRP T4 grass car 060",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 061",
+      "unitySourceName": "IRP T4 grass pickup 061",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 062",
+      "unitySourceName": "IRP T4 grass car 062",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 063",
+      "unitySourceName": "IRP T4 grass car 063",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 064",
+      "unitySourceName": "IRP T4 grass car 064",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 065",
+      "unitySourceName": "IRP T4 grass pickup 065",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 066",
+      "unitySourceName": "IRP T4 grass car 066",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 067",
+      "unitySourceName": "IRP T4 grass pickup 067",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 068",
+      "unitySourceName": "IRP T4 grass car 068",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 069",
+      "unitySourceName": "IRP T4 grass car 069",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 070",
+      "unitySourceName": "IRP T4 grass car 070",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 071",
+      "unitySourceName": "IRP T4 grass car 071",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 072",
+      "unitySourceName": "IRP T4 grass car 072",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 073",
+      "unitySourceName": "IRP T4 grass car 073",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 074",
+      "unitySourceName": "IRP T4 grass pickup 074",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 075",
+      "unitySourceName": "IRP T4 grass car 075",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 076",
+      "unitySourceName": "IRP T4 grass pickup 076",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 077",
+      "unitySourceName": "IRP T4 grass car 077",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 078",
+      "unitySourceName": "IRP T4 grass pickup 078",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 079",
+      "unitySourceName": "IRP T4 grass pickup 079",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 080",
+      "unitySourceName": "IRP T4 grass pickup 080",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 081",
+      "unitySourceName": "IRP T4 grass car 081",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 082",
+      "unitySourceName": "IRP T4 grass car 082",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 083",
+      "unitySourceName": "IRP T4 grass car 083",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 084",
+      "unitySourceName": "IRP T4 grass car 084",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 085",
+      "unitySourceName": "IRP T4 grass car 085",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 086",
+      "unitySourceName": "IRP T4 grass car 086",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 087",
+      "unitySourceName": "IRP T4 grass car 087",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 088",
+      "unitySourceName": "IRP T4 grass pickup 088",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 089",
+      "unitySourceName": "IRP T4 grass car 089",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 090",
+      "unitySourceName": "IRP T4 grass car 090",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 091",
+      "unitySourceName": "IRP T4 grass car 091",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 092",
+      "unitySourceName": "IRP T4 grass pickup 092",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 093",
+      "unitySourceName": "IRP T4 grass pickup 093",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 094",
+      "unitySourceName": "IRP T4 grass pickup 094",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 095",
+      "unitySourceName": "IRP T4 grass car 095",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 096",
+      "unitySourceName": "IRP T4 grass car 096",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 097",
+      "unitySourceName": "IRP T4 grass pickup 097",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 098",
+      "unitySourceName": "IRP T4 grass pickup 098",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 099",
+      "unitySourceName": "IRP T4 grass pickup 099",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass pickup 100",
+      "unitySourceName": "IRP T4 grass pickup 100",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 101",
+      "unitySourceName": "IRP T4 grass car 101",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 102",
+      "unitySourceName": "IRP T4 grass car 102",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 103",
+      "unitySourceName": "IRP T4 grass car 103",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 104",
+      "unitySourceName": "IRP T4 grass car 104",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 105",
+      "unitySourceName": "IRP T4 grass car 105",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 106",
+      "unitySourceName": "IRP T4 grass car 106",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 107",
+      "unitySourceName": "IRP T4 grass car 107",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 108",
+      "unitySourceName": "IRP T4 grass car 108",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 109",
+      "unitySourceName": "IRP T4 grass car 109",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 110",
+      "unitySourceName": "IRP T4 grass car 110",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 111",
+      "unitySourceName": "IRP T4 grass car 111",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 112",
+      "unitySourceName": "IRP T4 grass car 112",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 113",
+      "unitySourceName": "IRP T4 grass car 113",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 114",
+      "unitySourceName": "IRP T4 grass car 114",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 115",
+      "unitySourceName": "IRP T4 grass pickup 115",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP T4 grass car 116",
+      "unitySourceName": "IRP T4 grass car 116",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 117",
+      "unitySourceName": "IRP T4 grass car 117",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass car 118",
+      "unitySourceName": "IRP T4 grass car 118",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP T4 grass pickup 119",
+      "unitySourceName": "IRP T4 grass pickup 119",
+      "category": "IRP Turn 4 Unpaved Parking",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
     }
   ],
   "buildings": [
@@ -7402,11 +9187,11 @@
     "IRP procedural terrain": 4
   },
   "fbxRoundTrip": {
-    "meshCount": 419,
-    "triangleCount": 1418784,
+    "meshCount": 538,
+    "triangleCount": 1480680,
     "maxVertexComponentErrorMetres": 0.00028500135347553357,
     "maxUvComponentError": 0,
     "maxWorldSpaceNormalComponentError": 0.014073545730740999,
-    "sha256": "4ba3f4e0ac3fef334d4858ec5f217c414d2c1b3fe20b9e5e6e8975d7478c1efc"
+    "sha256": "ddfb06a84776c339af24be3f1359eda4f3dba3d1452e414da9f3eb8781a7ff13"
   }
 }
