@@ -48,7 +48,7 @@ public sealed partial class TrackPreview
         iowaFanRequests.Add(new IowaFanRequest(start, end, facing, seed, teamIndex, true, groundHeights));
     }
 
-    private void BuildIowaFans()
+    private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa")
     {
         if (iowaFanRequests == null || iowaFanRequests.Count == 0)
             return;
@@ -89,14 +89,15 @@ public sealed partial class TrackPreview
         Texture2D texture = palette.CreateTexture();
         carPaintTextures.Add(texture);
         Material paint = MakeMaterial(Color.white);
-        paint.name = "Iowa spectators and pedestrians";
+        paint.name = $"{venue} spectators and pedestrians";
         paint.SetTexture("_BaseMap", texture);
         paint.SetFloat("_Smoothness", .10f);
-        var parent = CreateObject("Iowa fans", transform).transform;
+        var parent = CreateObject($"{venue} fans", crowdParent ?? transform).transform;
 
+        int walkingTileIndex = 0;
         foreach (var pair in tiles)
         {
-            string group = pair.Key.Walking ? "Iowa walking fans" : "Iowa standing fans";
+            string group = pair.Key.Walking ? $"{venue} walking fans" : $"{venue} standing fans";
             string name = $"{group} {pair.Key.X}, {pair.Key.Z}";
             Mesh mesh = pair.Value.Build(name);
             roadMeshes.Add(mesh);
@@ -111,7 +112,7 @@ public sealed partial class TrackPreview
                 iowaWalkingFans ??= new List<IowaFanBatch>();
                 // Spread the uploads across display frames when several areas are visible.
                 pair.Value.NextUpdate = iowaFanElapsed + IowaFanAnimationInterval *
-                    (iowaWalkingFans.Count + .5f) / walkingTileCount;
+                    (walkingTileIndex++ + .5f) / walkingTileCount;
                 iowaWalkingFans.Add(pair.Value);
             }
         }

@@ -150,19 +150,23 @@ public sealed partial class TrackPreview
         }
     }
 
-    private void AddIowaFanFurnishings(IowaPitWorkMesh furnishings, string name = "Iowa pit walkway amenities")
+    private void AddIowaFanFurnishings(IowaPitWorkMesh furnishings, string name = "Iowa pit walkway amenities",
+        Color32? trashBarrelColor = null)
     {
         var palette = new Texture2D(IowaPitWorkMesh.PartCount, 1, TextureFormat.RGBA32, false)
         {
             name = "Iowa walkway furnishing colors", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
         };
-        palette.SetPixels32(new Color32[]
+        var colors = new Color32[]
         {
             new(35, 116, 177, 255), new(37, 72, 98, 255), new(173, 62, 41, 255),
             new(36, 40, 41, 255), new(146, 152, 150, 255), new(60, 68, 65, 255),
             new(224, 220, 196, 255), new(174, 113, 68, 255), new(95, 113, 72, 255),
             new(121, 75, 50, 255), new(73, 108, 116, 255)
-        });
+        };
+        if (trashBarrelColor.HasValue)
+            colors[(int)Part.SkinMedium] = trashBarrelColor.Value;
+        palette.SetPixels32(colors);
         palette.Apply(false, true);
         carPaintTextures.Add(palette);
         Material paint = MakeMaterial(Color.white);

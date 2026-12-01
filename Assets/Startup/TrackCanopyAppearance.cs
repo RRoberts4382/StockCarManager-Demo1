@@ -48,6 +48,26 @@ public sealed partial class TrackPreview
             (Transform Source, Vector3 GroundCenter, float Scale, float HalfWidth, float HalfLength) model,
             Vector3 position, Quaternion orientation)
         {
+            Apply(PlaceModel(parent, model, position, orientation));
+        }
+
+        internal Color32 PlaceBranded(Transform parent,
+            (Transform Source, Vector3 GroundCenter, float Scale, float HalfWidth, float HalfLength) model,
+            Vector3 position, Quaternion orientation, bool whiteFabric)
+        {
+            var canopy = PlaceModel(parent, model, position, orientation);
+            placedCount++;
+            int sponsor = NextSponsor();
+            Color32 color = whiteFabric ? WhiteFabric : BillboardSponsors[sponsor].Panel;
+            TintFabric(canopy, color);
+            AddSponsorArtwork(canopy, sponsor, whiteFabric);
+            return color;
+        }
+
+        private Transform PlaceModel(Transform parent,
+            (Transform Source, Vector3 GroundCenter, float Scale, float HalfWidth, float HalfLength) model,
+            Vector3 position, Quaternion orientation)
+        {
             var canopy = Instantiate(model.Source.gameObject, parent, false);
             canopy.name = $"{model.Source.name} {placedCount + 1}";
             canopy.transform.SetLocalPositionAndRotation(
@@ -56,7 +76,7 @@ public sealed partial class TrackPreview
             canopy.transform.localScale = model.Source.localScale * model.Scale;
             foreach (var child in canopy.GetComponentsInChildren<Transform>(true))
                 child.gameObject.layer = PreviewLayer;
-            Apply(canopy.transform);
+            return canopy.transform;
         }
 
         private void Apply(Transform canopy)
@@ -78,14 +98,19 @@ public sealed partial class TrackPreview
                     TintFabric(canopy, solidColors[solid]);
                     break;
                 case Style.Sponsor:
-                    int brand = sponsorCount++ % sponsors.Length;
-                    if (brand == 0)
-                        Shuffle(sponsors);
-                    int sponsor = sponsors[brand];
+                    int sponsor = NextSponsor();
                     TintFabric(canopy, BillboardSponsors[sponsor].Panel);
                     AddSponsorArtwork(canopy, sponsor);
                     break;
             }
+        }
+
+        private int NextSponsor()
+        {
+            int brand = sponsorCount++ % sponsors.Length;
+            if (brand == 0)
+                Shuffle(sponsors);
+            return sponsors[brand];
         }
 
         private void TintFabric(Transform canopy, Color32 color)
@@ -116,7 +141,7 @@ public sealed partial class TrackPreview
             }
         }
 
-        private void AddSponsorArtwork(Transform canopy, int sponsorIndex)
+        private void AddSponsorArtwork(Transform canopy, int sponsorIndex, bool whiteFabric = false)
         {
             var sponsor = BillboardSponsors[sponsorIndex];
             Material panel = sponsorPanels[sponsorIndex] ??= preview.MakeBillboardPaint(sponsor.Panel, .36f);
@@ -149,7 +174,7 @@ public sealed partial class TrackPreview
 
                 preview.AddBillboardLogo(artwork, 0f, sponsorIndex, accent, logoPaper, panel);
                 preview.AddBillboardText(artwork, "Canopy sponsor wordmark", sponsor.Name,
-                    new Vector3(1.55f, .20f, -.10f), 1.70f, Color.white, sponsorFont);
+                    new Vector3(1.55f, .20f, -.10f), 1.70f, whiteFabric ? new Color(.08f, .10f, .13f) : Color.white, sponsorFont);
                 Box("Canopy sponsor accent", artwork, new Vector3(1.55f, -1.04f, -.09f),
                     new Vector3(10.75f, .18f, .04f), accent);
             }

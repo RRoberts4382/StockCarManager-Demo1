@@ -655,7 +655,7 @@ public sealed partial class TrackPreview
     }
 
     private static List<(Transform Source, Vector3 GroundCenter, float Scale, float HalfWidth, float HalfLength)>
-        LoadTracksideCanopies(float standardHalfWidth, float standardHalfLength)
+        LoadTracksideCanopies(float standardHalfWidth, float standardHalfLength, bool includeCorner = false)
     {
         var result = new List<(Transform, Vector3, float, float, float)>(4);
         var asset = Resources.Load<GameObject>("Startup/TradeShowCanopies");
@@ -665,7 +665,8 @@ public sealed partial class TrackPreview
         var toAsset = asset.transform.worldToLocalMatrix;
         foreach (Transform variant in asset.transform)
         {
-            if (variant.name is not ("Canopy Compact" or "Canopy Square" or "Canopy Tall" or "Canopy Tent"))
+            bool isCorner = includeCorner && variant.name == "Canopy Corner";
+            if (!isCorner && variant.name is not ("Canopy Compact" or "Canopy Square" or "Canopy Tall" or "Canopy Tent"))
                 continue;
 
             // Measure the entire canopy in the collection's coordinates, including its roof overhangs.
@@ -701,7 +702,7 @@ public sealed partial class TrackPreview
             float scale = canopyHeight / size.y;
             float halfWidth = standardHalfWidth;
             float halfLength = standardHalfLength;
-            if (variant.name == "Canopy Tent")
+            if (isCorner || variant.name == "Canopy Tent")
             {
                 halfWidth = size.x * scale * .5f;
                 halfLength = size.z * scale * .5f;

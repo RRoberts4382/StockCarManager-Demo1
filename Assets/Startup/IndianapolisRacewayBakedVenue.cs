@@ -16,6 +16,7 @@ public sealed partial class TrackPreview
         public IndianapolisBakedBuilding[] buildings;
         public IndianapolisPitWorkStall[] pitWork;
         public BakedDetailResources detailProps;
+        public string spectators;
     }
 
     [Serializable]
@@ -268,7 +269,7 @@ public sealed partial class TrackPreview
             meshes.Add(entry.name, entry);
 
         if (grandstandName != null)
-            grandstandScenery = CreateObject(grandstandName, venue.transform);
+            grandstandScenery = CreateObject(grandstandName, transform);
         foreach (var renderer in venue.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (!meshes.TryGetValue(renderer.name, out var mesh))
@@ -313,6 +314,7 @@ public sealed partial class TrackPreview
                     finishes[2].color, finishes[3] != null ? finishes[3].color : finishes[0].color };
             }
         }
+        ReadBakedTrackSpectators(layout.spectators);
         addBuildings?.Invoke(layout.buildings);
         return true;
     }

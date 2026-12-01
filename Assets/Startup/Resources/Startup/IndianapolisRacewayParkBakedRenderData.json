@@ -1,5 +1,5 @@
 {
-  "sourceBlend": "Indianapolis baked surfaces.blend",
+  "sourceBlend": "Indianapolis grandstand fan areas.blend",
   "sourceCommit": "c5db8471106416242cb86fa51d0894ccd8a1bddc",
   "sourceAxes": "X east, Y north, Z elevation, in source metres",
   "unityOriginInSourceMetres": [
@@ -9821,6 +9821,7 @@
       "stallY": 1.2073822021484375
     }
   ],
+  "spectators": "Startup/IndianapolisRacewayParkSpectators",
   "detailProps": {
     "models": "Startup/IndianapolisRacewayParkDetailModels",
     "placements": "Startup/IndianapolisRacewayParkDetailPlacements"
@@ -9831,6 +9832,6 @@
     "maxVertexComponentErrorMetres": 0.00028500135347553357,
     "maxUvComponentError": 0,
     "maxWorldSpaceNormalComponentError": 0.02526649810910596,
-    "sha256": "289dfa66eab5e22dd934834453e5dda693be81f350c960062be1ffc3046ffe30"
+    "sha256": "e5eba4f468acdbb5b39f7ed7740de9975c7f54a710b388af1151f900865e0cec"
   }
 }

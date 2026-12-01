@@ -1089,6 +1089,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         carGlass = glass;
         for (int i = 0; i < cars.Length; i++)
             ConfigureOnboardCamera(i);
+        AddBakedTrackSpectators();
         if (UsesWatkinsGlenGeometry)
         {
             AddWatkinsRaceSignals();
