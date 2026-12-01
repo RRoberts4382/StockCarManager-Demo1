@@ -839,10 +839,10 @@ public sealed partial class TrackPreview
             return grade;
         }
 
-        internal float BlendRoadGrade(Vector2 location, float grade)
+        internal float BlendRoadGrade(Vector2 location, float grade, float underlap = .008f,
+            float maxGradeCut = float.PositiveInfinity)
         {
             const float blendDistance = 6f;
-            const float underlap = .008f;
             Vector3 point = new Vector3(location.x, 0f, location.y);
             Vector3 reach = new Vector3(blendDistance, 0f, blendDistance);
             CellBounds(new PavementTriangle(point - reach, point + reach, point), out int left, out int right,
@@ -870,7 +870,8 @@ public sealed partial class TrackPreview
                 }
 
             return float.IsNegativeInfinity(coveredGrade)
-                ? Mathf.SmoothStep(edgeGrade - underlap, grade, Mathf.Sqrt(nearestSquared) / blendDistance)
+                ? Mathf.Max(grade - maxGradeCut,
+                    Mathf.SmoothStep(edgeGrade - underlap, grade, Mathf.Sqrt(nearestSquared) / blendDistance))
                 : coveredGrade - underlap;
 
             void FindNearestEdge(Vector3 a, Vector3 b)

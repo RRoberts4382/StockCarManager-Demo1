@@ -928,6 +928,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         var roadColor = track.surface == "Dirt" ? new Color32(145, 92, 58, 255)
             : track.surface == "Concrete" ? new Color32(139, 145, 148, 255)
             : track.id == OrangeCountyTrackId ? new Color32(105, 109, 111, 255)
+            : track.id == DaytonaGisPrototypeId ? new Color32(66, 71, 79, 255)
             : new Color32(52, 57, 65, 255);
         var road = MakeMaterial(track.id == BristolTrackId ? new Color32(119, 117, 112, 255) : roadColor);
         if (UsesDetailedPavement(track.id))
@@ -1039,7 +1040,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
         else if (daytonaGisPrototype)
-            AddGradedOvalTerrain(grass, "Startup/DaytonaGisTerrain", "Daytona GIS terrain");
+            AddGradedOvalTerrain(grass, "Startup/DaytonaGisTerrain", "Daytona GIS terrain", AddDaytonaInfield);
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
                 (terrain, _) =>
@@ -7203,7 +7204,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool castShadows = true)
     {
         RecordTrackGrassPavement(objectName, vertices, triangles);
-        var mesh = new Mesh { name = objectName, vertices = vertices, triangles = triangles };
+        var mesh = new Mesh { name = objectName };
+        if (vertices.Length > ushort.MaxValue)
+            mesh.indexFormat = IndexFormat.UInt32;
+        mesh.vertices = vertices;
+        mesh.triangles = triangles;
         if (uv != null)
             mesh.uv = uv;
         else if (material.GetTexture("_BaseMap") != null)
