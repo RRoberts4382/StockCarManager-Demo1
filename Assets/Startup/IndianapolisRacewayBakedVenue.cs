@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -14,6 +15,13 @@ public sealed partial class TrackPreview
         public BakedOvalFinish[] finishes;
         public IndianapolisBakedBuilding[] buildings;
         public IndianapolisPitWorkStall[] pitWork;
+        public BakedDetailResources detailProps;
+    }
+
+    [Serializable]
+    private sealed class BakedDetailResources
+    {
+        public string models, placements;
     }
 
     [Serializable]
@@ -227,6 +235,25 @@ public sealed partial class TrackPreview
             palette.Add(finish.name, paint);
         }
 
+        BakedTrackDetailPlacement detailPlacement = null;
+        if (layout.detailProps != null)
+        {
+            var bakedNames = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var entry in layout.renderers)
+                bakedNames.Add(entry.name);
+            try
+            {
+                detailPlacement = BakedTrackDetailPlacement.Read(
+                    Resources.Load<TextAsset>(layout.detailProps.models),
+                    Resources.Load<TextAsset>(layout.detailProps.placements), palette, bakedNames);
+            }
+            catch (Exception ex) when (ex is IOException || ex is InvalidDataException)
+            {
+                Debug.LogError($"{venueName} could not load its track detail placements. {ex.Message}", this);
+                return false;
+            }
+        }
+
         var venue = Instantiate(model, transform, false);
         venue.name = venueName;
         Vector3 origin = customLayout.ToTrackSpace(Vector3.zero);
@@ -273,6 +300,7 @@ public sealed partial class TrackPreview
         }
 
 
+        detailPlacement?.Place(transform, origin, planScale, PreviewLayer, roadMeshes);
         if (resource == IndianapolisBakedResource && layout.pitWork is { Length: > 0 })
         {
             indianapolisPitWork = layout.pitWork;
