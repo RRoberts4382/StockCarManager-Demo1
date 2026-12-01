@@ -909,10 +909,14 @@ public sealed partial class TrackPreview : MonoBehaviour
         sun.transform.localRotation = Quaternion.Euler(55f, -25f, 0f);
         sun.cullingMask = PreviewLightingMask;
         sun.intensity = 1.1f;
-        if (UsesDetailedPavement(track.id) || (track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId))
+        if (UsesDetailedPavement(track.id) ||
+            track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId)
         {
-            sun.transform.localRotation = Quaternion.Euler(41f, -35f, 0f);
-            sun.shadowStrength = 0.72f;
+            if (track.id != IndianapolisBakedTrackId)
+            {
+                sun.transform.localRotation = Quaternion.Euler(41f, -35f, 0f);
+                sun.shadowStrength = 0.72f;
+            }
             sun.GetUniversalAdditionalLightData().renderingLayers = BristolLightingLayer;
             bristolSun = sun;
             EnableBristolLighting();
@@ -1089,6 +1093,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         carGlass = glass;
         for (int i = 0; i < cars.Length; i++)
             ConfigureOnboardCamera(i);
+        if (track.id == IndianapolisBakedTrackId && importedTrackGeometry)
+            AddIndianapolisVenueLighting();
         AddBakedTrackSpectators();
         if (UsesWatkinsGlenGeometry)
         {
@@ -1830,6 +1836,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         var session = simulation.Session;
         TrackGrandstandScenery.SetAttendance(grandstandScenery, session.kind, MakeMaterial, roadMeshes, carPaintTextures);
+        SetBakedSpectatorAttendance(session.kind);
         drivingLanesReady = false;
         System.Array.Clear(trafficLaneControl, 0, trafficLaneControl.Length);
         draft = cars.Length > 1 && session.kind is RaceSessionKind.Race or RaceSessionKind.Practice
@@ -7388,7 +7395,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void SetDetailedTrackLighting(bool night)
     {
-        bristolSun.intensity = night ? 0.10f : 0.78f;
+        bristolSun.intensity = night ? 0.10f : definition.id == IndianapolisBakedTrackId ? 1.10f : 0.78f;
         bristolSun.color = night ? new Color32(167, 186, 225, 255) : (Color32)Color.white;
         bristolSun.shadows = night ? LightShadows.None : LightShadows.Soft;
 

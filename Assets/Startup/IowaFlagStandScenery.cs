@@ -7,14 +7,17 @@ public sealed partial class TrackPreview
     private const float IowaFlagStandSetback = 1.90f;
     private const float IowaFlagStandDeckHeight = 4.12f;
 
-    private Transform AddIowaFlagStandScenery(float setback = IowaFlagStandSetback)
+    private Transform AddIowaFlagStandScenery(float setback = IowaFlagStandSetback,
+        (Vector3 Position, Vector3 Outward)? authoredPlacement = null,
+        (float Left, float Right, float Ladder)? authoredFootings = null)
     {
         float station = definition.StartFinishFraction * lapLength;
         var edge = SampleOutsideEdge(station);
         string venue = VenueSceneryName;
         var stand = CreateObject(venue + " flag stand", transform).transform;
-        stand.SetLocalPositionAndRotation(edge.Position + edge.Outward * setback,
-            Quaternion.LookRotation(-edge.Outward, Vector3.up));
+        var placement = authoredPlacement ?? (edge.Position + edge.Outward * setback, edge.Outward);
+        stand.SetLocalPositionAndRotation(placement.Position,
+            Quaternion.LookRotation(-placement.Outward, Vector3.up));
 
         var bridge = new IowaPitWorkMesh();
         const float deck = IowaFlagStandDeckHeight;
@@ -37,7 +40,9 @@ public sealed partial class TrackPreview
         {
             float x = side * 1.31f;
             float postZ = .48f;
-            float foot = WalkwayHeight(postZ);
+            float foot = authoredFootings.HasValue
+                ? (side < 0 ? authoredFootings.Value.Left : authoredFootings.Value.Right) - placement.Position.y
+                : WalkwayHeight(postZ);
             bridge.Box(new Vector3(x, foot + .055f, postZ), new Vector3(.46f, .13f, .46f), Quaternion.identity, Part.Secondary);
             bridge.Box(new Vector3(x, (foot + deck) * .5f, postZ), new Vector3(.19f, deck - foot, .19f), Quaternion.identity, Part.DarkMetal);
             Rail(new Vector3(x, deck - 1.45f, postZ), new Vector3(x, deck - .12f, rear + .11f), .049f, Part.DarkMetal);
@@ -55,7 +60,9 @@ public sealed partial class TrackPreview
         // The ladder is at the back. A gap in the rear guardrail lines up with its rungs.
         const float ladderCenter = .79f;
         float ladderBack = UsesWatkinsGlenGeometry ? -1.14f : -1.38f;
-        float ladderBase = WalkwayHeight(ladderBack);
+        float ladderBase = authoredFootings.HasValue
+            ? authoredFootings.Value.Ladder - placement.Position.y
+            : WalkwayHeight(ladderBack);
         foreach (float y in new[] { deck + .53f, railTop })
         {
             Rail(new Vector3(-halfWidth, y, rear), new Vector3(ladderCenter - .35f, y, rear), .035f, Part.Metal);
@@ -200,7 +207,7 @@ public sealed partial class TrackPreview
         text.fontSize = 90;
         text.characterSize = 1f;
         text.color = new Color32(247, 247, 234, 255);
-        text.text = definition.name.ToUpperInvariant();
+        text.text = (definition.id == IndianapolisBakedTrackId ? venue : definition.name).ToUpperInvariant();
         var renderer = label.GetComponent<MeshRenderer>();
         renderer.sharedMaterial = GetCarDecalMaterial(font);
         Vector3 dimensions = renderer.localBounds.size;

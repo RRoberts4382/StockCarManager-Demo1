@@ -7,6 +7,7 @@ public sealed partial class TrackPreview
     private readonly List<Material> authoredVenueLampLenses = new();
     private string VenueSceneryName => definition.id switch
     {
+        IndianapolisBakedTrackId => "Lucas Oil Indianapolis Raceway Park",
         PhoenixTrackId => "Phoenix",
         WatkinsGlenTrackId => "Watkins Glen",
         LasVegasTrackId => "Las Vegas",

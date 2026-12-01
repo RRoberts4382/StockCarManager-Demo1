@@ -20,6 +20,12 @@ public sealed partial class TrackPreview
         float boxInset = Vector3.Dot(pitBoxAim - center, across);
         Vector3 basePosition = center + along * 3.28f + across * (boxInset + .70f);
         Quaternion mastHeading = Quaternion.LookRotation(-across, Vector3.up);
+        PlaceIowaPitStallLight(parent, number, basePosition, mastHeading, pitBoxAim);
+    }
+
+    private void PlaceIowaPitStallLight(Transform parent, int number, Vector3 basePosition,
+        Quaternion mastHeading, Vector3 pitBoxAim)
+    {
         Vector3 fixtureOffset = new Vector3(0f, 4.25f, .21f);
         Vector3 lightPosition = basePosition + mastHeading * fixtureOffset;
         Vector3 heading = pitBoxAim - lightPosition;

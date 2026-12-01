@@ -48,7 +48,7 @@ public sealed partial class TrackPreview
         iowaFanRequests.Add(new IowaFanRequest(start, end, facing, seed, teamIndex, true, groundHeights));
     }
 
-    private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa")
+    private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa", bool compactStanding = false)
     {
         if (iowaFanRequests == null || iowaFanRequests.Count == 0)
             return;
@@ -63,7 +63,7 @@ public sealed partial class TrackPreview
             var key = (Mathf.FloorToInt(middle.x / tileSize), Mathf.FloorToInt(middle.z / tileSize), fan.Walking);
             if (!tiles.TryGetValue(key, out var batch))
             {
-                batch = new IowaFanBatch(palette, fan.Walking);
+                batch = new IowaFanBatch(palette, fan.Walking, compactStanding && !fan.Walking);
                 tiles.Add(key, batch);
                 if (fan.Walking)
                     walkingTileCount++;
@@ -228,6 +228,7 @@ public sealed partial class TrackPreview
 
         private readonly IowaFanPalette palette;
         private readonly bool walking;
+        private readonly bool compact;
         private readonly List<Vector3> vertices = new List<Vector3>();
         private readonly List<Vector3> normals = new List<Vector3>();
         private readonly List<int> colors = new List<int>();
@@ -239,10 +240,11 @@ public sealed partial class TrackPreview
         private Bounds travelBounds;
         internal float NextUpdate { get; set; }
 
-        internal IowaFanBatch(IowaFanPalette palette, bool walking)
+        internal IowaFanBatch(IowaFanPalette palette, bool walking, bool compact)
         {
             this.palette = palette;
             this.walking = walking;
+            this.compact = compact;
         }
 
         internal void Add(IowaFanRequest fan, System.Random random, Color32 shirt, Color32 trim)
@@ -387,6 +389,8 @@ public sealed partial class TrackPreview
             mesh.uv = uv;
             if (walking)
                 mesh.bounds = travelBounds;
+            if (compact)
+                mesh.UploadMeshData(true);
             return mesh;
         }
 
@@ -455,7 +459,7 @@ public sealed partial class TrackPreview
 
         private void Pipe(Vector3 start, Vector3 finish, float r0, float r1, int color, Bone bone, float bodyDepth = 1f)
         {
-            const int sides = 6;
+            int sides = compact ? 4 : 6;
             Vector3 axis = (finish - start).normalized;
             Vector3 u = Vector3.Cross(Mathf.Abs(axis.y) > .9f ? Vector3.right : Vector3.up, axis).normalized;
             Vector3 v = Vector3.Cross(axis, u);
@@ -486,7 +490,7 @@ public sealed partial class TrackPreview
 
         private void Globe(Vector3 center, Vector3 radius, int color, Bone bone)
         {
-            const int sides = 7;
+            int sides = compact ? 5 : 7;
             int top = Vertex(center + Vector3.up * radius.y, Vector3.up, color, bone);
             int bottom = Vertex(center - Vector3.up * radius.y, Vector3.down, color, bone);
             int first = vertices.Count;

@@ -22,7 +22,8 @@ public sealed partial class TrackPreview
         return track.id switch
         {
             BristolTrackId or MichiganTrackId => true,
-            IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or RiversideModelledTrackId =>
+            IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or
+                RiversideModelledTrackId or IndianapolisBakedTrackId =>
                 track.pitRoad?.enabled == true && track.pitRoad.points?.Length >= 2 &&
                 track.pitRoad.entrance?.Length >= 2 && track.pitRoad.exit?.Length >= 2,
             _ => false
@@ -49,14 +50,23 @@ public sealed partial class TrackPreview
 
     private void AssignTrackLightingLayers()
     {
-        if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId))
+        if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or
+            MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId))
         {
             AssignBristolLighting(transform);
             return;
         }
 
         foreach (var renderer in GetComponentsInChildren<Renderer>(true))
-            renderer.renderingLayerMask = BristolLightingLayer | (definition.id == IowaTrackId ? IowaLightingZone(renderer) : AuthoredVenueLightingZone(renderer));
+        {
+            uint zone = definition.id switch
+            {
+                IowaTrackId => IowaLightingZone(renderer),
+                IndianapolisBakedTrackId => IndianapolisLightingZone(renderer),
+                _ => AuthoredVenueLightingZone(renderer)
+            };
+            renderer.renderingLayerMask = BristolLightingLayer | zone;
+        }
 
         iowaVehicleLighting.Clear();
         foreach (var car in cars)

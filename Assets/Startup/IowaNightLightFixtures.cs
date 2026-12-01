@@ -22,14 +22,42 @@ public sealed partial class TrackPreview
         new Vector4(380.3f, 166.4f, 379.9f, 174.9f)
     };
 
-    private void AddIowaNightLightFixtures(Action<Light, bool> configureLight)
+    private void AddIowaNightLightFixtures(Action<Light, bool> configureLight,
+        (Vector3 Foot, Vector3 Head, Vector3 Aim)[] floodlights = null,
+        (Vector3 Foot, Vector3 Aim)[] streetlights = null, float floodlightRange = 58f, float floodlightAngle = 108f)
     {
         var mounts = new IowaPitWorkMesh();
         var lenses = new IowaPitWorkMesh();
         var root = CreateObject("Iowa night light fixtures", transform).transform;
         float finish = definition.StartFinishFraction * lapLength;
         float pitch = lapLength / IowaRaceFloodlightCount;
-        for (int i = 0; i < IowaRaceFloodlightCount; i++)
+        for (int i = 0; i < (floodlights?.Length ?? IowaRaceFloodlightCount); i++)
+        {
+            var (foot, head, aim) = floodlights == null ? IowaFloodlightSite(i) : floodlights[i];
+            Quaternion facing = Quaternion.LookRotation(aim - head, Vector3.up);
+
+            mounts.Cylinder(foot, foot + Vector3.up * .26f, .45f, .38f, Part.Secondary, 8);
+            Vector3 mast = new(foot.x, head.y, foot.z);
+            mounts.Cylinder(foot + Vector3.up * .19f, mast, .21f, .11f, Part.Metal, 9);
+            mounts.Cylinder(mast - Vector3.up * .58f, head, .077f, .067f, Part.Metal, 8);
+            mounts.Box(head, new Vector3(1.71f, .78f, .25f), facing, Part.DarkMetal);
+            for (int row = -1; row <= 1; row += 2)
+            for (int column = -1; column <= 1; column += 2)
+            {
+                Vector3 socket = head + facing * new Vector3(column * .42f, row * .18f, .125f);
+                mounts.Box(socket, new Vector3(.73f, .31f, .082f), facing, Part.Metal);
+                lenses.Box(socket + facing * (Vector3.forward * .043f), new Vector3(.62f, .23f, .015f),
+                    facing, Part.Light);
+            }
+
+            // The elevated stands push some authored masts farther from their aim points.
+            float intensity = floodlights == null ? 735f :
+                735f * Mathf.Clamp((aim - head).sqrMagnitude / (29f * 29f), 1f, 6f);
+            AddSpot($"{VenueSceneryName} racing floodlight {i + 1:00}", head + facing * (Vector3.forward * .145f), facing,
+                new Color32(236, 243, 255, 255), intensity, floodlightRange, floodlightAngle, 86f, true);
+        }
+
+        (Vector3 Foot, Vector3 Head, Vector3 Aim) IowaFloodlightSite(int i)
         {
             float station = Mathf.Repeat(finish + (i + .5f) * pitch, lapLength);
             var edge = SampleOutsideEdge(station);
@@ -53,31 +81,13 @@ public sealed partial class TrackPreview
             Vector3 head = mast - edge.Outward * .70f;
             Vector3 road = TrackPoint(station, 0f, out _, out _);
             Vector3 aim = Vector3.Lerp(road, TrackPoint(station, ApronLane(station), out _, out _), .20f);
-            Quaternion facing = Quaternion.LookRotation(aim - head, Vector3.up);
-
-            mounts.Cylinder(foot, foot + Vector3.up * .26f, .45f, .38f, Part.Secondary, 8);
-            mounts.Cylinder(foot + Vector3.up * .19f, mast, .21f, .11f, Part.Metal, 9);
-            mounts.Cylinder(mast - Vector3.up * .58f, head, .077f, .067f, Part.Metal, 8);
-            mounts.Box(head, new Vector3(1.71f, .78f, .25f), facing, Part.DarkMetal);
-            for (int row = -1; row <= 1; row += 2)
-            for (int column = -1; column <= 1; column += 2)
-            {
-                Vector3 socket = head + facing * new Vector3(column * .42f, row * .18f, .125f);
-                mounts.Box(socket, new Vector3(.73f, .31f, .082f), facing, Part.Metal);
-                lenses.Box(socket + facing * (Vector3.forward * .043f), new Vector3(.62f, .23f, .015f),
-                    facing, Part.Light);
-            }
-
-            AddSpot($"Iowa racing floodlight {i + 1:00}", head + facing * (Vector3.forward * .145f), facing,
-                new Color32(236, 243, 255, 255), 735f, 58f, 108f, 86f, true);
+            return (foot, head, aim);
         }
 
-        for (int i = 0; i < IowaStreetLightSites.Length; i++)
+        for (int i = 0; i < (streetlights?.Length ?? IowaStreetLightSites.Length); i++)
         {
-            Vector4 site = IowaStreetLightSites[i];
-            Vector3 foot = IowaLayoutPoint(site.x, site.y, groundHeight);
-            Vector3 aim = IowaLayoutPoint(site.z, site.w, groundHeight);
-            Vector3 direction = (aim - foot).normalized;
+            var (foot, aim) = streetlights == null ? IowaStreetlightSite(i) : streetlights[i];
+            Vector3 direction = Vector3.ProjectOnPlane(aim - foot, Vector3.up).normalized;
             Vector3 mast = foot + Vector3.up * 5.55f;
             Vector3 elbow = mast + direction * .28f + Vector3.up * .22f;
             Vector3 head = elbow + direction * .71f;
@@ -91,8 +101,15 @@ public sealed partial class TrackPreview
             lenses.Box(head + facing * (Vector3.forward * .147f), new Vector3(.34f, .14f, .012f),
                 facing, Part.Light);
 
-            AddSpot($"Iowa infield street light {i + 1:00}", head + facing * (Vector3.forward * .16f), facing,
+            AddSpot($"{VenueSceneryName} infield street light {i + 1:00}", head + facing * (Vector3.forward * .16f), facing,
                 new Color32(255, 231, 193, 255), 76f, 16f, 76f, 49f, false);
+        }
+
+        (Vector3 Foot, Vector3 Aim) IowaStreetlightSite(int i)
+        {
+            Vector4 site = IowaStreetLightSites[i];
+            return (IowaLayoutPoint(site.x, site.y, groundHeight),
+                IowaLayoutPoint(site.z, site.w, groundHeight));
         }
 
         var palette = new Texture2D(IowaPitWorkMesh.PartCount, 1, TextureFormat.RGBA32, false)

@@ -12,6 +12,7 @@
   "surface": "Asphalt",
   "dashedLaneMarkings": 0,
   "practicePrototype": true,
+  "allowPrototypeTestRace": true,
   "omitPitWorkProps": true,
   "qualifyingReferenceMph": 104.08480579568646,
   "widthMeters": 14.642718694159552,

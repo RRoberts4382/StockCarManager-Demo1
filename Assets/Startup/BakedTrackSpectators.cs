@@ -11,6 +11,8 @@ public sealed partial class TrackPreview
         public BakedStandingSpectator[] standing;
         public BakedWalkingSpectator[] walking;
         public BakedFanArea[] fanAreas;
+        public BakedStandingSpectator[] raceGrandstandStanding, raceFanAreaStanding;
+        public BakedStandingSpectator[] infieldWallStanding, raceInfieldWallStanding;
     }
 
     [Serializable]
@@ -46,6 +48,8 @@ public sealed partial class TrackPreview
     }
 
     private BakedSpectators bakedSpectators;
+    private Transform bakedFanAreaScenery, bakedInfieldWallScenery;
+    private GameObject bakedGrandstandRaceCrowd, bakedFanAreaRaceCrowd, bakedInfieldWallRaceCrowd;
 
     private void ReadBakedTrackSpectators(string resource)
     {
@@ -89,6 +93,43 @@ public sealed partial class TrackPreview
         QueueBakedFans(bakedSpectators.standing, bakedSpectators.walking);
         BuildIowaFans(grandstandScenery.transform, grandstandScenery.name);
         AddBakedTrackFanAreas();
+
+        if (bakedSpectators.infieldWallStanding is { Length: > 0 })
+        {
+            bakedInfieldWallScenery = CreateObject("Infield wall crowd", transform).transform;
+            QueueBakedFans(bakedSpectators.infieldWallStanding, null);
+            BuildIowaFans(bakedInfieldWallScenery, "Infield wall");
+        }
+    }
+
+    private void SetBakedSpectatorAttendance(RaceSessionKind session)
+    {
+        bool race = session == RaceSessionKind.Race;
+        if (race && bakedSpectators != null)
+        {
+            bakedGrandstandRaceCrowd ??= BuildRaceCrowd(bakedSpectators.raceGrandstandStanding,
+                grandstandScenery != null ? grandstandScenery.transform : null, "Race grandstand crowd");
+            bakedFanAreaRaceCrowd ??= BuildRaceCrowd(bakedSpectators.raceFanAreaStanding,
+                bakedFanAreaScenery, "Race fan-area crowd");
+            bakedInfieldWallRaceCrowd ??= BuildRaceCrowd(bakedSpectators.raceInfieldWallStanding,
+                bakedInfieldWallScenery, "Infield wall race crowd");
+        }
+        if (bakedGrandstandRaceCrowd != null)
+            bakedGrandstandRaceCrowd.SetActive(race);
+        if (bakedFanAreaRaceCrowd != null)
+            bakedFanAreaRaceCrowd.SetActive(race);
+        if (bakedInfieldWallRaceCrowd != null)
+            bakedInfieldWallRaceCrowd.SetActive(race);
+
+        GameObject BuildRaceCrowd(BakedStandingSpectator[] fans, Transform parent, string name)
+        {
+            if (fans is not { Length: > 0 } || parent == null)
+                return null;
+            var crowd = CreateObject(name, parent);
+            QueueBakedFans(fans, null);
+            BuildIowaFans(crowd.transform, name, compactStanding: true);
+            return crowd;
+        }
     }
 
     private void QueueBakedFans(BakedStandingSpectator[] standing, BakedWalkingSpectator[] walking)
@@ -117,6 +158,7 @@ public sealed partial class TrackPreview
         }
 
         var parent = CreateObject("Grandstand fan areas", transform).transform;
+        bakedFanAreaScenery = parent;
         var appearance = new TrackCanopyAppearance(this, definition.id);
         var bins = new Dictionary<Color32, IowaPitWorkMesh>();
         for (int i = 0; i < bakedSpectators.fanAreas.Length; i++)

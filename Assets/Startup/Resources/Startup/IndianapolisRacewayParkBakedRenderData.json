@@ -1,5 +1,5 @@
 {
-  "sourceBlend": "Indianapolis grandstand fan areas.blend",
+  "sourceBlend": "Indianapolis crowds and silos.blend",
   "sourceCommit": "c5db8471106416242cb86fa51d0894ccd8a1bddc",
   "sourceAxes": "X east, Y north, Z elevation, in source metres",
   "unityOriginInSourceMetres": [
@@ -4974,6 +4974,168 @@
       "roughness": 0.8399999737739563
     },
     {
+      "name": "IRP silo charcoal roof",
+      "shader": "",
+      "color": [
+        0.0820000022649765,
+        0.08500000089406967,
+        0.09000000357627869,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2199999988079071,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP silo charcoal seams",
+      "shader": "",
+      "color": [
+        0.05000000074505806,
+        0.050999999046325684,
+        0.0560000017285347,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2199999988079071,
+      "roughness": 0.6399999856948853
+    },
+    {
+      "name": "IRP silo concrete footing",
+      "shader": "",
+      "color": [
+        0.3100000023841858,
+        0.28999999165534973,
+        0.25,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.03999999910593033,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP silo deep rust",
+      "shader": "",
+      "color": [
+        0.2800000011920929,
+        0.1509999930858612,
+        0.09799999743700027,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "IRP silo dull pale steel",
+      "shader": "",
+      "color": [
+        0.6299999952316284,
+        0.5899999737739563,
+        0.5099999904632568,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.6600000262260437
+    },
+    {
+      "name": "IRP silo galvanized rim",
+      "shader": "",
+      "color": [
+        0.2199999988079071,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.25999999046325684,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "IRP silo iron oxide",
+      "shader": "",
+      "color": [
+        0.4000000059604645,
+        0.23499999940395355,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.12999999523162842,
+      "roughness": 0.7799999713897705
+    },
+    {
+      "name": "IRP silo pale rust streak",
+      "shader": "",
+      "color": [
+        0.5600000023841858,
+        0.3799999952316284,
+        0.25,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.15000000596046448,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP silo weathered white",
+      "shader": "",
+      "color": [
+        0.7699999809265137,
+        0.7300000190734863,
+        0.6499999761581421,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.18000000715255737,
+      "roughness": 0.6399999856948853
+    },
+    {
       "name": "IRP sponsor logo",
       "shader": "",
       "color": [
@@ -9475,6 +9637,132 @@
         "IRP pale work concrete"
       ],
       "triangles": 126
+    },
+    {
+      "name": "IRP grain silo 01",
+      "unitySourceName": "IRP grain silo 01",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
+    },
+    {
+      "name": "IRP grain silo 02",
+      "unitySourceName": "IRP grain silo 02",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
+    },
+    {
+      "name": "IRP grain silo 03",
+      "unitySourceName": "IRP grain silo 03",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
+    },
+    {
+      "name": "IRP grain silo 04",
+      "unitySourceName": "IRP grain silo 04",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
+    },
+    {
+      "name": "IRP grain silo 05",
+      "unitySourceName": "IRP grain silo 05",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
+    },
+    {
+      "name": "IRP grain silo 06",
+      "unitySourceName": "IRP grain silo 06",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
+    },
+    {
+      "name": "IRP grain silo 07",
+      "unitySourceName": "IRP grain silo 07",
+      "category": "IRP grain silos",
+      "castsShadow": true,
+      "materials": [
+        "IRP silo weathered white",
+        "IRP silo dull pale steel",
+        "IRP silo pale rust streak",
+        "IRP silo iron oxide",
+        "IRP silo deep rust",
+        "IRP silo charcoal roof",
+        "IRP silo charcoal seams",
+        "IRP silo galvanized rim",
+        "IRP silo concrete footing"
+      ],
+      "triangles": 8448
     }
   ],
   "buildings": [
@@ -9827,11 +10115,11 @@
     "placements": "Startup/IndianapolisRacewayParkDetailPlacements"
   },
   "fbxRoundTrip": {
-    "meshCount": 275,
-    "triangleCount": 1377258,
+    "meshCount": 282,
+    "triangleCount": 1436394,
     "maxVertexComponentErrorMetres": 0.00028500135347553357,
     "maxUvComponentError": 0,
     "maxWorldSpaceNormalComponentError": 0.02526649810910596,
-    "sha256": "e5eba4f468acdbb5b39f7ed7740de9975c7f54a710b388af1151f900865e0cec"
+    "sha256": "b42c0db3b0ce14fd7fe2ee1035628a437a541cd54bbc8e8d7d1670d9ce3b64e9"
   }
 }
