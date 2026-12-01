@@ -1,5 +1,5 @@
 {
-  "sourceBlend": "Indianapolis billboards.blend",
+  "sourceBlend": "Indianapolis placed vehicles.blend",
   "sourceCommit": "c5db8471106416242cb86fa51d0894ccd8a1bddc",
   "sourceAxes": "X east, Y north, Z elevation, in source metres",
   "unityOriginInSourceMetres": [
@@ -672,6 +672,168 @@
       "roughness": 0.8600000143051147
     },
     {
+      "name": "IRP emergency amber lens",
+      "shader": "",
+      "color": [
+        0.9399999976158142,
+        0.38999998569488525,
+        0.023000000044703484,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency ambulance paint",
+      "shader": "",
+      "color": [
+        0.8999999761581421,
+        0.9100000262260437,
+        0.8799999952316284,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency blue rescue badge",
+      "shader": "",
+      "color": [
+        0.03200000151991844,
+        0.17000000178813934,
+        0.47999998927116394,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency chassis",
+      "shader": "",
+      "color": [
+        0.07599999755620956,
+        0.0820000022649765,
+        0.09000000357627869,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency glass",
+      "shader": "",
+      "color": [
+        0.04800000041723251,
+        0.09200000017881393,
+        0.12999999523162842,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3100000023841858
+    },
+    {
+      "name": "IRP emergency red lens",
+      "shader": "",
+      "color": [
+        0.8399999737739563,
+        0.014000000432133675,
+        0.02500000037252903,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency steel",
+      "shader": "",
+      "color": [
+        0.36000001430511475,
+        0.4000000059604645,
+        0.4399999976158142,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.5,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency tire",
+      "shader": "",
+      "color": [
+        0.02800000086426735,
+        0.03099999949336052,
+        0.03400000184774399,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "IRP emergency tow paint",
+      "shader": "",
+      "color": [
+        0.8199999928474426,
+        0.6600000262260437,
+        0.18000000715255737,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
       "name": "IRP infield catch fence 1",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
@@ -744,6 +906,240 @@
       "roughness": 0.8600000143051147
     },
     {
+      "name": "IRP parked car color 01",
+      "shader": "Standard",
+      "color": [
+        0.17000000178813934,
+        0.05000000074505806,
+        0.03999999910593033,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 02",
+      "shader": "Standard",
+      "color": [
+        0.04500000178813934,
+        0.11999999731779099,
+        0.27000001072883606,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 03",
+      "shader": "Standard",
+      "color": [
+        0.6800000071525574,
+        0.699999988079071,
+        0.6800000071525574,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 04",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 05",
+      "shader": "Standard",
+      "color": [
+        0.054999999701976776,
+        0.14000000059604645,
+        0.09700000286102295,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 06",
+      "shader": "Standard",
+      "color": [
+        0.09000000357627869,
+        0.08500000089406967,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 07",
+      "shader": "Standard",
+      "color": [
+        0.3199999928474426,
+        0.14000000059604645,
+        0.054999999701976776,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car color 08",
+      "shader": "Standard",
+      "color": [
+        0.49000000953674316,
+        0.5299999713897705,
+        0.6000000238418579,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.5799999833106995
+    },
+    {
+      "name": "IRP parked car headlights",
+      "shader": "Standard",
+      "color": [
+        0.6800000071525574,
+        0.7300000190734863,
+        0.75,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.05999999865889549,
+      "roughness": 0.36000001430511475
+    },
+    {
+      "name": "IRP parked car metal",
+      "shader": "Standard",
+      "color": [
+        0.3799999952316284,
+        0.4000000059604645,
+        0.4099999964237213,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.46000000834465027
+    },
+    {
+      "name": "IRP parked car smoked glass",
+      "shader": "Standard",
+      "color": [
+        0.02500000037252903,
+        0.052000001072883606,
+        0.06400000303983688,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.23000000417232513,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "IRP parked car taillights",
+      "shader": "Standard",
+      "color": [
+        0.33000001311302185,
+        0.017999999225139618,
+        0.020999999716877937,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.03999999910593033,
+      "roughness": 0.3799999952316284
+    },
+    {
+      "name": "IRP parked car tires",
+      "shader": "Standard",
+      "color": [
+        0.013000000268220901,
+        0.013000000268220901,
+        0.014000000432133675,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9200000166893005
+    },
+    {
       "name": "IRP parking",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
@@ -798,6 +1194,25 @@
       "roughness": 0.8399999737739563
     },
     {
+      "name": "IRP sponsor logo",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SeriesBranding/craftsman-truck/logo"
+    },
+    {
       "name": "IRP sponsor mark-alder-torque",
       "shader": "",
       "color": [
@@ -836,6 +1251,25 @@
       "artworkResource": "SponsorBrands/mark-amber-arc"
     },
     {
+      "name": "IRP sponsor mark-atlas-tread",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-atlas-tread"
+    },
+    {
       "name": "IRP sponsor mark-blue-mesa-freight",
       "shader": "",
       "color": [
@@ -856,6 +1290,25 @@
     },
     {
       "name": "IRP sponsor mark-cedar-crest-fuel",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-cedar-crest-fuel"
+    },
+    {
+      "name": "IRP sponsor mark-cedar-crest-fuel.001",
       "shader": "",
       "color": [
         1.0,
@@ -950,7 +1403,45 @@
       "artworkResource": "SponsorBrands/mark-crimson-kettle"
     },
     {
+      "name": "IRP sponsor mark-fallow-ridge-oil",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-fallow-ridge-oil"
+    },
+    {
       "name": "IRP sponsor mark-gritbeak-tools",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-gritbeak-tools"
+    },
+    {
+      "name": "IRP sponsor mark-gritbeak-tools.001",
       "shader": "",
       "color": [
         1.0,
@@ -1159,6 +1650,25 @@
       "artworkResource": "SponsorBrands/mark-sunspoke-wheels"
     },
     {
+      "name": "IRP sponsor mark-sunspoke-wheels.001",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-sunspoke-wheels"
+    },
+    {
       "name": "IRP sponsor mark-sunwake-soda",
       "shader": "",
       "color": [
@@ -1273,6 +1783,25 @@
       "artworkResource": "SponsorBrands/wordmark-amber-arc"
     },
     {
+      "name": "IRP sponsor wordmark-atlas-tread",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-atlas-tread"
+    },
+    {
       "name": "IRP sponsor wordmark-blue-mesa-freight",
       "shader": "",
       "color": [
@@ -1293,6 +1822,25 @@
     },
     {
       "name": "IRP sponsor wordmark-cedar-crest-fuel",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-cedar-crest-fuel"
+    },
+    {
+      "name": "IRP sponsor wordmark-cedar-crest-fuel.001",
       "shader": "",
       "color": [
         1.0,
@@ -1387,7 +1935,45 @@
       "artworkResource": "SponsorBrands/wordmark-crimson-kettle"
     },
     {
+      "name": "IRP sponsor wordmark-fallow-ridge-oil",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-fallow-ridge-oil"
+    },
+    {
       "name": "IRP sponsor wordmark-gritbeak-tools",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-gritbeak-tools"
+    },
+    {
+      "name": "IRP sponsor wordmark-gritbeak-tools.001",
       "shader": "",
       "color": [
         1.0,
@@ -1596,6 +2182,25 @@
       "artworkResource": "SponsorBrands/wordmark-sunspoke-wheels"
     },
     {
+      "name": "IRP sponsor wordmark-sunspoke-wheels.001",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-sunspoke-wheels"
+    },
+    {
       "name": "IRP sponsor wordmark-sunwake-soda",
       "shader": "",
       "color": [
@@ -1688,6 +2293,348 @@
       ],
       "metallic": 0.0,
       "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP support Hauler Aluminum",
+      "shader": "Standard",
+      "color": [
+        0.5199999809265137,
+        0.5699999928474426,
+        0.6200000047683716,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.25,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support Hauler Chassis",
+      "shader": "Standard",
+      "color": [
+        0.04699999839067459,
+        0.050999999046325684,
+        0.0560000017285347,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support Hauler Glass",
+      "shader": "Standard",
+      "color": [
+        0.052000001072883606,
+        0.11999999731779099,
+        0.17000000178813934,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support Hauler Headlamps",
+      "shader": "Standard",
+      "color": [
+        0.8500000238418579,
+        0.8799999952316284,
+        0.8500000238418579,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support Hauler Marker Lamps",
+      "shader": "Standard",
+      "color": [
+        0.8999999761581421,
+        0.3199999928474426,
+        0.03500000014901161,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support Hauler Rubber",
+      "shader": "Standard",
+      "color": [
+        0.026000000536441803,
+        0.028999999165534973,
+        0.03200000151991844,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support Hauler Tail Lamps",
+      "shader": "Standard",
+      "color": [
+        0.6899999976158142,
+        0.02500000037252903,
+        0.017999999225139618,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi atlas-tread accent",
+      "shader": "Standard",
+      "color": [
+        0.5849999785423279,
+        0.5849999785423279,
+        0.5849999785423279,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi atlas-tread body",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel accent",
+      "shader": "Standard",
+      "color": [
+        0.5849999785423279,
+        0.5849999785423279,
+        0.5849999785423279,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel body",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi craftsman-truck accent",
+      "shader": "Standard",
+      "color": [
+        0.5849999785423279,
+        0.5849999785423279,
+        0.5849999785423279,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi craftsman-truck body",
+      "shader": "Standard",
+      "color": [
+        0.009721217676997185,
+        0.011612244881689548,
+        0.01599629409611225,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil accent",
+      "shader": "Standard",
+      "color": [
+        0.5849999785423279,
+        0.5849999785423279,
+        0.5849999785423279,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil body",
+      "shader": "Standard",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi gritbeak-tools accent",
+      "shader": "Standard",
+      "color": [
+        0.5849999785423279,
+        0.5849999785423279,
+        0.5849999785423279,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi gritbeak-tools body",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels accent",
+      "shader": "Standard",
+      "color": [
+        0.5849999785423279,
+        0.5849999785423279,
+        0.5849999785423279,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels body",
+      "shader": "Standard",
+      "color": [
+        0.1441284716129303,
+        0.012286487966775894,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
     },
     {
       "name": "IRP tower canopy",
@@ -5482,6 +6429,935 @@
         "IRP sponsor wordmark-rivet-rodeo"
       ],
       "triangles": 2
+    },
+    {
+      "name": "IRP support semi craftsman-truck tractor and trailer",
+      "unitySourceName": "IRP support semi craftsman-truck tractor and trailer",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP support Hauler Chassis",
+        "IRP support semi craftsman-truck body",
+        "IRP support Hauler Glass",
+        "IRP support Hauler Aluminum",
+        "IRP support Hauler Headlamps",
+        "IRP support semi craftsman-truck accent",
+        "IRP support Hauler Marker Lamps",
+        "IRP support Hauler Tail Lamps",
+        "IRP support Hauler Rubber"
+      ],
+      "triangles": 3988
+    },
+    {
+      "name": "IRP support semi craftsman-truck driver side series logo",
+      "unitySourceName": "IRP support semi craftsman-truck driver side series logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor logo"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi craftsman-truck passenger side series logo",
+      "unitySourceName": "IRP support semi craftsman-truck passenger side series logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor logo"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi atlas-tread tractor and trailer",
+      "unitySourceName": "IRP support semi atlas-tread tractor and trailer",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP support Hauler Chassis",
+        "IRP support semi atlas-tread body",
+        "IRP support Hauler Glass",
+        "IRP support Hauler Aluminum",
+        "IRP support Hauler Headlamps",
+        "IRP support semi atlas-tread accent",
+        "IRP support Hauler Marker Lamps",
+        "IRP support Hauler Tail Lamps",
+        "IRP support Hauler Rubber"
+      ],
+      "triangles": 3988
+    },
+    {
+      "name": "IRP support semi atlas-tread driver side sponsor logo",
+      "unitySourceName": "IRP support semi atlas-tread driver side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-atlas-tread"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi atlas-tread driver side sponsor name",
+      "unitySourceName": "IRP support semi atlas-tread driver side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-atlas-tread"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi atlas-tread passenger side sponsor logo",
+      "unitySourceName": "IRP support semi atlas-tread passenger side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-atlas-tread"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi atlas-tread passenger side sponsor name",
+      "unitySourceName": "IRP support semi atlas-tread passenger side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-atlas-tread"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel tractor and trailer",
+      "unitySourceName": "IRP support semi cedar-crest-fuel tractor and trailer",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP support Hauler Chassis",
+        "IRP support semi cedar-crest-fuel body",
+        "IRP support Hauler Glass",
+        "IRP support Hauler Aluminum",
+        "IRP support Hauler Headlamps",
+        "IRP support semi cedar-crest-fuel accent",
+        "IRP support Hauler Marker Lamps",
+        "IRP support Hauler Tail Lamps",
+        "IRP support Hauler Rubber"
+      ],
+      "triangles": 3988
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel driver side sponsor logo",
+      "unitySourceName": "IRP support semi cedar-crest-fuel driver side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-cedar-crest-fuel.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel driver side sponsor name",
+      "unitySourceName": "IRP support semi cedar-crest-fuel driver side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-cedar-crest-fuel.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel passenger side sponsor logo",
+      "unitySourceName": "IRP support semi cedar-crest-fuel passenger side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-cedar-crest-fuel.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi cedar-crest-fuel passenger side sponsor name",
+      "unitySourceName": "IRP support semi cedar-crest-fuel passenger side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-cedar-crest-fuel.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi gritbeak-tools tractor and trailer",
+      "unitySourceName": "IRP support semi gritbeak-tools tractor and trailer",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP support Hauler Chassis",
+        "IRP support semi gritbeak-tools body",
+        "IRP support Hauler Glass",
+        "IRP support Hauler Aluminum",
+        "IRP support Hauler Headlamps",
+        "IRP support semi gritbeak-tools accent",
+        "IRP support Hauler Marker Lamps",
+        "IRP support Hauler Tail Lamps",
+        "IRP support Hauler Rubber"
+      ],
+      "triangles": 3988
+    },
+    {
+      "name": "IRP support semi gritbeak-tools driver side sponsor logo",
+      "unitySourceName": "IRP support semi gritbeak-tools driver side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-gritbeak-tools.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi gritbeak-tools driver side sponsor name",
+      "unitySourceName": "IRP support semi gritbeak-tools driver side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-gritbeak-tools.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi gritbeak-tools passenger side sponsor logo",
+      "unitySourceName": "IRP support semi gritbeak-tools passenger side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-gritbeak-tools.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi gritbeak-tools passenger side sponsor name",
+      "unitySourceName": "IRP support semi gritbeak-tools passenger side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-gritbeak-tools.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil tractor and trailer",
+      "unitySourceName": "IRP support semi fallow-ridge-oil tractor and trailer",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP support Hauler Chassis",
+        "IRP support semi fallow-ridge-oil body",
+        "IRP support Hauler Glass",
+        "IRP support Hauler Aluminum",
+        "IRP support Hauler Headlamps",
+        "IRP support semi fallow-ridge-oil accent",
+        "IRP support Hauler Marker Lamps",
+        "IRP support Hauler Tail Lamps",
+        "IRP support Hauler Rubber"
+      ],
+      "triangles": 3988
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil driver side sponsor logo",
+      "unitySourceName": "IRP support semi fallow-ridge-oil driver side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-fallow-ridge-oil"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil driver side sponsor name",
+      "unitySourceName": "IRP support semi fallow-ridge-oil driver side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-fallow-ridge-oil"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil passenger side sponsor logo",
+      "unitySourceName": "IRP support semi fallow-ridge-oil passenger side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-fallow-ridge-oil"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi fallow-ridge-oil passenger side sponsor name",
+      "unitySourceName": "IRP support semi fallow-ridge-oil passenger side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-fallow-ridge-oil"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels tractor and trailer",
+      "unitySourceName": "IRP support semi sunspoke-wheels tractor and trailer",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP support Hauler Chassis",
+        "IRP support semi sunspoke-wheels body",
+        "IRP support Hauler Glass",
+        "IRP support Hauler Aluminum",
+        "IRP support Hauler Headlamps",
+        "IRP support semi sunspoke-wheels accent",
+        "IRP support Hauler Marker Lamps",
+        "IRP support Hauler Tail Lamps",
+        "IRP support Hauler Rubber"
+      ],
+      "triangles": 3988
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels driver side sponsor logo",
+      "unitySourceName": "IRP support semi sunspoke-wheels driver side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-sunspoke-wheels.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels driver side sponsor name",
+      "unitySourceName": "IRP support semi sunspoke-wheels driver side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-sunspoke-wheels.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels passenger side sponsor logo",
+      "unitySourceName": "IRP support semi sunspoke-wheels passenger side sponsor logo",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-sunspoke-wheels.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP support semi sunspoke-wheels passenger side sponsor name",
+      "unitySourceName": "IRP support semi sunspoke-wheels passenger side sponsor name",
+      "category": "IRP vehicle placement",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-sunspoke-wheels.001"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP paddock pair 01 vehicle 01",
+      "unitySourceName": "IRP paddock pair 01 vehicle 01",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP paddock pair 01 vehicle 02",
+      "unitySourceName": "IRP paddock pair 01 vehicle 02",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP paddock pair 02 vehicle 03",
+      "unitySourceName": "IRP paddock pair 02 vehicle 03",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP paddock pair 02 vehicle 04",
+      "unitySourceName": "IRP paddock pair 02 vehicle 04",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP paddock pair 03 vehicle 05",
+      "unitySourceName": "IRP paddock pair 03 vehicle 05",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP paddock pair 03 vehicle 06",
+      "unitySourceName": "IRP paddock pair 03 vehicle 06",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 07",
+      "unitySourceName": "IRP east crossing roadside vehicle 07",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 08",
+      "unitySourceName": "IRP east crossing roadside vehicle 08",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 09",
+      "unitySourceName": "IRP east crossing roadside vehicle 09",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 10",
+      "unitySourceName": "IRP east crossing roadside vehicle 10",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 11",
+      "unitySourceName": "IRP east crossing roadside vehicle 11",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 12",
+      "unitySourceName": "IRP east crossing roadside vehicle 12",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 13",
+      "unitySourceName": "IRP east crossing roadside vehicle 13",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 14",
+      "unitySourceName": "IRP east crossing roadside vehicle 14",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 15",
+      "unitySourceName": "IRP east crossing roadside vehicle 15",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 16",
+      "unitySourceName": "IRP east crossing roadside vehicle 16",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east crossing roadside vehicle 17",
+      "unitySourceName": "IRP east crossing roadside vehicle 17",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 18",
+      "unitySourceName": "IRP east infield grass vehicle 18",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east infield grass vehicle 19",
+      "unitySourceName": "IRP east infield grass vehicle 19",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 20",
+      "unitySourceName": "IRP east infield grass vehicle 20",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 21",
+      "unitySourceName": "IRP east infield grass vehicle 21",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 22",
+      "unitySourceName": "IRP east infield grass vehicle 22",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 03",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east infield grass vehicle 23",
+      "unitySourceName": "IRP east infield grass vehicle 23",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 06",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 24",
+      "unitySourceName": "IRP east infield grass vehicle 24",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 01",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east infield grass vehicle 25",
+      "unitySourceName": "IRP east infield grass vehicle 25",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 04",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 26",
+      "unitySourceName": "IRP east infield grass vehicle 26",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 07",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 552
+    },
+    {
+      "name": "IRP east infield grass vehicle 27",
+      "unitySourceName": "IRP east infield grass vehicle 27",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 02",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 28",
+      "unitySourceName": "IRP east infield grass vehicle 28",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 05",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP east infield grass vehicle 29",
+      "unitySourceName": "IRP east infield grass vehicle 29",
+      "category": "IRP vehicle placement",
+      "castsShadow": true,
+      "materials": [
+        "IRP parked car color 08",
+        "IRP parked car smoked glass",
+        "IRP parked car tires",
+        "IRP parked car metal",
+        "IRP parked car headlights",
+        "IRP parked car taillights"
+      ],
+      "triangles": 504
+    },
+    {
+      "name": "IRP emergency ambulance",
+      "unitySourceName": "IRP emergency ambulance",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency ambulance paint",
+        "IRP emergency red lens",
+        "IRP emergency glass",
+        "IRP emergency steel",
+        "IRP emergency blue rescue badge",
+        "IRP emergency tire"
+      ],
+      "triangles": 888
+    },
+    {
+      "name": "IRP emergency tow truck 01",
+      "unitySourceName": "IRP emergency tow truck 01",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 02",
+      "unitySourceName": "IRP emergency tow truck 02",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 03",
+      "unitySourceName": "IRP emergency tow truck 03",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 04",
+      "unitySourceName": "IRP emergency tow truck 04",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 05",
+      "unitySourceName": "IRP emergency tow truck 05",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 06",
+      "unitySourceName": "IRP emergency tow truck 06",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 07",
+      "unitySourceName": "IRP emergency tow truck 07",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 08",
+      "unitySourceName": "IRP emergency tow truck 08",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 09",
+      "unitySourceName": "IRP emergency tow truck 09",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
+    },
+    {
+      "name": "IRP emergency tow truck 10",
+      "unitySourceName": "IRP emergency tow truck 10",
+      "category": "IRP Emergency Vehicles",
+      "castsShadow": true,
+      "materials": [
+        "IRP emergency chassis",
+        "IRP emergency tow paint",
+        "IRP emergency steel",
+        "IRP emergency glass",
+        "IRP emergency tire",
+        "IRP emergency amber lens"
+      ],
+      "triangles": 5722
     }
   ],
   "buildings": [
@@ -5526,11 +7402,11 @@
     "IRP procedural terrain": 4
   },
   "fbxRoundTrip": {
-    "meshCount": 351,
-    "triangleCount": 1321608,
+    "meshCount": 419,
+    "triangleCount": 1418784,
     "maxVertexComponentErrorMetres": 0.00028500135347553357,
     "maxUvComponentError": 0,
-    "maxWorldSpaceNormalComponentError": 0.0007570374900180248,
-    "sha256": "f400380c2dcde4b60fd0018a3f6be1ba68d4afa4ee5260855f69dc7a7b5875fc"
+    "maxWorldSpaceNormalComponentError": 0.014073545730740999,
+    "sha256": "4ba3f4e0ac3fef334d4858ec5f217c414d2c1b3fe20b9e5e6e8975d7478c1efc"
   }
 }
