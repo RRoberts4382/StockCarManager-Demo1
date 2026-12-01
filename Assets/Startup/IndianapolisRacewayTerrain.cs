@@ -21,8 +21,9 @@ public sealed partial class TrackPreview
         Material apronAsphalt = null;
         foreach (var pavement in GetComponentsInChildren<MeshFilter>())
         {
-            if (pavement.name is not ("Racing surface" or "Apron asphalt" or "Pit entrance asphalt" or
-                "Pit road asphalt" or "Pit exit asphalt" or "Pit stall working concrete" or AcePitStallDeck or AceEmergencyPavement or AceInfieldPavement) &&
+            if (pavement.name is not ("Racing surface" or "Road surface" or "Apron asphalt" or "Flat apron" or
+                "Pit entrance asphalt" or "Pit entrance" or "Pit road asphalt" or "Pit road" or "Pit exit asphalt" or
+                "Pit exit" or "Pit stall working concrete" or AcePitStallDeck or AceEmergencyPavement or AceInfieldPavement) &&
                 !pavement.name.StartsWith("Pit apron frontage asphalt", StringComparison.Ordinal))
                 continue;
             var mesh = pavement.sharedMesh;
@@ -35,7 +36,7 @@ public sealed partial class TrackPreview
             if (UsesAceSpeedwayLayout && pavement.name == "Racing surface")
                 terrain.GradeLevelInfield(vertices, definition.layoutPoints[0].elevationMeters);
             terrain.AddPavement(vertices, mesh.triangles, pavement.name, blendRaisedPavement: UsesAceSpeedwayLayout);
-            if (pavement.name == "Apron asphalt")
+            if (pavement.name is "Apron asphalt" or "Flat apron")
                 apronAsphalt = pavement.GetComponent<Renderer>().sharedMaterial;
         }
 

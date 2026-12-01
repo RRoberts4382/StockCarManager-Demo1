@@ -50,6 +50,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal const int OrangeCountyTrackId = 28;
     internal const int SouthBostonTrackId = 29;
     internal const int DaytonaTrackId = 30;
+    private const int DaytonaGisPrototypeId = 45;
     internal const int TexasTrackId = 31;
     internal const int KansasTrackId = 32;
     internal const int MartinsvilleTrackId = 33;
@@ -950,6 +951,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         float groundSpan = Mathf.Max(2048f, raceCamera.farClipPlane * 3.5f);
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
         bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
+        bool daytonaGisPrototype = track.id == DaytonaGisPrototypeId && customLayout != null;
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
@@ -980,9 +982,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             _ => false
         });
         bool usesBankedOvalGeometry = UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
-        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !usesBankedOvalGeometry)
+        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !daytonaGisPrototype && !usesBankedOvalGeometry)
             Ring("Outer embankment", roadHalfWidth, roadHalfWidth + 3f, 0f, grass, outerEdgeAtGround: true);
-        if (!importedTrackGeometry && !talladegaPractice && !usesBankedOvalGeometry)
+        if (!importedTrackGeometry && !talladegaPractice && !daytonaGisPrototype && !usesBankedOvalGeometry)
             Ring("Inner embankment", -roadHalfWidth - 3f, -roadHalfWidth, 0f, grass, innerEdgeAtGround: true);
         if (track.id == BristolTrackId && customLayout != null)
             AddBristolFloodlights();
@@ -997,7 +999,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             Ring("Road surface", -roadHalfWidth, roadHalfWidth, 0f, racingSurface);
             if (UsesBottomLanePitMerge(track.id) && customLayout != null)
-                AddBankedOutsideWall();
+                AddBankedOutsideWall(daytonaGisPrototype);
             Ring("Inner edge", -roadHalfWidth, -roadHalfWidth + 0.24f, 0.03f, curb);
             Ring("Outer edge", roadHalfWidth - 0.24f, roadHalfWidth, 0.03f, curb);
             if (customLayout != null && System.Array.Exists(track.layoutPoints, point => point.apronWidthMeters > 0f))
@@ -1036,6 +1038,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
         if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
+        else if (daytonaGisPrototype)
+            AddGradedOvalTerrain(grass, "Startup/DaytonaGisTerrain", "Daytona GIS terrain");
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
                 (terrain, _) =>
@@ -4581,7 +4585,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     }
 
     private bool UsesAuthoredApronHandoffs =>
-        definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId ||
+        definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or DaytonaGisPrototypeId ||
         definition.id == SouthernNationalTrackId && importedTrackGeometry || UsesIndianapolisLayout || UsesAceSpeedwayLayout ||
         (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
     private bool UsesKansasLowLanePitRoute => definition.id == KansasTrackId && importedTrackGeometry;
@@ -6914,33 +6918,51 @@ public sealed partial class TrackPreview : MonoBehaviour
         AddRoadMesh(objectName, material, vertices, triangles, uv);
     }
 
-    private void AddBankedOutsideWall()
+    private void AddBankedOutsideWall(bool daytonaPrototype)
     {
         float side = -customLayout.InsideSign;
+        const float wallTop = 1.12f;
+        int samples = customLayout.Samples;
+        var sections = new (Vector3 Edge, Vector3 Outside, Vector3 Up)[samples];
+        for (int i = 0; i < samples; i++)
+        {
+            float distance = customLayout.SampleDistance(i);
+            var edge = TrackPoint(distance, side * RoadWidths(distance).x * 0.5f, out var forward, out var up);
+            var outside = Vector3.Cross(daytonaPrototype ? up : Vector3.up, forward).normalized * side;
+            sections[i] = (edge, outside, Vector3.up);
+        }
+        if (daytonaPrototype)
+        {
+            for (int i = 0; i < samples; i++)
+            {
+                Vector3 before = sections[(i + samples - 1) % samples].Edge;
+                Vector3 after = sections[(i + 1) % samples].Edge;
+                // The outside edge also changes grade through banking transitions.
+                sections[i].Up = Vector3.Cross(after - before, sections[i].Outside).normalized * side;
+            }
+        }
         var concrete = MakeMaterial(new Color32(190, 190, 181, 255));
         concrete.SetFloat("_Smoothness", 0.14f);
         var steel = MakeMaterial(new Color32(95, 104, 111, 255));
-        BuildBand("Outside SAFER wall", 0f, 0.45f, -0.05f, 1.12f, concrete);
+        BuildBand("Outside SAFER wall", 0f, 0.45f, -0.05f, wallTop, concrete);
+        if (daytonaPrototype)
+        {
+            AddDaytonaCatchFence(sections, wallTop, side, steel);
+            return;
+        }
+
         for (int i = 0; i < 4; i++)
         {
             float height = 1.55f + i * 0.85f;
             BuildBand("Catch fence cable", 0.28f, 0.04f, height, height + 0.04f, steel);
         }
 
-        int samples = customLayout.Samples;
         for (int i = 0; i < 240; i++)
         {
-            var edge = GetEdge(i * samples / 240, out var outside);
-            Box("Catch fence post", transform, edge + outside * 0.30f + Vector3.up * 2.61f,
+            var section = sections[i * samples / 240];
+            Vector3 origin = section.Edge + section.Outside * 0.30f;
+            Box("Catch fence post", transform, origin + Vector3.up * 2.61f,
                 new Vector3(0.09f, 3.02f, 0.09f), steel);
-        }
-
-        Vector3 GetEdge(int sample, out Vector3 outside)
-        {
-            float distance = customLayout.SampleDistance(sample);
-            var edge = TrackPoint(distance, side * RoadWidths(distance).x * 0.5f, out var forward, out _);
-            outside = Vector3.Cross(Vector3.up, forward).normalized * side;
-            return edge;
         }
 
         void BuildBand(string name, float offset, float thickness, float bottom, float top, Material material)
@@ -6951,13 +6973,14 @@ public sealed partial class TrackPreview : MonoBehaviour
             int triangle = 0;
             for (int i = 0; i < count; i++)
             {
-                var edge = GetEdge(i, out var outside) + outside * offset;
+                var (edge, outside, up) = sections[i];
+                edge += outside * offset;
                 int row = i * 4;
                 int next = (i + 1) % count * 4;
-                vertices[row] = edge + Vector3.up * bottom;
+                vertices[row] = edge + up * bottom;
                 vertices[row + 1] = vertices[row] + outside * thickness;
-                vertices[row + 2] = edge + outside * thickness + Vector3.up * top;
-                vertices[row + 3] = edge + Vector3.up * top;
+                vertices[row + 2] = edge + outside * thickness + up * top;
+                vertices[row + 3] = edge + up * top;
                 for (int j = 0; j < 4; j++)
                 {
                     int k = (j + 1) % 4;
@@ -6975,6 +6998,124 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
 
             AddRoadMesh(name, material, vertices, triangles);
+        }
+    }
+
+    private void AddDaytonaCatchFence((Vector3 Edge, Vector3 Outside, Vector3 Up)[] wall,
+        float wallTop, float side, Material steel)
+    {
+        const float straightHeight = 2.15f;
+        const float bendRadius = 1.20f;
+        const float bendLength = bendRadius * 55f * Mathf.Deg2Rad;
+        const float fenceTop = straightHeight + bendLength;
+        const int bendSegments = 8;
+        const int profileRows = bendSegments + 2;
+        const float fenceCapOffset = .28f;
+        const float meshTileMetres = .52f;
+
+        int spans = Mathf.Min(wall.Length, 2400);
+        var fabric = new Vector3[(spans + 1) * profileRows];
+        var uv = new Vector2[fabric.Length];
+        var fabricTriangles = new List<int>(spans * (profileRows - 1) * 6);
+        float tilesAroundLap = Mathf.Round(lapLength / meshTileMetres);
+        for (int i = 0; i <= spans; i++)
+        {
+            int sample = i * wall.Length / spans;
+            var section = wall[sample % wall.Length];
+            float u = customLayout.SampleDistance(sample) / lapLength * tilesAroundLap;
+            for (int row = 0; row < profileRows; row++)
+            {
+                float distance = ProfileDistance(row);
+                int vertex = i * profileRows + row;
+                fabric[vertex] = FencePoint(section, distance).Center;
+                uv[vertex] = new Vector2(u, distance / meshTileMetres);
+                if (i < spans && row + 1 < profileRows)
+                    AddQuad(fabricTriangles, vertex, vertex + profileRows, vertex + profileRows + 1, vertex + 1,
+                        reverse: side < 0f);
+            }
+        }
+        var links = MakeTrackFenceMaterial("Daytona catch fence chain-link opacity");
+        AddRoadMesh("Daytona catch fence mesh", links, fabric, fabricTriangles.ToArray(), uv, castShadows: false);
+
+        float[] cableDistances = { .45f, 1.30f, straightHeight, straightHeight + bendLength * .5f, fenceTop };
+        foreach (float distance in cableDistances)
+        {
+            var cable = new List<Vector3>(spans * 4);
+            var cableTriangles = new List<int>(spans * 24);
+            for (int i = 0; i < spans; i++)
+            {
+                var (center, outside, up) = FencePoint(wall[i * wall.Length / spans], distance);
+                AddSquare(cable, center, outside, up, .018f);
+                JoinSquares(cableTriangles, i * 4, (i + 1) % spans * 4, reverse: side < 0f);
+            }
+            AddRoadMesh("Daytona catch fence cable", steel, cable.ToArray(), cableTriangles.ToArray(), castShadows: false);
+        }
+
+        int postCount = Mathf.Min(spans, Mathf.CeilToInt(lapLength / 7f));
+        var posts = new List<Vector3>(postCount * profileRows * 4);
+        var postTriangles = new List<int>(postCount * ((profileRows - 1) * 24 + 12));
+        for (int i = 0; i < postCount; i++)
+        {
+            int span = i * spans / postCount;
+            var section = wall[span * wall.Length / spans];
+            Vector3 along = Vector3.Cross(section.Outside, section.Up).normalized;
+            int foot = posts.Count;
+            for (int row = 0; row < profileRows; row++)
+            {
+                int ring = posts.Count;
+                var (center, outside, _) = FencePoint(section, ProfileDistance(row));
+                AddSquare(posts, center, outside, along, .055f);
+                if (row > 0)
+                    JoinSquares(postTriangles, ring - 4, ring, reverse: true);
+            }
+            int tip = posts.Count - 4;
+            AddQuad(postTriangles, foot, foot + 1, foot + 2, foot + 3);
+            AddQuad(postTriangles, tip, tip + 3, tip + 2, tip + 1);
+        }
+        AddRoadMesh("Daytona catch fence posts", steel, posts.ToArray(), postTriangles.ToArray());
+
+        static float ProfileDistance(int row) => row == 0 ? 0f : straightHeight + (row - 1) * bendLength / bendSegments;
+
+        (Vector3 Center, Vector3 Outside, Vector3 Up) FencePoint(
+            (Vector3 Edge, Vector3 Outside, Vector3 Up) section, float distance)
+        {
+            // Tangent circular arc beginning above the straight, wall-aligned section.
+            float angle = Mathf.Max(0f, distance - straightHeight) / bendRadius;
+            float sin = Mathf.Sin(angle);
+            float cos = Mathf.Cos(angle);
+            float rise = Mathf.Min(distance, straightHeight) + bendRadius * sin;
+            float inset = fenceCapOffset - bendRadius * (1f - cos);
+            Vector3 center = section.Edge + section.Outside * inset + section.Up * (wallTop + rise);
+            return (center, section.Outside * cos + section.Up * sin, section.Up * cos - section.Outside * sin);
+        }
+
+        static void AddSquare(List<Vector3> vertices, Vector3 center, Vector3 across, Vector3 up, float halfWidth)
+        {
+            Vector3 a = across * halfWidth;
+            Vector3 b = up * halfWidth;
+            vertices.Add(center - a - b);
+            vertices.Add(center + a - b);
+            vertices.Add(center + a + b);
+            vertices.Add(center - a + b);
+        }
+
+        static void JoinSquares(List<int> indices, int from, int to, bool reverse)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                int next = (i + 1) % 4;
+                AddQuad(indices, from + i, from + next, to + next, to + i, reverse);
+            }
+        }
+
+        static void AddQuad(List<int> indices, int a, int b, int c, int d, bool reverse = false)
+        {
+            indices.Add(a);
+            indices.Add(reverse ? d : b);
+            indices.Add(c);
+            indices.Add(a);
+            indices.Add(c);
+            indices.Add(reverse ? b : d);
         }
     }
 
@@ -7107,12 +7248,12 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private static bool UsesDetailedPavement(int trackId) =>
         trackId == DarlingtonTrackId || trackId == BristolTrackId || trackId == OrangeCountyTrackId || trackId == SouthBostonTrackId ||
-        trackId == DaytonaTrackId || trackId == TexasTrackId || trackId == KansasTrackId || trackId == CotaTrackId ||
+        trackId is DaytonaTrackId or DaytonaGisPrototypeId || trackId == TexasTrackId || trackId == KansasTrackId || trackId == CotaTrackId ||
         trackId == MartinsvilleTrackId || trackId == GatewayTrackId || trackId == IowaTrackId ||
         trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
     private static bool UsesBottomLanePitMerge(int trackId) =>
-        trackId == BristolTrackId || trackId == DarlingtonTrackId || trackId == DaytonaTrackId || trackId == TexasTrackId ||
+        trackId == BristolTrackId || trackId == DarlingtonTrackId || trackId is DaytonaTrackId or DaytonaGisPrototypeId || trackId == TexasTrackId ||
         trackId == KansasTrackId || trackId == CotaTrackId || trackId == CoronadoTrackId || trackId == MartinsvilleTrackId ||
         trackId == GatewayTrackId || trackId == IowaTrackId || trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
@@ -7655,7 +7796,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 : TrackPoint(exitDistance, 0f, out _, out _).y;
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight, underMainTrack: true,
-                    startTangent: definition.id == BristolTrackId || UsesWatkinsGlenGeometry || UsesAceSpeedwayLayout
+                    startTangent: definition.id is BristolTrackId or DaytonaGisPrototypeId || UsesWatkinsGlenGeometry || UsesAceSpeedwayLayout
                         ? PitTangent(spline, 1f, roadStart, roadEnd) : null, mapExitStation: exitDistance);
         }
         if (entrance != null && exit != null)
@@ -7783,7 +7924,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesAceSpeedwayLayout)
             return;
 
-        if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
+        if (definition.id == DaytonaGisPrototypeId)
+            DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd, startFraction: 0f, endFraction: 1f);
+        else if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
             AddInfieldGarageSite(spline, pit.widthMeters, roadStart, roadEnd);
         else if (definition.id != BristolTrackId && !importedTrackGeometry && !UsesWatkinsGlenGeometry &&
             (pitTraffic == null || !TryAddLargeTrackGarage(spline, pit.widthMeters, roadStart, roadEnd)))
@@ -8279,7 +8422,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
         }
         const int segments = PitRibbonSegments;
-        bool authoredAceConnector = UsesAceSpeedwayLayout && underMainTrack;
+        bool authoredApronConnector = (UsesAceSpeedwayLayout || definition.id == DaytonaGisPrototypeId) && underMainTrack;
         int strips = underMainTrack || useDrivingPath || UsesAceSpeedwayLayout ? PitConnectorStrips : 1;
         float tangentBlend = UsesWatkinsGlenGeometry ? .035f : .125f;
         bool bristolConnector = underMainTrack && !useDrivingPath && !UsesAuthoredApronHandoffs && UsesDetailedPavement(definition.id);
@@ -8290,7 +8433,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         for (int i = 0; i <= segments; i++)
         {
             float fraction = i / (float)segments;
-            if (authoredAceConnector)
+            if (authoredApronConnector)
             {
                 Vector3 connectorCenter = PitPosition(spline, fraction, startHeight, endHeight);
                 Vector3 connectorTangent = PitTangent(spline, fraction, startHeight, endHeight);
@@ -8378,7 +8521,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         void AddPitTriangle(int a, int b, int c)
         {
-            if (useDrivingPath || authoredAceConnector)
+            if (useDrivingPath || authoredApronConnector)
             {
                 // The ribbon fans to a shared point within the paved apron.
                 // Omit collapsed triangles and keep each visible face upward.
