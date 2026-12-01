@@ -9,9 +9,11 @@ public sealed partial class TrackPreview
     private const float IowaPitMarkerBottom = 3.00f;
     private const float IowaPitMarkerHeight = .84f;
     private const float IowaPitMarkerSpacing = .035f;
+    private const Part IowaPitMarkerOutline = Part.Secondary;
 
     private void AddIowaPitStallSign(Transform parent, string number, Vector3 stall, Vector3 center,
-        Vector3 travel, Vector3 infield, Color primary, Color accent, CarPaintStyle? paint)
+        Vector3 travel, Vector3 infield, Color primary, Color accent, CarPaintStyle? paint,
+        Vector3? poleAnchor = null, Color32? numberOutline = null)
     {
         Vector3 forward = Vector3.ProjectOnPlane(travel, Vector3.up).normalized;
         Vector3 right = Vector3.Cross(Vector3.up, forward);
@@ -24,7 +26,16 @@ public sealed partial class TrackPreview
         // The native pit path adds 2 cm of driving clearance over the pavement.
         Vector3 floor = new Vector3(stall.x, center.y - .02f, stall.z);
         sign.transform.SetLocalPositionAndRotation(floor, Quaternion.LookRotation(forward, Vector3.up));
+        Vector3 pole = new Vector3(poleX, 0f, 0f);
+        if (poleAnchor is Vector3 anchor)
+        {
+            Vector3 offset = anchor - floor;
+            pole = new Vector3(Vector3.Dot(offset, right), offset.y, Vector3.Dot(offset, forward));
+        }
 
+        Color numberFill = primary;
+        if (numberOutline is Color32 outline && ((Color32)primary).Equals(outline))
+            numberFill = CarNumberFonts.ContrastColor(outline);
         bool useText = paint.HasValue;
         float widthUnits = IowaPitMarkerSpacing * (number.Length - 1);
         foreach (char character in number)
@@ -42,14 +53,14 @@ public sealed partial class TrackPreview
 
         const float attachment = IowaPitMarkerBottom + IowaPitMarkerHeight - .075f;
         var support = new IowaPitWorkMesh();
-        support.Box(new Vector3(poleX, .016f, 0f), new Vector3(.162f, .032f, .18f),
+        support.Box(pole + Vector3.up * .016f, new Vector3(.162f, .032f, .18f),
             Quaternion.identity, Part.DarkMetal);
         support.Box(new Vector3(0f, attachment, 0f), new Vector3(span - .11f, .035f, .024f),
             Quaternion.identity, Part.DarkMetal);
         Mesh combined = support.Build(sign.name, 0, 1);
 
         var art = new IowaPitMarkerMesh(combined);
-        art.AddPole(poleX, wallSide, attachment);
+        art.AddPole(pole, wallSide, attachment);
         if (useText)
         {
             AddTextFace(1f);
@@ -65,7 +76,7 @@ public sealed partial class TrackPreview
         roadMeshes.Add(combined);
         sign.AddComponent<MeshFilter>().sharedMesh = combined;
         var renderer = sign.AddComponent<MeshRenderer>();
-        renderer.sharedMaterial = IowaPitStallSignMaterial(primary, accent);
+        renderer.sharedMaterial = IowaPitStallSignMaterial(numberFill, accent, numberOutline);
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
 
         void AddTextFace(float face)
@@ -82,11 +93,17 @@ public sealed partial class TrackPreview
             text.alignment = TextAlignment.Center;
             text.fontSize = 80;
             text.characterSize = 1f;
-            text.color = primary;
+            text.color = numberFill;
             var numberRenderer = field.GetComponent<MeshRenderer>();
             numberRenderer.sharedMaterial = GetCarDecalMaterial(text.font);
             numberRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var ink = CarNumberInkBounds(text, numberRenderer.localBounds);
+            if (numberOutline.HasValue)
+            {
+                var effects = field.AddComponent<CarNumberEffects>();
+                effects.Bind(text, numberRenderer, drawOutline: true, drawShadow: false, outlineTint: numberOutline);
+                ink.Expand(new Vector3(effects.Padding.x * 2f, effects.Padding.y * 2f, 0f));
+            }
             float fit = Mathf.Min(span / Mathf.Max(.01f, ink.size.x),
                 IowaPitMarkerHeight / Mathf.Max(.01f, ink.size.y));
             field.transform.localScale = Vector3.one * fit;
@@ -109,14 +126,14 @@ public sealed partial class TrackPreview
             triangles = new List<int>(support.GetTriangles(0));
         }
 
-        internal void AddPole(float pole, float wallSide, float height)
+        internal void AddPole(Vector3 pole, float wallSide, float height)
         {
             const int slices = 21;
             const int sides = 8;
-            Vector3 a = new Vector3(pole, .022f, 0f);
+            Vector3 a = pole + Vector3.up * .022f;
             // Rise behind the wall before flexing toward the sign above the stall.
-            Vector3 b = new Vector3(pole - .002f * wallSide, 2.99f, 0f);
-            Vector3 c = new Vector3(pole - .038f * wallSide, height + .13f, 0f);
+            Vector3 b = new Vector3(pole.x - .002f * wallSide, 2.99f, pole.z);
+            Vector3 c = new Vector3(pole.x - .038f * wallSide, height + .13f, pole.z);
             Vector3 d = new Vector3(0f, height, 0f);
             int start = vertices.Count;
             for (int slice = 0; slice <= slices; slice++)
@@ -172,7 +189,7 @@ public sealed partial class TrackPreview
             foreach (char digit in digits)
             {
                 IowaPitMarkerGlyph glyph = IowaPitMarkerGlyphs[digit - '0'];
-                AddLayer(Part.DarkMetal, glyph.Outline);
+                AddLayer(IowaPitMarkerOutline, glyph.Outline);
                 AddLayer(Part.Accent, glyph.Rim);
                 AddLayer(Part.Primary, glyph.Fill);
                 next += glyph.Width + IowaPitMarkerSpacing;
@@ -223,7 +240,7 @@ public sealed partial class TrackPreview
         }
     }
 
-    private Material IowaPitStallSignMaterial(Color primary, Color accent)
+    private Material IowaPitStallSignMaterial(Color primary, Color accent, Color32? numberOutline)
     {
         var palette = new Texture2D(IowaPitWorkMesh.PartCount, 1, TextureFormat.RGBA32, false)
         {
@@ -239,6 +256,7 @@ public sealed partial class TrackPreview
         colors[(int)Part.Accent] = contrast;
         colors[(int)Part.Metal] = new Color32(225, 180, 43, 255);
         colors[(int)Part.DarkMetal] = new Color32(27, 33, 39, 255);
+        colors[(int)IowaPitMarkerOutline] = numberOutline ?? colors[(int)Part.DarkMetal];
         palette.SetPixels32(colors);
         palette.Apply(false, true);
         carPaintTextures.Add(palette);

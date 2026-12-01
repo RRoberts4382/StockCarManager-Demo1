@@ -1814,6 +1814,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         PaintVenueHaulers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
+        if (definition.id == IndianapolisBakedTrackId)
+            ApplyIndianapolisPitWork(simulation);
         if (!definition.omitPitWorkProps && simulation.Event != null && teamPitBoxes == null && practiceStallPositions != null)
             AddTeamPitBoxes(simulation);
         simulationModel = model;

@@ -40,6 +40,7 @@ internal sealed class CarNumberEffects : MonoBehaviour
 
     internal IReadOnlyList<Layer> Layers => layers;
     internal Vector2 Padding { get; private set; }
+    internal Color32 ResolvedOutlineColor => outlineColor ?? (Color32)CarNumberFonts.ContrastColor(text.color);
 
     internal void Bind(TextMesh number, MeshRenderer renderer, bool drawOutline, bool drawShadow, Color32? outlineTint = null, Color32? shadowTint = null)
     {
@@ -115,8 +116,9 @@ internal sealed class CarNumberEffects : MonoBehaviour
         }
         if (outline)
         {
+            Color32 tint = ResolvedOutlineColor;
             foreach (var direction in OutlineDirections)
-                layers[index++] = new Layer(direction * (.024f * em), outlineColor ?? (Color32)contrast);
+                layers[index++] = new Layer(direction * (.024f * em), tint);
         }
         Padding = Vector2.one * ((shadow ? .048f : .024f) * em);
 

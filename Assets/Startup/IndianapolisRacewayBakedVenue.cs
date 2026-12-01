@@ -13,6 +13,7 @@ public sealed partial class TrackPreview
         public BakedOvalMesh[] renderers;
         public BakedOvalFinish[] finishes;
         public IndianapolisBakedBuilding[] buildings;
+        public IndianapolisPitWorkStall[] pitWork;
     }
 
     [Serializable]
@@ -36,6 +37,119 @@ public sealed partial class TrackPreview
     {
         public string name;
         public Vector3 footing;
+    }
+
+    [Serializable]
+    private sealed class IndianapolisPitWorkStall
+    {
+        public int index;
+        public float poleX, poleY, poleZ, stallY;
+    }
+
+    private IndianapolisPitWorkStall[] indianapolisPitWork;
+    private Dictionary<string, Material> indianapolisPitWorkPalette;
+    private Color[][] indianapolisPitWorkDefaults;
+    private GameObject indianapolisPitNumbers;
+
+    private void ApplyIndianapolisPitWork(CarSimulationContext context)
+    {
+        if (indianapolisPitWork == null || practiceStallPositions == null ||
+            practiceStallDistances == null || renderedCarPaint == null || definition.pitRoad.stalls == null)
+            return;
+
+        ClearIndianapolisPitNumbers();
+        indianapolisPitNumbers = CreateObject("IRP assigned pit stall numbers", transform);
+        int count = Mathf.Min(context.Cars.Count, practiceStallPositions.Length, renderedCarPaint.Length);
+        var boxesByTeam = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < indianapolisPitWork.Length; i++)
+        {
+            var work = indianapolisPitWork[i];
+            int slot = work.index - 1;
+            if ((uint)slot >= (uint)definition.pitRoad.stalls.Length)
+                continue;
+            var source = TrackPitSpline.Position(definition.pitRoad.stalls[slot]);
+            var stall = customLayout.ToTrackSpace(source);
+            int car = -1;
+            for (int j = 0; j < count; j++)
+            {
+                Vector3 offset = practiceStallPositions[j] - stall;
+                offset.y = 0f;
+                if (offset.sqrMagnitude < .0625f)
+                {
+                    car = j;
+                    break;
+                }
+            }
+
+            var defaults = indianapolisPitWorkDefaults[i];
+            Color primary = car < 0 ? defaults[0] : renderedCarPaint[car].RoofAndSides;
+            Color accent = car < 0 ? defaults[1] : renderedCarPaint[car].HoodAndTrunk;
+            Material[] finishes = IndianapolisPitWorkFinishes(work.index);
+            finishes[0].color = primary;
+            finishes[1].color = accent;
+
+            bool reverseBoxColors = false;
+            string team = car < 0 ? null : context.Cars[car].teamName;
+            if (!string.IsNullOrWhiteSpace(team))
+            {
+                string teamKey = team.Trim();
+                boxesByTeam.TryGetValue(teamKey, out int priorBoxes);
+                reverseBoxColors = (priorBoxes & 1) != 0;
+                boxesByTeam[teamKey] = priorBoxes + 1;
+            }
+
+            Material body = finishes[3];
+            if (body != null)
+                body.color = car < 0 ? defaults[3] : (reverseBoxColors ? accent : primary);
+            finishes[2].color = car < 0 ? defaults[2] : (body != null && reverseBoxColors ? primary : accent);
+            if (car < 0)
+                continue;
+
+            float progress = Mathf.Clamp01((practiceStallDistances[car] - pitLengths[0]) / pitLengths[1]);
+            var travel = PitTangent(pitRoute[1], progress, pitHeights[1], pitHeights[2]);
+            var pole = customLayout.ToTrackSpace(new Vector3(work.poleX, work.poleY, work.poleZ));
+            stall.y = work.stallY + .02f;
+            var entry = context.Cars[car];
+            var paint = entry.car?.PaintStyle;
+            // The roof number is built before either side number and supplies the
+            // rendered fallback when the paint scheme has no explicit outline.
+            var number = cars[car].GetComponentInChildren<CarNumberEffects>(true);
+            Color32 fill = paint?.NumberColor ?? (Color32)CarNumberFonts.ContrastColor(primary);
+            Color32 outline = number != null ? number.ResolvedOutlineColor :
+                (paint?.NumberOutlineColor ?? (Color32)CarNumberFonts.ContrastColor(fill));
+            AddIowaPitStallSign(indianapolisPitNumbers.transform, entry.DisplayCarNumber, stall, stall,
+                travel, pole - stall, primary, accent, paint, pole, outline);
+        }
+    }
+
+    private Material[] IndianapolisPitWorkFinishes(int stall)
+    {
+        string suffix = stall.ToString("00", System.Globalization.CultureInfo.InvariantCulture);
+        indianapolisPitWorkPalette.TryGetValue("IRP pit box body " + suffix, out var body);
+        return new[] { indianapolisPitWorkPalette["IRP pit primary " + suffix],
+            indianapolisPitWorkPalette["IRP pit accent " + suffix],
+            indianapolisPitWorkPalette["IRP pit accent metal " + suffix], body };
+    }
+
+    private void ClearIndianapolisPitNumbers()
+    {
+        if (indianapolisPitNumbers == null)
+            return;
+
+        indianapolisPitNumbers.SetActive(false);
+        foreach (Transform sign in indianapolisPitNumbers.transform)
+        {
+            var mesh = sign.GetComponent<MeshFilter>().sharedMesh;
+            var material = sign.GetComponent<MeshRenderer>().sharedMaterial;
+            var palette = (Texture2D)material.GetTexture("_BaseMap");
+            roadMeshes.Remove(mesh);
+            materials.Remove(material);
+            carPaintTextures.Remove(palette);
+            Destroy(mesh);
+            Destroy(material);
+            Destroy(palette);
+        }
+        Destroy(indianapolisPitNumbers);
     }
 
     private bool AddIndianapolisBakedVenue(Material grass) => AddBakedOvalVenue(IndianapolisBakedResource,
@@ -158,6 +272,19 @@ public sealed partial class TrackPreview
             renderer.sharedMaterials = slots;
         }
 
+
+        if (resource == IndianapolisBakedResource && layout.pitWork is { Length: > 0 })
+        {
+            indianapolisPitWork = layout.pitWork;
+            indianapolisPitWorkPalette = palette;
+            indianapolisPitWorkDefaults = new Color[indianapolisPitWork.Length][];
+            for (int i = 0; i < indianapolisPitWork.Length; i++)
+            {
+                var finishes = IndianapolisPitWorkFinishes(indianapolisPitWork[i].index);
+                indianapolisPitWorkDefaults[i] = new[] { finishes[0].color, finishes[1].color,
+                    finishes[2].color, finishes[3] != null ? finishes[3].color : finishes[0].color };
+            }
+        }
         addBuildings?.Invoke(layout.buildings);
         return true;
     }
