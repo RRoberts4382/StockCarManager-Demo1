@@ -26,6 +26,7 @@ public sealed partial class TrackPreview
     private sealed class IndianapolisBakedFinish
     {
         public string name;
+        public string artworkResource;
         public float[] color, emission;
         public float metallic, roughness;
     }
@@ -60,21 +61,32 @@ public sealed partial class TrackPreview
             return false;
         }
 
-        var venue = Instantiate(model, transform, false);
-        venue.name = "Indianapolis Raceway Park baked venue";
-        Vector3 origin = customLayout.ToTrackSpace(Vector3.zero);
-        float planScale = customLayout.ToTrackSpace(Vector3.right).x - origin.x;
-        venue.transform.localPosition = origin;
-        venue.transform.localScale = new Vector3(Mathf.Sign(axes.x) * planScale, 1f, Mathf.Sign(axes.z) * planScale);
-        foreach (var child in venue.GetComponentsInChildren<Transform>(true))
-            child.gameObject.layer = PreviewLayer;
-
         var palette = new Dictionary<string, Material>(StringComparer.Ordinal);
         foreach (var finish in layout.finishes)
         {
             if (finish.name == "Grass")
             {
                 palette.Add(finish.name, grass);
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(finish.artworkResource))
+            {
+                var texture = Resources.Load<Texture2D>(finish.artworkResource);
+                sponsorBillboardShader ??= Resources.Load<Shader>("Startup/ContingencyDecal");
+                if (texture == null || sponsorBillboardShader == null)
+                {
+                    Debug.LogError($"Indianapolis baked venue could not load sponsor artwork {finish.artworkResource} or its shader.", this);
+                    return false;
+                }
+
+                if (!sponsorBillboardArtMaterials.TryGetValue(texture, out var artwork) || artwork == null)
+                {
+                    artwork = new Material(sponsorBillboardShader) { name = finish.name, mainTexture = texture };
+                    materials.Add(artwork);
+                    sponsorBillboardArtMaterials[texture] = artwork;
+                }
+                palette.Add(finish.name, artwork);
                 continue;
             }
 
@@ -91,6 +103,15 @@ public sealed partial class TrackPreview
             }
             palette.Add(finish.name, paint);
         }
+
+        var venue = Instantiate(model, transform, false);
+        venue.name = "Indianapolis Raceway Park baked venue";
+        Vector3 origin = customLayout.ToTrackSpace(Vector3.zero);
+        float planScale = customLayout.ToTrackSpace(Vector3.right).x - origin.x;
+        venue.transform.localPosition = origin;
+        venue.transform.localScale = new Vector3(Mathf.Sign(axes.x) * planScale, 1f, Mathf.Sign(axes.z) * planScale);
+        foreach (var child in venue.GetComponentsInChildren<Transform>(true))
+            child.gameObject.layer = PreviewLayer;
 
         var meshes = new Dictionary<string, IndianapolisBakedMesh>(StringComparer.Ordinal);
         foreach (var entry in layout.renderers)

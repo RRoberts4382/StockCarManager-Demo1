@@ -1,5 +1,5 @@
 {
-  "sourceBlend": "Indianapolis.blend",
+  "sourceBlend": "Indianapolis billboards.blend",
   "sourceCommit": "c5db8471106416242cb86fa51d0894ccd8a1bddc",
   "sourceAxes": "X east, Y north, Z elevation, in source metres",
   "unityOriginInSourceMetres": [
@@ -60,6 +60,456 @@
       "roughness": 0.8600000143051147
     },
     {
+      "name": "IRP billboard foundations",
+      "shader": "Standard",
+      "color": [
+        0.3400000035762787,
+        0.3400000035762787,
+        0.3199999928474426,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard galvanized frame",
+      "shader": "Standard",
+      "color": [
+        0.10000000149011612,
+        0.125,
+        0.15000000596046448,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint alder-torque",
+      "shader": "Standard",
+      "color": [
+        0.002124688820913434,
+        0.17464740574359894,
+        0.05612849071621895,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint amber-arc",
+      "shader": "Standard",
+      "color": [
+        0.5457244515419006,
+        0.08650045841932297,
+        0.0036765073891729116,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint blue-mesa-freight",
+      "shader": "Standard",
+      "color": [
+        0.01599629409611225,
+        0.052860647439956665,
+        0.3277781009674072,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint cedar-crest-fuel",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint cinder-orchard",
+      "shader": "Standard",
+      "color": [
+        0.1441284716129303,
+        0.012286487966775894,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint copper-crumb",
+      "shader": "Standard",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint crackle-stack",
+      "shader": "Standard",
+      "color": [
+        0.07818742096424103,
+        0.021219009533524513,
+        0.14702726900577545,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint crimson-kettle",
+      "shader": "Standard",
+      "color": [
+        0.46207699179649353,
+        0.01032982300966978,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint gritbeak-tools",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint gull-current",
+      "shader": "Standard",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint iron-orchard",
+      "shader": "Standard",
+      "color": [
+        0.08865558356046677,
+        0.03189603239297867,
+        0.18116424977779388,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint limecrest-energy",
+      "shader": "Standard",
+      "color": [
+        0.014443843625485897,
+        0.03071344457566738,
+        0.040915198624134064,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint moss-kite",
+      "shader": "Standard",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint nightjar-wireless",
+      "shader": "Standard",
+      "color": [
+        0.020288562402129173,
+        0.010960093699395657,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint patch-rocket",
+      "shader": "Standard",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint pine-peak-gear",
+      "shader": "Standard",
+      "color": [
+        0.109461709856987,
+        0.028426039963960648,
+        0.2917706370353699,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint rivet-rodeo",
+      "shader": "Standard",
+      "color": [
+        0.1441284716129303,
+        0.012286487966775894,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint summit-volt",
+      "shader": "Standard",
+      "color": [
+        0.006512090563774109,
+        0.06480326503515244,
+        0.06301001459360123,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint sunspoke-wheels",
+      "shader": "Standard",
+      "color": [
+        0.1441284716129303,
+        0.012286487966775894,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint sunwake-soda",
+      "shader": "Standard",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint tangerine-trail",
+      "shader": "Standard",
+      "color": [
+        0.8631572127342224,
+        0.16826939582824707,
+        0.013702083379030228,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint trailcap-supply",
+      "shader": "Standard",
+      "color": [
+        0.07818742096424103,
+        0.021219009533524513,
+        0.14702726900577545,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "IRP billboard panel paint volt-badger",
+      "shader": "Standard",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
       "name": "IRP bleacher",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
@@ -112,6 +562,42 @@
       ],
       "metallic": 0.0,
       "roughness": 0.5
+    },
+    {
+      "name": "IRP choose cone black outline",
+      "shader": "Standard",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "IRP choose cone orange paint",
+      "shader": "Standard",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
     },
     {
       "name": "IRP concourse",
@@ -292,6 +778,898 @@
       ],
       "metallic": 0.0,
       "roughness": 0.5
+    },
+    {
+      "name": "IRP restart green paint",
+      "shader": "Standard",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "IRP sponsor mark-alder-torque",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-alder-torque"
+    },
+    {
+      "name": "IRP sponsor mark-amber-arc",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-amber-arc"
+    },
+    {
+      "name": "IRP sponsor mark-blue-mesa-freight",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-blue-mesa-freight"
+    },
+    {
+      "name": "IRP sponsor mark-cedar-crest-fuel",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-cedar-crest-fuel"
+    },
+    {
+      "name": "IRP sponsor mark-cinder-orchard",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-cinder-orchard"
+    },
+    {
+      "name": "IRP sponsor mark-copper-crumb",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-copper-crumb"
+    },
+    {
+      "name": "IRP sponsor mark-crackle-stack",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-crackle-stack"
+    },
+    {
+      "name": "IRP sponsor mark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-crimson-kettle"
+    },
+    {
+      "name": "IRP sponsor mark-gritbeak-tools",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-gritbeak-tools"
+    },
+    {
+      "name": "IRP sponsor mark-gull-current",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-gull-current"
+    },
+    {
+      "name": "IRP sponsor mark-iron-orchard",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-iron-orchard"
+    },
+    {
+      "name": "IRP sponsor mark-limecrest-energy",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-limecrest-energy"
+    },
+    {
+      "name": "IRP sponsor mark-moss-kite",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-moss-kite"
+    },
+    {
+      "name": "IRP sponsor mark-nightjar-wireless",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-nightjar-wireless"
+    },
+    {
+      "name": "IRP sponsor mark-patch-rocket",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-patch-rocket"
+    },
+    {
+      "name": "IRP sponsor mark-pine-peak-gear",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-pine-peak-gear"
+    },
+    {
+      "name": "IRP sponsor mark-rivet-rodeo",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-rivet-rodeo"
+    },
+    {
+      "name": "IRP sponsor mark-summit-volt",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-summit-volt"
+    },
+    {
+      "name": "IRP sponsor mark-sunspoke-wheels",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-sunspoke-wheels"
+    },
+    {
+      "name": "IRP sponsor mark-sunwake-soda",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-sunwake-soda"
+    },
+    {
+      "name": "IRP sponsor mark-tangerine-trail",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-tangerine-trail"
+    },
+    {
+      "name": "IRP sponsor mark-trailcap-supply",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-trailcap-supply"
+    },
+    {
+      "name": "IRP sponsor mark-volt-badger",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-volt-badger"
+    },
+    {
+      "name": "IRP sponsor wordmark-alder-torque",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-alder-torque"
+    },
+    {
+      "name": "IRP sponsor wordmark-amber-arc",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-amber-arc"
+    },
+    {
+      "name": "IRP sponsor wordmark-blue-mesa-freight",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-blue-mesa-freight"
+    },
+    {
+      "name": "IRP sponsor wordmark-cedar-crest-fuel",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-cedar-crest-fuel"
+    },
+    {
+      "name": "IRP sponsor wordmark-cinder-orchard",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-cinder-orchard"
+    },
+    {
+      "name": "IRP sponsor wordmark-copper-crumb",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-copper-crumb"
+    },
+    {
+      "name": "IRP sponsor wordmark-crackle-stack",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-crackle-stack"
+    },
+    {
+      "name": "IRP sponsor wordmark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-crimson-kettle"
+    },
+    {
+      "name": "IRP sponsor wordmark-gritbeak-tools",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-gritbeak-tools"
+    },
+    {
+      "name": "IRP sponsor wordmark-gull-current",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-gull-current"
+    },
+    {
+      "name": "IRP sponsor wordmark-iron-orchard",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-iron-orchard"
+    },
+    {
+      "name": "IRP sponsor wordmark-limecrest-energy",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-limecrest-energy"
+    },
+    {
+      "name": "IRP sponsor wordmark-moss-kite",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-moss-kite"
+    },
+    {
+      "name": "IRP sponsor wordmark-nightjar-wireless",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-nightjar-wireless"
+    },
+    {
+      "name": "IRP sponsor wordmark-patch-rocket",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-patch-rocket"
+    },
+    {
+      "name": "IRP sponsor wordmark-pine-peak-gear",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-pine-peak-gear"
+    },
+    {
+      "name": "IRP sponsor wordmark-rivet-rodeo",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-rivet-rodeo"
+    },
+    {
+      "name": "IRP sponsor wordmark-summit-volt",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-summit-volt"
+    },
+    {
+      "name": "IRP sponsor wordmark-sunspoke-wheels",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-sunspoke-wheels"
+    },
+    {
+      "name": "IRP sponsor wordmark-sunwake-soda",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-sunwake-soda"
+    },
+    {
+      "name": "IRP sponsor wordmark-tangerine-trail",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-tangerine-trail"
+    },
+    {
+      "name": "IRP sponsor wordmark-trailcap-supply",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-trailcap-supply"
+    },
+    {
+      "name": "IRP sponsor wordmark-volt-badger",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-volt-badger"
     },
     {
       "name": "IRP steel",
@@ -531,7 +1909,7 @@
       "materials": [
         "IRP interior oval boundary paint"
       ],
-      "triangles": 12000
+      "triangles": 39208
     },
     {
       "name": "Outside track wall",
@@ -2319,7 +3697,7 @@
       "category": "Race markings",
       "castsShadow": false,
       "materials": [
-        "Start finish checker 1"
+        "Start finish checker 0"
       ],
       "triangles": 160
     },
@@ -2329,7 +3707,7 @@
       "category": "Race markings",
       "castsShadow": false,
       "materials": [
-        "Start finish checker 0"
+        "IRP restart green paint"
       ],
       "triangles": 2
     },
@@ -2339,7 +3717,7 @@
       "category": "Race markings",
       "castsShadow": false,
       "materials": [
-        "Start finish checker 0"
+        "IRP restart green paint"
       ],
       "triangles": 2
     },
@@ -3076,6 +4454,1034 @@
         "Grass"
       ],
       "triangles": 395326
+    },
+    {
+      "name": "IRP paint Pit entry and exit edges",
+      "unitySourceName": "IRP paint Pit entry and exit edges",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "IRP interior oval boundary paint"
+      ],
+      "triangles": 8011
+    },
+    {
+      "name": "IRP paint Start finish extensions",
+      "unitySourceName": "IRP paint Start finish extensions",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 110
+    },
+    {
+      "name": "IRP paint Track lane dashes",
+      "unitySourceName": "IRP paint Track lane dashes",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 36335
+    },
+    {
+      "name": "IRP paint Pit timing sections",
+      "unitySourceName": "IRP paint Pit timing sections",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 633
+    },
+    {
+      "name": "IRP paint Choose cone",
+      "unitySourceName": "IRP paint Choose cone",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "IRP choose cone black outline",
+        "IRP choose cone orange paint"
+      ],
+      "triangles": 376
+    },
+    {
+      "name": "IRP paint Victory Lane",
+      "unitySourceName": "IRP paint Victory Lane",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0",
+        "Start finish checker 1"
+      ],
+      "triangles": 13322
+    },
+    {
+      "name": "IRP billboard T2 01 panel",
+      "unitySourceName": "IRP billboard T2 01 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint summit-volt"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 01 supports",
+      "unitySourceName": "IRP billboard T2 01 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 01 sponsor logo",
+      "unitySourceName": "IRP billboard T2 01 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-summit-volt"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 01 sponsor name",
+      "unitySourceName": "IRP billboard T2 01 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-summit-volt"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 02 panel",
+      "unitySourceName": "IRP billboard T2 02 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint crimson-kettle"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 02 supports",
+      "unitySourceName": "IRP billboard T2 02 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 02 sponsor logo",
+      "unitySourceName": "IRP billboard T2 02 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-crimson-kettle"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 02 sponsor name",
+      "unitySourceName": "IRP billboard T2 02 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-crimson-kettle"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 03 panel",
+      "unitySourceName": "IRP billboard T2 03 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint alder-torque"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 03 supports",
+      "unitySourceName": "IRP billboard T2 03 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 03 sponsor logo",
+      "unitySourceName": "IRP billboard T2 03 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-alder-torque"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 03 sponsor name",
+      "unitySourceName": "IRP billboard T2 03 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-alder-torque"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 04 panel",
+      "unitySourceName": "IRP billboard T2 04 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint blue-mesa-freight"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 04 supports",
+      "unitySourceName": "IRP billboard T2 04 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 04 sponsor logo",
+      "unitySourceName": "IRP billboard T2 04 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-blue-mesa-freight"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 04 sponsor name",
+      "unitySourceName": "IRP billboard T2 04 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-blue-mesa-freight"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 05 panel",
+      "unitySourceName": "IRP billboard T2 05 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint limecrest-energy"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 05 supports",
+      "unitySourceName": "IRP billboard T2 05 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 05 sponsor logo",
+      "unitySourceName": "IRP billboard T2 05 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-limecrest-energy"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 05 sponsor name",
+      "unitySourceName": "IRP billboard T2 05 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-limecrest-energy"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 06 panel",
+      "unitySourceName": "IRP billboard T2 06 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint pine-peak-gear"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 06 supports",
+      "unitySourceName": "IRP billboard T2 06 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 06 sponsor logo",
+      "unitySourceName": "IRP billboard T2 06 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-pine-peak-gear"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 06 sponsor name",
+      "unitySourceName": "IRP billboard T2 06 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-pine-peak-gear"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 07 panel",
+      "unitySourceName": "IRP billboard T2 07 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint amber-arc"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 07 supports",
+      "unitySourceName": "IRP billboard T2 07 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 07 sponsor logo",
+      "unitySourceName": "IRP billboard T2 07 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-amber-arc"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 07 sponsor name",
+      "unitySourceName": "IRP billboard T2 07 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-amber-arc"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 08 panel",
+      "unitySourceName": "IRP billboard T2 08 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint nightjar-wireless"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 08 supports",
+      "unitySourceName": "IRP billboard T2 08 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 08 sponsor logo",
+      "unitySourceName": "IRP billboard T2 08 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-nightjar-wireless"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 08 sponsor name",
+      "unitySourceName": "IRP billboard T2 08 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-nightjar-wireless"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 09 panel",
+      "unitySourceName": "IRP billboard T2 09 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint tangerine-trail"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 09 supports",
+      "unitySourceName": "IRP billboard T2 09 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 09 sponsor logo",
+      "unitySourceName": "IRP billboard T2 09 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-tangerine-trail"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 09 sponsor name",
+      "unitySourceName": "IRP billboard T2 09 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-tangerine-trail"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 10 panel",
+      "unitySourceName": "IRP billboard T2 10 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint iron-orchard"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 10 supports",
+      "unitySourceName": "IRP billboard T2 10 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 10 sponsor logo",
+      "unitySourceName": "IRP billboard T2 10 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-iron-orchard"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 10 sponsor name",
+      "unitySourceName": "IRP billboard T2 10 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-iron-orchard"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 11 panel",
+      "unitySourceName": "IRP billboard T2 11 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint cinder-orchard"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T2 11 supports",
+      "unitySourceName": "IRP billboard T2 11 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T2 11 sponsor logo",
+      "unitySourceName": "IRP billboard T2 11 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-cinder-orchard"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T2 11 sponsor name",
+      "unitySourceName": "IRP billboard T2 11 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-cinder-orchard"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 01 panel",
+      "unitySourceName": "IRP billboard T3 01 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint sunwake-soda"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 01 supports",
+      "unitySourceName": "IRP billboard T3 01 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 01 sponsor logo",
+      "unitySourceName": "IRP billboard T3 01 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-sunwake-soda"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 01 sponsor name",
+      "unitySourceName": "IRP billboard T3 01 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-sunwake-soda"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 02 panel",
+      "unitySourceName": "IRP billboard T3 02 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint crackle-stack"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 02 supports",
+      "unitySourceName": "IRP billboard T3 02 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 02 sponsor logo",
+      "unitySourceName": "IRP billboard T3 02 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-crackle-stack"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 02 sponsor name",
+      "unitySourceName": "IRP billboard T3 02 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-crackle-stack"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 03 panel",
+      "unitySourceName": "IRP billboard T3 03 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint copper-crumb"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 03 supports",
+      "unitySourceName": "IRP billboard T3 03 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 03 sponsor logo",
+      "unitySourceName": "IRP billboard T3 03 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-copper-crumb"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 03 sponsor name",
+      "unitySourceName": "IRP billboard T3 03 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-copper-crumb"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 04 panel",
+      "unitySourceName": "IRP billboard T3 04 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint volt-badger"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 04 supports",
+      "unitySourceName": "IRP billboard T3 04 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 04 sponsor logo",
+      "unitySourceName": "IRP billboard T3 04 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-volt-badger"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 04 sponsor name",
+      "unitySourceName": "IRP billboard T3 04 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-volt-badger"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 05 panel",
+      "unitySourceName": "IRP billboard T3 05 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint gritbeak-tools"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 05 supports",
+      "unitySourceName": "IRP billboard T3 05 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 05 sponsor logo",
+      "unitySourceName": "IRP billboard T3 05 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-gritbeak-tools"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 05 sponsor name",
+      "unitySourceName": "IRP billboard T3 05 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-gritbeak-tools"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 06 panel",
+      "unitySourceName": "IRP billboard T3 06 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint sunspoke-wheels"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 06 supports",
+      "unitySourceName": "IRP billboard T3 06 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 06 sponsor logo",
+      "unitySourceName": "IRP billboard T3 06 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-sunspoke-wheels"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 06 sponsor name",
+      "unitySourceName": "IRP billboard T3 06 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-sunspoke-wheels"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 07 panel",
+      "unitySourceName": "IRP billboard T3 07 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint patch-rocket"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 07 supports",
+      "unitySourceName": "IRP billboard T3 07 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 07 sponsor logo",
+      "unitySourceName": "IRP billboard T3 07 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-patch-rocket"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 07 sponsor name",
+      "unitySourceName": "IRP billboard T3 07 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-patch-rocket"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 08 panel",
+      "unitySourceName": "IRP billboard T3 08 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint trailcap-supply"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 08 supports",
+      "unitySourceName": "IRP billboard T3 08 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 08 sponsor logo",
+      "unitySourceName": "IRP billboard T3 08 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-trailcap-supply"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 08 sponsor name",
+      "unitySourceName": "IRP billboard T3 08 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-trailcap-supply"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 09 panel",
+      "unitySourceName": "IRP billboard T3 09 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint moss-kite"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 09 supports",
+      "unitySourceName": "IRP billboard T3 09 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 09 sponsor logo",
+      "unitySourceName": "IRP billboard T3 09 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-moss-kite"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 09 sponsor name",
+      "unitySourceName": "IRP billboard T3 09 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-moss-kite"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 10 panel",
+      "unitySourceName": "IRP billboard T3 10 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint gull-current"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 10 supports",
+      "unitySourceName": "IRP billboard T3 10 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 10 sponsor logo",
+      "unitySourceName": "IRP billboard T3 10 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-gull-current"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 10 sponsor name",
+      "unitySourceName": "IRP billboard T3 10 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-gull-current"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 11 panel",
+      "unitySourceName": "IRP billboard T3 11 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint cedar-crest-fuel"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 11 supports",
+      "unitySourceName": "IRP billboard T3 11 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 11 sponsor logo",
+      "unitySourceName": "IRP billboard T3 11 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-cedar-crest-fuel"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 11 sponsor name",
+      "unitySourceName": "IRP billboard T3 11 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-cedar-crest-fuel"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 12 panel",
+      "unitySourceName": "IRP billboard T3 12 panel",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard panel paint rivet-rodeo"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "IRP billboard T3 12 supports",
+      "unitySourceName": "IRP billboard T3 12 supports",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": true,
+      "materials": [
+        "IRP billboard galvanized frame",
+        "IRP billboard foundations"
+      ],
+      "triangles": 60
+    },
+    {
+      "name": "IRP billboard T3 12 sponsor logo",
+      "unitySourceName": "IRP billboard T3 12 sponsor logo",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor mark-rivet-rodeo"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "IRP billboard T3 12 sponsor name",
+      "unitySourceName": "IRP billboard T3 12 sponsor name",
+      "category": "IRP Turn 2 and 3 billboards",
+      "castsShadow": false,
+      "materials": [
+        "IRP sponsor wordmark-rivet-rodeo"
+      ],
+      "triangles": 2
     }
   ],
   "buildings": [
@@ -3120,11 +5526,11 @@
     "IRP procedural terrain": 4
   },
   "fbxRoundTrip": {
-    "meshCount": 253,
-    "triangleCount": 1233865,
+    "meshCount": 351,
+    "triangleCount": 1321608,
     "maxVertexComponentErrorMetres": 0.00028500135347553357,
     "maxUvComponentError": 0,
     "maxWorldSpaceNormalComponentError": 0.0007570374900180248,
-    "sha256": "f724da1a72cf0cf94e08dbdcf79f2a109a23880d7677622509472efd80f91daf"
+    "sha256": "f400380c2dcde4b60fd0018a3f6be1ba68d4afa4ee5260855f69dc7a7b5875fc"
   }
 }
