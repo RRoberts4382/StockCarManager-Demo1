@@ -112,6 +112,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Bounds? overheadTrackBounds;
     private float overheadViewportAspect;
     private float overheadZoom = 1f;
+    private Vector3 overheadPanOffset;
     private float orthographicSizeBeforeOverhead;
     private float farClipBeforeOverhead;
     private TrackEngineAudio engineAudio;
@@ -1242,6 +1243,15 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     public void Pan(Vector2 imageDelta)
     {
+        if (ViewAngle == CameraAngle.Overhead)
+        {
+            float imageHeight = raceCamera.orthographicSize * 2f;
+            var screenOffset = new Vector3(-imageDelta.x, imageDelta.y, 0f) * imageHeight;
+            overheadPanOffset += raceCamera.transform.localRotation * screenOffset;
+            ApplyCameraPose();
+            return;
+        }
+
         StopFollowing();
         var cameraTransform = raceCamera.transform;
         float worldHeight = raceCamera.orthographicSize * 2f;
@@ -1563,7 +1573,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (ViewAngle == CameraAngle.TV)
             tvFrameScale = DefaultTvFrameScale;
         if (ViewAngle == CameraAngle.Overhead)
+        {
             overheadZoom = 1f;
+            overheadPanOffset = Vector3.zero;
+        }
 
         if (ViewAngle != CameraAngle.Player)
         {
@@ -1701,7 +1714,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         float fitSize = Mathf.Max(bounds.extents.x / visibleWidth, bounds.extents.z / visibleHeight);
         raceCamera.orthographicSize = fitSize * OverheadFramePadding * overheadZoom;
 
-        Vector3 position = bounds.center;
+        Vector3 position = bounds.center + overheadPanOffset;
         position.y = bounds.max.y + 100f;
         raceCamera.farClipPlane = Mathf.Max(farClipBeforeOverhead,
             position.y - Mathf.Min(bounds.min.y, groundHeight) + 25f);

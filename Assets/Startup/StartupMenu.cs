@@ -8335,13 +8335,15 @@ public sealed partial class StartupMenu : MonoBehaviour
             return;
         }
 
-        if (trackPreview.ViewAngle != TrackPreview.CameraAngle.Player ||
-            dragPointerId != -1 || (evt.button != 0 && (evt.button != 1 || !evt.shiftKey)))
+        bool overhead = trackPreview.ViewAngle == TrackPreview.CameraAngle.Overhead;
+        bool playerDrag = trackPreview.ViewAngle == TrackPreview.CameraAngle.Player &&
+            (evt.button == 0 || (evt.button == 1 && evt.shiftKey));
+        if (dragPointerId != -1 || !(playerDrag || (overhead && evt.button == 0)))
             return;
 
         dragPointerId = evt.pointerId;
         trackDragButton = evt.button;
-        rotateTrackDrag = evt.button == 0 && evt.shiftKey;
+        rotateTrackDrag = !overhead && evt.button == 0 && evt.shiftKey;
         dragStart = evt.localPosition;
         previousPointerPosition = dragStart;
         isDragging = false;
@@ -8381,7 +8383,8 @@ public sealed partial class StartupMenu : MonoBehaviour
 
         var imageRect = RaceImageRect();
         Vector2 position = evt.localPosition;
-        if (trackDragButton == 0 && !rotateTrackDrag && !isDragging && (position - dragStart).sqrMagnitude < 16f && imageRect.Contains(position))
+        if (trackPreview?.ViewAngle == TrackPreview.CameraAngle.Player && trackDragButton == 0 &&
+            !rotateTrackDrag && !isDragging && (position - dragStart).sqrMagnitude < 16f && imageRect.Contains(position))
             trackPreview.SelectCar(ToRaceViewport(imageRect, position));
 
         ReleaseTrackPointer();
@@ -8456,9 +8459,14 @@ public sealed partial class StartupMenu : MonoBehaviour
 
     private void UpdateTrackCameraLabel()
     {
-        cycleTrackCameraButton.tooltip = trackPreview.ViewAngle is TrackPreview.CameraAngle.TV or TrackPreview.CameraAngle.Overhead
-            ? "Choose a track camera. In the race view, Ctrl + mouse wheel zooms and middle-click resets."
-            : "Choose a track camera";
+        cycleTrackCameraButton.tooltip = trackPreview.ViewAngle switch
+        {
+            TrackPreview.CameraAngle.Overhead =>
+                "Choose a track camera. Drag the overhead view to pan, Ctrl + mouse wheel to zoom, and middle-click to reset.",
+            TrackPreview.CameraAngle.TV =>
+                "Choose a track camera. In the race view, Ctrl + mouse wheel zooms and middle-click resets.",
+            _ => "Choose a track camera"
+        };
         string activeAngle = TrackPreview.CameraAngleName(trackPreview.ViewAngle);
         trackCameraAngle.text = trackCameraSelection == TrackPreview.CameraAngle.Cycle ? $"Cycle / {activeAngle}" : activeAngle;
         var mirror = trackPreview.ViewAngle == TrackPreview.CameraAngle.InCar ? trackPreview.RearViewImage : null;
