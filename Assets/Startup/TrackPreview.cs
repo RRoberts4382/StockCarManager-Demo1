@@ -1041,7 +1041,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
         else if (daytonaGisPrototype)
-            AddGradedOvalTerrain(grass, "Startup/DaytonaGisTerrain", "Daytona GIS terrain", AddDaytonaInfield);
+            AddGradedOvalTerrain(grass, "Startup/DaytonaGisTerrain", "Daytona GIS terrain", (terrain, asphalt) =>
+            {
+                AddDaytonaInfield(terrain, asphalt);
+                AddDaytonaInfieldWalls(terrain);
+                AddDaytonaRoadCourseBarriers(terrain);
+            });
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
                 (terrain, _) =>
@@ -7015,8 +7020,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
     }
 
+    private Material daytonaCatchFenceFabric;
+
     private void AddDaytonaCatchFence((Vector3 Edge, Vector3 Outside, Vector3 Up)[] wall,
-        float wallTop, float side, Material steel)
+        float wallTop, float side, Material steel, bool loop = true, float capOffset = .28f,
+        string meshName = "Daytona catch fence")
     {
         const float straightHeight = 2.15f;
         const float bendRadius = 1.20f;
@@ -7024,19 +7032,27 @@ public sealed partial class TrackPreview : MonoBehaviour
         const float fenceTop = straightHeight + bendLength;
         const int bendSegments = 8;
         const int profileRows = bendSegments + 2;
-        const float fenceCapOffset = .28f;
         const float meshTileMetres = .52f;
 
-        int spans = Mathf.Min(wall.Length, 2400);
+        int intervals = loop ? wall.Length : wall.Length - 1;
+        int spans = Mathf.Min(intervals, 2400);
+        var stations = new float[wall.Length];
+        if (!loop)
+        {
+            for (int i = 1; i < wall.Length; i++)
+                stations[i] = stations[i - 1] + Vector3.Distance(wall[i - 1].Edge, wall[i].Edge);
+        }
+        float length = loop ? lapLength : stations[^1];
         var fabric = new Vector3[(spans + 1) * profileRows];
         var uv = new Vector2[fabric.Length];
         var fabricTriangles = new List<int>(spans * (profileRows - 1) * 6);
-        float tilesAroundLap = Mathf.Round(lapLength / meshTileMetres);
+        float tilesAroundLap = Mathf.Round(length / meshTileMetres);
         for (int i = 0; i <= spans; i++)
         {
-            int sample = i * wall.Length / spans;
-            var section = wall[sample % wall.Length];
-            float u = customLayout.SampleDistance(sample) / lapLength * tilesAroundLap;
+            int sample = i * intervals / spans;
+            var section = Section(i);
+            float u = loop ? customLayout.SampleDistance(sample) / lapLength * tilesAroundLap
+                : stations[sample] / meshTileMetres;
             for (int row = 0; row < profileRows; row++)
             {
                 float distance = ProfileDistance(row);
@@ -7048,30 +7064,40 @@ public sealed partial class TrackPreview : MonoBehaviour
                         reverse: side < 0f);
             }
         }
-        var links = MakeTrackFenceMaterial("Daytona catch fence chain-link opacity");
-        AddRoadMesh("Daytona catch fence mesh", links, fabric, fabricTriangles.ToArray(), uv, castShadows: false);
+        daytonaCatchFenceFabric ??= MakeTrackFenceMaterial("Daytona catch fence chain-link opacity");
+        AddRoadMesh($"{meshName} mesh", daytonaCatchFenceFabric, fabric, fabricTriangles.ToArray(), uv,
+            castShadows: false);
 
         float[] cableDistances = { .45f, 1.30f, straightHeight, straightHeight + bendLength * .5f, fenceTop };
         foreach (float distance in cableDistances)
         {
-            var cable = new List<Vector3>(spans * 4);
+            int rings = loop ? spans : spans + 1;
+            var cable = new List<Vector3>(rings * 4);
             var cableTriangles = new List<int>(spans * 24);
-            for (int i = 0; i < spans; i++)
+            for (int i = 0; i < rings; i++)
             {
-                var (center, outside, up) = FencePoint(wall[i * wall.Length / spans], distance);
+                var (center, outside, up) = FencePoint(Section(i), distance);
                 AddSquare(cable, center, outside, up, .018f);
-                JoinSquares(cableTriangles, i * 4, (i + 1) % spans * 4, reverse: side < 0f);
+                if (i < spans)
+                    JoinSquares(cableTriangles, i * 4, (i + 1) % rings * 4, reverse: side < 0f);
             }
-            AddRoadMesh("Daytona catch fence cable", steel, cable.ToArray(), cableTriangles.ToArray(), castShadows: false);
+            if (!loop)
+            {
+                int end = (rings - 1) * 4;
+                AddQuad(cableTriangles, 0, 3, 2, 1, reverse: side < 0f);
+                AddQuad(cableTriangles, end, end + 1, end + 2, end + 3, reverse: side < 0f);
+            }
+            AddRoadMesh($"{meshName} cable", steel, cable.ToArray(), cableTriangles.ToArray(), castShadows: false);
         }
 
-        int postCount = Mathf.Min(spans, Mathf.CeilToInt(lapLength / 7f));
+        int postCount = loop ? Mathf.Min(spans, Mathf.CeilToInt(length / 7f))
+            : Mathf.Min(spans + 1, Mathf.CeilToInt(length / 7f) + 1);
         var posts = new List<Vector3>(postCount * profileRows * 4);
         var postTriangles = new List<int>(postCount * ((profileRows - 1) * 24 + 12));
         for (int i = 0; i < postCount; i++)
         {
-            int span = i * spans / postCount;
-            var section = wall[span * wall.Length / spans];
+            int span = i * spans / (loop ? postCount : postCount - 1);
+            var section = Section(span);
             Vector3 along = Vector3.Cross(section.Outside, section.Up).normalized;
             int foot = posts.Count;
             for (int row = 0; row < profileRows; row++)
@@ -7086,7 +7112,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddQuad(postTriangles, foot, foot + 1, foot + 2, foot + 3);
             AddQuad(postTriangles, tip, tip + 3, tip + 2, tip + 1);
         }
-        AddRoadMesh("Daytona catch fence posts", steel, posts.ToArray(), postTriangles.ToArray());
+        AddRoadMesh($"{meshName} posts", steel, posts.ToArray(), postTriangles.ToArray());
+
+        (Vector3 Edge, Vector3 Outside, Vector3 Up) Section(int index) =>
+            wall[(index * intervals / spans) % wall.Length];
 
         static float ProfileDistance(int row) => row == 0 ? 0f : straightHeight + (row - 1) * bendLength / bendSegments;
 
@@ -7098,7 +7127,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             float sin = Mathf.Sin(angle);
             float cos = Mathf.Cos(angle);
             float rise = Mathf.Min(distance, straightHeight) + bendRadius * sin;
-            float inset = fenceCapOffset - bendRadius * (1f - cos);
+            float inset = capOffset - bendRadius * (1f - cos);
             Vector3 center = section.Edge + section.Outside * inset + section.Up * (wallTop + rise);
             return (center, section.Outside * cos + section.Up * sin, section.Up * cos - section.Outside * sin);
         }

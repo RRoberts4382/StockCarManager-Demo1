@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "name": "Frontstretch road-course opening",
+      "start": { "x": 354.3203, "y": -261.5910 },
+      "end": { "x": 392.9259, "y": -248.6128 }
+    },
+    {
+      "name": "Turn 1 road-course opening",
+      "start": { "x": 447.9070, "y": -156.3267 },
+      "end": { "x": 471.3190, "y": -156.4399 }
+    },
+    {
+      "name": "East backstretch road-course opening",
+      "start": { "x": 472.2655, "y": 347.2739 },
+      "end": { "x": 429.8243, "y": 346.9104 }
+    }
+  ]
+}

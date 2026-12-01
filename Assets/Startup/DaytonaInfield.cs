@@ -6,7 +6,7 @@ using UnityEngine;
 public sealed partial class TrackPreview
 {
     private const string DaytonaInfieldAsphalt = "Daytona infield asphalt";
-    private const string DaytonaInfieldConcrete = "Daytona infield concrete";
+    private const string DaytonaInfieldAsphaltPads = "Daytona infield asphalt pads";
 
     private void AddDaytonaInfield(IndianapolisTerrainGrid terrain, Material apronAsphalt)
     {
@@ -19,29 +19,33 @@ public sealed partial class TrackPreview
 
         using var stream = new GZipStream(new MemoryStream(asset.bytes, false), CompressionMode.Decompress);
         using var reader = new BinaryReader(stream);
-        if (reader.ReadUInt32() != 0x31464944)
+        const uint splitPavementFormat = 0x31464944;
+        const uint asphaltPavementFormat = 0x32464944;
+        const uint gradedPavementFormat = 0x33464944;
+        uint format = reader.ReadUInt32();
+        if (format is not (splitPavementFormat or asphaltPavementFormat or gradedPavementFormat))
             throw new InvalidDataException("Daytona GIS infield data has an invalid header.");
 
         float waterLevel = reader.ReadSingle();
-        var concrete = MakeMaterial(new Color32(126, 128, 122, 255));
-        concrete.SetFloat("_Smoothness", .18f);
         var water = MakeMaterial(new Color32(44, 81, 82, 255));
         water.SetFloat("_Smoothness", .82f);
 
-        var asphaltSurface = ReadSurface(DaytonaInfieldAsphalt);
-        var concreteSurface = ReadSurface(DaytonaInfieldConcrete);
+        var asphaltSurface = ReadSurface(DaytonaInfieldAsphalt, graded: format == gradedPavementFormat);
+        var asphaltPads = format == splitPavementFormat ? ReadSurface(DaytonaInfieldAsphaltPads) : default;
         var lakeSurface = ReadSurface("Lake Lloyd", waterLevel);
         if (stream.ReadByte() != -1)
             throw new InvalidDataException("Daytona GIS infield data contains unexpected trailing bytes.");
 
-        // Fit both surfaces to the same starting grade, then cut their terrain bed
+        // Fit the asphalt to the adjoining grade, then cut its terrain bed
         // and rebuild the apron and pit verges against the full paved footprint.
         terrain.AddDrapedPavement(asphaltSurface.Vertices, asphaltSurface.Triangles);
-        terrain.AddDrapedPavement(concreteSurface.Vertices, concreteSurface.Triangles);
+        if (format == splitPavementFormat)
+            terrain.AddDrapedPavement(asphaltPads.Vertices, asphaltPads.Triangles);
         terrain.BlendPavementEdges();
 
         AddSurface(DaytonaInfieldAsphalt, apronAsphalt, asphaltSurface);
-        AddSurface(DaytonaInfieldConcrete, concrete, concreteSurface);
+        if (format == splitPavementFormat)
+            AddSurface(DaytonaInfieldAsphaltPads, apronAsphalt, asphaltPads);
         AddSurface("Lake Lloyd", water, lakeSurface);
 
         void AddSurface(string name, Material material, (Vector3[] Vertices, int[] Triangles) surface)
@@ -50,9 +54,9 @@ public sealed partial class TrackPreview
             AddRoadMesh(name, material, vertices, surface.Triangles, castShadows: false);
         }
 
-        (Vector3[] Vertices, int[] Triangles) ReadSurface(string surfaceName, float? fixedHeight = null)
+        (Vector3[] Vertices, int[] Triangles) ReadSurface(string surfaceName, float? fixedHeight = null, bool graded = false)
         {
-            // Asphalt and concrete are tessellated on a subdivision of the terrain's
+            // Infield asphalt is tessellated on a subdivision of the terrain's
             // triangles so their edges follow the same grade without grass showing through.
             const float pavementLift = .035f;
             int vertexCount = reader.ReadInt32();
@@ -67,6 +71,13 @@ public sealed partial class TrackPreview
                 float z = reader.ReadSingle();
                 float y = fixedHeight ?? terrain.BlendRoadGrade(new Vector2(x, z),
                     terrain.HeightAt(x, z) + pavementLift, underlap: .004f, maxGradeCut: pavementLift - .008f);
+                if (graded)
+                {
+                    // Runoff against an existing wall follows the original wall-side grade.
+                    float targetHeight = reader.ReadSingle();
+                    float weight = reader.ReadByte() / 255f;
+                    y = Mathf.Lerp(y, targetHeight, weight);
+                }
                 vertices[i] = new Vector3(x, y, z);
             }
 
