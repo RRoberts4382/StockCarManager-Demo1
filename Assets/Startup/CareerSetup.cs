@@ -2075,7 +2075,8 @@ internal sealed class CareerSetup
         var tracks = definition.useSelectedTracks
             ? (definition.scheduleTrackIds ?? Array.Empty<int>()).Select(catalog.Find)
                 .Where(entry => entry != null).Select(entry => entry.Definition)
-            : catalog.Entries.Select(entry => entry.Definition);
+            : catalog.Entries.Select(entry => entry.Definition)
+                .Where(track => track.AllowsAutomaticSchedule(definition.id));
         return SeasonSchedule.Generate(year, tracks, scheduleRandom,
             definition.maximumTrackLengthMiles, definition.usesStages, definition.stagePercentages,
             definition.scheduleStartDate, definition.scheduleEndDate, definition);

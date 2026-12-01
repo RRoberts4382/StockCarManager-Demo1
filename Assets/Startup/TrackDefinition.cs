@@ -61,6 +61,11 @@ public sealed class TrackDefinition
     public bool omitPitWorkProps;
     public bool allowPrototypeTestRace;
     internal bool IsPracticeOnly => practicePrototype && !allowPrototypeTestRace;
+    // An empty list leaves the track available to every automatic schedule.
+    public string[] automaticScheduleSeriesIds;
+    internal bool AllowsAutomaticSchedule(string seriesId) =>
+        automaticScheduleSeriesIds?.Length is not > 0 ||
+        automaticScheduleSeriesIds.Contains(seriesId, StringComparer.OrdinalIgnoreCase);
     internal ChassisType TrackCategory => majorStyle == "Road" ? ChassisType.RoadCourse
         : restrictorPlate ? ChassisType.SuperSpeedway
         : lengthMiles < 1f ? ChassisType.ShortTrack : ChassisType.IntermediateTrack;
@@ -420,6 +425,7 @@ public sealed class TrackCatalog
         3 => 30,  // Daytona
         8 => 31,  // Texas
         25 => 32, // Kansas
+        41 => 42, // Indianapolis Raceway Park
         _ => id
     };
 

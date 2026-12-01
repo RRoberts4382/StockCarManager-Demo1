@@ -1125,8 +1125,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddRichmondVenue();
         if (track.id == NorthWilkesboroTrackId && importedTrackGeometry && pitRoute != null)
             AddNorthWilkesboroVenue();
-        // Dover already contains its named access roads, work areas, promenade, and infield crowd.
-        if (pitRoute != null && !track.practicePrototype && !UsesDoverVenue && !UsesRiversideVenue)
+        // Dover and baked IRP supply their own venue details.
+        bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue &&
+            !(track.id == IndianapolisBakedTrackId && importedTrackGeometry);
+        if (pitRoute != null && useSharedVenueDetails && !UsesRiversideVenue)
         {
             AddSharedTrackResponse();
             AddSharedPitPromenade();
@@ -1136,7 +1138,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         FinishTrackGrass(grass);
         if (soloTestSession)
             HideSoloTestScenery();
-        if (!UsesDoverVenue && !track.practicePrototype)
+        if (useSharedVenueDetails)
             AddOutsideBillboards();
         if (bristolSun != null)
             AssignTrackLightingLayers();

@@ -1,6 +1,6 @@
 {
   "id": 42,
-  "name": "Lucas Oil Indianapolis Raceway Park (Baked)",
+  "name": "Lucas Oil Indianapolis Raceway Park",
   "location": {
     "city": "Brownsburg",
     "state": "IN"
@@ -11,8 +11,7 @@
   "minorStyle": "Oval",
   "surface": "Asphalt",
   "dashedLaneMarkings": 0,
-  "practicePrototype": true,
-  "allowPrototypeTestRace": true,
+  "automaticScheduleSeriesIds": ["craftsman-truck"],
   "omitPitWorkProps": true,
   "qualifyingReferenceMph": 104.08480579568646,
   "widthMeters": 14.642718694159552,
