@@ -15,6 +15,7 @@ public sealed partial class TrackPreview
         }
 
         var material = new Material(shader) { name = "Las Vegas turf" };
+        material.SetShaderPassEnabled("ShadowCaster", false);
         Vector3 sourceOrigin = customLayout.ToSourceSpace(Vector3.zero);
         float inverseScale = (customLayout.ToSourceSpace(Vector3.right) - sourceOrigin).x;
         var trackToSource = Matrix4x4.TRS(sourceOrigin, Quaternion.identity,

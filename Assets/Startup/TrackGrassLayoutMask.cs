@@ -11,7 +11,7 @@ internal static class TrackGrassLayoutMask
     private const int MaximumPixelsPerAxis = 1024;
 
     internal static Texture2D Build(IReadOnlyList<(Vector3[] Vertices, int[] Triangles, bool Racing)> surfaces,
-        bool oval, Vector2 finishPosition, Vector2 finishForward, out Vector4 uvBounds)
+        bool oval, Vector2 finishPosition, Vector2 finishForward, out Vector4 uvBounds, bool infieldOnly = false)
     {
         uvBounds = default;
         if (surfaces.Count == 0)
@@ -22,6 +22,8 @@ internal static class TrackGrassLayoutMask
         bool hasRacing = false;
         foreach (var surface in surfaces)
         {
+            if (infieldOnly && !surface.Racing)
+                continue;
             hasRacing |= surface.Racing;
             foreach (Vector3 vertex in surface.Vertices)
             {
@@ -30,7 +32,7 @@ internal static class TrackGrassLayoutMask
                 max = Vector2.Max(max, position);
             }
         }
-        if (min.x >= max.x || min.y >= max.y)
+        if ((infieldOnly && !hasRacing) || min.x >= max.x || min.y >= max.y)
             return null;
 
         Vector2 trackSpan = max - min;
@@ -74,12 +76,19 @@ internal static class TrackGrassLayoutMask
         float maxShoulderSquared = shoulderPixels * shoulderPixels;
         float maxSweepSquared = sweepPixels * sweepPixels;
         var unmarked = new Color32(128, 0, 0, 255);
+        bool hasInfield = false;
         for (int z = 0; z < height; z++)
         {
             for (int x = 0; x < width; x++)
             {
                 int index = z * width + x;
                 pixels[index] = unmarked;
+                // The racing ribbon separates the infield from the exterior even when access roads cross it.
+                if (infieldOnly && (coverage[index] & (Racing | Exterior)) == 0)
+                {
+                    pixels[index].b = byte.MaxValue;
+                    hasInfield = true;
+                }
                 if ((coverage[index] & Pavement) != 0)
                     continue;
 
@@ -106,9 +115,12 @@ internal static class TrackGrassLayoutMask
             }
         }
 
+        if (infieldOnly && !hasInfield)
+            return null;
+
         var texture = new Texture2D(width, height, TextureFormat.RGBA32, true, true)
         {
-            name = "Track mowing and shoulder wear",
+            name = infieldOnly ? "Infield turf mask" : "Track mowing and shoulder wear",
             wrapMode = TextureWrapMode.Clamp,
             filterMode = FilterMode.Trilinear,
             anisoLevel = 4

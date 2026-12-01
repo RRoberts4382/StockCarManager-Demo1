@@ -293,7 +293,10 @@ public sealed partial class TrackPreview
             {
                 var slot = slots[index];
                 if (slot != null && palette.TryGetValue(slot.name, out var finish))
+                {
+                    RecordBakedOvalGrass(renderer, index, mesh, slot.name);
                     slots[index] = finish;
+                }
                 else
                     Debug.LogError($"{venueName} mesh {renderer.name} has an unmapped finish {slot?.name}.", this);
             }

@@ -7,7 +7,10 @@ public sealed partial class TrackPreview
     private const string TrackGrassMaskFolder = "Startup/TrackGrassMasks/";
     private readonly List<(Vector3[] Vertices, int[] Triangles, bool Racing)> trackGrassPaving = new();
     private readonly List<(Renderer Renderer, int Slot)> trackGrassSlots = new();
+    private readonly List<(Vector3[] Vertices, int[] Triangles, bool Racing)> bakedTrackGrassPaving = new();
+    private readonly List<(MeshRenderer Renderer, int Slot)> bakedTrackGrassSlots = new();
     private Texture2D generatedTrackGrassMask;
+    private Texture2D bakedInfieldGrassMask;
     private bool collectTrackGrass;
 
     [Serializable]
@@ -54,6 +57,27 @@ public sealed partial class TrackPreview
             source.name is not ("Pit and service pavement" or "Racing concrete" or "Concrete pits" or "North Wilkesboro paved infield")))
             return;
 
+        RecordTrackGrassMesh(renderer, slot, false, trackGrassPaving);
+    }
+
+    private void RecordBakedOvalGrass(MeshRenderer renderer, int slot, BakedOvalMesh entry, string finish)
+    {
+        if (entry.category == "Terrain" && finish == "Grass")
+        {
+            bakedTrackGrassSlots.Add((renderer, slot));
+            return;
+        }
+
+        bool racing = entry.category == "Driving surface" && entry.unitySourceName == "Racing surface";
+        if (racing || finish == "Racing surface" ||
+            finish.EndsWith(" asphalt", StringComparison.OrdinalIgnoreCase) ||
+            finish.EndsWith(" concrete", StringComparison.OrdinalIgnoreCase))
+            RecordTrackGrassMesh(renderer, slot, racing, bakedTrackGrassPaving);
+    }
+
+    private void RecordTrackGrassMesh(Renderer renderer, int slot, bool racing,
+        List<(Vector3[] Vertices, int[] Triangles, bool Racing)> paving)
+    {
         var mesh = renderer is MeshRenderer && renderer.TryGetComponent<MeshFilter>(out var filter) ? filter.sharedMesh : null;
         if (mesh == null || !mesh.isReadable || slot >= mesh.subMeshCount || mesh.GetTopology(slot) != MeshTopology.Triangles)
             return;
@@ -62,7 +86,7 @@ public sealed partial class TrackPreview
         var points = mesh.vertices;
         for (int i = 0; i < points.Length; i++)
             points[i] = sceneryToTrack.MultiplyPoint3x4(points[i]);
-        trackGrassPaving.Add((points, mesh.GetTriangles(slot), false));
+        paving.Add((points, mesh.GetTriangles(slot), racing));
     }
 
     private void FinishTrackGrass(Material originalGrass)
@@ -80,8 +104,11 @@ public sealed partial class TrackPreview
             var worldToTrack = transform.worldToLocalMatrix;
             var worldToSource = worldToTrack;
             var finish = TrackPoint(definition.StartFinishFraction * lapLength, 0f, out var forward, out _);
+            var finishPosition = new Vector2(finish.x, finish.z);
+            var finishForward = new Vector2(forward.x, forward.z);
+            ApplyBakedInfieldGrass(shader, originalGrass, worldToTrack, finishPosition, finishForward);
             generatedTrackGrassMask = TrackGrassLayoutMask.Build(trackGrassPaving, definition.majorStyle == "Oval",
-                new Vector2(finish.x, finish.z), new Vector2(forward.x, forward.z), out Vector4 generatedBounds);
+                finishPosition, finishForward, out Vector4 generatedBounds);
 
             Texture2D mask = generatedTrackGrassMask;
             Vector4 bounds = generatedBounds;
@@ -105,6 +132,7 @@ public sealed partial class TrackPreview
                 return;
 
             var material = new Material(shader) { name = definition.name + " turf" };
+            material.SetShaderPassEnabled("ShadowCaster", false);
             material.SetFloat("_UseLayoutMask", 1f);
             if (UsesWatkinsGlenGeometry)
                 material.SetVector("_TurfTint", new Vector4(.61f, .80f, .65f, 1f));
@@ -136,6 +164,39 @@ public sealed partial class TrackPreview
         {
             trackGrassPaving.Clear();
             trackGrassSlots.Clear();
+            bakedTrackGrassPaving.Clear();
+            bakedTrackGrassSlots.Clear();
+        }
+    }
+
+    private void ApplyBakedInfieldGrass(Shader shader, Material originalGrass, Matrix4x4 worldToTrack,
+        Vector2 finishPosition, Vector2 finishForward)
+    {
+        if (bakedTrackGrassSlots.Count == 0)
+            return;
+        bakedInfieldGrassMask = TrackGrassLayoutMask.Build(bakedTrackGrassPaving, true, finishPosition,
+            finishForward, out Vector4 bounds, infieldOnly: true);
+        if (bakedInfieldGrassMask == null)
+        {
+            Debug.LogWarning($"{definition.name}: the baked racing surface did not enclose an infield for the grass detail.", this);
+            return;
+        }
+
+        var material = new Material(shader) { name = definition.name + " infield turf" };
+        material.SetFloat("_UseLayoutMask", 1f);
+        material.SetFloat("_InfieldOnly", 1f);
+        material.SetColor("_BaseColor", originalGrass.color);
+        material.SetFloat("_Smoothness", originalGrass.GetFloat("_Smoothness"));
+        material.SetMatrix("_WorldToTrackSource", worldToTrack);
+        material.SetTexture("_GroundMask", bakedInfieldGrassMask);
+        material.SetVector("_GroundMaskBounds", bounds);
+        materials.Add(material);
+
+        foreach (var (renderer, slot) in bakedTrackGrassSlots)
+        {
+            var slots = renderer.sharedMaterials;
+            slots[slot] = material;
+            renderer.sharedMaterials = slots;
         }
     }
 

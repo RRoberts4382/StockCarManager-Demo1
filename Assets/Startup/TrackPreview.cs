@@ -9458,6 +9458,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             Destroy(texture);
         if (generatedTrackGrassMask != null)
             Destroy(generatedTrackGrassMask);
+        if (bakedInfieldGrassMask != null)
+            Destroy(bakedInfieldGrassMask);
         ReleaseDoverTrackFinish();
         if (trackFenceTexture != null)
             Destroy(trackFenceTexture);
