@@ -8,22 +8,22 @@ public sealed partial class TrackPreview
     private const string IndianapolisBakedResource = "Startup/IndianapolisRacewayParkBaked";
 
     [Serializable]
-    private sealed class IndianapolisBakedLayout
+    private sealed class BakedOvalLayout
     {
-        public IndianapolisBakedMesh[] renderers;
-        public IndianapolisBakedFinish[] finishes;
+        public BakedOvalMesh[] renderers;
+        public BakedOvalFinish[] finishes;
         public IndianapolisBakedBuilding[] buildings;
     }
 
     [Serializable]
-    private sealed class IndianapolisBakedMesh
+    private sealed class BakedOvalMesh
     {
         public string name, unitySourceName, category;
         public bool castsShadow;
     }
 
     [Serializable]
-    private sealed class IndianapolisBakedFinish
+    private sealed class BakedOvalFinish
     {
         public string name;
         public string artworkResource;
@@ -38,26 +38,35 @@ public sealed partial class TrackPreview
         public Vector3 footing;
     }
 
-    private bool AddIndianapolisBakedVenue(Material grass)
+    private bool AddIndianapolisBakedVenue(Material grass) => AddBakedOvalVenue(IndianapolisBakedResource,
+        "Indianapolis Raceway Park baked venue", "Indianapolis import orientation", grass,
+        "IRP Grandstands", AddIndianapolisBakedBuildings);
+
+    private bool AddAceSpeedwayBakedVenue(Material grass) => AddBakedOvalVenue("Startup/AceSpeedwayBaked",
+        "Ace Speedway baked venue", "Ace Speedway import orientation", grass);
+
+    private bool AddBakedOvalVenue(string resource, string venueName, string orientationName, Material grass,
+        string grandstandName = null, Action<IndianapolisBakedBuilding[]> addBuildings = null)
     {
-        var model = Resources.Load<GameObject>(IndianapolisBakedResource);
-        var manifest = Resources.Load<TextAsset>(IndianapolisBakedResource + "RenderData");
-        var layout = manifest == null ? null : JsonUtility.FromJson<IndianapolisBakedLayout>(manifest.text);
-        if (model == null || layout?.renderers == null || layout.finishes == null || layout.buildings == null)
+        var model = Resources.Load<GameObject>(resource);
+        var manifest = Resources.Load<TextAsset>(resource + "RenderData");
+        var layout = manifest == null ? null : JsonUtility.FromJson<BakedOvalLayout>(manifest.text);
+        if (model == null || layout?.renderers == null || layout.finishes == null ||
+            addBuildings != null && layout.buildings == null)
         {
-            Debug.LogError("Indianapolis baked venue is missing the FBX or its render and placement data.", this);
+            Debug.LogError($"{venueName} is missing the FBX or its render and placement data.", this);
             return false;
         }
 
         var axisMarker = Array.Find(model.GetComponentsInChildren<Transform>(true),
-            child => child.name == "Indianapolis import orientation");
+            child => child.name == orientationName);
         Vector3 axes = axisMarker == null ? Vector3.zero : model.transform.InverseTransformPoint(axisMarker.position);
         // The one-metre source axes may be reflected by the FBX import. The asymmetric marker
         // also verifies that the importer kept the source scale and put elevation on Unity Y.
         if (Mathf.Abs(Mathf.Abs(axes.x) - 1f) > .01f || Mathf.Abs(axes.y - 3f) > .01f ||
             Mathf.Abs(Mathf.Abs(axes.z) - 2f) > .01f)
         {
-            Debug.LogError($"Indianapolis baked venue has an invalid FBX orientation marker ({axes}).", this);
+            Debug.LogError($"{venueName} has an invalid FBX orientation marker ({axes}).", this);
             return false;
         }
 
@@ -76,7 +85,7 @@ public sealed partial class TrackPreview
                 sponsorBillboardShader ??= Resources.Load<Shader>("Startup/ContingencyDecal");
                 if (texture == null || sponsorBillboardShader == null)
                 {
-                    Debug.LogError($"Indianapolis baked venue could not load sponsor artwork {finish.artworkResource} or its shader.", this);
+                    Debug.LogError($"{venueName} could not load sponsor artwork {finish.artworkResource} or its shader.", this);
                     return false;
                 }
 
@@ -105,7 +114,7 @@ public sealed partial class TrackPreview
         }
 
         var venue = Instantiate(model, transform, false);
-        venue.name = "Indianapolis Raceway Park baked venue";
+        venue.name = venueName;
         Vector3 origin = customLayout.ToTrackSpace(Vector3.zero);
         float planScale = customLayout.ToTrackSpace(Vector3.right).x - origin.x;
         venue.transform.localPosition = origin;
@@ -113,16 +122,17 @@ public sealed partial class TrackPreview
         foreach (var child in venue.GetComponentsInChildren<Transform>(true))
             child.gameObject.layer = PreviewLayer;
 
-        var meshes = new Dictionary<string, IndianapolisBakedMesh>(StringComparer.Ordinal);
+        var meshes = new Dictionary<string, BakedOvalMesh>(StringComparer.Ordinal);
         foreach (var entry in layout.renderers)
             meshes.Add(entry.name, entry);
 
-        grandstandScenery = CreateObject("IRP Grandstands", venue.transform);
+        if (grandstandName != null)
+            grandstandScenery = CreateObject(grandstandName, venue.transform);
         foreach (var renderer in venue.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (!meshes.TryGetValue(renderer.name, out var mesh))
             {
-                Debug.LogError($"Indianapolis baked mesh {renderer.name} is missing its render data.", this);
+                Debug.LogError($"{venueName} mesh {renderer.name} is missing its render data.", this);
                 continue;
             }
             // The preview already has the same background grass. Keep only the surveyed terrain here.
@@ -131,7 +141,7 @@ public sealed partial class TrackPreview
                 renderer.gameObject.SetActive(false);
                 continue;
             }
-            if (mesh.category == "Grandstands")
+            if (grandstandName != null && mesh.category == "Grandstands")
                 renderer.transform.SetParent(grandstandScenery.transform, true);
             if (!mesh.castsShadow)
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -143,12 +153,12 @@ public sealed partial class TrackPreview
                 if (slot != null && palette.TryGetValue(slot.name, out var finish))
                     slots[index] = finish;
                 else
-                    Debug.LogError($"Indianapolis baked mesh {renderer.name} has an unmapped finish {slot?.name}.", this);
+                    Debug.LogError($"{venueName} mesh {renderer.name} has an unmapped finish {slot?.name}.", this);
             }
             renderer.sharedMaterials = slots;
         }
 
-        AddIndianapolisBakedBuildings(layout.buildings);
+        addBuildings?.Invoke(layout.buildings);
         return true;
     }
 

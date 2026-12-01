@@ -5,13 +5,15 @@ using UnityEngine;
 public sealed partial class TrackPreview
 {
     private const int AceSpeedwayTrackId = 43;
+    private const int AceSpeedwayBakedTrackId = 44;
     private const float AcePitApproachBraking = .9f * 9.80665f;
     private const string AcePitStallDeck = "Pit stall deck asphalt";
     private const string AceEmergencyPavement = "Ace emergency access asphalt";
     private const float AcePitDeckOverlap = .045f;
     private AceSpeedwayLayout aceSpeedwayLayout;
 
-    private bool UsesAceSpeedwayLayout => customLayout != null && definition.id == AceSpeedwayTrackId;
+    private bool UsesAceSpeedwayLayout => customLayout != null &&
+        definition.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId;
 
     [Serializable]
     private sealed class AceSpeedwayLayout

@@ -876,7 +876,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (track.layoutPoints?.Length > 0)
             customLayout = new TrackLayout(track.layoutPoints, lapLength, track.widthMeters,
                 track.bankingTransitions, track.smoothLayoutBanking, linearApronWidth: track.id == LasVegasTrackId,
-                smoothRoadWidth: track.id == AceSpeedwayTrackId);
+                smoothRoadWidth: track.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId);
         PrepareOvalYawTurns(track);
         orbitOffset = new Vector3(0f, 62f, -39f) * Mathf.Max(1f, trackScale);
         wideViewSize = Mathf.Max(StartingViewSize, StartingViewSize * trackScale);
@@ -972,6 +972,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             RichmondTrackId => AddImportedTrackGeometry("RichmondRaceway"),
             NorthWilkesboroTrackId => AddImportedTrackGeometry("NorthWilkesboroSpeedway"),
             IndianapolisBakedTrackId => AddIndianapolisBakedVenue(grass),
+            AceSpeedwayBakedTrackId => AddAceSpeedwayBakedVenue(grass),
             _ => false
         });
         bool usesBankedOvalGeometry = UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
@@ -986,7 +987,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         BuildRacingLine();
         float finishDistance = track.StartFinishFraction * lapLength;
-        if (usesBankedOvalGeometry)
+        if (usesBankedOvalGeometry && !importedTrackGeometry)
             AddBankedOvalDrivingGeometry(racingSurface, curb);
         else if (!importedTrackGeometry)
         {
@@ -1018,7 +1019,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         AddDashedLaneMarkings(finishDistance, curb);
         if (track.pitRoad?.enabled == true && customLayout != null)
             DrawPitRoad(track.pitRoad, road, curb);
-        if (UsesAceSpeedwayLayout)
+        if (UsesAceSpeedwayLayout && !importedTrackGeometry)
         {
             AddAceSpeedwayEmergencyAccess(road);
             AddAceSpeedwayInfieldPavement(road);
@@ -1031,14 +1032,14 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
         if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
-        else if (UsesAceSpeedwayLayout)
+        else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
                 (terrain, _) =>
                 {
                     AddAceSpeedwayInfieldBarriers(terrain);
                     AddAceSpeedwayInfieldBuildings(terrain);
                 });
-        else if (track.id != IndianapolisBakedTrackId)
+        else if (track.id is not (IndianapolisBakedTrackId or AceSpeedwayBakedTrackId))
             AddTrackScenery(track.id);
         AddSpecialtyGarageSite();
         if (track.id == BristolTrackId)
@@ -7763,7 +7764,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
         }
 
-        if (UsesAceSpeedwayLayout)
+        if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddAceSpeedwayPitWorkArea(spline, pit, pavement, roadStart, roadEnd);
         if (!importedTrackGeometry && !UsesWatkinsGlenGeometry)
             DrawProceduralPitStallOutlines(spline, pit.widthMeters, markedStalls, roadStart, roadEnd, markings);

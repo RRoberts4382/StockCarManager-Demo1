@@ -1,0 +1,1307 @@
+{
+  "sourceBlend": "Ace Speedway.blend",
+  "sourceCommit": "7aa18c6",
+  "sourceAxes": "X east, Y north, Z elevation, in source metres",
+  "unityOriginInSourceMetres": [
+    -3.8624839782714844,
+    3.3676223754882812,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 1.0000090599060059,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Ace Speedway import orientation",
+    "sourcePosition": [
+      1,
+      2,
+      3
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Concession_Black_rubber_and_vents",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.017641844227910042,
+        0.020288512110710144,
+        0.017641844227910042,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071
+    },
+    {
+      "name": "Concession_Broomed_concrete_slab",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.42326784133911133,
+        0.3864295184612274,
+        0.31398817896842957,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Concession_Brushed_stainless",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396577775478363,
+        0.48514971137046814,
+        0.467783123254776,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.36000001430511475
+    },
+    {
+      "name": "Concession_Cream_enamel_trim",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.8713662624359131,
+        0.7454035878181458,
+        0.47932079434394836,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Concession_Dark_green_coated_steel",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.006995358504354954,
+        0.05286065489053726,
+        0.03954626992344856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.23000000417232513,
+      "roughness": 0.4300000071525574
+    },
+    {
+      "name": "Concession_Dark_interior",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.04091503098607063,
+        0.04091503098607063,
+        0.030713478103280067,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7400000095367432
+    },
+    {
+      "name": "Concession_Galvanized_shutter",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2581827938556671,
+        0.30498701333999634,
+        0.28744083642959595,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.41999998688697815,
+      "roughness": 0.4700000286102295
+    },
+    {
+      "name": "Concession_Green_block_1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.01680738851428032,
+        0.08650034666061401,
+        0.06480329483747482,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Concession_Green_block_2",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.020288512110710144,
+        0.10224161297082901,
+        0.0761851966381073,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Concession_Green_block_3",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.015208554454147816,
+        0.07227171957492828,
+        0.054480452090501785,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Concession_Green_block_4",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.017641844227910042,
+        0.09305901825428009,
+        0.07036024332046509,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Concession_Interior_laminate",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.29613804817199707,
+        0.1470273733139038,
+        0.059511132538318634,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5899999737739563
+    },
+    {
+      "name": "Concession_Ivory_block_1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7529424428939819,
+        0.6724437475204468,
+        0.4969325661659241,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721
+    },
+    {
+      "name": "Concession_Ivory_block_2",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.8069524765014648,
+        0.7304604053497314,
+        0.552010715007782,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721
+    },
+    {
+      "name": "Concession_Ivory_block_3",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083767652511597,
+        0.6375971436500549,
+        0.48514971137046814,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721
+    },
+    {
+      "name": "Concession_Ivory_block_4",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7681511640548706,
+        0.6866856813430786,
+        0.5271149277687073,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721
+    },
+    {
+      "name": "Concession_Ivory_paper",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.83077073097229,
+        0.7379109263420105,
+        0.5906191468238831,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7099999785423279
+    },
+    {
+      "name": "Concession_Lit_counter_fixture",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9301097989082336,
+        0.7835373878479004,
+        0.5394790172576904,
+        1.0
+      ],
+      "emission": [
+        1.2000000476837158,
+        0.9213228225708008,
+        0.5723999738693237,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4099999666213989
+    },
+    {
+      "name": "Concession_Recessed_block_joints",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.39157307147979736,
+        0.3419145345687866,
+        0.2581827938556671,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8700000047683716
+    },
+    {
+      "name": "Concession_Recessed_green_joints",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.015208554454147816,
+        0.05612844228744507,
+        0.04817171022295952,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8700000047683716
+    },
+    {
+      "name": "Concession_Smoke_blue_glazing",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.07036024332046509,
+        0.1499594748020172,
+        0.16202959418296814,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.25999999046325684,
+      "roughness": 0.1899999976158142
+    },
+    {
+      "name": "Concession_Terracotta_folded_trim",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.43248313665390015,
+        0.4451455771923065,
+        0.3997533619403839,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.49000000953674316
+    },
+    {
+      "name": "Concession_Terracotta_roof_steel",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.70128333568573,
+        0.6994351744651794,
+        0.647071897983551,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.5299999713897705
+    },
+    {
+      "name": "Concession_Warm_frosted_fixture",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9215822815895081,
+        0.7230557203292847,
+        0.4072399437427521,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4399999976158142
+    },
+    {
+      "name": "Grass",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.059511229395866394,
+        0.1499597728252411,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "IRP_Ace_Hipped_Charcoal_gray_roofing",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0423114113509655,
+        0.0512692891061306,
+        0.0512692891061306,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147
+    },
+    {
+      "name": "IRP_Ace_Hipped_Dark_window_glazing",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0630098357796669,
+        0.12213893979787827,
+        0.13286831974983215,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3400000035762787,
+      "roughness": 0.23000001907348633
+    },
+    {
+      "name": "IRP_Ace_Hipped_Galvanized_hardware",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3371632695198059,
+        0.3467036187648773,
+        0.29613804817199707,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.5199999809265137,
+      "roughness": 0.41999995708465576
+    },
+    {
+      "name": "IRP_Ace_Hipped_Muted_light_trim",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.5711246132850647,
+        0.5457246899604797,
+        0.467783123254776,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853
+    },
+    {
+      "name": "IRP_Ace_Hipped_Sage_gray_door",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.08650034666061401,
+        0.11193213611841202,
+        0.09084150195121765,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5600000023841858
+    },
+    {
+      "name": "IRP_Ace_Hipped_Shadow_gray_fascia",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.08865571022033691,
+        0.09530719369649887,
+        0.08650034666061401,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7400000095367432
+    },
+    {
+      "name": "IRP_Ace_Hipped_Warm_gray_cladding",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3662530183792114,
+        0.3467036187648773,
+        0.28314825892448425,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "IRP_Ace_Hipped_Weathered_slab",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.27467697858810425,
+        0.2581827938556671,
+        0.22322797775268555,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9300000071525574
+    },
+    {
+      "name": "IRP_Garage_Bollards_Safety_Yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.6700009107589722,
+        0.3900003731250763,
+        0.02899988926947117,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.14000000059604645,
+      "roughness": 0.5199999809265137
+    },
+    {
+      "name": "IRP_Garage_Doors_Galvanized_Steel",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.26499995589256287,
+        0.3089998662471771,
+        0.33099985122680664,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.5,
+      "roughness": 0.4700000286102295
+    },
+    {
+      "name": "IRP_Garage_Exterior_Light_Diffusers",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.6199997663497925,
+        0.6100000739097595,
+        0.42999985814094543,
+        1.0
+      ],
+      "emission": [
+        0.30149999260902405,
+        0.265500009059906,
+        0.17100000381469727,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "IRP_Garage_Foundation_Brushed_Concrete",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3199995756149292,
+        0.31499963998794556,
+        0.28299999237060547,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8700000047683716
+    },
+    {
+      "name": "IRP_Garage_Glazing_Smoke_Blue",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.04800009727478027,
+        0.0979999229311943,
+        0.12699976563453674,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.23000000417232513,
+      "roughness": 0.20999997854232788
+    },
+    {
+      "name": "IRP_Garage_Lettering_Warm_White",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.8200010061264038,
+        0.8299992084503174,
+        0.7400007843971252,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6200000047683716
+    },
+    {
+      "name": "IRP_Garage_Rolling_Door_Seams",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1510002166032791,
+        0.18300031125545502,
+        0.20399965345859528,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.44999998807907104,
+      "roughness": 0.5400000214576721
+    },
+    {
+      "name": "IRP_Garage_Roofing_Charcoal_Standing_Seam",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4064483344554901,
+        0.06372378766536713,
+        0.030074095353484154,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.47999998927116394,
+      "roughness": 0.48000001907348633
+    },
+    {
+      "name": "IRP_Garage_Siding_Warm_Zinc",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.5399997234344482,
+        0.5500006079673767,
+        0.47999948263168335,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.1599999964237213,
+      "roughness": 0.5199999809265137
+    },
+    {
+      "name": "IRP_Garage_Threshold_and_Seals",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.03199996054172516,
+        0.03899998962879181,
+        0.0370001494884491,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "IRP_Garage_Wainscot_and_Trim_Oxide_Green",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.07499997317790985,
+        0.1449999064207077,
+        0.1150001734495163,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.48000001907348633
+    },
+    {
+      "name": "Infield perimeter wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Outside track wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Pit stall side wall 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Racing surface",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Start finish checker 0",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Grass",
+      "unitySourceName": "Grass",
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 6912
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 6912
+    },
+    {
+      "name": "Outside track wall",
+      "unitySourceName": "Outside track wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside track wall"
+      ],
+      "triangles": 6844
+    },
+    {
+      "name": "Outside track wall.001",
+      "unitySourceName": "Outside track wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside track wall"
+      ],
+      "triangles": 4020
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 160
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 2
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2048
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2040
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2040
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit stall deck asphalt",
+      "unitySourceName": "Pit stall deck asphalt",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 256
+    },
+    {
+      "name": "Pit stall side wall 1",
+      "unitySourceName": "Pit stall side wall 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 1860
+    },
+    {
+      "name": "Pit stall side wall 2",
+      "unitySourceName": "Pit stall side wall 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 188
+    },
+    {
+      "name": "Pit road apron divider",
+      "unitySourceName": "Pit road apron divider",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit stall side wall 1"
+      ],
+      "triangles": 2620
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 120
+    },
+    {
+      "name": "Ace emergency access asphalt",
+      "unitySourceName": "Ace emergency access asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 52
+    },
+    {
+      "name": "Ace emergency access asphalt.001",
+      "unitySourceName": "Ace emergency access asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 20
+    },
+    {
+      "name": "Ace infield asphalt",
+      "unitySourceName": "Ace infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 147
+    },
+    {
+      "name": "Ace infield asphalt.001",
+      "unitySourceName": "Ace infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 98
+    },
+    {
+      "name": "Ace infield asphalt.002",
+      "unitySourceName": "Ace infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 20
+    },
+    {
+      "name": "Ace infield asphalt.003",
+      "unitySourceName": "Ace infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 24
+    },
+    {
+      "name": "Ace infield asphalt.004",
+      "unitySourceName": "Ace infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 11
+    },
+    {
+      "name": "Ace infield asphalt.005",
+      "unitySourceName": "Ace infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 14
+    },
+    {
+      "name": "Infield perimeter wall",
+      "unitySourceName": "Infield perimeter wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall"
+      ],
+      "triangles": 1692
+    },
+    {
+      "name": "Infield perimeter wall.001",
+      "unitySourceName": "Infield perimeter wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall"
+      ],
+      "triangles": 1756
+    },
+    {
+      "name": "Concession Stand Mesh",
+      "unitySourceName": "Concession Stand Mesh",
+      "category": "Ace infield concession stand",
+      "castsShadow": true,
+      "materials": [
+        "Concession_Cream_enamel_trim",
+        "Concession_Dark_green_coated_steel",
+        "Concession_Brushed_stainless",
+        "Concession_Broomed_concrete_slab",
+        "Concession_Ivory_block_1",
+        "Concession_Terracotta_folded_trim",
+        "Concession_Black_rubber_and_vents",
+        "Concession_Galvanized_shutter",
+        "Concession_Smoke_blue_glazing",
+        "Concession_Lit_counter_fixture",
+        "Concession_Ivory_paper",
+        "Concession_Interior_laminate",
+        "Concession_Dark_interior",
+        "Concession_Recessed_green_joints",
+        "Concession_Recessed_block_joints",
+        "Concession_Green_block_1",
+        "Concession_Green_block_4",
+        "Concession_Green_block_3",
+        "Concession_Green_block_2",
+        "Concession_Ivory_block_4",
+        "Concession_Ivory_block_3",
+        "Concession_Ivory_block_2",
+        "Concession_Warm_frosted_fixture",
+        "Concession_Terracotta_roof_steel"
+      ],
+      "triangles": 35396
+    },
+    {
+      "name": "IndianapolisModularGarage Mesh",
+      "unitySourceName": "IndianapolisModularGarage Mesh",
+      "category": "Ace red-roof infield garage",
+      "castsShadow": true,
+      "materials": [
+        "IRP_Garage_Bollards_Safety_Yellow",
+        "IRP_Garage_Exterior_Light_Diffusers",
+        "IRP_Garage_Roofing_Charcoal_Standing_Seam",
+        "IRP_Garage_Siding_Warm_Zinc",
+        "IRP_Garage_Rolling_Door_Seams",
+        "IRP_Garage_Wainscot_and_Trim_Oxide_Green",
+        "IRP_Garage_Threshold_and_Seals",
+        "IRP_Garage_Lettering_Warm_White",
+        "IRP_Garage_Doors_Galvanized_Steel",
+        "IRP_Garage_Glazing_Smoke_Blue",
+        "IRP_Garage_Foundation_Brushed_Concrete"
+      ],
+      "triangles": 12108
+    },
+    {
+      "name": "AceInfieldHippedBuilding Mesh",
+      "unitySourceName": "AceInfieldHippedBuilding Mesh",
+      "category": "Ace charcoal-roof infield building",
+      "castsShadow": true,
+      "materials": [
+        "IRP_Ace_Hipped_Weathered_slab",
+        "IRP_Ace_Hipped_Warm_gray_cladding",
+        "IRP_Ace_Hipped_Shadow_gray_fascia",
+        "IRP_Ace_Hipped_Muted_light_trim",
+        "IRP_Ace_Hipped_Sage_gray_door",
+        "IRP_Ace_Hipped_Galvanized_hardware",
+        "IRP_Ace_Hipped_Dark_window_glazing",
+        "IRP_Ace_Hipped_Charcoal_gray_roofing"
+      ],
+      "triangles": 5948
+    },
+    {
+      "name": "Ace procedural terrain",
+      "unitySourceName": "Ace procedural terrain",
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 219422
+    }
+  ],
+  "duplicateTrianglesRemoved": {
+    "Ace procedural terrain": 12
+  },
+  "pitEntranceAlignment": {
+    "sharedVertices": 9,
+    "verticesMoved": 8,
+    "maximumDisplacementMetres": 0.025763798005530077
+  }
+}
