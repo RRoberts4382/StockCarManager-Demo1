@@ -27,36 +27,6 @@ public sealed partial class TrackPreview
         Vector3? bakedFooting = null)
     {
         var placement = feature.model;
-        var asset = Resources.Load<GameObject>("Startup/" + placement.resource);
-        if (asset == null)
-        {
-            Debug.LogWarning($"Indianapolis building model {placement.resource} could not be loaded.");
-            return false;
-        }
-
-        var root = asset.transform;
-        var transforms = root.GetComponentsInChildren<Transform>(true);
-        Transform Marker(string name) => Array.Find(transforms, item => item.name == name);
-        var footing = Marker("Building Footing");
-        var facade = Marker("Building Facade");
-        var up = Marker("Building Up");
-        if (footing == null || facade == null || up == null || placement.facing.sqrMagnitude < .01f)
-        {
-            Debug.LogWarning($"Indianapolis building model {placement.resource} is missing its placement axes.");
-            return false;
-        }
-
-        Vector3 localFooting = root.InverseTransformPoint(footing.position);
-        Vector3 localForward = root.InverseTransformPoint(facade.position) - localFooting;
-        Vector3 localUp = root.InverseTransformPoint(up.position) - localFooting;
-        float modelMetre = localForward.magnitude;
-        if (modelMetre < .0001f || Mathf.Abs(localUp.magnitude - modelMetre) > modelMetre * .01f ||
-            Mathf.Abs(Vector3.Dot(localForward.normalized, localUp.normalized)) > .01f)
-        {
-            Debug.LogWarning($"Indianapolis building model {placement.resource} has invalid placement axes.");
-            return false;
-        }
-
         Vector3 position;
         if (bakedFooting.HasValue)
             position = bakedFooting.Value;
@@ -72,14 +42,52 @@ public sealed partial class TrackPreview
             grade += placement.footingAtSlabBottom ? -.008f : .006f;
             position = IndianapolisPosition(placement.position, grade);
         }
-        var anchor = CreateObject($"IRP {feature.name}", venue).transform;
+        return AddTrackBuildingModel(placement.resource, $"IRP {feature.name}", venue, position,
+            placement.facing, Vector2.one, finishes, palette);
+    }
+
+    private bool AddTrackBuildingModel(string resource, string name, Transform venue, Vector3 position,
+        Vector2 facing, Vector2 footprintScale, Dictionary<string, IndianapolisBuildingFinish> finishes,
+        Dictionary<string, Material> palette)
+    {
+        var asset = Resources.Load<GameObject>("Startup/" + resource);
+        if (asset == null)
+        {
+            Debug.LogWarning($"Track building model {resource} could not be loaded.");
+            return false;
+        }
+
+        var root = asset.transform;
+        var transforms = root.GetComponentsInChildren<Transform>(true);
+        Transform Marker(string name) => Array.Find(transforms, item => item.name == name);
+        var footing = Marker("Building Footing");
+        var facade = Marker("Building Facade");
+        var up = Marker("Building Up");
+        if (footing == null || facade == null || up == null || facing.sqrMagnitude < .01f)
+        {
+            Debug.LogWarning($"Track building model {resource} is missing its placement axes.");
+            return false;
+        }
+
+        Vector3 localFooting = root.InverseTransformPoint(footing.position);
+        Vector3 localForward = root.InverseTransformPoint(facade.position) - localFooting;
+        Vector3 localUp = root.InverseTransformPoint(up.position) - localFooting;
+        float modelMetre = localForward.magnitude;
+        if (modelMetre < .0001f || Mathf.Abs(localUp.magnitude - modelMetre) > modelMetre * .01f ||
+            Mathf.Abs(Vector3.Dot(localForward.normalized, localUp.normalized)) > .01f)
+        {
+            Debug.LogWarning($"Track building model {resource} has invalid placement axes.");
+            return false;
+        }
+
+        var anchor = CreateObject(name, venue).transform;
         anchor.localPosition = customLayout.ToTrackSpace(position);
-        anchor.localRotation = Quaternion.LookRotation(IndianapolisPosition(placement.facing, 0f));
+        anchor.localRotation = Quaternion.LookRotation(IndianapolisPosition(facing, 0f));
         float planScale = (customLayout.ToTrackSpace(Vector3.right) - customLayout.ToTrackSpace(Vector3.zero)).x;
-        anchor.localScale = new Vector3(planScale, 1f, planScale);
+        anchor.localScale = new Vector3(planScale * footprintScale.x, 1f, planScale * footprintScale.y);
 
         var model = Instantiate(asset, anchor, false);
-        model.name = placement.resource;
+        model.name = resource;
         Quaternion correction = Quaternion.Inverse(Quaternion.LookRotation(localForward, localUp));
         model.transform.SetLocalPositionAndRotation(-(correction * localFooting) / modelMetre, correction);
         model.transform.localScale = Vector3.one / modelMetre;
@@ -94,7 +102,7 @@ public sealed partial class TrackPreview
                 var imported = slots[index];
                 if (imported == null || !finishes.TryGetValue(imported.name, out var finish))
                 {
-                    Debug.LogWarning($"Indianapolis building model {placement.resource} has an unmapped material slot {index + 1}.");
+                    Debug.LogWarning($"Track building model {resource} has an unmapped material slot {index + 1}.");
                     continue;
                 }
                 if (!palette.TryGetValue(finish.name, out var paint))

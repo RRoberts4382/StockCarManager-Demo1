@@ -1,0 +1,277 @@
+{
+  "stallDeckWidthMeters": 4.4,
+  "pitApproachStartLapFraction": 0.62667144,
+  "stallWallSections": [
+    {
+      "start": 0.1805334,
+      "end": 0.8181622
+    },
+    {
+      "start": 0.9103855,
+      "end": 0.973
+    }
+  ],
+  "dividerSections": [
+    {
+      "start": 0.062,
+      "end": 0.96
+    }
+  ],
+  "outerWallOpenings": [
+    {
+      "start": 0.6166667,
+      "end": 0.6381944
+    }
+  ],
+  "infieldWallSections": [
+    {
+      "start": 0.4674619,
+      "end": 0.6194444,
+      "offsetFromApronMeters": 0.7
+    },
+    {
+      "start": 0.6395833,
+      "end": 0.7969758,
+      "offsetFromApronMeters": 0.7
+    }
+  ],
+  "emergencyAccessRoads": [
+    {
+      "points": [
+        {
+          "x": 31.5859,
+          "z": 46.16591,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 32.70678,
+          "z": 44.51884,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 33.82765,
+          "z": 42.87176,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 34.94853,
+          "z": 41.22469,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 36.06941,
+          "z": 39.57762,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 37.19029,
+          "z": 37.93054,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 38.31117,
+          "z": 36.28347,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 39.43205,
+          "z": 34.6364,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 40.55292,
+          "z": 32.98932,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 41.60141,
+          "z": 31.29709,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 42.58779,
+          "z": 29.56612,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 43.57418,
+          "z": 27.83515,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 44.56056,
+          "z": 26.10417,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 45.54695,
+          "z": 24.3732,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 46.53333,
+          "z": 22.64223,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 47.51972,
+          "z": 20.91126,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 48.77996,
+          "z": 19.38272,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 50.1455,
+          "z": 17.93202,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 51.51103,
+          "z": 16.48132,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 52.87657,
+          "z": 15.03062,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 54.2421,
+          "z": 13.57992,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 55.60764,
+          "z": 12.12922,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 56.97318,
+          "z": 10.67852,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 58.4776,
+          "z": 9.37276,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 59.9852,
+          "z": 8.07032,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 61.49279,
+          "z": 6.76787,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 63.00039,
+          "z": 5.46542,
+          "elevationMeters": 5.7548,
+          "widthMeters": 7.2
+        }
+      ]
+    },
+    {
+      "points": [
+        {
+          "x": 71.62588,
+          "z": -5.82178,
+          "elevationMeters": 6.8506,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 73.0217,
+          "z": -7.14198,
+          "elevationMeters": 6.8952,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 74.41751,
+          "z": -8.46219,
+          "elevationMeters": 6.8701,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 75.81332,
+          "z": -9.78239,
+          "elevationMeters": 6.7969,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 77.51905,
+          "z": -10.63434,
+          "elevationMeters": 6.7428,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 79.27972,
+          "z": -11.40329,
+          "elevationMeters": 6.6531,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 81.04039,
+          "z": -12.17223,
+          "elevationMeters": 6.5081,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 82.90806,
+          "z": -12.50063,
+          "elevationMeters": 6.323,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 84.82529,
+          "z": -12.62493,
+          "elevationMeters": 6.0963,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 86.74252,
+          "z": -12.74923,
+          "elevationMeters": 5.8423,
+          "widthMeters": 7.2
+        },
+        {
+          "x": 88.65976,
+          "z": -12.87352,
+          "elevationMeters": 5.6557,
+          "widthMeters": 7.2
+        }
+      ],
+      "meetOutsideEdge": true
+    }
+  ]
+}

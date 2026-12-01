@@ -31,8 +31,9 @@ public sealed partial class TrackPreview
         return edge;
     }
 
-    private void AddIndianapolisDrivingGeometry(Material pavement, Material markings)
+    private void AddBankedOvalDrivingGeometry(Material pavement, Material markings)
     {
+        bool indianapolisTrim = UsesIndianapolisProceduralGeometry;
         int rows = customLayout.Samples;
         float inside = customLayout.InsideSign;
         var wallEdge = new Vector3[rows];
@@ -40,8 +41,8 @@ public sealed partial class TrackPreview
         var raceInside = new Vector3[rows];
         var raceOutside = new Vector3[rows];
         var apronInside = new Vector3[rows];
-        var stripeInside = new Vector3[rows];
-        var stripeOutside = new Vector3[rows];
+        var stripeInside = indianapolisTrim ? new Vector3[rows] : null;
+        var stripeOutside = indianapolisTrim ? new Vector3[rows] : null;
         for (int i = 0; i < rows; i++)
         {
             float station = customLayout.SampleDistance(i);
@@ -51,18 +52,26 @@ public sealed partial class TrackPreview
             raceInside[i] = TrackPoint(station, inside * half, out _, out _);
             raceOutside[i] = TrackPoint(station, -inside * (half + IndianapolisWallOverlap), out _, out _);
             apronInside[i] = TrackPoint(station, inside * (half + widths.y), out _, out _);
-            stripeInside[i] = raceInside[i] + Vector3.up * .018f;
-            stripeOutside[i] = TrackPoint(station, inside * (half - .10f), out _, out _) + Vector3.up * .018f;
+            if (indianapolisTrim)
+            {
+                stripeInside[i] = raceInside[i] + Vector3.up * .018f;
+                stripeOutside[i] = TrackPoint(station, inside * (half - .10f), out _, out _) + Vector3.up * .018f;
+            }
         }
 
         AddIndianapolisStrip("Racing surface", pavement, raceInside, raceOutside, true);
         AddIndianapolisStrip("Apron asphalt", pavement, apronInside, raceInside, true);
-        AddIndianapolisStrip("IRP interior oval boundary paint", MakeMaterial(new Color32(216, 180, 58, 255)),
-            stripeInside, stripeOutside, true, castShadows: false);
+        if (indianapolisTrim)
+            AddIndianapolisStrip("IRP interior oval boundary paint", MakeMaterial(new Color32(216, 180, 58, 255)),
+                stripeInside, stripeOutside, true, castShadows: false);
         Material concrete = MakeMaterial(new Color32(222, 223, 218, 255));
-        AddIndianapolisWall("Outside track wall", concrete, wallEdge, outward, .40f, -.09f, .87f, true);
-        AddIndianapolisCatchFence(wallEdge, outward);
-        AddIndianapolisRaceMarkers(markings);
+        if (UsesAceSpeedwayLayout && GetAceSpeedwayLayout().outerWallOpenings is { Length: > 0 })
+            AddAceSpeedwayOutsideWall(concrete);
+        else
+            AddIndianapolisWall("Outside track wall", concrete, wallEdge, outward, .40f, -.09f, .87f, true);
+        if (indianapolisTrim)
+            AddIndianapolisCatchFence(wallEdge, outward);
+        AddBankedOvalRaceMarkers(markings);
     }
 
     private void AddIndianapolisCatchFence(Vector3[] edge, Vector3[] outward)
@@ -93,7 +102,7 @@ public sealed partial class TrackPreview
         }
     }
 
-    private void AddIndianapolisRaceMarkers(Material markings)
+    private void AddBankedOvalRaceMarkers(Material markings)
     {
         float finish = definition.StartFinishFraction * lapLength;
         for (int shade = 0; shade < 2; shade++)

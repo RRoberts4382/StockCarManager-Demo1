@@ -6,18 +6,23 @@ using UnityEngine.Rendering;
 
 public sealed partial class TrackPreview
 {
-    private void AddIndianapolisTerrain(Material grassMaterial)
+    private void AddIndianapolisTerrain(Material grassMaterial) =>
+        AddGradedOvalTerrain(grassMaterial, "Startup/IndianapolisRacewayTerrain", "IRP procedural terrain",
+            AddIndianapolisRacewayScenery);
+
+    private void AddGradedOvalTerrain(Material grassMaterial, string elevationResource, string meshName,
+        Action<IndianapolisTerrainGrid, Material> addScenery = null)
     {
-        var elevations = Resources.Load<TextAsset>("Startup/IndianapolisRacewayTerrain");
+        var elevations = Resources.Load<TextAsset>(elevationResource);
         if (elevations == null)
-            throw new InvalidOperationException("Indianapolis is missing its terrain elevation data.");
+            throw new InvalidOperationException($"{definition.name} is missing its terrain elevation data.");
 
         var terrain = new IndianapolisTerrainGrid(elevations.bytes);
         Material apronAsphalt = null;
         foreach (var pavement in GetComponentsInChildren<MeshFilter>())
         {
             if (pavement.name is not ("Racing surface" or "Apron asphalt" or "Pit entrance asphalt" or
-                "Pit road asphalt" or "Pit exit asphalt" or "Pit stall working concrete") &&
+                "Pit road asphalt" or "Pit exit asphalt" or "Pit stall working concrete" or AcePitStallDeck or AceEmergencyPavement or AceInfieldPavement) &&
                 !pavement.name.StartsWith("Pit apron frontage asphalt", StringComparison.Ordinal))
                 continue;
             var mesh = pavement.sharedMesh;
@@ -27,15 +32,19 @@ public sealed partial class TrackPreview
             var toTrack = transform.worldToLocalMatrix * pavement.transform.localToWorldMatrix;
             for (int i = 0; i < vertices.Length; i++)
                 vertices[i] = customLayout.ToSourceSpace(toTrack.MultiplyPoint3x4(vertices[i]));
-            terrain.AddPavement(vertices, mesh.triangles, pavement.name);
+            if (UsesAceSpeedwayLayout && pavement.name == "Racing surface")
+                terrain.GradeLevelInfield(vertices, definition.layoutPoints[0].elevationMeters);
+            terrain.AddPavement(vertices, mesh.triangles, pavement.name, blendRaisedPavement: UsesAceSpeedwayLayout);
             if (pavement.name == "Apron asphalt")
                 apronAsphalt = pavement.GetComponent<Renderer>().sharedMaterial;
         }
 
         terrain.BlendPavementEdges();
-        AddIndianapolisRacewayScenery(terrain, apronAsphalt);
-        var ground = CreateObject("IRP procedural terrain", transform);
-        ground.AddComponent<MeshFilter>().sharedMesh = terrain.BuildMesh(customLayout);
+        addScenery?.Invoke(terrain, apronAsphalt);
+        var ground = CreateObject(meshName, transform);
+        var groundMesh = terrain.BuildMesh(customLayout, meshName);
+        roadMeshes.Add(groundMesh);
+        ground.AddComponent<MeshFilter>().sharedMesh = groundMesh;
         ground.AddComponent<MeshRenderer>().sharedMaterial = grassMaterial;
     }
 
@@ -54,6 +63,7 @@ public sealed partial class TrackPreview
         private readonly float startZ;
         private readonly float step;
         private readonly float[] heights;
+        private bool[] levelInfieldSamples;
         private readonly List<Vector3> clipped = new(7);
         private readonly List<Vector3> scratch = new(7);
         private readonly List<PavementTriangle> pavement = new();
@@ -133,7 +143,7 @@ public sealed partial class TrackPreview
         {
             using var reader = new BinaryReader(new MemoryStream(bytes, false));
             if (bytes.Length < HeaderBytes || reader.ReadUInt32() != 0x54505249)
-                throw new InvalidDataException("Indianapolis terrain data has an invalid header.");
+                throw new InvalidDataException("Procedural oval terrain data has an invalid header.");
             columns = reader.ReadUInt16();
             rows = reader.ReadUInt16();
             startX = reader.ReadSingle();
@@ -142,16 +152,90 @@ public sealed partial class TrackPreview
             int count = columns * rows;
             if (columns < 2 || rows < 2 || count > 1000000 || !(step > 0f) ||
                 bytes.Length != HeaderBytes + 2 * count)
-                throw new InvalidDataException("Indianapolis terrain data has an invalid grid.");
+                throw new InvalidDataException("Procedural oval terrain data has an invalid grid.");
             heights = new float[count];
             for (int i = 0; i < count; i++)
                 heights[i] = reader.ReadInt16() * .01f;
         }
 
-        internal void AddPavement(Vector3[] vertices, IReadOnlyList<int> triangles, string name)
+        internal void GradeLevelInfield(Vector3[] racingVertices, float datum)
         {
+            // The racing strip alternates inner and outer vertices. Match the whole infield to
+            // the coplanar roads, then return to the native grade beneath the racing pavement.
+            const float blendReach = 3f;
+            var outline = new Vector2[racingVertices.Length / 2];
+            for (int i = 0; i < outline.Length; i++)
+            {
+                var center = (racingVertices[2 * i] + racingVertices[2 * i + 1]) * .5f;
+                outline[i] = new Vector2(center.x, center.z);
+            }
+
+            var influence = new float[heights.Length];
+            var crossings = new List<float>();
+            for (int row = 0; row < rows; row++)
+            {
+                crossings.Clear();
+                float north = startZ + row * step;
+                for (int i = 0; i < outline.Length; i++)
+                {
+                    Vector2 a = outline[i], b = outline[(i + 1) % outline.Length];
+                    if ((a.y > north) != (b.y > north))
+                        crossings.Add(a.x + (b.x - a.x) * ((north - a.y) / (b.y - a.y)));
+                }
+                crossings.Sort();
+                for (int i = 0; i + 1 < crossings.Count; i += 2)
+                {
+                    int left = Mathf.Max(0, Mathf.CeilToInt((crossings[i] - startX) / step));
+                    int right = Mathf.Min(columns - 1, Mathf.FloorToInt((crossings[i + 1] - startX) / step));
+                    for (int column = left; column <= right; column++)
+                        influence[row * columns + column] = 1f;
+                }
+            }
+
+            for (int i = 0; i < outline.Length; i++)
+            {
+                Vector2 a = outline[i], b = outline[(i + 1) % outline.Length];
+                Vector2 segment = b - a;
+                float lengthSquared = segment.sqrMagnitude;
+                if (lengthSquared <= .000001f)
+                    continue;
+                int left = Mathf.Max(0, Mathf.CeilToInt((Mathf.Min(a.x, b.x) - blendReach - startX) / step));
+                int right = Mathf.Min(columns - 1, Mathf.FloorToInt((Mathf.Max(a.x, b.x) + blendReach - startX) / step));
+                int bottom = Mathf.Max(0, Mathf.CeilToInt((Mathf.Min(a.y, b.y) - blendReach - startZ) / step));
+                int top = Mathf.Min(rows - 1, Mathf.FloorToInt((Mathf.Max(a.y, b.y) + blendReach - startZ) / step));
+                for (int row = bottom; row <= top; row++)
+                    for (int column = left; column <= right; column++)
+                    {
+                        int index = row * columns + column;
+                        if (influence[index] >= 1f)
+                            continue;
+                        var offset = new Vector2(startX + column * step, startZ + row * step) - a;
+                        float t = Mathf.Clamp01(Vector2.Dot(offset, segment) / lengthSquared);
+                        float distance = (offset - segment * t).magnitude;
+                        influence[index] = Mathf.Max(influence[index], 1f - Mathf.SmoothStep(0f, 1f, distance / blendReach));
+                    }
+            }
+
+            float ground = datum - EdgeClearance;
+            levelInfieldSamples = new bool[heights.Length];
+            for (int i = 0; i < heights.Length; i++)
+            {
+                bool level = influence[i] >= 1f;
+                levelInfieldSamples[i] = level;
+                heights[i] = level ? ground : Mathf.Lerp(heights[i], ground, influence[i]);
+            }
+        }
+
+        internal void AddPavement(Vector3[] vertices, IReadOnlyList<int> triangles, string name, bool blendRaisedPavement = false)
+        {
+            float blendWidth = VergeWidth;
+            if (blendRaisedPavement)
+                foreach (var point in vertices)
+                    blendWidth = Mathf.Max(blendWidth, Mathf.Min(10f,
+                        3f * Mathf.Abs(point.y - BaseHeightAt(point.x, point.z))));
+
             int firstTriangle = pavement.Count;
-            var boundary = AddPavement(vertices, triangles, PavementClearance, draped: false);
+            var boundary = AddPavement(vertices, triangles, PavementClearance, draped: false, blendWidth: blendWidth);
             if (name == "Apron asphalt")
                 apronBoundary = boundary;
             if (name == "Pit entrance asphalt")
@@ -252,12 +336,18 @@ public sealed partial class TrackPreview
                     float height = float.PositiveInfinity;
                     foreach (var point in clipped)
                         height = Mathf.Min(height, point.y);
-                    float limit = height - clearance;
-                    heights[corner] = Mathf.Min(heights[corner], limit);
-                    heights[corner + 1] = Mathf.Min(heights[corner + 1], limit);
-                    heights[corner + columns] = Mathf.Min(heights[corner + columns], limit);
-                    heights[corner + columns + 1] = Mathf.Min(heights[corner + columns + 1], limit);
+                    CapHeight(corner, height);
+                    CapHeight(corner + 1, height);
+                    CapHeight(corner + columns, height);
+                    CapHeight(corner + columns + 1, height);
                 }
+            }
+
+            void CapHeight(int sample, float surfaceHeight)
+            {
+                // A deep cut would dig into the common infield grade beside each paved ribbon.
+                float gap = levelInfieldSamples?[sample] == true ? EdgeClearance : clearance;
+                heights[sample] = Mathf.Min(heights[sample], surfaceHeight - gap);
             }
         }
 
@@ -812,7 +902,7 @@ public sealed partial class TrackPreview
                 : a * (1f - v) + heights[corner + columns] * (v - u) + d * u;
         }
 
-        internal Mesh BuildMesh(TrackLayout layout)
+        internal Mesh BuildMesh(TrackLayout layout, string meshName)
         {
             var positions = new Vector3[heights.Length + vergeVertices.Count];
             var uv = new Vector2[positions.Length];
@@ -852,7 +942,7 @@ public sealed partial class TrackPreview
             foreach (int index in vergeTriangles)
                 triangles[cursor++] = heights.Length + index;
 
-            var mesh = new Mesh { name = "IRP procedural terrain", indexFormat = IndexFormat.UInt32 };
+            var mesh = new Mesh { name = meshName, indexFormat = IndexFormat.UInt32 };
             mesh.vertices = positions;
             mesh.uv = uv;
             mesh.triangles = triangles;

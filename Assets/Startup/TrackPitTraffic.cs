@@ -35,6 +35,8 @@ internal sealed class TrackPitTraffic
     internal System.Func<Car, float, Vector3> PredictedPosition;
     internal System.Func<Car, float> CurrentSpeed;
     internal System.Func<Car, float> CurrentLane;
+    internal float? EntryApproachStart;
+    internal System.Func<Car, float, float> EntryAlignmentSpeed;
     private Car[] stepField;
     private Vector3[] stepPositions;
     private float[] stepHeadings, stepSpeeds, stepLanes, plannedStepSpeeds;
@@ -256,6 +258,7 @@ internal sealed class TrackPitTraffic
         internal bool ExitMergeGranted, WaitingForExitMerge;
         internal bool ApronExitActive, ApronMergeGranted, ApronExitInitialized;
         internal float ApronExitId, ApronMergeStart, ApronMergeEnd;
+        internal float? PreferredLineRejoinWeight;
         internal int ExitBlockedBy = -1;
         internal float ExitConflictSeconds;
         internal float StallEntryHoldDistance = float.PositiveInfinity;
@@ -302,6 +305,7 @@ internal sealed class TrackPitTraffic
             target.ApronExitId = ApronExitId;
             target.ApronMergeStart = ApronMergeStart;
             target.ApronMergeEnd = ApronMergeEnd;
+            target.PreferredLineRejoinWeight = PreferredLineRejoinWeight;
             target.ExitBlockedBy = ExitBlockedBy;
             target.ExitConflictSeconds = ExitConflictSeconds;
             target.StallEntryHoldDistance = StallEntryHoldDistance;
@@ -418,8 +422,12 @@ internal sealed class TrackPitTraffic
     private static bool IsHoldingPitEntry(Car car) => !car.InPit && float.IsFinite(car.NextEntry) &&
         car.HeldPitEntry == car.NextEntry && car.TrackDistance <= car.NextEntry;
 
+    internal bool EntryApproachStarted(Car car, float distance) =>
+        !EntryApproachStart.HasValue || float.IsFinite(car.NextEntry) &&
+        distance >= car.NextEntry - Mathf.Repeat(car.NextEntry - EntryApproachStart.Value, lapLength);
+
     internal bool QueuesAtEntry(Car car) => !car.InPit && !car.InGarage && !car.Retired &&
-        float.IsFinite(car.NextEntry) && car.TrackDistance <= car.NextEntry &&
+        float.IsFinite(car.NextEntry) && car.TrackDistance <= car.NextEntry && EntryApproachStarted(car, car.TrackDistance) &&
         (IsHoldingPitEntry(car) || QueueBlockedEntry?.Invoke(car) == true);
 
     internal bool CanEnterPitRoad(Car car, float stepFraction) =>
@@ -775,12 +783,15 @@ internal sealed class TrackPitTraffic
             }
         }
         if (car.BackExit) return freeSpeed;
-        if (!car.InPit && float.IsInfinity(car.NextEntry)) return freeSpeed;
+        if (!car.InPit && (float.IsInfinity(car.NextEntry) || !EntryApproachStarted(car, car.TrackDistance)))
+            return freeSpeed;
         bool front = car.InPit ? car.FrontEntry : UsesFrontEntry(car);
         float from = car.InPit ? car.PitDistance : 0f;
         float beforeEntry = car.InPit ? 0f : Mathf.Max(0f, car.NextEntry - car.TrackDistance);
         float roadBegin = front ? frontJoin : RoadStart;
         float speed = StallEntryReservationSpeed(car, freeSpeed, seconds);
+        if (!car.InPit && EntryAlignmentSpeed != null)
+            speed = Mathf.Min(speed, EntryAlignmentSpeed(car, seconds));
         if (car.WaitingForExitMerge)
             speed = Mathf.Min(speed, ApproachLimit(0f, Mathf.Max(0f, car.ExitHoldDistance - from), seconds));
         if (HoldsPitSpeed(car))
@@ -1184,6 +1195,7 @@ internal sealed class TrackPitTraffic
                 car.NextEntry = float.PositiveInfinity;
                 car.DeferredEntry = car.HeldPitEntry = float.NegativeInfinity;
                 car.ApronEntryActive = false;
+                car.PreferredLineRejoinWeight = null;
                 car.PitDistance = 0f;
                 car.PitLane = 0f;
                 car.Maneuver = false;

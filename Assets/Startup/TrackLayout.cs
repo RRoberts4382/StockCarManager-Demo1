@@ -7,6 +7,7 @@ public sealed class TrackLayout
     private readonly Vector3[] points;
     private readonly float[] banks;
     private readonly double[] bankRates;
+    private readonly double[] roadWidthRates;
     private readonly float[] distances;
     private readonly float scale;
     private readonly Vector3 sourceCenter;
@@ -37,6 +38,12 @@ public sealed class TrackLayout
 
     public TrackLayout(TrackLayoutPoint[] layout, float lapLength, float defaultWidth,
         TrackBankingTransition[] bankingTransitions, bool smoothLayoutBanking, bool linearApronWidth = false)
+        : this(layout, lapLength, defaultWidth, bankingTransitions, smoothLayoutBanking, linearApronWidth, false)
+    {
+    }
+
+    public TrackLayout(TrackLayoutPoint[] layout, float lapLength, float defaultWidth,
+        TrackBankingTransition[] bankingTransitions, bool smoothLayoutBanking, bool linearApronWidth, bool smoothRoadWidth)
     {
         controls = layout;
         this.defaultWidth = defaultWidth;
@@ -78,7 +85,9 @@ public sealed class TrackLayout
             max = Vector3.Max(max, points[i]);
         }
         if (!hasTransitions && smoothLayoutBanking)
-            bankRates = LayoutBankRates();
+            bankRates = LayoutRates(index => controls[index].banking);
+        if (smoothRoadWidth)
+            roadWidthRates = LayoutRates(EffectiveRoadWidth);
 
         double area = 0;
         for (int i = 0; i < points.Length; i++)
@@ -117,15 +126,21 @@ public sealed class TrackLayout
     {
         int index = Segment(distance, out float t);
         int control = index / SamplesPerSegment;
+        int next = (control + 1) % controls.Length;
         float blend = (index % SamplesPerSegment + t) / SamplesPerSegment;
         var a = controls[control];
-        var b = controls[(control + 1) % controls.Length];
-        return new Vector2(
-            Mathf.SmoothStep(a.widthMeters > 0f ? a.widthMeters : defaultWidth,
-                b.widthMeters > 0f ? b.widthMeters : defaultWidth, blend),
+        var b = controls[next];
+        float fromWidth = EffectiveRoadWidth(control), toWidth = EffectiveRoadWidth(next);
+        // Use physical station spacing to match the width slopes through
+        // successive surveyed controls instead of stopping at each knot.
+        float width = roadWidthRates == null ? Mathf.SmoothStep(fromWidth, toWidth, blend) :
+            SampleLayoutValue(index, t, fromWidth, toWidth, roadWidthRates);
+        return new Vector2(width,
             linearApronWidth ? Mathf.Lerp(a.apronWidthMeters, b.apronWidthMeters, blend) :
                 Mathf.SmoothStep(a.apronWidthMeters, b.apronWidthMeters, blend));
     }
+
+    private float EffectiveRoadWidth(int index) => controls[index].widthMeters > 0f ? controls[index].widthMeters : defaultWidth;
 
     private int Segment(float distance, out float t)
     {
@@ -149,13 +164,17 @@ public sealed class TrackLayout
         if (banks != null)
             bank = Mathf.Lerp(banks[index], banks[next], t);
         else if (bankRates != null)
-            bank = SampleLayoutBank(index, t);
+        {
+            int control = index / SamplesPerSegment;
+            int nextControl = (control + 1) % controls.Length;
+            bank = SampleLayoutValue(index, t, controls[control].banking, controls[nextControl].banking, bankRates);
+        }
         else
             bank = SampleBanking(distance);
         return Vector3.Lerp(points[index], points[next], t);
     }
 
-    private double[] LayoutBankRates()
+    private double[] LayoutRates(Func<int, float> valueAt)
     {
         var rates = new double[controls.Length];
         for (int i = 0; i < rates.Length; i++)
@@ -169,8 +188,8 @@ public sealed class TrackLayout
             if (before <= 0d || after <= 0d)
                 continue;
 
-            double incoming = ((double)controls[i].banking - controls[previous].banking) / before;
-            double outgoing = ((double)controls[next].banking - controls[i].banking) / after;
+            double incoming = ((double)valueAt(i) - valueAt(previous)) / before;
+            double outgoing = ((double)valueAt(next) - valueAt(i)) / after;
             if (incoming * outgoing <= 0d)
                 continue;
 
@@ -183,21 +202,21 @@ public sealed class TrackLayout
         return rates;
     }
 
-    private float SampleLayoutBank(int sample, float fraction)
+    private float SampleLayoutValue(int sample, float fraction, float from, float to, double[] rates)
     {
         int control = sample / SamplesPerSegment;
         int next = (control + 1) % controls.Length;
         double start = ControlDistance(control);
         double length = ControlDistance(control + 1) - start;
         if (length <= 0d)
-            return controls[control].banking;
+            return from;
 
         double delta = distances[sample] - start + (double)fraction * (distances[sample + 1] - distances[sample]);
         double t = delta / length;
         double remaining = 1d - t;
         double nextWeight = t * t * (3d - 2d * t);
-        return (float)((1d - nextWeight) * controls[control].banking + nextWeight * controls[next].banking +
-            length * t * remaining * (remaining * bankRates[control] - t * bankRates[next]));
+        return (float)((1d - nextWeight) * from + nextWeight * to +
+            length * t * remaining * (remaining * rates[control] - t * rates[next]));
     }
 
     private double ControlDistance(int index) => distances[index * SamplesPerSegment];
