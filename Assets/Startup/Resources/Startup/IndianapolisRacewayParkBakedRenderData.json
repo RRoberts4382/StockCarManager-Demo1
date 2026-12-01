@@ -10110,6 +10110,7 @@
     }
   ],
   "spectators": "Startup/IndianapolisRacewayParkSpectators",
+  "woodland": "Startup/IndianapolisRacewayParkTrees",
   "detailProps": {
     "models": "Startup/IndianapolisRacewayParkDetailModels",
     "placements": "Startup/IndianapolisRacewayParkDetailPlacements"

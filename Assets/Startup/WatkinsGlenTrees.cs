@@ -5,6 +5,15 @@ using UnityEngine.Rendering;
 
 public sealed partial class TrackPreview
 {
+    private static readonly Color32[] WoodlandColors =
+    {
+        new Color32(88, 72, 55, 255),
+        new Color32(46, 78, 45, 255),
+        new Color32(56, 93, 51, 255),
+        new Color32(64, 103, 59, 255),
+        new Color32(72, 111, 61, 255)
+    };
+
     [Serializable]
     private sealed class WatkinsTreePlan
     {
@@ -34,40 +43,25 @@ public sealed partial class TrackPreview
             return;
         }
 
-        Color32[] colors =
-        {
-            new Color32(88, 72, 55, 255),
-            new Color32(46, 78, 45, 255),
-            new Color32(56, 93, 51, 255),
-            new Color32(64, 103, 59, 255),
-            new Color32(72, 111, 61, 255)
-        };
-        var materials = new Material[colors.Length];
-        var filters = new Dictionary<string, MeshFilter>();
-        foreach (var filter in woodland.GetComponentsInChildren<MeshFilter>(true))
-            filters.Add(filter.name, filter);
+        var filters = IndexWoodlandParts(woodland);
         const int modelCount = 3;
         var nearModels = new WoodlandPart[modelCount][];
         var farModels = new WoodlandPart[modelCount][];
         for (int i = 0; i < modelCount; i++)
         {
-            nearModels[i] = LoadWoodlandParts(woodland.transform, filters, $"Tree{i + 1}Near", materials.Length);
-            farModels[i] = LoadWoodlandParts(woodland.transform, filters, $"Tree{i + 1}Far", materials.Length);
+            nearModels[i] = LoadWoodlandParts(woodland.transform, filters, $"Tree{i + 1}Near", WoodlandColors.Length);
+            farModels[i] = LoadWoodlandParts(woodland.transform, filters, $"Tree{i + 1}Far", WoodlandColors.Length);
             if (nearModels[i] == null || farModels[i] == null)
             {
                 Debug.LogWarning($"Watkins Glen is missing part of woodland tree model {i + 1}.", this);
                 return;
             }
         }
-        for (int i = 0; i < materials.Length; i++)
-        {
-            materials[i] = MakeMaterial(colors[i]);
-            materials[i].SetFloat("_Smoothness", .04f);
-        }
+        var materials = MakeWoodlandMaterials();
 
         // Spatial batches keep the trees around the whole venue easy to cull.
         const float tileSize = 110f;
-        var batches = new Dictionary<Vector2Int, (WatkinsTreeBatch Near, WatkinsTreeBatch Far)>();
+        var batches = new Dictionary<Vector2Int, (WoodlandMeshBatch Near, WoodlandMeshBatch Far)>();
         foreach (var tree in plan.trees)
         {
             if (tree == null || tree.height <= 0f || tree.radius <= 0f)
@@ -91,7 +85,7 @@ public sealed partial class TrackPreview
                 continue;
             var tile = new Vector2Int(Mathf.FloorToInt(point.x / tileSize), Mathf.FloorToInt(point.z / tileSize));
             if (!batches.TryGetValue(tile, out var batch))
-                batches.Add(tile, batch = (new WatkinsTreeBatch(), new WatkinsTreeBatch()));
+                batches.Add(tile, batch = (new WoodlandMeshBatch(), new WoodlandMeshBatch()));
             int model = tree.variant % modelCount;
             Vector3 scale = new Vector3(tree.radius, tree.height, tree.radius);
             Quaternion rotation = Quaternion.AngleAxis(tree.variant * 137.50776f, Vector3.up);
@@ -111,7 +105,7 @@ public sealed partial class TrackPreview
             lodGroup.SetLODs(new[] { new LOD(.38f, new Renderer[] { near }), new LOD(.012f, new Renderer[] { far }) });
             lodGroup.RecalculateBounds();
 
-            MeshRenderer AddDetail(string label, WatkinsTreeBatch batch)
+            MeshRenderer AddDetail(string label, WoodlandMeshBatch batch)
             {
                 var mesh = batch.Build($"{name} {label}", materials.Length);
                 roadMeshes.Add(mesh);
@@ -125,6 +119,25 @@ public sealed partial class TrackPreview
         }
 
         Vector3 TileOrigin(Vector2Int tile) => new Vector3((tile.x + .5f) * tileSize, 0f, (tile.y + .5f) * tileSize);
+    }
+
+    private Material[] MakeWoodlandMaterials()
+    {
+        var materials = new Material[WoodlandColors.Length];
+        for (int i = 0; i < materials.Length; i++)
+        {
+            materials[i] = MakeMaterial(WoodlandColors[i]);
+            materials[i].SetFloat("_Smoothness", .04f);
+        }
+        return materials;
+    }
+
+    private static Dictionary<string, MeshFilter> IndexWoodlandParts(GameObject woodland)
+    {
+        var filters = new Dictionary<string, MeshFilter>();
+        foreach (var filter in woodland.GetComponentsInChildren<MeshFilter>(true))
+            filters.Add(filter.name, filter);
+        return filters;
     }
 
     private static WoodlandPart[] LoadWoodlandParts(Transform root, Dictionary<string, MeshFilter> filters,
@@ -172,7 +185,7 @@ public sealed partial class TrackPreview
         }
     }
 
-    private sealed class WatkinsTreeBatch
+    private sealed class WoodlandMeshBatch
     {
         private readonly List<Vector3> vertices = new();
         private readonly List<Vector3> normals = new();

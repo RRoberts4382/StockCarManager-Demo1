@@ -17,6 +17,7 @@ public sealed partial class TrackPreview
         public IndianapolisPitWorkStall[] pitWork;
         public BakedDetailResources detailProps;
         public string spectators;
+        public string woodland;
     }
 
     [Serializable]
@@ -305,6 +306,7 @@ public sealed partial class TrackPreview
 
 
         detailPlacement?.Place(transform, origin, planScale, PreviewLayer, roadMeshes);
+        AddBakedWoodland(layout.woodland, origin, planScale);
         if (resource == IndianapolisBakedResource && layout.pitWork is { Length: > 0 })
         {
             indianapolisPitWork = layout.pitWork;
