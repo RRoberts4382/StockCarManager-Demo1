@@ -30,7 +30,7 @@ public sealed partial class TrackPreview
     private sealed class BakedOvalMesh
     {
         public string name, unitySourceName, category;
-        public string[] materials;
+        public string[] materials, unitySourceHierarchy;
         public bool castsShadow, useAuthoredMaterialSlots;
     }
 
@@ -39,8 +39,11 @@ public sealed partial class TrackPreview
     {
         public string name;
         public string artworkResource, materialResource;
+        public string shader, capturedSourceName, capturedAssetPath;
         public float[] color, emission;
         public float metallic, roughness;
+        public Vector2 capturedTextureScale, capturedTextureOffset;
+        public Vector4 distanceFilterScale;
     }
 
     [Serializable]
@@ -172,7 +175,8 @@ public sealed partial class TrackPreview
 
     private bool AddBakedOvalVenue(string resource, string venueName, string orientationName, Material grass,
         string grandstandName = null, Action<IndianapolisBakedBuilding[]> addBuildings = null,
-        Action<MeshRenderer, BakedOvalMesh> configureRenderer = null)
+        Action<MeshRenderer, BakedOvalMesh> configureRenderer = null,
+        Func<BakedOvalFinish, Material> createFinish = null)
     {
         var model = Resources.Load<GameObject>(resource);
         var manifest = Resources.Load<TextAsset>(resource + "RenderData");
@@ -237,9 +241,11 @@ public sealed partial class TrackPreview
             }
 
             var color = finish.color;
-            var paint = MakeMaterial(new Color(color[0], color[1], color[2], color[3]).gamma);
+            var paint = createFinish?.Invoke(finish)
+                ?? MakeMaterial(new Color(color[0], color[1], color[2], color[3]).gamma);
             paint.name = finish.name;
-            paint.SetFloat("_Metallic", finish.metallic);
+            if (paint.HasProperty("_Metallic"))
+                paint.SetFloat("_Metallic", finish.metallic);
             paint.SetFloat("_Smoothness", 1f - finish.roughness);
             var emission = finish.emission;
             if (emission[0] > 0f || emission[1] > 0f || emission[2] > 0f)

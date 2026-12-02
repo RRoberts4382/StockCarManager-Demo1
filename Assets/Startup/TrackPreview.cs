@@ -992,6 +992,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             NorthWilkesboroTrackId => AddImportedTrackGeometry("NorthWilkesboroSpeedway"),
             IndianapolisBakedTrackId => AddIndianapolisBakedVenue(grass),
             AceSpeedwayBakedTrackId => AddAceSpeedwayBakedVenue(grass),
+            CharlottePrototypeTrackId => AddCharlottePrototypeBakedVenue(grass),
             DaytonaTrackId => AddDaytonaBakedVenue(grass, road),
             TalladegaPracticeTrackId => AddTalladegaBakedVenue(grass, road),
             _ => false
@@ -1054,7 +1055,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (System.Array.Exists(track.layoutPoints, point => point.apronWidthMeters > 0f))
                 Ring("Flat apron", 0f, 0f, 0f, road, apron: true);
         }
-        AddDashedLaneMarkings(finishDistance, curb);
+        if (!(UsesGradedOvalPrototype && importedTrackGeometry))
+            AddDashedLaneMarkings(finishDistance, curb);
         if (track.pitRoad?.enabled == true && customLayout != null)
             DrawPitRoad(track.pitRoad, road, curb);
         if (UsesAceSpeedwayLayout && !importedTrackGeometry)
@@ -1069,8 +1071,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesWatkinsGlenGeometry && track.pitRoad?.enabled == true)
             DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
         if (UsesGradedOvalPrototype && customLayout != null)
-            AddGradedOvalTerrain(grass, "Startup/CharlottePrototypeTerrain", "Charlotte prototype terrain",
-                AddCharlottePrototypeInfield);
+        {
+            if (!importedTrackGeometry)
+                AddGradedOvalTerrain(grass, "Startup/CharlottePrototypeTerrain", "Charlotte prototype terrain",
+                    AddCharlottePrototypeInfield);
+        }
         else if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
         else if (usesDaytonaLayout)
@@ -8223,7 +8228,12 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesAceSpeedwayLayout)
             return;
 
-        if (definition.id == DaytonaTrackId)
+        if (UsesGradedOvalPrototype && importedTrackGeometry)
+        {
+            foreach (var range in charlotteBakedPitRibbons.wallRanges)
+                RegisterSharedInfieldWall(range.start, range.end);
+        }
+        else if (definition.id == DaytonaTrackId)
         {
             if (importedTrackGeometry)
                 RegisterSharedInfieldWall(0f, 1f);
@@ -8815,6 +8825,23 @@ public sealed partial class TrackPreview : MonoBehaviour
         float? mapEntryStation = null, float? mapExitStation = null, bool useCharlotteApronGrade = false,
         Vector3? endTangent = null)
     {
+        if (UsesGradedOvalPrototype && importedTrackGeometry)
+        {
+            var ribbon = objectName switch
+            {
+                "Pit entrance" => charlotteBakedPitRibbons.entry,
+                "Pit road" => charlotteBakedPitRibbons.road,
+                "Pit exit" => charlotteBakedPitRibbons.exit,
+                _ => null
+            };
+            if (ribbon != null)
+            {
+                prototypePitRibbons[spline] = ribbon;
+                RecordPitRibbonMap(ribbon, PitConnectorStrips, mapEntryStation, mapExitStation);
+                return;
+            }
+        }
+
         if (UsesIndianapolisLayout)
         {
             DrawIndianapolisPitRibbon(objectName, spline, width, material, startHeight, endHeight,
@@ -8912,17 +8939,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 AddPitTriangle(vertex + 1, vertex + stride, vertex + stride + 1);
             }
         }
-        var outline = new Vector2[(segments + 1) * 2];
-        for (int i = 0; i <= segments; i++)
-        {
-            outline[i] = MapPoint(vertices[i * stride]);
-            outline[outline.Length - 1 - i] = MapPoint(vertices[i * stride + strips]);
-        }
-        mapPitRibbons.Add(outline);
-        if (mapEntryStation.HasValue)
-            AddMapPitJoin(outline[0], outline[outline.Length - 1], mapEntryStation.Value);
-        if (mapExitStation.HasValue)
-            AddMapPitJoin(outline[segments], outline[segments + 1], mapExitStation.Value);
+        RecordPitRibbonMap(vertices, strips, mapEntryStation, mapExitStation);
 
         if (bristolConnector)
             bristolConnectorVertices[spline] = vertices;
@@ -8959,6 +8976,23 @@ public sealed partial class TrackPreview : MonoBehaviour
             triangles.Add(b);
             triangles.Add(c);
         }
+    }
+
+    private void RecordPitRibbonMap(Vector3[] vertices, int strips, float? mapEntryStation, float? mapExitStation)
+    {
+        int stride = strips + 1;
+        int rows = vertices.Length / stride;
+        var outline = new Vector2[rows * 2];
+        for (int i = 0; i < rows; i++)
+        {
+            outline[i] = MapPoint(vertices[i * stride]);
+            outline[outline.Length - 1 - i] = MapPoint(vertices[i * stride + strips]);
+        }
+        mapPitRibbons.Add(outline);
+        if (mapEntryStation.HasValue)
+            AddMapPitJoin(outline[0], outline[outline.Length - 1], mapEntryStation.Value);
+        if (mapExitStation.HasValue)
+            AddMapPitJoin(outline[rows - 1], outline[rows], mapExitStation.Value);
     }
 
     private void GradePrototypePitRibbon(Vector3[] vertices, float[] clearance)
