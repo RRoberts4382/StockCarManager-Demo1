@@ -1049,6 +1049,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 AddDaytonaInfieldWalls(terrain);
                 AddDaytonaRoadCourseBarriers(terrain);
                 AddDaytonaGarages(terrain);
+                AddDaytonaGrandstands(terrain);
             });
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
