@@ -52,6 +52,7 @@ public sealed partial class TrackPreview
         iowaResponseCalls.Clear();
         iowaAmbulanceDispatched = false;
         authoredGateOwner = null;
+        daytonaResponseGates.Clear();
         iowaNextGarageStall = 0;
         iowaPendingWrecks.Clear();
         iowaWreckCars.Clear();
@@ -254,7 +255,7 @@ public sealed partial class TrackPreview
     }
 
     private float IowaResponseRoadOffset(IowaResponseUnit unit) =>
-        definition.id is NorthWilkesboroTrackId or DoverTrackId ? .016f : unit.Home.y;
+        definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId ? .016f : unit.Home.y;
 
     private IowaResponseTrip BuildIowaResponseRoute(IowaResponseUnit unit, IowaWreck incident)
     {
@@ -294,7 +295,7 @@ public sealed partial class TrackPreview
         float joinStation = station + apronJoin;
         float roadOffset = IowaResponseRoadOffset(unit);
         Vector3 join = TrackPoint(joinStation, ApronLane(joinStation), out var trackForward, out _);
-        if (definition.id is NorthWilkesboroTrackId or DoverTrackId)
+        if (definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId)
             join.y += roadOffset;
         Vector3 firstTangent = (start - road[road.Length - 2]).normalized * 6f;
         Vector3 lastTangent = trackForward * 13f;

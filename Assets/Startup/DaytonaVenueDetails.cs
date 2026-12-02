@@ -17,6 +17,7 @@ public sealed partial class TrackPreview
         public DaytonaDetailSite[] cars, campers, carts, tents, support, canopies, concessions, toilets, streetlights;
         public DaytonaDetailSite[] fenceFans, extraFenceFans, campPods, teamHaulers;
         public DaytonaCartRoute[] cartRoutes;
+        public DaytonaResponseSpace[] responseParking;
         public DaytonaDetailSite[] pitPromenadeBarrels, pitPromenadeFans;
         public DaytonaPitWalk[] pitPromenadeWalks;
     }
@@ -28,6 +29,24 @@ public sealed partial class TrackPreview
     }
 
     private GameObject ovalRaceCrowd;
+    private IndianapolisTerrainGrid daytonaDetailsTerrain;
+
+    private void AddDaytonaVenueDetails(IndianapolisTerrainGrid terrain)
+    {
+        var data = Resources.Load<TextAsset>("Startup/DaytonaVenueDetails");
+        if (data == null)
+        {
+            Debug.LogWarning("Daytona venue detail placements are missing.", this);
+            AddDaytonaVenueLighting(terrain);
+            return;
+        }
+        var layout = JsonUtility.FromJson<DaytonaDetailLayout>(data.text);
+        if (layout == null)
+            return;
+
+        AddOvalOutdoorDetails(layout, point => DaytonaDetailGrade(terrain, point), "Daytona", 450612);
+        AddDaytonaVenueLighting(terrain);
+    }
 
     private void AddOvalOutdoorDetails(DaytonaDetailLayout layout, Func<Vector3, float> ground, string venue,
         int seed, bool rearRvBanners = false)
@@ -69,6 +88,8 @@ public sealed partial class TrackPreview
         foreach (var (tile, mesh) in vehicles)
             AddIowaVehicleMesh($"{venue} parked vehicles {tile.x}, {tile.y}", mesh, surfaces);
         AddDaytonaCartTraffic(layout.cartRoutes, surfaces, venue);
+        if (definition.id == DaytonaTrackId)
+            AddDaytonaResponseParking(layout.responseParking);
         AddOvalSupportHaulers(layout.support, venue);
 
         ForEach(layout.tents, (p, q, i) =>

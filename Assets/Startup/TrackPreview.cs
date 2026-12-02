@@ -50,7 +50,6 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal const int OrangeCountyTrackId = 28;
     internal const int SouthBostonTrackId = 29;
     internal const int DaytonaTrackId = 30;
-    private const int DaytonaGisPrototypeId = 45;
     internal const int TexasTrackId = 31;
     internal const int KansasTrackId = 32;
     internal const int MartinsvilleTrackId = 33;
@@ -929,7 +928,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         var roadColor = track.surface == "Dirt" ? new Color32(145, 92, 58, 255)
             : track.surface == "Concrete" ? new Color32(139, 145, 148, 255)
             : track.id == OrangeCountyTrackId ? new Color32(105, 109, 111, 255)
-            : track.id == DaytonaGisPrototypeId ? new Color32(66, 71, 79, 255)
+            : track.id == DaytonaTrackId ? new Color32(66, 71, 79, 255)
             : new Color32(52, 57, 65, 255);
         var road = MakeMaterial(track.id == BristolTrackId ? new Color32(119, 117, 112, 255) : roadColor);
         if (UsesDetailedPavement(track.id))
@@ -953,8 +952,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         float groundSpan = Mathf.Max(2048f, raceCamera.farClipPlane * 3.5f);
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
         bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
-        bool daytonaGisPrototype = track.id == DaytonaGisPrototypeId && customLayout != null;
-        if (daytonaGisPrototype || talladegaPractice)
+        bool usesDaytonaLayout = track.id == DaytonaTrackId && customLayout != null;
+        if (usesDaytonaLayout || talladegaPractice)
             daytonaGaragePlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
@@ -983,14 +982,14 @@ public sealed partial class TrackPreview : MonoBehaviour
             NorthWilkesboroTrackId => AddImportedTrackGeometry("NorthWilkesboroSpeedway"),
             IndianapolisBakedTrackId => AddIndianapolisBakedVenue(grass),
             AceSpeedwayBakedTrackId => AddAceSpeedwayBakedVenue(grass),
-            DaytonaGisPrototypeId => AddDaytonaBakedVenue(grass, road),
+            DaytonaTrackId => AddDaytonaBakedVenue(grass, road),
             TalladegaPracticeTrackId => AddTalladegaBakedVenue(grass, road),
             _ => false
         });
         bool usesBankedOvalGeometry = UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
-        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !daytonaGisPrototype && !usesBankedOvalGeometry)
+        if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !usesDaytonaLayout && !usesBankedOvalGeometry)
             Ring("Outer embankment", roadHalfWidth, roadHalfWidth + 3f, 0f, grass, outerEdgeAtGround: true);
-        if (!importedTrackGeometry && !talladegaPractice && !daytonaGisPrototype && !usesBankedOvalGeometry)
+        if (!importedTrackGeometry && !talladegaPractice && !usesDaytonaLayout && !usesBankedOvalGeometry)
             Ring("Inner embankment", -roadHalfWidth - 3f, -roadHalfWidth, 0f, grass, innerEdgeAtGround: true);
         if (track.id == BristolTrackId && customLayout != null)
             AddBristolFloodlights();
@@ -1005,7 +1004,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             Ring("Road surface", -roadHalfWidth, roadHalfWidth, 0f, racingSurface);
             if (UsesBottomLanePitMerge(track.id) && customLayout != null)
-                AddBankedOutsideWall(daytonaGisPrototype);
+                AddBankedOutsideWall(usesDaytonaLayout);
             Ring("Inner edge", -roadHalfWidth, -roadHalfWidth + 0.24f, 0.03f, curb);
             Ring("Outer edge", roadHalfWidth - 0.24f, roadHalfWidth, 0.03f, curb);
             if (customLayout != null && System.Array.Exists(track.layoutPoints, point => point.apronWidthMeters > 0f))
@@ -1028,7 +1027,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 }
             }
         }
-        else if (daytonaGisPrototype)
+        else if (usesDaytonaLayout)
         {
             // Reproduce the graded surface inputs for live building and vehicle placement.
             // The FBX supplies the visible roads.
@@ -1052,7 +1051,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
         if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
-        else if (daytonaGisPrototype)
+        else if (usesDaytonaLayout)
             AddDaytonaTerrainAndScenery(grass, road);
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
@@ -1120,6 +1119,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawWatkinsInfield(road);
             BuildIowaFans();
         }
+        if (usesDaytonaLayout && daytonaDetailsTerrain != null)
+            AddDaytonaVenueDetails(daytonaDetailsTerrain);
         if (UsesTalladegaBakedVenue)
             AddTalladegaVenueDetails();
         if (track.id == IowaTrackId && importedTrackGeometry && pitRoute != null)
@@ -1146,7 +1147,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (track.id == NorthWilkesboroTrackId && importedTrackGeometry && pitRoute != null)
             AddNorthWilkesboroVenue();
         // These baked venues supply their own venue details.
-        bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue &&
+        bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue && !usesDaytonaLayout &&
             !UsesTalladegaBakedVenue &&
             !(track.id == IndianapolisBakedTrackId && importedTrackGeometry);
         if (pitRoute != null && useSharedVenueDetails && !UsesRiversideVenue)
@@ -1853,7 +1854,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (definition.id == BristolTrackId && simulation.Event != null && parkedHaulers == null)
             ParkBristolHaulers(simulation);
         EnsureSoloTeamHauler();
-        if (definition.id == DaytonaGisPrototypeId || UsesTalladegaBakedVenue)
+        if (definition.id == DaytonaTrackId || UsesTalladegaBakedVenue)
             PaintOvalGarageHaulers(simulation, seriesId);
         else
             PaintVenueHaulers(simulation);
@@ -2493,6 +2494,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         cautionPaceSample = default;
         previousPaceSnapshotTime = double.NaN;
         stages.PaceTrafficSpeed = LimitCautionPaceTrafficSpeed;
+        stages.UsePacePickupWaveAround = definition.id == DaytonaTrackId;
         bool releaseFormation = definition.majorStyle == "Oval" && !IgnorePreferredDrivingLine;
         float halfLane = releaseFormation ? FormationHalfLane : 0f;
         if (releaseFormation)
@@ -4620,7 +4622,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     }
 
     private bool UsesAuthoredApronHandoffs =>
-        definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or DaytonaGisPrototypeId ||
+        definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or DaytonaTrackId ||
         definition.id == SouthernNationalTrackId && importedTrackGeometry || UsesIndianapolisLayout || UsesAceSpeedwayLayout ||
         (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
     private bool UsesKansasLowLanePitRoute => definition.id == KansasTrackId && importedTrackGeometry;
@@ -7318,12 +7320,12 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private static bool UsesDetailedPavement(int trackId) =>
         trackId == DarlingtonTrackId || trackId == BristolTrackId || trackId == OrangeCountyTrackId || trackId == SouthBostonTrackId ||
-        trackId is DaytonaTrackId or DaytonaGisPrototypeId || trackId == TexasTrackId || trackId == KansasTrackId || trackId == CotaTrackId ||
+        trackId == DaytonaTrackId || trackId == TexasTrackId || trackId == KansasTrackId || trackId == CotaTrackId ||
         trackId == MartinsvilleTrackId || trackId == GatewayTrackId || trackId == IowaTrackId ||
         trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
     private static bool UsesBottomLanePitMerge(int trackId) =>
-        trackId == BristolTrackId || trackId == DarlingtonTrackId || trackId is DaytonaTrackId or DaytonaGisPrototypeId || trackId == TexasTrackId ||
+        trackId == BristolTrackId || trackId == DarlingtonTrackId || trackId == DaytonaTrackId || trackId == TexasTrackId ||
         trackId == KansasTrackId || trackId == CotaTrackId || trackId == CoronadoTrackId || trackId == MartinsvilleTrackId ||
         trackId == GatewayTrackId || trackId == IowaTrackId || trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
@@ -7443,18 +7445,16 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
         }
 
-        if (trackId == OrangeCountyTrackId || trackId == SouthBostonTrackId || trackId == DaytonaTrackId || trackId == TexasTrackId)
+        if (trackId == OrangeCountyTrackId || trackId == SouthBostonTrackId || trackId == TexasTrackId)
         {
             var sceneryName = trackId switch
             {
-                DaytonaTrackId => "DaytonaInternationalSpeedway",
                 TexasTrackId => "TexasMotorSpeedway",
                 SouthBostonTrackId => "SouthBostonSpeedway",
                 _ => "OrangeCountySpeedway"
             };
             string fasciaName = trackId switch
             {
-                DaytonaTrackId => "Daytona Rising exterior facade",
                 TexasTrackId => "Grandstand facade and suite level",
                 SouthBostonTrackId => "Main center grandstand fascia",
                 _ => "Red grandstand fascia"
@@ -7866,7 +7866,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 : TrackPoint(exitDistance, 0f, out _, out _).y;
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight, underMainTrack: true,
-                    startTangent: definition.id is BristolTrackId or DaytonaGisPrototypeId || UsesWatkinsGlenGeometry || UsesAceSpeedwayLayout
+                    startTangent: definition.id is BristolTrackId or DaytonaTrackId || UsesWatkinsGlenGeometry || UsesAceSpeedwayLayout
                         ? PitTangent(spline, 1f, roadStart, roadEnd) : null, mapExitStation: exitDistance);
         }
         if (entrance != null && exit != null)
@@ -7994,7 +7994,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesAceSpeedwayLayout)
             return;
 
-        if (definition.id == DaytonaGisPrototypeId)
+        if (definition.id == DaytonaTrackId)
         {
             if (importedTrackGeometry)
                 RegisterSharedInfieldWall(0f, 1f);
@@ -8218,8 +8218,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         var workPaint = count > 0 ? IowaPitWorkMaterial(count) : null;
         var workConcrete = workStations != null ? IowaPitWorkConcrete() : null;
         bool talladegaWork = UsesTalladegaBakedVenue;
-        bool colorMatchedSigns = talladegaWork;
-        var signHeights = colorMatchedSigns ? new System.Random(4007) : null;
+        bool colorMatchedSigns = definition.id == DaytonaTrackId || talladegaWork;
+        var signHeights = colorMatchedSigns ? new System.Random(talladegaWork ? 4007 : 3007) : null;
         var teamPaintCounts = talladegaWork ? new Dictionary<string, int>(System.StringComparer.OrdinalIgnoreCase) : null;
         for (int i = 0; i < count; i++)
         {
@@ -8248,10 +8248,16 @@ public sealed partial class TrackPreview : MonoBehaviour
                 inwardReach = Mathf.Max(inwardReach, ProjectPitRendererExtent(renderer, worldOutward) - projectedCenter);
             }
 
-            float wallClearance = talladegaWork ? TalladegaWorkBoxClearance : .30f;
+            float wallClearance = talladegaWork ? TalladegaWorkBoxClearance : definition.id == DaytonaTrackId ? 3.25f : .30f;
             float wallBack = PitWorkWallBack;
             box.transform.localPosition += outward * (wallBack + inwardReach + wallClearance);
-            if (talladegaWork && renderers.Length > 0)
+            if (definition.id == DaytonaTrackId && daytonaDetailsTerrain != null)
+            {
+                var floor = box.transform.localPosition;
+                floor.y = DaytonaDetailGrade(daytonaDetailsTerrain, floor);
+                box.transform.localPosition = floor;
+            }
+            else if (talladegaWork && renderers.Length > 0)
             {
                 Vector3 floor = box.transform.localPosition;
                 // Set the lowest rendered part on the sampled paved surface.
@@ -8278,7 +8284,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     roof.y = bounds.max.y + 0.65f;
                     playerPitBoxCameraPosition = transform.InverseTransformPoint(roof);
                 }
-                if (detailedWork || UsesRiversideVenue)
+                if (detailedWork || UsesRiversideVenue || definition.id == DaytonaTrackId)
                     AddIowaPitStallLight(teamPitBoxes.transform, entry.carNumber, stallCenterline,
                         stallHeading, infield, transform.InverseTransformPoint(bounds.center));
             }
@@ -8308,7 +8314,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             foreach (var child in box.GetComponentsInChildren<Transform>(true))
                 child.gameObject.layer = PreviewLayer;
 
-            bool swapPanels = false;
+            bool swapPanels = definition.id == DaytonaTrackId && (i & 1) != 0;
             if (talladegaWork)
             {
                 string team = string.IsNullOrWhiteSpace(entry.teamName) ? entry.DisplayCarNumber : entry.teamName;
@@ -8550,7 +8556,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
         }
         const int segments = PitRibbonSegments;
-        bool authoredApronConnector = (UsesAceSpeedwayLayout || definition.id == DaytonaGisPrototypeId) && underMainTrack;
+        bool authoredApronConnector = (UsesAceSpeedwayLayout || definition.id == DaytonaTrackId) && underMainTrack;
         int strips = underMainTrack || useDrivingPath || UsesAceSpeedwayLayout ? PitConnectorStrips : 1;
         float tangentBlend = UsesWatkinsGlenGeometry ? .035f : .125f;
         bool bristolConnector = underMainTrack && !useDrivingPath && !UsesAuthoredApronHandoffs && UsesDetailedPavement(definition.id);

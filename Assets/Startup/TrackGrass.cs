@@ -71,7 +71,7 @@ public sealed partial class TrackPreview
                 RecordTrackGrassMesh(renderer, slot, entry.unitySourceName == "Road surface", bakedTrackGrassPaving);
             return;
         }
-        if (definition.id == DaytonaGisPrototypeId)
+        if (definition.id == DaytonaTrackId)
         {
             if (finish == "Grass" && entry.category == "Terrain")
                 bakedTrackGrassSlots.Add((renderer, slot));
@@ -192,7 +192,8 @@ public sealed partial class TrackPreview
         if (bakedTrackGrassSlots.Count == 0)
             return;
         bakedInfieldGrassMask = TrackGrassLayoutMask.Build(bakedTrackGrassPaving, true, finishPosition,
-            finishForward, out Vector4 bounds, infieldOnly: true);
+            finishForward, out Vector4 bounds, infieldOnly: true,
+            specialMowing: definition.id == DaytonaTrackId ? DaytonaTriOvalMowing(finishPosition) : null);
         if (bakedInfieldGrassMask == null)
         {
             Debug.LogWarning($"{definition.name}: the baked racing surface did not enclose an infield for the grass detail.", this);
@@ -220,6 +221,46 @@ public sealed partial class TrackPreview
             slots[slot] = material;
             renderer.sharedMaterials = slots;
         }
+    }
+
+    [Serializable]
+    private sealed class DaytonaMowingLayout
+    {
+        public float widthMetres;
+        public Vector3[] strips;
+    }
+
+    private Func<Vector2, float?> DaytonaTriOvalMowing(Vector2 finish)
+    {
+        var asset = Resources.Load<TextAsset>("Startup/DaytonaTriOvalMowing");
+        var layout = asset == null ? null : JsonUtility.FromJson<DaytonaMowingLayout>(asset.text);
+        if (layout?.strips is not { Length: >= 2 } strips || !(layout.widthMetres > 0f))
+            return null;
+        Vector3 sourceOrigin = customLayout.ToSourceSpace(Vector3.zero);
+        float sourceScale = customLayout.ToSourceSpace(Vector3.right).x - sourceOrigin.x;
+        float frequency = Mathf.PI * .70710678f / layout.widthMetres;
+
+        return trackPoint =>
+        {
+            float x = sourceOrigin.x + trackPoint.x * sourceScale;
+            if (x < strips[0].x || x > strips[^1].x)
+                return null;
+            float z = sourceOrigin.z + trackPoint.y * sourceScale;
+            int index = Mathf.Clamp(Mathf.FloorToInt(x - strips[0].x), 0, strips.Length - 2);
+            float t = Mathf.InverseLerp(strips[index].x, strips[index + 1].x, x);
+            float lower = Mathf.Lerp(strips[index].y, strips[index + 1].y, t);
+            float upper = Mathf.Lerp(strips[index].z, strips[index + 1].z, t);
+            if (z < lower || z > upper)
+                return null;
+
+            Vector2 delta = trackPoint - finish;
+            float rising = MowerPass((delta.x + delta.y) * frequency);
+            float falling = MowerPass((delta.x - delta.y) * frequency);
+            return .5f + .43f * rising * falling + .024f * (rising + falling);
+        };
+
+        static float MowerPass(float phase) =>
+            Mathf.SmoothStep(-1f, 1f, Mathf.InverseLerp(-.36f, .36f, Mathf.Cos(phase)));
     }
 
     private TrackGrassLayout FindImportedGrassLayout()

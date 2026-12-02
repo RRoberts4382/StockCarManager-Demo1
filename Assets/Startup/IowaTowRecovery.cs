@@ -227,6 +227,11 @@ public sealed partial class TrackPreview
 
     private void BuildIowaTowDeliveryTrips(IowaResponseCall response)
     {
+        if (definition.id == DaytonaTrackId)
+        {
+            BuildDaytonaTowDeliveryTrips(response);
+            return;
+        }
         if (phoenixResponseOutbound != null)
         {
             BuildAuthoredTowDeliveryTrips(response);

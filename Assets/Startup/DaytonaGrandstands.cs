@@ -86,7 +86,7 @@ public sealed partial class TrackPreview
 
         var root = CreateObject($"{venue} Frontstretch Grandstands", transform);
         grandstandScenery = root;
-        var attendance = talladega ? root.AddComponent<GrandstandAttendance>() : null;
+        var attendance = root.AddComponent<GrandstandAttendance>();
         // Bay lines remain continuous across the independent center overhang and press-box runs.
         for (int zone = 0; zone < boundaries.Length - 1; zone++)
         {
@@ -113,8 +113,7 @@ public sealed partial class TrackPreview
         }
 
         BuildPressBox();
-        if (talladega)
-            AddPromenadeFans();
+        AddPromenadeFans();
 
         void AddPromenadeFans()
         {
@@ -308,7 +307,7 @@ public sealed partial class TrackPreview
                     float seatStart = from + 1.02f;
                     float seatEnd = to - 1.02f;
                     int count = Mathf.FloorToInt((seatEnd - seatStart) / seatPitch);
-                    if (attendance != null && count > 0)
+                    if (count > 0)
                     {
                         var f = Frame(from);
                         var t = Frame(to);
@@ -378,10 +377,10 @@ public sealed partial class TrackPreview
         {
             // The first row tucks under the 0.45 m banked wall base.
             // The last row laps under the footing at the front of the stand.
-            float near = talladega ? walkInnerEdge - layout.setbackMetres : -3.58f;
-            float far = talladega ? .08f : -.24f;
-            int widthSegments = talladega ? Mathf.CeilToInt((far - near) / .75f) : 2;
-            int segments = Mathf.CeilToInt((b - a) / (talladega ? .75f : 2.25f));
+            float near = walkInnerEdge - layout.setbackMetres;
+            const float far = .08f;
+            int widthSegments = Mathf.CeilToInt((far - near) / .75f);
+            int segments = Mathf.CeilToInt((b - a) / .75f);
             for (int i = 0; i < segments; i++)
             {
                 float from = Mathf.Lerp(a, b, i / (float)segments);
@@ -414,7 +413,7 @@ public sealed partial class TrackPreview
             }
         }
 
-        float PromenadeHeight(float station, float offset, Vector3 point) => TerrainHeight(station, offset, point) + (talladega ? .15f : .09f);
+        float PromenadeHeight(float station, float offset, Vector3 point) => TerrainHeight(station, offset, point) + .15f;
 
         void BuildPressBox()
         {

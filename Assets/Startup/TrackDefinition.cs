@@ -422,7 +422,7 @@ public sealed class TrackCatalog
     internal static int CurrentTrackId(int id) => id switch
     {
         2 => 33,  // Martinsville
-        3 => 30,  // Daytona
+        3 or 45 => 30, // Daytona
         8 => 31,  // Texas
         20 => 40, // Talladega
         25 => 32, // Kansas

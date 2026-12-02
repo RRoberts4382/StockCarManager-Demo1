@@ -11,7 +11,8 @@ internal static class TrackGrassLayoutMask
     private const int MaximumPixelsPerAxis = 1024;
 
     internal static Texture2D Build(IReadOnlyList<(Vector3[] Vertices, int[] Triangles, bool Racing)> surfaces,
-        bool oval, Vector2 finishPosition, Vector2 finishForward, out Vector4 uvBounds, bool infieldOnly = false)
+        bool oval, Vector2 finishPosition, Vector2 finishForward, out Vector4 uvBounds, bool infieldOnly = false,
+        System.Func<Vector2, float?> specialMowing = null)
     {
         uvBounds = default;
         if (surfaces.Count == 0)
@@ -97,6 +98,13 @@ internal static class TrackGrassLayoutMask
                     float shoulderDistance = (Mathf.Sqrt(pavementDistance[index]) - .5f) * pixelSize;
                     float wear = 1f - SmoothStep(.15f, ShoulderWidth, shoulderDistance);
                     pixels[index].g = (byte)Mathf.RoundToInt(wear * 255f);
+                }
+
+                if ((coverage[index] & Exterior) == 0 &&
+                    specialMowing?.Invoke(min + new Vector2(x + .5f, z + .5f) * pixelSize) is float pattern)
+                {
+                    pixels[index].r = (byte)Mathf.RoundToInt(pattern * 255f);
+                    continue;
                 }
 
                 if (racingDistance == null || (coverage[index] & Exterior) != 0 || racingDistance[index] >= maxSweepSquared)

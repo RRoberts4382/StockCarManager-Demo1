@@ -113,6 +113,13 @@ internal sealed class TrackState001Stages
     public int FreePassCarIndex => freePassCar;
     public bool HasPaceCar => pace != null;
     internal bool PaceReturning => paceReturning;
+    internal bool UsePacePickupWaveAround { private get; set; }
+    private bool waveAroundIssued;
+    private bool[] waveAroundPending;
+    private float?[] waveAroundCircuit;
+    private int waveAroundCount;
+    private int waveAroundTail;
+    private float waveAroundTailStation;
 
     internal SpotterCall ConsumeFlagSpotterCall()
     {
@@ -135,15 +142,16 @@ internal sealed class TrackState001Stages
     internal int PaceLeaderIndex => leader;
     internal bool DoubleFile => doubleFile;
     internal bool CanWarmTires => IsCaution && !RecoveryRedFlag && paceMerged && caughtUp && !paceReturning &&
-        !doubleFile && !PaceWaveByActive && !freePassInProgress && freePassLaneBlend == 0f;
+        !doubleFile && !PaceWaveByActive && waveAroundCount == 0 && !freePassInProgress && freePassLaneBlend == 0f;
     internal bool ReleasingRestartLanes { get; private set; }
-    public bool OneToGo => IsCaution && !RecoveryRedFlag && !restartHeld && caughtUp && paceMerged && paceDistance >= doubleFileAt;
+    public bool OneToGo => IsCaution && !RecoveryRedFlag && !restartHeld && caughtUp && paceMerged &&
+        waveAroundCount == 0 && paceDistance >= doubleFileAt;
     internal bool StageWhiteOverriddenByCaution { get; private set; }
     internal bool CautionFlashPulse => cautionTime % 0.5f < 0.25f;
     public bool LightsVisible => (IsCaution || earlyStageEnd.HasValue) && !paceReturning &&
         (!IsCaution || !paceMerged || paceDistance < doubleFileAt) && CautionFlashPulse;
     private bool RestartRowsReady => doubleFileBlend >= 1f && doubleFileSpacingBlend >= 1f;
-    private bool CanPeelOff => doubleFile && RestartRowsReady && !restartHeld;
+    private bool CanPeelOff => doubleFile && RestartRowsReady && !restartHeld && waveAroundCount == 0;
 
     public TrackState001Stages(TrackPitTraffic pit, float lapLength, float startLine,
         float zoneStart, float zoneEnd, int count, System.Random random, float cautionPaceSpeed, bool scriptedCautions = false,
@@ -266,6 +274,10 @@ internal sealed class TrackState001Stages
             if (PaceWaveByActive)
                 AdvancePaceWaveBy(cars, seconds);
 
+            if (UsePacePickupWaveAround && IsCaution)
+                UpdatePickupWaveAround(run, cars);
+            float gap = paceDistance - PaceLeaderStation(cars[leader].TrackDistance);
+
             // Decide before the visual pit approach starts. A missed peel-off
             // gets another pit entry and a matching restart marker.
             float approachDistance = Mathf.Min(100f, lapLength * .45f);
@@ -275,8 +287,7 @@ internal sealed class TrackState001Stages
                 restartAt += lapLength;
             }
 
-            float gap = paceDistance - cars[leader].TrackDistance;
-            float correction = (RowSpacing - gap) * .65f;
+            float correction = waveAroundCount > 0 ? 0f : (RowSpacing - gap) * .65f;
             const float maximumPaceCarGain = 15f * TrackDefinition.MetersPerMile / 3600f;
             float speed = shortTrack
                 ? cautionPaceSpeed + Mathf.Clamp(correction, 0f, maximumPaceCarGain)
@@ -354,6 +365,17 @@ internal sealed class TrackState001Stages
             : float.PositiveInfinity;
         if (pacing) catchUpLimits[index] = catchUpLimit;
 
+        if (IsCaution && waveAroundPending?[index] == true)
+        {
+            float joiningStation = cars[index].TrackDistance - waveAroundCircuit[index].Value;
+            float gapToTail = waveAroundTailStation - joiningStation - RowSpacing;
+            float tailSpeed = waveAroundTail >= 0 ? Mathf.Max(0f, run.CurrentSpeed(waveAroundTail)) : paceSpeedThisStep;
+            catchUpLimit = Mathf.Min(CautionGapCatchUpSpeed(cautionPaceSpeed, raceSpeed, gapToTail, tailSpeed), resumeLimit);
+            catchUpLimits[index] = catchUpLimit;
+            speeds[index] = Mathf.Min(catchUpLimit, Mathf.Max(0f, tailSpeed + gapToTail * .65f));
+            return speeds[index];
+        }
+
         if (IsCaution && paceWaveByLapOffsets[index].HasValue && !cars[index].InPit)
         {
             speeds[index] = catchUpLimit;
@@ -377,7 +399,7 @@ internal sealed class TrackState001Stages
                 target = cautionPaceSpeed + TrackState001RaceStart.PaceSpeedVariation(index, paceVariationTime,
                     LeadPaceSpeedVariation) * paceBlend;
                 if (State == SessionTrackState.Caution && paceMerged && !paceReturning)
-                    target += Mathf.Clamp((paceDistance - lead - RowSpacing) * 0.4f, -5f, 5f);
+                    target += Mathf.Clamp((paceDistance - PaceLeaderStation(lead) - RowSpacing) * 0.4f, -5f, 5f);
             }
             else
             {
@@ -482,7 +504,7 @@ internal sealed class TrackState001Stages
         PreserveOrder(lapLength, stepSpeeds, seconds, carAhead, gapAhead,
             index => cars[index].TrackDistance, index => racingTraffic[index] && HoldsCautionPosition(index, cars, stepSpeeds), minimumGap,
             openGaps: IsCaution && !doubleFile && !RecoveryRedFlag,
-            paceLeaderToHold: paceMerged && !paceReturning && paceDistance - cars[leader].TrackDistance < 2f * RowSpacing
+            paceLeaderToHold: paceMerged && !paceReturning && paceDistance - PaceLeaderStation(cars[leader].TrackDistance) < 2f * RowSpacing
                 ? leader : -1,
             forwardGainSpeedLimits: catchUpLimits);
     }
@@ -662,9 +684,12 @@ internal sealed class TrackState001Stages
             run.SuspendFinish();
         }
 
+        float restartLead = PaceLeaderStation(lead);
         if (!caughtUp)
         {
-            caughtUp = FormationBunched(cars, lead);
+            bool paceHasLeader = !UsePacePickupWaveAround ||
+                paceMerged && waveAroundCount == 0 && (paceReturning || paceDistance > restartLead);
+            caughtUp = paceHasLeader && FormationBunched(cars, lead);
             PitOpen = caughtUp;
         }
         if (shortTrack && !caughtUp && paceMerged && !paceReturning && restartReady && lead >= doubleFileAt &&
@@ -680,10 +705,10 @@ internal sealed class TrackState001Stages
                 break;
             }
         }
-        if (lead >= doubleFileAt && caughtUp && fieldSingleFile)
+        if (restartLead >= doubleFileAt && caughtUp && fieldSingleFile && waveAroundCount == 0)
             doubleFile = true;
 
-        if (lead >= restartAt && paceReturning && caughtUp && fieldSingleFile && RestartRowsReady && restartReady)
+        if (restartLead >= restartAt && paceReturning && caughtUp && fieldSingleFile && RestartRowsReady && restartReady)
         {
             State = SessionTrackState.TrackOpen;
             pendingFlagSpotterCall = SpotterCall.Green;
@@ -698,9 +723,84 @@ internal sealed class TrackState001Stages
                 overtimeAttempt = true;
             }
         }
-        else if (paceReturning && lead >= restartAt)
+        else if (paceReturning && restartLead >= restartAt)
         {
             restartAt += lapLength;
+        }
+    }
+
+    private float PaceLeaderStation(float station) => UsePacePickupWaveAround && paceMerged
+        ? paceDistance + PickupTrackGap(station) : station;
+
+    private float PickupTrackGap(float station) =>
+        Mathf.Repeat(station - paceDistance + lapLength * .5f, lapLength) - lapLength * .5f;
+
+    private void UpdatePickupWaveAround(RaceSessionRun run, TrackPitTraffic.Car[] cars)
+    {
+        float front = PickupTrackGap(cars[leader].TrackDistance);
+        if (!waveAroundIssued && !caughtUp && front > 0f && CanWaveBy(cars[leader]))
+        {
+            var ahead = Enumerable.Range(0, cars.Length)
+                .Where(i => CanWaveBy(cars[i]) && !run.Finished(i) && (i != freePassCar || !freePassInProgress))
+                .Select(i => (Index: i, Gap: PickupTrackGap(cars[i].TrackDistance)))
+                .Where(car => car.Gap > 0f && car.Gap <= front + RowSpacing)
+                .OrderByDescending(car => car.Gap);
+
+            foreach (var car in ahead)
+            {
+                int index = car.Index;
+                float stationOnPaceLap = paceDistance + car.Gap;
+                waveAroundCircuit[index] = cars[index].TrackDistance - stationOnPaceLap + lapLength;
+                waveAroundPending[index] = true;
+                cautionTailOrder[index] = ++nextCautionTailOrder;
+                waveAroundCount++;
+            }
+            waveAroundIssued = waveAroundCount > 0;
+            if (waveAroundIssued)
+                UpdatePitFormation(run, cars);
+        }
+
+        if (waveAroundCount == 0)
+            return;
+
+        FindTail();
+        bool formationChanged = false;
+        for (int i = 0; i < cars.Length; i++)
+        {
+            if (!waveAroundPending[i])
+                continue;
+            var car = cars[i];
+            bool leftTrack = car.InPit || car.Retired || run.Finished(i);
+            float station = car.TrackDistance - waveAroundCircuit[i].Value;
+            if (!leftTrack && station < waveAroundTailStation - RowSpacing - .75f)
+                continue;
+            waveAroundPending[i] = false;
+            waveAroundCount--;
+            formationChanged = true;
+            if (!leftTrack && station < waveAroundTailStation)
+            {
+                waveAroundTail = i;
+                waveAroundTailStation = station;
+            }
+        }
+        if (formationChanged)
+            UpdatePitFormation(run, cars);
+
+        void FindTail()
+        {
+            waveAroundTail = -1;
+            waveAroundTailStation = paceDistance;
+            for (int i = 0; i < cars.Length; i++)
+            {
+                var car = cars[i];
+                if (waveAroundPending[i] || car.InPit || car.InGarage || car.Retired || run.Finished(i))
+                    continue;
+                float station = paceDistance + PickupTrackGap(car.TrackDistance);
+                if (station >= waveAroundTailStation)
+                    continue;
+                waveAroundTail = i;
+                waveAroundTailStation = station;
+            }
         }
     }
 
@@ -850,6 +950,15 @@ internal sealed class TrackState001Stages
             freePassLapOffset = (Mathf.Floor(physicalGap / lapLength) - 1f) * lapLength;
         }
         cautionParticipants = null;
+        waveAroundIssued = false;
+        waveAroundCount = 0;
+        if (UsePacePickupWaveAround)
+        {
+            waveAroundPending ??= new bool[cars.Length];
+            waveAroundCircuit ??= new float?[cars.Length];
+            Array.Clear(waveAroundPending, 0, waveAroundPending.Length);
+            Array.Clear(waveAroundCircuit, 0, waveAroundCircuit.Length);
+        }
         UpdatePitFormation(run, cars);
         State = SessionTrackState.Caution;
         cautionTime = 0f;
@@ -895,7 +1004,7 @@ internal sealed class TrackState001Stages
             // Stage scoring only starts a fresh restart countdown.
             State = SessionTrackState.Caution;
             PrepareFormation(run, cars);
-            ScheduleRestart(NextMarker(Mathf.Max(cars[leader].TrackDistance, paceMerged ? paceDistance : 0f) + .01f, startLine));
+            ScheduleRestart(NextMarker(Mathf.Max(PaceLeaderStation(cars[leader].TrackDistance), paceMerged ? paceDistance : 0f) + .01f, startLine));
             return;
         }
 
@@ -944,7 +1053,7 @@ internal sealed class TrackState001Stages
 
         foreach (int index in order)
         {
-            if (index != freePassCar && !cars[index].InPit && !cars[index].Retired)
+            if (index != freePassCar && !cars[index].InPit && !cars[index].Retired && waveAroundPending?[index] != true)
             {
                 leader = index;
                 break;
@@ -978,7 +1087,9 @@ internal sealed class TrackState001Stages
         void SetRank(int index, int slot)
         {
             ranks[index] = slot;
-            lapOffsets[index] = Mathf.Floor(Math.Max(0f, lead - cars[index].TrackDistance) / lapLength) * lapLength;
+            float laps = (lead - cars[index].TrackDistance) / lapLength;
+            bool rejoined = waveAroundCircuit?[index].HasValue == true || waveAroundCircuit?[leader].HasValue == true;
+            lapOffsets[index] = (rejoined ? Mathf.Round(laps) : Mathf.Floor(Math.Max(0f, laps))) * lapLength;
         }
     }
 

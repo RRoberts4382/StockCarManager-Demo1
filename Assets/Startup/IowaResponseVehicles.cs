@@ -30,9 +30,10 @@ public sealed partial class TrackPreview
         RegisterIowaResponseVehicle(truck, gateIndex, ambulance: false);
     }
 
-    private Transform CreateResponseVehicle(string name, Vector3 position, Quaternion rotation, bool ambulance)
+    private Transform CreateResponseVehicle(string name, Vector3 position, Quaternion rotation, bool ambulance,
+        bool parkedAmbulance = false)
     {
-        if (ambulance && !AmbulanceResponseEnabled)
+        if (ambulance && !AmbulanceResponseEnabled && !parkedAmbulance)
             return null;
 
         var vehicle = CreateObject(name, transform);

@@ -176,7 +176,7 @@ public sealed partial class TrackPreview
         if (random.Next(3) != 0)
             mesh.NitrogenBottle(Take(random.Next(available)), Turn(Offset(80f)));
         mesh.FuelCan(Take(random.Next(available)), Turn(Offset(90f)));
-        if (talladega && random.Next(3) == 0)
+        if ((definition.id == DaytonaTrackId || talladega) && random.Next(3) == 0)
             Crew(new Vector3(Offset(.64f), 0f, front + .64f + Offset(.20f)), 0, 165f + Offset(38f));
 
         Mesh combined = mesh.Build(work.name, team, count);

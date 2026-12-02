@@ -56,6 +56,8 @@ public sealed partial class TrackPreview
             AddDaytonaGarages(terrain);
             AddDaytonaInfieldBuildings(terrain);
             AddDaytonaGrandstands(terrain);
+            if (importedTrackGeometry)
+                daytonaDetailsTerrain = terrain;
         }, renderTerrain: renderCore, gradePavement: gradePavement);
     }
 }
