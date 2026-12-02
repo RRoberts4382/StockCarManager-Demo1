@@ -954,6 +954,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
         bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
         bool daytonaGisPrototype = track.id == DaytonaGisPrototypeId && customLayout != null;
+        if (daytonaGisPrototype)
+            daytonaGaragePlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
@@ -1046,6 +1048,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 AddDaytonaInfield(terrain, asphalt);
                 AddDaytonaInfieldWalls(terrain);
                 AddDaytonaRoadCourseBarriers(terrain);
+                AddDaytonaGarages(terrain);
             });
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
@@ -1843,7 +1846,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (definition.id == BristolTrackId && simulation.Event != null && parkedHaulers == null)
             ParkBristolHaulers(simulation);
         EnsureSoloTeamHauler();
-        PaintVenueHaulers(simulation);
+        if (definition.id == DaytonaGisPrototypeId)
+            PaintDaytonaGarageHaulers(simulation, seriesId);
+        else
+            PaintVenueHaulers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
         if (definition.id == IndianapolisBakedTrackId)
