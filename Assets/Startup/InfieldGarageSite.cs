@@ -137,10 +137,21 @@ public sealed partial class TrackPreview
                 (9f, mouth - side * 1f, 5f, 0f),
                 (14f, mouth - side * 3.1f, 4.65f, 0f),
                 (GarageCourtFront, mouth - side * 4.5f, 6f, 0f)
-            });
+            }, !texas && definition.pitRoad.useAuthoredConnectorPlan && definition.pitRoad.hasAuthoredElevation
+                ? CharlotteMouthElevation : null);
+
+            float CharlotteMouthElevation(float depth, float lateral)
+            {
+                float stationSign = Mathf.Sign(Vector3.Dot(rotation * Vector3.right, heading));
+                float fraction = centerFraction + stationSign * lateral / pitLength;
+                float offset = PitHeight(roadStart, roadEnd, fraction) - origin.y;
+                float blend = Mathf.InverseLerp(pitEdge, GarageCourtFront, depth);
+                return Mathf.SmoothStep(offset, 0f, blend);
+            }
         }
 
-        void AddSurface(string name, Material material, (float Depth, float Center, float HalfWidth, float Elevation)[] rows)
+        void AddSurface(string name, Material material, (float Depth, float Center, float HalfWidth, float Elevation)[] rows,
+            System.Func<float, float, float> elevationOffset = null)
         {
             var vertices = new Vector3[rows.Length * 2];
             var triangles = new int[(rows.Length - 1) * 6];
@@ -148,8 +159,10 @@ public sealed partial class TrackPreview
             {
                 var row = rows[i];
                 int vertex = i * 2;
-                vertices[vertex] = Point(row.Center - row.HalfWidth, row.Depth, row.Elevation);
-                vertices[vertex + 1] = Point(row.Center + row.HalfWidth, row.Depth, row.Elevation);
+                float left = row.Center - row.HalfWidth;
+                float right = row.Center + row.HalfWidth;
+                vertices[vertex] = Point(left, row.Depth, row.Elevation + (elevationOffset?.Invoke(row.Depth, left) ?? 0f));
+                vertices[vertex + 1] = Point(right, row.Depth, row.Elevation + (elevationOffset?.Invoke(row.Depth, right) ?? 0f));
                 if (i == rows.Length - 1)
                     continue;
 

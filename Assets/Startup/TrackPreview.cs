@@ -886,7 +886,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             customLayout = new TrackLayout(track.layoutPoints, lapLength, track.widthMeters,
                 track.bankingTransitions, track.smoothLayoutBanking, linearApronWidth: track.id == LasVegasTrackId,
                 smoothRoadWidth: UsesGradedOvalPrototype ||
-                    (track.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId));
+                    (track.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId) ||
+                    track.id == CharlotteTrackId && track.pitRoad?.useAuthoredConnectorPlan == true);
         PrepareOvalYawTurns(track);
         orbitOffset = new Vector3(0f, 62f, -39f) * Mathf.Max(1f, trackScale);
         wideViewSize = Mathf.Max(StartingViewSize, StartingViewSize * trackScale);
@@ -1012,7 +1013,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         else if (!importedTrackGeometry)
         {
             Ring("Road surface", -roadHalfWidth, roadHalfWidth, 0f, racingSurface);
-            if (UsesBottomLanePitMerge(track.id) && customLayout != null)
+            if (customLayout != null && (UsesBottomLanePitMerge(track.id) || UsesCharlotteAuthoredPitPlan))
                 AddBankedOutsideWall(usesDaytonaLayout);
             Ring("Inner edge", -roadHalfWidth, -roadHalfWidth + 0.24f, 0.03f, curb);
             Ring("Outer edge", roadHalfWidth - 0.24f, roadHalfWidth, 0.03f, curb);
@@ -1022,7 +1023,16 @@ public sealed partial class TrackPreview : MonoBehaviour
             var stripe = Box("Start and finish", transform, stripeCenter + stripeUp * 0.025f,
                 new Vector3(RoadWidths(finishDistance).x, 0.03f, 0.45f), curb);
             stripe.transform.localRotation = Quaternion.LookRotation(stripeForward, stripeUp);
-            if (track.id == OrangeCountyTrackId && track.raceMarkers?.hasRestartZone == true)
+            if (UsesCharlotteAuthoredPitPlan && track.raceMarkers?.hasRestartZone == true)
+            {
+                // The authored start station is the midpoint between the two painted lines.
+                const float doubleStripeOffset = .28f;
+                float restartStart = track.raceMarkers.restartZoneStart * lapLength;
+                AddCharlotteRestartStripe("Restart zone Start", restartStart - doubleStripeOffset, curb);
+                AddCharlotteRestartStripe("Restart zone Start", restartStart + doubleStripeOffset, curb);
+                AddCharlotteRestartStripe("Restart zone End", track.raceMarkers.restartZoneEnd * lapLength, curb);
+            }
+            else if (track.id == OrangeCountyTrackId && track.raceMarkers?.hasRestartZone == true)
             {
                 foreach (var marker in new[] { ("Restart zone Start", track.raceMarkers.restartZoneStart),
                     ("Restart zone End", track.raceMarkers.restartZoneEnd) })
@@ -6532,8 +6542,28 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (bristolConnectorVertices.TryGetValue(spline, out var vertices))
             return SamplePitRibbon(vertices, fraction, lane);
+        if (UsesCharlotteAuthoredPitPlan && charlotteGradedPitRoad != null && pitRoute != null && spline == pitRoute[1])
+            return SamplePitRibbon(charlotteGradedPitRoad, fraction, lane);
         return PitPosition(spline, fraction, startHeight, endHeight) +
             Vector3.Cross(Vector3.up, PitTangent(spline, fraction, startHeight, endHeight)).normalized * lane;
+    }
+
+    private Vector3[] charlotteGradedPitRoad;
+
+    private bool UsesCharlotteAuthoredPitPlan =>
+        definition.id == CharlotteTrackId && definition.pitRoad?.useAuthoredConnectorPlan == true;
+
+    private Vector3 GradeCharlottePitApron(Vector3 point)
+    {
+        const float gradeBlendMetres = 20f;
+        float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, point);
+        Vector2 widths = RoadWidths(station);
+        float side = customLayout.InsideSign;
+        Vector3 edge = TrackPoint(station, side * widths.x * .5f, out var forward, out _);
+        Vector3 inward = Vector3.Cross(Vector3.up, forward).normalized * side;
+        float beyondApron = Vector3.Dot(point - edge, inward) - widths.y;
+        point.y = Mathf.SmoothStep(edge.y, point.y, beyondApron / gradeBlendMetres);
+        return point;
     }
 
     private int connectorBuildCount;
@@ -6573,11 +6603,31 @@ public sealed partial class TrackPreview : MonoBehaviour
             // The final lane offset must use pit road's tangent, not the old connector's.
             Vector3 endForward = entry ? PitTangent(pitRoute[1], roadJoin, pitHeights[1], pitHeights[2]) : trackForward;
             float reach = Vector3.Distance(start, end);
+            bool useAuthoredPlan = UsesCharlotteAuthoredPitPlan;
+            float seamBlend = 0f;
+            if (useAuthoredPlan)
+            {
+                float sourceScale = (customLayout.ToTrackSpace(Vector3.right) - customLayout.ToTrackSpace(Vector3.zero)).x;
+                seamBlend = Mathf.Min(.25f, 12f / (spline.Length * sourceScale));
+            }
+
+            Vector3 ConnectorPosition(float fraction)
+            {
+                Vector3 point = PitHermite(start, end, startForward * reach, endForward * reach, fraction);
+                if (!useAuthoredPlan) return point;
+
+                // Retain the existing full-width seams and surveyed interior plan.
+                Vector3 surveyed = customLayout.ToTrackSpace(spline.Sample(fraction));
+                surveyed.y = point.y;
+                float blend = Mathf.SmoothStep(0f, 1f, Mathf.Min(fraction, 1f - fraction) / seamBlend);
+                return Vector3.Lerp(point, surveyed, blend);
+            }
+
             float side = customLayout.InsideSign;
             for (int i = 0; i < geometry.centers.Length; i++)
             {
                 float t = i / 128f;
-                Vector3 point = PitHermite(start, end, startForward * reach, endForward * reach, t);
+                Vector3 point = ConnectorPosition(t);
                 float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, point);
                 Vector2 widths = RoadWidths(station);
                 float stripe = side * widths.x * .5f;
@@ -6594,8 +6644,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                     geometry.bankRise[i] = bank.y / -Vector3.Dot(bank, inward);
                     geometry.apronWidth[i] = widths.y;
                 }
-                Vector3 tangent = PitHermite(start, end, startForward * reach, endForward * reach, Mathf.Min(1f, t + .001f)) -
-                    PitHermite(start, end, startForward * reach, endForward * reach, Mathf.Max(0f, t - .001f));
+                Vector3 tangent = ConnectorPosition(Mathf.Min(1f, t + .001f)) -
+                    ConnectorPosition(Mathf.Max(0f, t - .001f));
                 geometry.across[i] = Vector3.Cross(Vector3.up, i == 128 ? endForward : i == 0 ? startForward : tangent).normalized;
                 if (definition.id == BristolTrackId)
                     for (int strip = 0; strip <= 8; strip++)
@@ -6652,6 +6702,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             // where the formation crosses the inside stripe.
             point.y = entry ? Mathf.Lerp(edge.y, endHeight + PitSurfaceLift, Mathf.SmoothStep(0f, 1f, t)) :
                 Mathf.Lerp(startHeight + PitSurfaceLift, edge.y, Mathf.SmoothStep(0f, 1f, t));
+            if (UsesCharlotteAuthoredPitPlan)
+                point = GradeCharlottePitApron(point);
             float edgeOffset = Vector3.Dot(point - edge, inward);
             if (formation && edgeOffset < 0f)
                 point.y = Mathf.Max(point.y, edge.y - edgeOffset * geometry.bankRise[index]);
@@ -7101,6 +7153,23 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (apron && definition.id == CharlotteTrackId)
             charlotteApronVertices = vertices;
         AddRoadMesh(objectName, material, vertices, triangles, uv);
+    }
+
+    private void AddCharlotteRestartStripe(string name, float station, Material paint)
+    {
+        // Sample both ends of the stripe on the banked surface so the paint sits flush.
+        const float halfDepth = .13f;
+        var vertices = new Vector3[4];
+        for (int row = 0; row < 2; row++)
+        {
+            float distance = station + (row == 0 ? -halfDepth : halfDepth);
+            float lane = RoadWidths(distance).x * .5f - .10f;
+            Vector3 left = TrackPoint(distance, -lane, out _, out var leftUp);
+            Vector3 right = TrackPoint(distance, lane, out _, out var rightUp);
+            vertices[row * 2] = left + leftUp * .012f;
+            vertices[row * 2 + 1] = right + rightUp * .012f;
+        }
+        AddRoadMesh(name, paint, vertices, new[] { 0, 2, 1, 1, 2, 3 }, castShadows: false);
     }
 
     private void AddBankedOutsideWall(bool daytonaPrototype)
@@ -7985,7 +8054,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             const float southernNationalInfieldHeight = .58f;
             roadStart = roadEnd = southernNationalInfieldHeight - PitSurfaceLift;
         }
-        DrawPitRibbon("Pit road", spline, pit.widthMeters, pavement, roadStart, roadEnd);
+        DrawPitRibbon("Pit road", spline, pit.widthMeters, pavement, roadStart, roadEnd,
+            useCharlotteApronGrade: UsesCharlotteAuthoredPitPlan);
         var entrance = pit.entrance?.Length >= 2 ? new TrackPitSpline(pit.entrance, pit.smoothConnectorEnds) : null;
         var exit = pit.exit?.Length >= 2 ? new TrackPitSpline(pit.exit, pit.smoothConnectorEnds) : null;
         float entryDistance = entrance == null ? 0f : PitAttachment(entrance.Sample(0f));
@@ -8119,7 +8189,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     Vector3 across = Vector3.Cross(Vector3.up, PitTangent(spline, fraction, roadStart, roadEnd)).normalized;
                     position.y = SamplePitRibbon(ribbon, fraction, Vector3.Dot(position - center, across)).y;
                 }
-                practiceStallPositions[i] = position;
+                practiceStallPositions[i] = UsesCharlotteAuthoredPitPlan ? GradeCharlottePitApron(position) : position;
             }
         }
 
@@ -8183,6 +8253,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
 
         prototypePitRibbons.TryGetValue(road, out var gradedRibbon);
+        if (gradedRibbon == null && UsesCharlotteAuthoredPitPlan)
+            gradedRibbon = charlotteGradedPitRoad;
         var stalls = new (Vector3 Position, float Station)[count];
         for (int i = 0; i < count; i++)
         {
@@ -8358,6 +8430,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             var edge = PitPosition(spline, fraction, roadStart, roadEnd) + across * (pitWallSide * width * 0.5f);
             if (UsesPrototypePitConnectors && prototypePitRibbons.TryGetValue(spline, out var ribbon))
                 edge = SamplePitRibbon(ribbon, fraction, pitWallSide * width * .5f);
+            if (UsesCharlotteAuthoredPitPlan)
+                edge = GradeCharlottePitApron(edge);
             var center = edge + across * (pitWallSide * PitWallThickness * 0.5f);
             var half = across * (PitWallThickness * 0.5f);
             int k = i * 4;
@@ -8738,7 +8812,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void DrawPitRibbon(string objectName, TrackPitSpline spline, float width, Material material, float startHeight, float endHeight,
         bool underMainTrack = false, bool useDrivingPath = false, bool widenForFormation = false, Vector3? startTangent = null,
-        float? mapEntryStation = null, float? mapExitStation = null,
+        float? mapEntryStation = null, float? mapExitStation = null, bool useCharlotteApronGrade = false,
         Vector3? endTangent = null)
     {
         if (UsesIndianapolisLayout)
@@ -8751,7 +8825,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool authoredApronConnector = underMainTrack &&
             (UsesPrototypePitConnectors || UsesAceSpeedwayLayout || definition.id == DaytonaTrackId);
         bool gradePrototypeRibbon = UsesPrototypePitConnectors;
-        int strips = gradePrototypeRibbon || underMainTrack || useDrivingPath || UsesAceSpeedwayLayout
+        int strips = gradePrototypeRibbon || underMainTrack || useDrivingPath || UsesAceSpeedwayLayout || useCharlotteApronGrade
             ? PitConnectorStrips : 1;
         float tangentBlend = UsesWatkinsGlenGeometry ? .035f : .125f;
         bool bristolConnector = underMainTrack && !useDrivingPath && !UsesAuthoredApronHandoffs && UsesDetailedPavement(definition.id);
@@ -8807,6 +8881,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             {
                 int index = i * stride + j;
                 vertices[index] = center + across * (width * (j / (float)strips - 0.5f));
+                if (useCharlotteApronGrade)
+                    vertices[index] = GradeCharlottePitApron(vertices[index]);
                 if (bristolConnector)
                     vertices[index].y = BristolConnectorHeight(vertices[index], out clearance[index]);
                 else if (underMainTrack)
@@ -8850,9 +8926,11 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         if (bristolConnector)
             bristolConnectorVertices[spline] = vertices;
+        if (useCharlotteApronGrade)
+            charlotteGradedPitRoad = vertices;
         if (!importedTrackGeometry || definition.id == CoronadoTrackId || daytonaBakedGradePavement != null)
         {
-            if (definition.id == CharlotteTrackId && useDrivingPath)
+            if (definition.id == CharlotteTrackId && (useDrivingPath || useCharlotteApronGrade))
                 vertices = ClipCharlottePitApron(vertices, triangles);
             if (gradePrototypeRibbon)
             {
@@ -9003,9 +9081,11 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void DrawPitLine(string objectName, TrackPitSpline spline, float fraction, float width, Material markings, float startHeight, float endHeight)
     {
         prototypePitRibbons.TryGetValue(spline, out var gradedRibbon);
+        if (gradedRibbon == null && UsesCharlotteAuthoredPitPlan)
+            gradedRibbon = charlotteGradedPitRoad;
         if (gradedRibbon != null)
         {
-            const float paintLift = .023f;
+            float paintLift = UsesPrototypePitConnectors ? .023f : .06f;
             const int stride = PitConnectorStrips + 1;
             float sourceScale = (customLayout.ToTrackSpace(Vector3.right) - customLayout.ToTrackSpace(Vector3.zero)).x;
             float halfLength = .175f / (spline.Length * sourceScale);
