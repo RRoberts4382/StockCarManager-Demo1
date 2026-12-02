@@ -368,6 +368,8 @@ public sealed class TrackPitRoad
     public float endElevationMeters;
     // Continue the curve at the ends of the single-road entry and exit.
     public bool smoothConnectorEnds;
+    // Use the surveyed plan inside Charlotte's shared apron connectors.
+    public bool useAuthoredConnectorPlan;
     public TrackPitPoint[] points = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] entrance = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] exit = Array.Empty<TrackPitPoint>();

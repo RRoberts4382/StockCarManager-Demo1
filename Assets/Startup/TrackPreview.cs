@@ -60,6 +60,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private const int TalladegaPracticeTrackId = 40;
     private const int LucasOilRacewayParkTrackId = 41;
     private const int IndianapolisBakedTrackId = 42;
+    private const int CharlottePrototypeTrackId = 46;
     private const int BristolBaysPerRow = 20;
     private const float BristolBayPitch = 4f;
     private const float BristolBayCenterX = 9f;
@@ -72,6 +73,9 @@ public sealed partial class TrackPreview : MonoBehaviour
     private const float BankTransitionFraction = 0.30f;
 
     private TrackDefinition definition;
+    private bool UsesGradedOvalPrototype => definition?.id == CharlottePrototypeTrackId;
+    private bool UsesPrototypePitConnectors => UsesGradedOvalPrototype &&
+        definition.pitRoad?.useAuthoredConnectorPlan == true;
     private TrackLayout customLayout;
     private Vector3 orbitOffset;
     private float wideViewSize;
@@ -227,6 +231,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private TrackPitSpline bristolFrontEntry, bristolBackExit;
     private const int PitRibbonSegments = 128;
     private const int PitConnectorStrips = 8;
+    private readonly Dictionary<TrackPitSpline, Vector3[]> prototypePitRibbons = new Dictionary<TrackPitSpline, Vector3[]>();
     private readonly Dictionary<TrackPitSpline, Vector3[]> bristolConnectorVertices = new Dictionary<TrackPitSpline, Vector3[]>();
     private float bristolFrontJoin, bristolBackLeave, bristolBackExitLength;
     private float bristolFrontEntryHeight, bristolBackExitHeight;
@@ -880,7 +885,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (track.layoutPoints?.Length > 0)
             customLayout = new TrackLayout(track.layoutPoints, lapLength, track.widthMeters,
                 track.bankingTransitions, track.smoothLayoutBanking, linearApronWidth: track.id == LasVegasTrackId,
-                smoothRoadWidth: track.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId);
+                smoothRoadWidth: UsesGradedOvalPrototype ||
+                    (track.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId));
         PrepareOvalYawTurns(track);
         orbitOffset = new Vector3(0f, 62f, -39f) * Mathf.Max(1f, trackScale);
         wideViewSize = Mathf.Max(StartingViewSize, StartingViewSize * trackScale);
@@ -989,7 +995,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             TalladegaPracticeTrackId => AddTalladegaBakedVenue(grass, road),
             _ => false
         });
-        bool usesBankedOvalGeometry = UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
+        bool usesBankedOvalGeometry = UsesGradedOvalPrototype || UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
         if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !usesDaytonaLayout && !usesBankedOvalGeometry)
             Ring("Outer embankment", roadHalfWidth, roadHalfWidth + 3f, 0f, grass, outerEdgeAtGround: true);
         if (!importedTrackGeometry && !talladegaPractice && !usesDaytonaLayout && !usesBankedOvalGeometry)
@@ -1052,7 +1058,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawVisualCourse(track.visualCoursePoints, road, curb, grass);
         if (UsesWatkinsGlenGeometry && track.pitRoad?.enabled == true)
             DrawWatkinsGlenBarriers(track.pitRoad, road, grass);
-        if (UsesIndianapolisProceduralGeometry)
+        if (UsesGradedOvalPrototype && customLayout != null)
+            AddGradedOvalTerrain(grass, "Startup/CharlottePrototypeTerrain", "Charlotte prototype terrain",
+                AddCharlottePrototypeInfield);
+        else if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
         else if (usesDaytonaLayout)
             AddDaytonaTerrainAndScenery(grass, road);
@@ -2422,12 +2431,14 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         float before = car.TrackDistance;
         bool usesAuthoredQualifyingApproach = definition.id == PhoenixTrackId ||
-            UsesEarlyLowLanePitApproach || UsesAceSpeedwayLayout;
+            UsesEarlyLowLanePitApproach || UsesAceSpeedwayLayout || UsesPrototypePitConnectors;
         if (usesAuthoredQualifyingApproach)
             collisionStartLanes[0] = drivingLanes[0];
         float speed = SpeedAt(0, car.TrackDistance, out float preferredLineSpeedFactor);
-        float limitedSpeed = LimitApronExitSpeed(car, speed);
+        float limitedSpeed = LimitApronExitSpeed(0, car, speed, SessionStep);
         float braking = car.InPit ? 0f : lapSpeedProfile?.BrakingLimitAt(car.TrackDistance) ?? 0f;
+        if (UsesPrototypePitConnectors && limitedSpeed < speed)
+            braking = Mathf.Max(braking, TrackPitTraffic.PitApproachDeceleration);
         if (UsesAceSpeedwayLayout && !car.InPit)
         {
             limitedSpeed = pitTraffic.PlannedSpeed(car, limitedSpeed, float.PositiveInfinity, SessionStep);
@@ -2746,7 +2757,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             stopAt = practice.ParkingTarget(index);
         else if (pitStops != null)
             stopAt = pitStops.StopTarget(index);
-        float approachSpeed = LimitApronExitSpeed(car, freeSpeed);
+        float approachSpeed = LimitApronExitSpeed(index, car, freeSpeed, seconds);
         if (UsesIndianapolisLayout)
             approachSpeed = LimitIndianapolisApronFollowingSpeed(index, car, approachSpeed, seconds);
         bool seekingPitLane = activeOnTrack && car.ApronEntryActive && pitStops?.IsRequested(index) == true &&
@@ -4653,7 +4664,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
     }
 
-    private bool UsesAuthoredApronHandoffs =>
+    private bool UsesAuthoredApronHandoffs => UsesPrototypePitConnectors ||
         definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or DaytonaTrackId ||
         definition.id == SouthernNationalTrackId && importedTrackGeometry || UsesIndianapolisLayout || UsesAceSpeedwayLayout ||
         (definition.id is MichiganTrackId or LasVegasTrackId or DoverTrackId or RiversideModelledTrackId) && importedTrackGeometry;
@@ -4691,10 +4702,24 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private const float PhoenixPitApronTransition = 70f;
 
-    private float PitApronLane(float distance, float handoff)
+    private float PitApronLane(float distance, float handoff, bool exiting = true)
     {
         float nominal = ApronLane(distance);
         float distanceFromHandoff = Mathf.Abs(distance - handoff);
+        if (UsesPrototypePitConnectors && distance >= handoff)
+        {
+            // The connector ends inward of the apron midpoint. Start at its exact
+            // lane before easing onto the existing apron path.
+            const float exitLaneTransitionMetres = 90f;
+            if (exiting && distanceFromHandoff < exitLaneTransitionMetres)
+                nominal = Mathf.SmoothStep(pitExitTrackLane, nominal, distanceFromHandoff / exitLaneTransitionMetres);
+
+            // Arrive near the inside stripe before the backstretch merge window.
+            Vector2 prototypeWidths = RoadWidths(distance);
+            float offset = Mathf.Min(2f, prototypeWidths.y * .5f);
+            float nearStripe = customLayout.InsideSign * (prototypeWidths.x * .5f + offset);
+            return Mathf.SmoothStep(nominal, nearStripe, distanceFromHandoff / 360f);
+        }
         if (definition.id == LasVegasTrackId && distance >= handoff)
         {
             var apronWidths = RoadWidths(distance);
@@ -4717,8 +4742,15 @@ public sealed partial class TrackPreview : MonoBehaviour
     private float PitApproachLane(int index, float distance, float handoff)
     {
         if (UsesEarlyLowLanePitApproach) return pitEntryTrackLane;
-        float nominal = PitApronLane(distance, handoff);
+        float nominal = PitApronLane(distance, handoff, exiting: false);
         float remaining = handoff - distance;
+        if (UsesPrototypePitConnectors)
+        {
+            // Settle on the authored connector tip before reaching the entry.
+            const float entryLaneTransitionMetres = 45f;
+            return Mathf.SmoothStep(pitEntryTrackLane, nominal, remaining / entryLaneTransitionMetres);
+        }
+
         const float anticipationStartMeters = 160f;
         if (definition.id != PoconoTrackId || index != 0 || isQualifying || remaining <= 0f ||
             remaining >= anticipationStartMeters || !ApronExitAvailable(distance))
@@ -4732,7 +4764,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         float inside = customLayout.InsideSign;
         Vector2 widths = RoadWidths(distance);
         float racingEdge = widths.x * .5f;
-        float inwardLane = PitApronLane(anticipatedStation, handoff) * inside;
+        float inwardLane = PitApronLane(anticipatedStation, handoff, exiting: false) * inside;
         return inside * Mathf.Clamp(inwardLane, racingEdge + carClearance, racingEdge + widths.y - carClearance);
     }
 
@@ -4843,10 +4875,34 @@ public sealed partial class TrackPreview : MonoBehaviour
         FindApronStraight(car, mergeSearchStart);
     }
 
-    private float LimitApronExitSpeed(TrackPitTraffic.Car car, float speed)
+    private const float PrototypeApronSpeed = 120f * TrackDefinition.MetersPerMile / 3600f;
+
+    private float LimitApronExitSpeed(int index, TrackPitTraffic.Car car, float speed, float seconds)
     {
         if (car.InPit)
-            return pitTraffic?.HoldsPitSpeed(car) == true ? Mathf.Min(speed, pitTraffic.SpeedLimit) : speed;
+        {
+            if (pitTraffic?.HoldsPitSpeed(car) == true)
+                return Mathf.Min(speed, pitTraffic.SpeedLimit);
+            if (UsesPrototypePitConnectors && car.PitDistance >= pitTraffic.RoadEnd)
+                return LimitPrototypeApronFollowingSpeed(index, car, Mathf.Min(speed, PrototypeApronSpeed), seconds);
+            return speed;
+        }
+
+        if (UsesPrototypePitConnectors)
+        {
+            PrepareApronExit(car);
+            if (car.ApronExitActive)
+            {
+                speed = Mathf.Min(speed, PrototypeApronSpeed);
+                if (!car.ApronMergeGranted)
+                {
+                    // Leave room for the crossing even if the car has to wait on the apron.
+                    float yieldStation = Mathf.Max(car.ApronMergeStart, car.ApronMergeEnd - 100f);
+                    speed = Mathf.Min(speed, TrackPitTraffic.ApproachLimit(0f, yieldStation - car.TrackDistance, seconds));
+                }
+                return LimitPrototypeApronFollowingSpeed(index, car, speed, seconds);
+            }
+        }
 
         if (definition.id == LasVegasTrackId)
         {
@@ -4862,6 +4918,43 @@ public sealed partial class TrackPreview : MonoBehaviour
         // The apron crossing also needs a low-speed merge on these short straights.
         PrepareApronExit(car);
         return car.ApronExitActive ? Mathf.Min(speed, pitTraffic.SpeedLimit) : speed;
+    }
+
+    private float LimitPrototypeApronFollowingSpeed(int index, TrackPitTraffic.Car car, float speed, float seconds)
+    {
+        if (trafficCars == null)
+            return speed;
+
+        float station = car.InPit ? pitTraffic.ExitDistance : car.TrackDistance;
+        float toApron = car.InPit ? Mathf.Max(0f, pitTraffic.RouteLength - car.PitDistance) : 0f;
+        float currentSpeed = SessionRun.CurrentSpeed(index);
+        const float reactionTime = .35f;
+        float minimumGap = VehicleCollision001.ContactLength + 1.2f;
+        float brakingReach = minimumGap + currentSpeed * reactionTime +
+            currentSpeed * currentSpeed / (2f * TrackPitTraffic.PitApproachDeceleration);
+        if (toApron >= brakingReach)
+            return speed;
+
+        for (int j = 0; j < trafficCars.Length; j++)
+        {
+            if (j == index || trafficCars[j] is not { ApronExitActive: true, InPit: false, InGarage: false } leader ||
+                !cars[j].gameObject.activeSelf)
+                continue;
+            float ahead = Mathf.Repeat(leader.TrackDistance - station, lapLength);
+            float gap = toApron + ahead;
+            if (gap <= 0f || gap >= brakingReach)
+                continue;
+            float futureLane = PitApronLane(station + ahead, car.InPit ? station : car.LastExit);
+            float clearance = VehicleCollision001.TrackContactWidth(raceCarHalfWidths, index, j) + .25f;
+            if (Mathf.Abs(drivingLanes[j] - futureLane) > clearance)
+                continue;
+            float leaderSpeed = SessionRun.CurrentSpeed(j);
+            float response = Mathf.Max(0f, currentSpeed - leaderSpeed) * reactionTime;
+            if (gap < minimumGap)
+                leaderSpeed = Mathf.Max(0f, leaderSpeed - 1.5f * (minimumGap - gap));
+            speed = Mathf.Min(speed, TrackPitTraffic.ApproachLimit(leaderSpeed, gap - minimumGap - response, seconds));
+        }
+        return speed;
     }
 
     private const float ApronMergeLateralSpeed = 1.5f;
@@ -4987,10 +5080,19 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (!car.ApronMergeGranted)
         {
             float speed = Mathf.Max(1f, SessionRun.CurrentSpeed(i));
-            float mergeSeconds = Mathf.Abs(departureLane - LowestLane(distance)) / ApronMergeLateralSpeed + .75f;
-            if (distance > car.ApronMergeEnd - speed * mergeSeconds)
+            bool prototype = UsesPrototypePitConnectors;
+            float fromLane = prototype && drivingLanesReady ? drivingLanes[i] : departureLane;
+            float mergeSeconds = Mathf.Abs(fromLane - LowestLane(distance)) / ApronMergeLateralSpeed + .75f;
+            float mergeTravel = speed * mergeSeconds;
+            if (prototype)
+            {
+                // Reserve space for acceleration from a waiting start.
+                mergeTravel = Mathf.Min(PrototypeApronSpeed * mergeSeconds,
+                    mergeTravel + 4.5f * mergeSeconds * mergeSeconds);
+            }
+            else if (distance > car.ApronMergeEnd - mergeTravel)
                 FindApronStraight(car, car.ApronMergeEnd + 5f);
-            if (distance >= car.ApronMergeStart && distance + speed * mergeSeconds <= car.ApronMergeEnd &&
+            if (distance >= car.ApronMergeStart && distance + mergeTravel <= car.ApronMergeEnd &&
                 ApronGapClear(i, distance, mergeSeconds)) car.ApronMergeGranted = true;
         }
         return car.ApronMergeGranted ? LowestLane(distance) : departureLane;
@@ -6429,7 +6531,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Vector3 RawPitDrivingPosition(TrackPitSpline spline, float fraction, float lane, float startHeight, float endHeight)
     {
         if (bristolConnectorVertices.TryGetValue(spline, out var vertices))
-            return SampleBristolConnector(vertices, fraction, lane);
+            return SamplePitRibbon(vertices, fraction, lane);
         return PitPosition(spline, fraction, startHeight, endHeight) +
             Vector3.Cross(Vector3.up, PitTangent(spline, fraction, startHeight, endHeight)).normalized * lane;
     }
@@ -6567,6 +6669,9 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (UsesAceSpeedwayLayout && spline == pitRoute?[2])
             return AcePitExitPosition(spline, fraction, lane, startHeight, endHeight);
+        // The cached mesh grid already includes the fan at either apron handoff.
+        if (UsesPrototypePitConnectors && prototypePitRibbons.TryGetValue(spline, out var prototypeRibbon))
+            return SamplePitRibbon(prototypeRibbon, fraction, lane);
         if (UsesAuthoredApronHandoffs || UsesAuthoredLowLanePitRoute)
         {
             // Preserve the authored paths and reach their attachment lanes at both handoffs.
@@ -6634,7 +6739,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             (-2f * t3 + 3f * t2) * end + (t3 - t2) * endTangent;
     }
 
-    private Vector3 SampleBristolConnector(Vector3[] vertices, float fraction, float lane)
+    private Vector3 SamplePitRibbon(Vector3[] vertices, float fraction, float lane)
     {
         int stride = PitConnectorStrips + 1;
         float row = Mathf.Clamp01(fraction) * PitRibbonSegments;
@@ -7897,7 +8002,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 : TrackPoint(entryDistance, 0f, out _, out _).y;
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit entrance", entrance, pit.widthMeters, pavement, entryHeight, roadStart, underMainTrack: true,
-                    mapEntryStation: entryDistance, endTangent: UsesAceSpeedwayLayout
+                    mapEntryStation: entryDistance, endTangent: UsesPrototypePitConnectors || UsesAceSpeedwayLayout
                         ? PitTangent(spline, 0f, roadStart, roadEnd) : null);
         }
         if (exit != null)
@@ -7908,7 +8013,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                 : TrackPoint(exitDistance, 0f, out _, out _).y;
             if (!sharedConnectorSurface && definition.id != CoronadoTrackId)
                 DrawPitRibbon("Pit exit", exit, pit.widthMeters, pavement, roadEnd, exitHeight, underMainTrack: true,
-                    startTangent: definition.id is BristolTrackId or DaytonaTrackId || UsesWatkinsGlenGeometry || UsesAceSpeedwayLayout
+                    startTangent: UsesPrototypePitConnectors || definition.id is BristolTrackId or DaytonaTrackId ||
+                        UsesWatkinsGlenGeometry || UsesAceSpeedwayLayout
                         ? PitTangent(spline, 1f, roadStart, roadEnd) : null, mapExitStation: exitDistance);
         }
         if (entrance != null && exit != null)
@@ -8007,6 +8113,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             {
                 practiceStallDistances[i] = pitLengths[0] + fraction * pitLengths[1];
                 position.y = PitPosition(spline, fraction, roadStart, roadEnd).y;
+                if (UsesPrototypePitConnectors && prototypePitRibbons.TryGetValue(spline, out var ribbon))
+                {
+                    Vector3 center = PitPosition(spline, fraction, roadStart, roadEnd);
+                    Vector3 across = Vector3.Cross(Vector3.up, PitTangent(spline, fraction, roadStart, roadEnd)).normalized;
+                    position.y = SamplePitRibbon(ribbon, fraction, Vector3.Dot(position - center, across)).y;
+                }
                 practiceStallPositions[i] = position;
             }
         }
@@ -8070,6 +8182,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (count == 0 || length <= 0f)
             return;
 
+        prototypePitRibbons.TryGetValue(road, out var gradedRibbon);
         var stalls = new (Vector3 Position, float Station)[count];
         for (int i = 0; i < count; i++)
         {
@@ -8123,9 +8236,23 @@ public sealed partial class TrackPreview : MonoBehaviour
                 across.y = Mathf.Min(across.y, roadEdge - lane);
             }
 
+            const float paintLift = .018f;
+            int firstVertex = vertices.Count;
             AppendPitStallOutline(vertices, triangles, stall.Position, forward, across,
                 new Vector2(-halfLength, halfLength),
-                offset => PitHeight(roadStart, roadEnd, Mathf.Clamp01((stall.Station + offset) / length)) + .018f);
+                offset => PitHeight(roadStart, roadEnd, Mathf.Clamp01((stall.Station + offset) / length)) + paintLift);
+            if (gradedRibbon != null)
+            {
+                for (int index = firstVertex; index < vertices.Count; index++)
+                {
+                    Vector3 vertex = vertices[index];
+                    Vector3 offset = vertex - stall.Position;
+                    float paintStation = (stall.Station + Vector3.Dot(offset, forward)) / length;
+                    float paintLane = lane + Vector3.Dot(offset, right);
+                    vertex.y = SamplePitRibbon(gradedRibbon, paintStation, paintLane).y + paintLift;
+                    vertices[index] = vertex;
+                }
+            }
         }
 
         if (triangles.Count > 0)
@@ -8229,6 +8356,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             var forward = PitTangent(spline, fraction, roadStart, roadEnd);
             var across = Vector3.Cross(Vector3.up, forward).normalized;
             var edge = PitPosition(spline, fraction, roadStart, roadEnd) + across * (pitWallSide * width * 0.5f);
+            if (UsesPrototypePitConnectors && prototypePitRibbons.TryGetValue(spline, out var ribbon))
+                edge = SamplePitRibbon(ribbon, fraction, pitWallSide * width * .5f);
             var center = edge + across * (pitWallSide * PitWallThickness * 0.5f);
             var half = across * (PitWallThickness * 0.5f);
             int k = i * 4;
@@ -8554,7 +8683,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private float PitAttachmentLane(Vector3 source, float distance)
     {
-        if (UsesDoverVenue || UsesAceSpeedwayLayout)
+        if (UsesPrototypePitConnectors || UsesDoverVenue || UsesAceSpeedwayLayout)
             return TrackLaneAtPoint(distance, customLayout.ToTrackSpace(source));
 
         Vector3 center = TrackPoint(distance, 0f, out _, out _);
@@ -8619,8 +8748,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
         }
         const int segments = PitRibbonSegments;
-        bool authoredApronConnector = (UsesAceSpeedwayLayout || definition.id == DaytonaTrackId) && underMainTrack;
-        int strips = underMainTrack || useDrivingPath || UsesAceSpeedwayLayout ? PitConnectorStrips : 1;
+        bool authoredApronConnector = underMainTrack &&
+            (UsesPrototypePitConnectors || UsesAceSpeedwayLayout || definition.id == DaytonaTrackId);
+        bool gradePrototypeRibbon = UsesPrototypePitConnectors;
+        int strips = gradePrototypeRibbon || underMainTrack || useDrivingPath || UsesAceSpeedwayLayout
+            ? PitConnectorStrips : 1;
         float tangentBlend = UsesWatkinsGlenGeometry ? .035f : .125f;
         bool bristolConnector = underMainTrack && !useDrivingPath && !UsesAuthoredApronHandoffs && UsesDetailedPavement(definition.id);
         int stride = strips + 1;
@@ -8689,6 +8821,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
         }
 
+        if (gradePrototypeRibbon)
+        {
+            GradePrototypePitRibbon(vertices, clearance);
+            prototypePitRibbons[spline] = vertices;
+        }
+
         for (int i = 0; i < segments; i++)
         {
             for (int j = 0; j < strips; j++)
@@ -8716,7 +8854,13 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             if (definition.id == CharlotteTrackId && useDrivingPath)
                 vertices = ClipCharlottePitApron(vertices, triangles);
-            AddRoadMesh(UsesAceSpeedwayLayout ? objectName + " asphalt" : objectName, material, vertices, triangles.ToArray());
+            if (gradePrototypeRibbon)
+            {
+                var (clippedVertices, clippedTriangles) = ClipPitRibbonToInfield(vertices, triangles, clearance);
+                AddRoadMesh(objectName, material, clippedVertices, clippedTriangles);
+            }
+            else
+                AddRoadMesh(UsesAceSpeedwayLayout ? objectName + " asphalt" : objectName, material, vertices, triangles.ToArray());
         }
 
         void AddPitTriangle(int a, int b, int c)
@@ -8736,6 +8880,89 @@ public sealed partial class TrackPreview : MonoBehaviour
             triangles.Add(a);
             triangles.Add(b);
             triangles.Add(c);
+        }
+    }
+
+    private void GradePrototypePitRibbon(Vector3[] vertices, float[] clearance)
+    {
+        // The flat reach covers the longest ribbon triangle cut by the apron edge.
+        // Beyond it, blend back to the surveyed grade across the infield pavement.
+        const float flatJoinWidth = 4.2f;
+        const float gradeBlendWidth = 10f;
+        float inside = customLayout.InsideSign;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            Vector3 vertex = vertices[i];
+            float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, vertex);
+            Vector2 widths = RoadWidths(station);
+            Vector3 edge = TrackPoint(station, inside * (widths.x * .5f + widths.y), out var forward, out _);
+            Vector3 inward = Vector3.Cross(Vector3.up, forward).normalized * inside;
+            clearance[i] = Vector3.Dot(vertex - edge, inward);
+            vertex.y = Mathf.SmoothStep(edge.y, vertex.y, (clearance[i] - flatJoinWidth) / gradeBlendWidth);
+            vertices[i] = vertex;
+        }
+    }
+
+    private static (Vector3[] vertices, int[] triangles) ClipPitRibbonToInfield(Vector3[] vertices,
+        List<int> triangles, float[] clearance)
+    {
+        // The existing apron owns all pavement on its side of this boundary.
+        var output = new List<Vector3>(vertices.Length);
+        var faces = new List<int>(triangles.Count);
+        var originalIndices = new int[vertices.Length];
+        System.Array.Fill(originalIndices, -1);
+        var intersections = new Dictionary<(int, int), int>();
+        var polygon = new int[4];
+        for (int i = 0; i < triangles.Count; i += 3)
+        {
+            int count = 0;
+            int previous = triangles[i + 2];
+            for (int j = 0; j < 3; j++)
+            {
+                int current = triangles[i + j];
+                bool currentVisible = clearance[current] > 0f;
+                if (currentVisible != (clearance[previous] > 0f))
+                    polygon[count++] = Intersection(previous, current);
+                if (currentVisible)
+                    polygon[count++] = Retain(current);
+                previous = current;
+            }
+
+            for (int j = 1; j + 1 < count; j++)
+            {
+                if (polygon[0] == polygon[j] || polygon[0] == polygon[j + 1] || polygon[j] == polygon[j + 1])
+                    continue;
+                faces.Add(polygon[0]);
+                faces.Add(polygon[j]);
+                faces.Add(polygon[j + 1]);
+            }
+        }
+
+        return (output.ToArray(), faces.ToArray());
+
+        int Retain(int index)
+        {
+            if (originalIndices[index] >= 0)
+                return originalIndices[index];
+            originalIndices[index] = output.Count;
+            output.Add(vertices[index]);
+            return originalIndices[index];
+        }
+
+        int Intersection(int first, int second)
+        {
+            if (clearance[first] == 0f)
+                return Retain(first);
+            if (clearance[second] == 0f)
+                return Retain(second);
+            var key = first < second ? (first, second) : (second, first);
+            if (intersections.TryGetValue(key, out int known))
+                return known;
+            float blend = clearance[first] / (clearance[first] - clearance[second]);
+            int index = output.Count;
+            output.Add(Vector3.LerpUnclamped(vertices[first], vertices[second], blend));
+            intersections.Add(key, index);
+            return index;
         }
     }
 
@@ -8775,6 +9002,34 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void DrawPitLine(string objectName, TrackPitSpline spline, float fraction, float width, Material markings, float startHeight, float endHeight)
     {
+        prototypePitRibbons.TryGetValue(spline, out var gradedRibbon);
+        if (gradedRibbon != null)
+        {
+            const float paintLift = .023f;
+            const int stride = PitConnectorStrips + 1;
+            float sourceScale = (customLayout.ToTrackSpace(Vector3.right) - customLayout.ToTrackSpace(Vector3.zero)).x;
+            float halfLength = .175f / (spline.Length * sourceScale);
+            var vertices = new Vector3[2 * stride];
+            var triangles = new int[6 * PitConnectorStrips];
+            for (int column = 0; column < stride; column++)
+            {
+                float lane = width * (column / (float)PitConnectorStrips - .5f);
+                vertices[column] = SamplePitRibbon(gradedRibbon, fraction - halfLength, lane) + Vector3.up * paintLift;
+                vertices[column + stride] = SamplePitRibbon(gradedRibbon, fraction + halfLength, lane) + Vector3.up * paintLift;
+                if (column == PitConnectorStrips)
+                    continue;
+                int index = 6 * column;
+                triangles[index] = column;
+                triangles[index + 1] = column + stride;
+                triangles[index + 2] = column + 1;
+                triangles[index + 3] = column + 1;
+                triangles[index + 4] = column + stride;
+                triangles[index + 5] = column + stride + 1;
+            }
+            AddRoadMesh(objectName, markings, vertices, triangles, castShadows: false);
+            return;
+        }
+
         Vector3 position = PitPosition(spline, fraction, startHeight, endHeight);
         var line = Box(objectName, transform, position + Vector3.up * 0.05f,
             new Vector3(width, 0.02f, 0.35f), markings);

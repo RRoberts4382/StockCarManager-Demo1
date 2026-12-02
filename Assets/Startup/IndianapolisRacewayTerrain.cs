@@ -18,7 +18,7 @@ public sealed partial class TrackPreview
         if (elevations == null)
             throw new InvalidOperationException($"{definition.name} is missing its terrain elevation data.");
 
-        var terrain = new IndianapolisTerrainGrid(elevations.bytes);
+        var terrain = new IndianapolisTerrainGrid(elevations.bytes, matchPavedGrade: UsesGradedOvalPrototype);
         Material apronAsphalt = null;
         if (gradePavement == null)
         {
@@ -76,6 +76,7 @@ public sealed partial class TrackPreview
         private readonly float startZ;
         private readonly float step;
         private readonly float[] heights;
+        private readonly bool matchPavedGrade;
         private bool[] levelInfieldSamples;
         private readonly List<Vector3> clipped = new(7);
         private readonly List<Vector3> scratch = new(7);
@@ -152,8 +153,9 @@ public sealed partial class TrackPreview
             }
         }
 
-        internal IndianapolisTerrainGrid(byte[] bytes)
+        internal IndianapolisTerrainGrid(byte[] bytes, bool matchPavedGrade = false)
         {
+            this.matchPavedGrade = matchPavedGrade;
             using var reader = new BinaryReader(new MemoryStream(bytes, false));
             if (bytes.Length < HeaderBytes || reader.ReadUInt32() != 0x54505249)
                 throw new InvalidDataException("Procedural oval terrain data has an invalid header.");
@@ -346,6 +348,11 @@ public sealed partial class TrackPreview
                     if (clipped.Count == 0)
                         continue;
                     Register(pavementCells, corner, triangleIndex);
+                    if (matchPavedGrade)
+                    {
+                        FitCellToPavement(corner, startX + x * step, startZ + z * step);
+                        continue;
+                    }
                     float height = float.PositiveInfinity;
                     foreach (var point in clipped)
                         height = Mathf.Min(height, point.y);
@@ -362,6 +369,53 @@ public sealed partial class TrackPreview
                 float gap = levelInfieldSamples?[sample] == true ? EdgeClearance : clearance;
                 heights[sample] = Mathf.Min(heights[sample], surfaceHeight - gap);
             }
+        }
+
+        private void FitCellToPavement(int corner, float x, float z)
+        {
+            // Ground and pavement are both planar on either side of the grid
+            // diagonal. Check that diagonal as well as the clipped deck corners.
+            // Lower only the intersected half-cell if the soil would show through.
+            float a = heights[corner];
+            float b = heights[corner + 1];
+            float c = heights[corner + columns];
+            float d = heights[corner + columns + 1];
+            float eastCut = 0f;
+            float westCut = 0f;
+            Vector3 previous = clipped[^1];
+            float previousSide = Side(previous);
+            foreach (Vector3 point in clipped)
+            {
+                float side = Side(point);
+                if (side * previousSide < 0f)
+                {
+                    Vector3 diagonal = Vector3.LerpUnclamped(previous, point, previousSide / (previousSide - side));
+                    float diagonalHeight = Mathf.LerpUnclamped(a, d, (diagonal.x - x) / step);
+                    float cut = diagonalHeight - diagonal.y + EdgeClearance;
+                    eastCut = Mathf.Max(eastCut, cut);
+                    westCut = Mathf.Max(westCut, cut);
+                }
+
+                float u = (point.x - x) / step;
+                float v = (point.z - z) / step;
+                float required = point.y - EdgeClearance;
+                float height = side >= 0f ? a + (b - a) * u + (d - b) * v
+                    : a + (c - a) * v + (d - c) * u;
+                if (side >= 0f)
+                    eastCut = Mathf.Max(eastCut, height - required);
+                if (side <= 0f)
+                    westCut = Mathf.Max(westCut, height - required);
+                previous = point;
+                previousSide = side;
+            }
+
+            float sharedCut = Mathf.Max(eastCut, westCut);
+            heights[corner] -= sharedCut;
+            heights[corner + columns + 1] -= sharedCut;
+            heights[corner + 1] -= eastCut;
+            heights[corner + columns] -= westCut;
+
+            float Side(Vector3 point) => (point.x - x) - (point.z - z);
         }
 
         private static void Register(Dictionary<int, List<int>> cells, int cell, int triangle)

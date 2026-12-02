@@ -34,6 +34,7 @@ public sealed partial class TrackPreview
     private void AddBankedOvalDrivingGeometry(Material pavement, Material markings)
     {
         bool indianapolisTrim = UsesIndianapolisProceduralGeometry;
+        bool paintInsideEdge = indianapolisTrim || UsesGradedOvalPrototype;
         int rows = customLayout.Samples;
         float inside = customLayout.InsideSign;
         var wallEdge = new Vector3[rows];
@@ -41,8 +42,8 @@ public sealed partial class TrackPreview
         var raceInside = new Vector3[rows];
         var raceOutside = new Vector3[rows];
         var apronInside = new Vector3[rows];
-        var stripeInside = indianapolisTrim ? new Vector3[rows] : null;
-        var stripeOutside = indianapolisTrim ? new Vector3[rows] : null;
+        var stripeInside = paintInsideEdge ? new Vector3[rows] : null;
+        var stripeOutside = paintInsideEdge ? new Vector3[rows] : null;
         for (int i = 0; i < rows; i++)
         {
             float station = customLayout.SampleDistance(i);
@@ -52,7 +53,7 @@ public sealed partial class TrackPreview
             raceInside[i] = TrackPoint(station, inside * half, out _, out _);
             raceOutside[i] = TrackPoint(station, -inside * (half + IndianapolisWallOverlap), out _, out _);
             apronInside[i] = TrackPoint(station, inside * (half + widths.y), out _, out _);
-            if (indianapolisTrim)
+            if (paintInsideEdge)
             {
                 stripeInside[i] = raceInside[i] + Vector3.up * .018f;
                 stripeOutside[i] = TrackPoint(station, inside * (half - .10f), out _, out _) + Vector3.up * .018f;
@@ -61,20 +62,23 @@ public sealed partial class TrackPreview
 
         AddIndianapolisStrip("Racing surface", pavement, raceInside, raceOutside, true);
         AddIndianapolisStrip("Apron asphalt", pavement, apronInside, raceInside, true);
-        if (indianapolisTrim)
-            AddIndianapolisStrip("IRP interior oval boundary paint", MakeMaterial(new Color32(216, 180, 58, 255)),
-                stripeInside, stripeOutside, true, castShadows: false);
+        if (paintInsideEdge)
+        {
+            string name = indianapolisTrim ? "IRP interior oval boundary paint" : "Inside edge paint";
+            Material paint = indianapolisTrim ? MakeMaterial(new Color32(216, 180, 58, 255)) : markings;
+            AddIndianapolisStrip(name, paint, stripeInside, stripeOutside, true, castShadows: false);
+        }
         Material concrete = MakeMaterial(new Color32(222, 223, 218, 255));
         if (UsesAceSpeedwayLayout && GetAceSpeedwayLayout().outerWallOpenings is { Length: > 0 })
             AddAceSpeedwayOutsideWall(concrete);
         else
             AddIndianapolisWall("Outside track wall", concrete, wallEdge, outward, .40f, -.09f, .87f, true);
-        if (indianapolisTrim)
-            AddIndianapolisCatchFence(wallEdge, outward);
+        if (paintInsideEdge)
+            AddIndianapolisCatchFence(wallEdge, outward, indianapolisTrim ? "IRP catch fence" : "Catch fence");
         AddBankedOvalRaceMarkers(markings);
     }
 
-    private void AddIndianapolisCatchFence(Vector3[] edge, Vector3[] outward)
+    private void AddIndianapolisCatchFence(Vector3[] edge, Vector3[] outward, string name)
     {
         Material galvanized = MakeMaterial(new Color32(130, 139, 146, 255));
         const int railRows = 600;
@@ -88,14 +92,14 @@ public sealed partial class TrackPreview
         }
         float[] heights = { 1.06f, 1.40f, 1.91f, 2.44f, 2.98f, 3.23f };
         for (int i = 0; i < heights.Length; i++)
-            AddIndianapolisWall($"IRP catch fence rail {i + 1}", galvanized, rail, solid,
+            AddIndianapolisWall($"{name} rail {i + 1}", galvanized, rail, solid,
                 .021f, heights[i], heights[i] + .023f, true, castShadows: false);
 
         const int posts = 170;
         for (int i = 0; i < posts; i++)
         {
             int sample = i * edge.Length / posts;
-            var post = Box("IRP catch fence post", transform,
+            var post = Box(name + " post", transform,
                 edge[sample] + outward[sample] * .38f + Vector3.up * 1.905f,
                 new Vector3(.07f, 2.75f, .07f), galvanized);
             post.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -120,15 +124,23 @@ public sealed partial class TrackPreview
 
         if (definition.raceMarkers?.hasRestartZone == true)
         {
-            AddRestart("Restart zone Start", definition.raceMarkers.restartZoneStart);
-            AddRestart("Restart zone End", definition.raceMarkers.restartZoneEnd);
+            float restartStart = definition.raceMarkers.restartZoneStart * lapLength;
+            if (UsesGradedOvalPrototype)
+            {
+                const float stripeOffset = .28f;
+                AddRestart("Restart zone Start", restartStart - stripeOffset, .26f);
+                AddRestart("Restart zone Start", restartStart + stripeOffset, .26f);
+            }
+            else
+                AddRestart("Restart zone Start", restartStart);
+            AddRestart("Restart zone End", definition.raceMarkers.restartZoneEnd * lapLength);
         }
 
-        void AddRestart(string name, float fraction)
+        void AddRestart(string name, float station, float depth = .37f)
         {
             var vertices = new List<Vector3>(4);
             var triangles = new List<int>(6);
-            AddPaintPatch(vertices, triangles, fraction * lapLength - .185f, .37f, -.49f, .49f);
+            AddPaintPatch(vertices, triangles, station - depth * .5f, depth, -.49f, .49f);
             AddRoadMesh(name, markings, vertices.ToArray(), triangles.ToArray(), castShadows: false);
         }
 

@@ -303,6 +303,51 @@ public sealed partial class TrackPreview
             }
         }
 
+        internal void AddTriangle(Vector3 a, Vector3 b, Vector3 c, Vector3 outward, GarageSurface surface)
+        {
+            Vector3 normal = Vector3.Cross(b - a, c - a);
+            if (normal.sqrMagnitude < 1e-10f)
+                return;
+            if (Vector3.Dot(normal, outward) < 0f)
+            {
+                (b, c) = (c, b);
+                normal = -normal;
+            }
+            normal.Normalize();
+            var group = triangles[(int)surface] ??= new List<int>();
+            Append(a);
+            Append(b);
+            Append(c);
+
+            void Append(Vector3 position)
+            {
+                group.Add(vertices.Count);
+                vertices.Add(position);
+                normals.Add(normal);
+                coordinates.Add((Mathf.Abs(normal.y) > .45f ? new Vector2(position.x, position.z) :
+                    new Vector2(Mathf.Abs(normal.x) > Mathf.Abs(normal.z) ? position.z : position.x, position.y)) / 2.6f);
+            }
+        }
+
+        internal void AddPlaced(GarageBuildingMesh piece, Matrix4x4 frame)
+        {
+            int start = vertices.Count;
+            for (int i = 0; i < piece.vertices.Count; i++)
+            {
+                vertices.Add(frame.MultiplyPoint3x4(piece.vertices[i]));
+                normals.Add(frame.MultiplyVector(piece.normals[i]));
+                coordinates.Add(piece.coordinates[i]);
+            }
+            for (int surface = 0; surface < triangles.Length; surface++)
+            {
+                if (piece.triangles[surface] == null)
+                    continue;
+                var group = triangles[surface] ??= new List<int>();
+                foreach (int index in piece.triangles[surface])
+                    group.Add(start + index);
+            }
+        }
+
         internal Mesh Finish(string name)
         {
             var mesh = new Mesh
