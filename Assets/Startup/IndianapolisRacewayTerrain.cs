@@ -11,7 +11,8 @@ public sealed partial class TrackPreview
             AddIndianapolisRacewayScenery);
 
     private void AddGradedOvalTerrain(Material grassMaterial, string elevationResource, string meshName,
-        Action<IndianapolisTerrainGrid, Material> addScenery = null)
+        Action<IndianapolisTerrainGrid, Material> addScenery = null, bool renderTerrain = true,
+        IReadOnlyList<(Vector3[] Vertices, int[] Triangles, string SourceName)> gradePavement = null)
     {
         var elevations = Resources.Load<TextAsset>(elevationResource);
         if (elevations == null)
@@ -19,29 +20,40 @@ public sealed partial class TrackPreview
 
         var terrain = new IndianapolisTerrainGrid(elevations.bytes);
         Material apronAsphalt = null;
-        foreach (var pavement in GetComponentsInChildren<MeshFilter>())
+        if (gradePavement == null)
         {
-            if (pavement.name is not ("Racing surface" or "Road surface" or "Apron asphalt" or "Flat apron" or
-                "Pit entrance asphalt" or "Pit entrance" or "Pit road asphalt" or "Pit road" or "Pit exit asphalt" or
-                "Pit exit" or "Pit stall working concrete" or AcePitStallDeck or AceEmergencyPavement or AceInfieldPavement) &&
-                !pavement.name.StartsWith("Pit apron frontage asphalt", StringComparison.Ordinal))
-                continue;
-            var mesh = pavement.sharedMesh;
-            if (mesh == null)
-                continue;
-            var vertices = mesh.vertices;
-            var toTrack = transform.worldToLocalMatrix * pavement.transform.localToWorldMatrix;
-            for (int i = 0; i < vertices.Length; i++)
-                vertices[i] = customLayout.ToSourceSpace(toTrack.MultiplyPoint3x4(vertices[i]));
-            if (UsesAceSpeedwayLayout && pavement.name == "Racing surface")
-                terrain.GradeLevelInfield(vertices, definition.layoutPoints[0].elevationMeters);
-            terrain.AddPavement(vertices, mesh.triangles, pavement.name, blendRaisedPavement: UsesAceSpeedwayLayout);
-            if (pavement.name is "Apron asphalt" or "Flat apron")
-                apronAsphalt = pavement.GetComponent<Renderer>().sharedMaterial;
+            foreach (var pavement in GetComponentsInChildren<MeshFilter>())
+            {
+                if (pavement.name is not ("Racing surface" or "Road surface" or "Apron asphalt" or "Flat apron" or
+                    "Pit entrance asphalt" or "Pit entrance" or "Pit road asphalt" or "Pit road" or "Pit exit asphalt" or
+                    "Pit exit" or "Pit stall working concrete" or AcePitStallDeck or AceEmergencyPavement or AceInfieldPavement) &&
+                    !pavement.name.StartsWith("Pit apron frontage asphalt", StringComparison.Ordinal))
+                    continue;
+                var mesh = pavement.sharedMesh;
+                if (mesh == null)
+                    continue;
+                var vertices = mesh.vertices;
+                var toTrack = transform.worldToLocalMatrix * pavement.transform.localToWorldMatrix;
+                for (int i = 0; i < vertices.Length; i++)
+                    vertices[i] = customLayout.ToSourceSpace(toTrack.MultiplyPoint3x4(vertices[i]));
+                if (UsesAceSpeedwayLayout && pavement.name == "Racing surface")
+                    terrain.GradeLevelInfield(vertices, definition.layoutPoints[0].elevationMeters);
+                terrain.AddPavement(vertices, mesh.triangles, pavement.name, blendRaisedPavement: UsesAceSpeedwayLayout);
+                if (pavement.name is "Apron asphalt" or "Flat apron")
+                    apronAsphalt = pavement.GetComponent<Renderer>().sharedMaterial;
+            }
+        }
+        else
+        {
+            foreach (var (vertices, triangles, sourceName) in gradePavement)
+                terrain.AddPavement(vertices, triangles, sourceName);
         }
 
         terrain.BlendPavementEdges();
         addScenery?.Invoke(terrain, apronAsphalt);
+        if (!renderTerrain)
+            return;
+
         var ground = CreateObject(meshName, transform);
         var groundMesh = terrain.BuildMesh(customLayout, meshName);
         roadMeshes.Add(groundMesh);

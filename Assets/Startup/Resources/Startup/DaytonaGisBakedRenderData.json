@@ -1,0 +1,1454 @@
+{
+  "sourceBlend": "Daytona International Speedway - pavement markings.blend",
+  "sourceCommit": "a7173e4b39cb5f90a814cd169289a8b5851a1d20",
+  "captureSha256": "cb5b68bb3b4dbc0a7f26ce3804f8c5287ea6cce76a8404768773f771909edc11",
+  "sourceAxes": "Source X, source Z in Blender Y, elevation in Blender Z",
+  "unityOriginInSourceMetres": [
+    13.043182373046875,
+    3.548126220703125,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 0.9969968795776367,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Daytona GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Concrete pit wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Daytona blaze orange",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Daytona blaze orange"
+    },
+    {
+      "name": "Daytona catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Daytona catch fence cable",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Daytona catch fence mesh",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Daytona catch fence mesh",
+      "capturedBaseTexture": "surface-texture-2.png",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ],
+      "capturedAlphaCutoff": 0.3400000035762787
+    },
+    {
+      "name": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Daytona paint outline black",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Daytona paint outline black"
+    },
+    {
+      "name": "Daytona pavement yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.520995557308197,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Daytona pavement yellow"
+    },
+    {
+      "name": "Daytona restart green",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Daytona restart green"
+    },
+    {
+      "name": "Grass",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Grass",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Infield perimeter wall Turn 1 pit-exit approach 01",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.51491779088974,
+        0.51491779088974,
+        0.4620770514011383,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147,
+      "capturedSourceName": "Infield perimeter wall Turn 1 pit-exit approach 01",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Inner edge",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inner edge",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Lake Lloyd",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.025186847895383835,
+        0.08228269964456558,
+        0.08437620103359222,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.18000000715255737,
+      "capturedSourceName": "Lake Lloyd",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Outside SAFER wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.51491779088974,
+        0.51491779088974,
+        0.4620770514011383,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147,
+      "capturedSourceName": "Outside SAFER wall",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Road surface",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.05448026955127716,
+        0.06301002204418182,
+        0.07818741351366043,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "capturedSourceName": "Road surface",
+      "capturedBaseTexture": "surface-texture-0.png",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Road surface",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 9600
+    },
+    {
+      "name": "Outside track wall",
+      "unitySourceName": "Outside SAFER wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 38400
+    },
+    {
+      "name": "Daytona catch fence mesh",
+      "unitySourceName": "Daytona catch fence mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 43200
+    },
+    {
+      "name": "Daytona catch fence cable",
+      "unitySourceName": "Daytona catch fence cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 19200
+    },
+    {
+      "name": "Daytona catch fence cable.001",
+      "unitySourceName": "Daytona catch fence cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 19200
+    },
+    {
+      "name": "Daytona catch fence cable.002",
+      "unitySourceName": "Daytona catch fence cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 19200
+    },
+    {
+      "name": "Daytona catch fence cable.003",
+      "unitySourceName": "Daytona catch fence cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 19200
+    },
+    {
+      "name": "Daytona catch fence cable.004",
+      "unitySourceName": "Daytona catch fence cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 19200
+    },
+    {
+      "name": "Daytona catch fence posts",
+      "unitySourceName": "Daytona catch fence posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 43700
+    },
+    {
+      "name": "Outer edge",
+      "unitySourceName": "Outer edge",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 9600
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Flat apron",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 9600
+    },
+    {
+      "name": "Start and finish",
+      "unitySourceName": "Start and finish",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 256
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 2040
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 2040
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 320
+    },
+    {
+      "name": "Concrete pit wall",
+      "unitySourceName": "Concrete pit wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall"
+      ],
+      "triangles": 772
+    },
+    {
+      "name": "Daytona infield asphalt",
+      "unitySourceName": "Daytona infield asphalt",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 183630
+    },
+    {
+      "name": "Lake Lloyd",
+      "unitySourceName": "Lake Lloyd",
+      "category": "Water",
+      "castsShadow": false,
+      "materials": [
+        "Lake Lloyd"
+      ],
+      "triangles": 46936
+    },
+    {
+      "name": "Infield perimeter wall Turn 1 pit-exit approach 01",
+      "unitySourceName": "Infield perimeter wall Turn 1 pit-exit approach 01",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 668
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 mesh",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 1260
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 cable",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 564
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 cable.001",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 564
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 cable.002",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 564
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 cable.003",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 564
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 cable.004",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 564
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 01 posts",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 01 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1368
+    },
+    {
+      "name": "Infield perimeter wall Turn 1 pit-exit approach 02",
+      "unitySourceName": "Infield perimeter wall Turn 1 pit-exit approach 02",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 524
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 mesh",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 1170
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 cable",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 524
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 cable.001",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 524
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 cable.002",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 524
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 cable.003",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 524
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 cable.004",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 524
+    },
+    {
+      "name": "Infield fence Turn 1 pit-exit approach 02 posts",
+      "unitySourceName": "Daytona infield catch fence Turn 1 pit-exit approach 02 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1444
+    },
+    {
+      "name": "Infield perimeter wall Turn 1 and Turn 2 retaining wall 03",
+      "unitySourceName": "Infield perimeter wall Turn 1 and Turn 2 retaining wall 03",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 2500
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 mesh",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 5616
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 cable",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2500
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 cable.001",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2500
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 cable.002",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2500
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 cable.003",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2500
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 cable.004",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2500
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 03 posts",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 03 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 6080
+    },
+    {
+      "name": "Infield perimeter wall Turn 1 and Turn 2 retaining wall 04",
+      "unitySourceName": "Infield perimeter wall Turn 1 and Turn 2 retaining wall 04",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 1532
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 mesh",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 3438
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 cable",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1532
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 cable.001",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1532
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 cable.002",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1532
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 cable.003",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1532
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 cable.004",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1532
+    },
+    {
+      "name": "Infield fence Turn 1 and Turn 2 04 posts",
+      "unitySourceName": "Daytona infield catch fence Turn 1 and Turn 2 retaining wall 04 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3952
+    },
+    {
+      "name": "Infield perimeter wall Lake Lloyd backstretch retaining wall 05",
+      "unitySourceName": "Infield perimeter wall Lake Lloyd backstretch retaining wall 05",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 324
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 mesh",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 720
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 cable",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 324
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 cable.001",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 324
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 cable.002",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 324
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 cable.003",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 324
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 cable.004",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 324
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 05 posts",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 05 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 684
+    },
+    {
+      "name": "Infield perimeter wall Lake Lloyd backstretch retaining wall 06",
+      "unitySourceName": "Infield perimeter wall Lake Lloyd backstretch retaining wall 06",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 1092
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 mesh",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 2430
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 cable",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1084
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 cable.001",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1084
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 cable.002",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1084
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 cable.003",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1084
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 cable.004",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1084
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 06 posts",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 06 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2812
+    },
+    {
+      "name": "Infield perimeter wall Lake Lloyd backstretch retaining wall 07",
+      "unitySourceName": "Infield perimeter wall Lake Lloyd backstretch retaining wall 07",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 2188
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 mesh",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 4914
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 cable",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2188
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 cable.001",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2188
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 cable.002",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2188
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 cable.003",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2188
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 cable.004",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 2188
+    },
+    {
+      "name": "Infield fence Lake Lloyd backstretch 07 posts",
+      "unitySourceName": "Daytona infield catch fence Lake Lloyd backstretch retaining wall 07 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 6156
+    },
+    {
+      "name": "Infield perimeter wall Turn 3 and Turn 4 retaining wall 08",
+      "unitySourceName": "Infield perimeter wall Turn 3 and Turn 4 retaining wall 08",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 1204
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 mesh",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 2700
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 cable",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1204
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 cable.001",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1204
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 cable.002",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1204
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 cable.003",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1204
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 cable.004",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 1204
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 08 posts",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 08 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3192
+    },
+    {
+      "name": "Infield perimeter wall Turn 3 and Turn 4 retaining wall 09",
+      "unitySourceName": "Infield perimeter wall Turn 3 and Turn 4 retaining wall 09",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Turn 1 pit-exit approach 01"
+      ],
+      "triangles": 4044
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 mesh",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 mesh",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 8910
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 cable",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3964
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 cable.001",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3964
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 cable.002",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3964
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 cable.003",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3964
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 cable.004",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 cable",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 3964
+    },
+    {
+      "name": "Infield fence Turn 3 and Turn 4 09 posts",
+      "unitySourceName": "Daytona infield catch fence Turn 3 and Turn 4 retaining wall 09 posts",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona infield catch fence Turn 1 pit-exit approach 01 cable"
+      ],
+      "triangles": 9652
+    },
+    {
+      "name": "Daytona GIS terrain",
+      "unitySourceName": "Daytona GIS terrain",
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 737641
+    },
+    {
+      "name": "Daytona yellow-white-yellow apron seam",
+      "unitySourceName": "Daytona yellow-white-yellow apron seam",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Daytona pavement yellow",
+        "Inner edge"
+      ],
+      "triangles": 76800
+    },
+    {
+      "name": "Start and finish apron continuation",
+      "unitySourceName": "Start and finish apron continuation",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 38
+    },
+    {
+      "name": "Start and finish pit road continuation",
+      "unitySourceName": "Start and finish pit road continuation",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 92
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Daytona restart green"
+      ],
+      "triangles": 48
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Daytona restart green"
+      ],
+      "triangles": 48
+    },
+    {
+      "name": "Daytona tri-oval outside lane dashes",
+      "unitySourceName": "Daytona tri-oval outside lane dashes",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 498
+    },
+    {
+      "name": "Daytona choose cone",
+      "unitySourceName": "Daytona choose cone",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Daytona paint outline black",
+        "Daytona blaze orange"
+      ],
+      "triangles": 26
+    },
+    {
+      "name": "Daytona pit timing section lines",
+      "unitySourceName": "Daytona pit timing section lines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 572
+    },
+    {
+      "name": "Daytona pit travel lane divider dashes",
+      "unitySourceName": "Daytona pit travel lane divider dashes",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 376
+    },
+    {
+      "name": "Daytona pit entrance yellow edge lines",
+      "unitySourceName": "Daytona pit entrance yellow edge lines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Daytona pavement yellow"
+      ],
+      "triangles": 514
+    },
+    {
+      "name": "Daytona pit exit yellow edge lines",
+      "unitySourceName": "Daytona pit exit yellow edge lines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Daytona pavement yellow"
+      ],
+      "triangles": 1318
+    },
+    {
+      "name": "Le Mans chicane left white edge",
+      "unitySourceName": "Le Mans chicane left white edge",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 4348
+    },
+    {
+      "name": "Le Mans chicane right white edge",
+      "unitySourceName": "Le Mans chicane right white edge",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 2576
+    }
+  ],
+  "duplicateTrianglesRemoved": {
+    "Daytona GIS terrain": 6
+  }
+}

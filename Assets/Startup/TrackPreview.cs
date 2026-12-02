@@ -983,6 +983,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             NorthWilkesboroTrackId => AddImportedTrackGeometry("NorthWilkesboroSpeedway"),
             IndianapolisBakedTrackId => AddIndianapolisBakedVenue(grass),
             AceSpeedwayBakedTrackId => AddAceSpeedwayBakedVenue(grass),
+            DaytonaGisPrototypeId => AddDaytonaBakedVenue(grass, road),
             _ => false
         });
         bool usesBankedOvalGeometry = UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
@@ -1026,6 +1027,14 @@ public sealed partial class TrackPreview : MonoBehaviour
                 }
             }
         }
+        else if (daytonaGisPrototype)
+        {
+            // Reproduce the graded surface inputs for live building and vehicle placement.
+            // The FBX supplies the visible roads.
+            Ring("Road surface", -roadHalfWidth, roadHalfWidth, 0f, racingSurface);
+            if (System.Array.Exists(track.layoutPoints, point => point.apronWidthMeters > 0f))
+                Ring("Flat apron", 0f, 0f, 0f, road, apron: true);
+        }
         AddDashedLaneMarkings(finishDistance, curb);
         if (track.pitRoad?.enabled == true && customLayout != null)
             DrawPitRoad(track.pitRoad, road, curb);
@@ -1043,15 +1052,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesIndianapolisProceduralGeometry)
             AddIndianapolisTerrain(grass);
         else if (daytonaGisPrototype)
-            AddGradedOvalTerrain(grass, "Startup/DaytonaGisTerrain", "Daytona GIS terrain", (terrain, asphalt) =>
-            {
-                AddDaytonaInfield(terrain, asphalt);
-                AddDaytonaInfieldWalls(terrain);
-                AddDaytonaRoadCourseBarriers(terrain);
-                AddDaytonaGarages(terrain);
-                AddDaytonaInfieldBuildings(terrain);
-                AddDaytonaGrandstands(terrain);
-            });
+            AddDaytonaTerrainAndScenery(grass, road);
         else if (UsesAceSpeedwayLayout && !importedTrackGeometry)
             AddGradedOvalTerrain(grass, "Startup/AceSpeedwayTerrain", "Ace procedural terrain",
                 (terrain, _) =>
@@ -7253,6 +7254,11 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void AddRoadMesh(string objectName, Material material, Vector3[] vertices, int[] triangles, Vector2[] uv = null,
         bool castShadows = true)
     {
+        if (daytonaBakedGradePavement != null && IsDaytonaGradePavement(objectName))
+        {
+            daytonaBakedGradePavement.Add((System.Array.ConvertAll(vertices, customLayout.ToSourceSpace), triangles, objectName));
+            return;
+        }
         RecordTrackGrassPavement(objectName, vertices, triangles);
         var mesh = new Mesh { name = objectName };
         if (vertices.Length > ushort.MaxValue)
@@ -7980,7 +7986,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             return;
 
         if (definition.id == DaytonaGisPrototypeId)
-            DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd, startFraction: 0f, endFraction: 1f);
+        {
+            if (importedTrackGeometry)
+                RegisterSharedInfieldWall(0f, 1f);
+            else
+                DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd, startFraction: 0f, endFraction: 1f);
+        }
         else if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
             AddInfieldGarageSite(spline, pit.widthMeters, roadStart, roadEnd);
         else if (definition.id != BristolTrackId && !importedTrackGeometry && !UsesWatkinsGlenGeometry &&
@@ -8567,7 +8578,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
         if (bristolConnector)
             bristolConnectorVertices[spline] = vertices;
-        if (!importedTrackGeometry || definition.id == CoronadoTrackId)
+        if (!importedTrackGeometry || definition.id == CoronadoTrackId || daytonaBakedGradePavement != null)
         {
             if (definition.id == CharlotteTrackId && useDrivingPath)
                 vertices = ClipCharlottePitApron(vertices, triangles);

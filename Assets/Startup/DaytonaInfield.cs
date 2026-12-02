@@ -8,7 +8,7 @@ public sealed partial class TrackPreview
     private const string DaytonaInfieldAsphalt = "Daytona infield asphalt";
     private const string DaytonaInfieldAsphaltPads = "Daytona infield asphalt pads";
 
-    private void AddDaytonaInfield(IndianapolisTerrainGrid terrain, Material apronAsphalt)
+    private void AddDaytonaInfield(IndianapolisTerrainGrid terrain, Material apronAsphalt, bool renderPavement = true)
     {
         var asset = Resources.Load<TextAsset>("Startup/DaytonaGisInfield");
         if (asset == null || apronAsphalt == null)
@@ -27,9 +27,6 @@ public sealed partial class TrackPreview
             throw new InvalidDataException("Daytona GIS infield data has an invalid header.");
 
         float waterLevel = reader.ReadSingle();
-        var water = MakeMaterial(new Color32(44, 81, 82, 255));
-        water.SetFloat("_Smoothness", .82f);
-
         var asphaltSurface = ReadSurface(DaytonaInfieldAsphalt, graded: format == gradedPavementFormat);
         var asphaltPads = format == splitPavementFormat ? ReadSurface(DaytonaInfieldAsphaltPads) : default;
         var lakeSurface = ReadSurface("Lake Lloyd", waterLevel);
@@ -42,7 +39,11 @@ public sealed partial class TrackPreview
         if (format == splitPavementFormat)
             terrain.AddDrapedPavement(asphaltPads.Vertices, asphaltPads.Triangles);
         terrain.BlendPavementEdges();
+        if (!renderPavement)
+            return;
 
+        var water = MakeMaterial(new Color32(44, 81, 82, 255));
+        water.SetFloat("_Smoothness", .82f);
         AddSurface(DaytonaInfieldAsphalt, apronAsphalt, asphaltSurface);
         if (format == splitPavementFormat)
             AddSurface(DaytonaInfieldAsphaltPads, apronAsphalt, asphaltPads);

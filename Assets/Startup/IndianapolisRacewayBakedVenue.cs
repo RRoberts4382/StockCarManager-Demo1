@@ -170,7 +170,8 @@ public sealed partial class TrackPreview
         "Ace Speedway baked venue", "Ace Speedway import orientation", grass);
 
     private bool AddBakedOvalVenue(string resource, string venueName, string orientationName, Material grass,
-        string grandstandName = null, Action<IndianapolisBakedBuilding[]> addBuildings = null)
+        string grandstandName = null, Action<IndianapolisBakedBuilding[]> addBuildings = null,
+        Action<MeshRenderer, BakedOvalMesh> configureRenderer = null)
     {
         var model = Resources.Load<GameObject>(resource);
         var manifest = Resources.Load<TextAsset>(resource + "RenderData");
@@ -237,8 +238,18 @@ public sealed partial class TrackPreview
             palette.Add(finish.name, paint);
         }
 
+        // JsonUtility can leave an empty object for an omitted inline section.
+        var detailResources = layout.detailProps;
+        bool hasDetailModels = !string.IsNullOrWhiteSpace(detailResources?.models);
+        bool hasDetailPlacements = !string.IsNullOrWhiteSpace(detailResources?.placements);
+        if (hasDetailModels != hasDetailPlacements)
+        {
+            Debug.LogError($"{venueName} must specify both a track detail model library and a placement asset.", this);
+            return false;
+        }
+
         BakedTrackDetailPlacement detailPlacement = null;
-        if (layout.detailProps != null)
+        if (hasDetailModels)
         {
             var bakedNames = new HashSet<string>(StringComparer.Ordinal);
             foreach (var entry in layout.renderers)
@@ -246,8 +257,8 @@ public sealed partial class TrackPreview
             try
             {
                 detailPlacement = BakedTrackDetailPlacement.Read(
-                    Resources.Load<TextAsset>(layout.detailProps.models),
-                    Resources.Load<TextAsset>(layout.detailProps.placements), palette, bakedNames);
+                    Resources.Load<TextAsset>(detailResources.models),
+                    Resources.Load<TextAsset>(detailResources.placements), palette, bakedNames);
             }
             catch (Exception ex) when (ex is IOException || ex is InvalidDataException)
             {
@@ -302,6 +313,7 @@ public sealed partial class TrackPreview
                     Debug.LogError($"{venueName} mesh {renderer.name} has an unmapped finish {slot?.name}.", this);
             }
             renderer.sharedMaterials = slots;
+            configureRenderer?.Invoke(renderer, mesh);
         }
 
 

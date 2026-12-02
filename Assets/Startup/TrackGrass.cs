@@ -63,6 +63,14 @@ public sealed partial class TrackPreview
 
     private void RecordBakedOvalGrass(MeshRenderer renderer, int slot, BakedOvalMesh entry, string finish)
     {
+        if (definition.id == DaytonaGisPrototypeId)
+        {
+            if (finish == "Grass" && entry.category == "Terrain")
+                bakedTrackGrassSlots.Add((renderer, slot));
+            else if (IsDaytonaBakedAsphalt(entry.unitySourceName))
+                RecordTrackGrassMesh(renderer, slot, entry.unitySourceName == "Road surface", bakedTrackGrassPaving);
+            return;
+        }
         if (entry.category == "Terrain" && finish == "Grass")
         {
             bakedTrackGrassSlots.Add((renderer, slot));
