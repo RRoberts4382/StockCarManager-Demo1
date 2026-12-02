@@ -63,6 +63,14 @@ public sealed partial class TrackPreview
 
     private void RecordBakedOvalGrass(MeshRenderer renderer, int slot, BakedOvalMesh entry, string finish)
     {
+        if (definition.id == TalladegaPracticeTrackId)
+        {
+            if (finish == "Grass" && entry.category == "Terrain")
+                bakedTrackGrassSlots.Add((renderer, slot));
+            else if (IsTalladegaBakedAsphalt(entry.unitySourceName))
+                RecordTrackGrassMesh(renderer, slot, entry.unitySourceName == "Road surface", bakedTrackGrassPaving);
+            return;
+        }
         if (definition.id == DaytonaGisPrototypeId)
         {
             if (finish == "Grass" && entry.category == "Terrain")
@@ -200,6 +208,11 @@ public sealed partial class TrackPreview
         material.SetTexture("_GroundMask", bakedInfieldGrassMask);
         material.SetVector("_GroundMaskBounds", bounds);
         materials.Add(material);
+
+        // The graded strips sit on the procedural base plane, which also covers
+        // exposed infield interior. Use one infield-only mask on both surfaces.
+        if (UsesTalladegaBakedVenue && grassGround.TryGetComponent<MeshRenderer>(out var baseRenderer))
+            baseRenderer.sharedMaterial = material;
 
         foreach (var (renderer, slot) in bakedTrackGrassSlots)
         {

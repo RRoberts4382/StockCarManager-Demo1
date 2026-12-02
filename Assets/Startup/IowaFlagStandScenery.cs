@@ -153,7 +153,8 @@ public sealed partial class TrackPreview
             fascia.Box(new Vector3(0f, y, front + .017f), new Vector3(3.19f, .022f, .018f), Quaternion.identity, Part.Metal);
         IowaFlagStandMesh("Iowa flag stand fascia", stand, fascia, paint);
 
-        var trackLogo = UsesWatkinsGlenGeometry ? Resources.Load<Texture2D>("Startup/WatkinsGlenFlagStandLogo") : null;
+        var trackLogo = UsesWatkinsGlenGeometry ? Resources.Load<Texture2D>("Startup/WatkinsGlenFlagStandLogo") :
+            UsesTalladegaBakedVenue ? Resources.Load<Texture2D>("Startup/TalladegaFlagStandLogo") : null;
         if (trackLogo != null)
         {
             var logo = CreateObject(venue + " flag stand logo", stand);
@@ -207,7 +208,7 @@ public sealed partial class TrackPreview
         text.fontSize = 90;
         text.characterSize = 1f;
         text.color = new Color32(247, 247, 234, 255);
-        text.text = (definition.id == IndianapolisBakedTrackId ? venue : definition.name).ToUpperInvariant();
+        text.text = (definition.id == IndianapolisBakedTrackId || UsesTalladegaBakedVenue ? venue : definition.name).ToUpperInvariant();
         var renderer = label.GetComponent<MeshRenderer>();
         renderer.sharedMaterial = GetCarDecalMaterial(font);
         Vector3 dimensions = renderer.localBounds.size;

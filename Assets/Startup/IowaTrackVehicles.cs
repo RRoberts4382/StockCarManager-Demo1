@@ -171,17 +171,20 @@ public sealed partial class TrackPreview
         private const int TailLight = 11;
         private readonly List<Vector3> vertices = new List<Vector3>();
         private readonly List<int>[] triangles = new List<int>[12];
-        private readonly System.Random appearance = new System.Random(35187);
+        private readonly System.Random appearance;
         private Vector3 origin;
         private Quaternion rotation;
 
-        internal IowaRvMesh()
+        internal IowaRvMesh(int seed = 35187)
         {
+            appearance = new System.Random(seed);
             for (int i = 0; i < triangles.Length; i++)
                 triangles[i] = new List<int>();
         }
 
-        internal IowaParkingSpace? AddRv(IowaVehicleSite site, Vector3 position, Quaternion heading, float yaw)
+        internal IowaParkingSpace? AddRv(IowaVehicleSite site, Vector3 position, Quaternion heading, float yaw,
+            Action<IowaParkingSpace, float, float> placeRoofDeck = null,
+            Action<IowaParkingSpace, Bounds> placeRearBanner = null)
         {
             int style = appearance.Next(3);
             int body = appearance.Next(4);
@@ -204,16 +207,23 @@ public sealed partial class TrackPreview
 
             origin = space.Center;
             rotation = space.Heading;
+            placeRoofDeck?.Invoke(space, top, halfLength);
+            const float bodyBottom = .68f;
+            const float rearWindowDepth = .025f;
+            float bodyTop = top - .12f;
+            placeRearBanner?.Invoke(space, new Bounds(
+                new Vector3(0f, (bodyBottom + bodyTop) * .5f, -halfLength - rearWindowDepth),
+                new Vector3(halfWidth * 2f, bodyTop - bodyBottom, 0f)));
             float bodyFront = style == 2 ? halfLength : halfLength - .70f;
 
-            Box(-halfWidth, .68f, -halfLength, halfWidth, top - .12f, bodyFront, body);
-            Box(-halfWidth + .04f, top - .12f, -halfLength + .09f, halfWidth - .04f, top, bodyFront - .09f, body);
+            Box(-halfWidth, bodyBottom, -halfLength, halfWidth, bodyTop, bodyFront, body);
+            Box(-halfWidth + .04f, bodyTop, -halfLength + .09f, halfWidth - .04f, top, bodyFront - .09f, body);
             Box(-halfWidth - .015f, 1.10f, -halfLength, halfWidth + .015f, 1.31f, bodyFront, accent);
             Box(-halfWidth - .015f, 1.63f, -halfLength, halfWidth + .015f, 1.83f, bodyFront, accent);
             Box(-halfWidth + .04f, .53f, -halfLength - .08f, halfWidth - .04f, .74f, -halfLength, Metal);
             Box(-.42f, top, -1.45f, .42f, top + .22f, -.53f, Metal);
             Box(-.27f, top, 1.13f, .27f, top + .10f, 1.67f, Glass);
-            Box(-.73f, 2.04f, -halfLength - .025f, .73f, 2.62f, -halfLength, Glass);
+            Box(-.73f, 2.04f, -halfLength - rearWindowDepth, .73f, 2.62f, -halfLength, Glass);
             for (int side = -1; side <= 1; side += 2)
             {
                 float inside = side * (halfWidth - .025f);

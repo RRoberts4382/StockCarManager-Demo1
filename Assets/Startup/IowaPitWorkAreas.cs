@@ -116,15 +116,22 @@ public sealed partial class TrackPreview
         int carNumber, int team, int count, Material paint, Material concrete, bool compact)
     {
         var worldForward = transform.TransformDirection(facing * Vector3.forward);
-        float rear = 0f;
+        float rear = 0f, front = 0f;
         foreach (var renderer in boxRenderers)
-            rear = Mathf.Min(rear, Vector3.Dot(renderer.bounds.center - box.position, worldForward) -
-                ProjectPitRendererExtent(renderer, worldForward));
+        {
+            float along = Vector3.Dot(renderer.bounds.center - box.position, worldForward);
+            float extent = ProjectPitRendererExtent(renderer, worldForward);
+            rear = Mathf.Min(rear, along - extent);
+            front = Mathf.Max(front, along + extent);
+        }
 
+        bool talladega = UsesTalladegaBakedVenue;
         string venue = compact ? definition.name : VenueSceneryName;
         var work = CreateObject($"{venue} pit work area No. {carNumber}", teamPitBoxes.transform);
         var point = box.localPosition;
-        if (!compact)
+        if (talladega)
+            point.y = TalladegaDetailGrade(point);
+        else if (!compact)
             point.y = .02f;
         work.transform.SetLocalPositionAndRotation(point, facing);
         if (concrete != null)
@@ -149,8 +156,11 @@ public sealed partial class TrackPreview
         float swap = random.Next(2) == 0 ? 1f : -1f;
         float sideCrewOffset = compact ? 1f : 2.67f;
         float sideCrewRow = compact ? rear - .8f : 0f;
-        Crew(new Vector3(-sideCrewOffset * swap, 0f, sideCrewRow - .01f + Offset(.27f)), 0, Offset(33f));
-        var helper = new Vector3(sideCrewOffset * swap, 0f, sideCrewRow - .13f + Offset(.21f));
+        Vector3 lead = talladega ? Take(random.Next(available)) :
+            new Vector3(-sideCrewOffset * swap, 0f, sideCrewRow - .01f + Offset(.27f));
+        Crew(lead, 0, Offset(33f));
+        var helper = talladega ? Take(random.Next(available)) :
+            new Vector3(sideCrewOffset * swap, 0f, sideCrewRow - .13f + Offset(.21f));
         Crew(helper, 1, Towards(helper, tires));
         Vector3 changer = Near(tires);
         Crew(changer, 2, Towards(changer, tires));
@@ -166,6 +176,8 @@ public sealed partial class TrackPreview
         if (random.Next(3) != 0)
             mesh.NitrogenBottle(Take(random.Next(available)), Turn(Offset(80f)));
         mesh.FuelCan(Take(random.Next(available)), Turn(Offset(90f)));
+        if (talladega && random.Next(3) == 0)
+            Crew(new Vector3(Offset(.64f), 0f, front + .64f + Offset(.20f)), 0, 165f + Offset(38f));
 
         Mesh combined = mesh.Build(work.name, team, count);
         roadMeshes.Add(combined);
@@ -182,7 +194,7 @@ public sealed partial class TrackPreview
         {
             Vector3 result = spots[index];
             spots[index] = spots[--available];
-            return result;
+            return Floor(result);
         }
 
         Vector3 Near(Vector3 target)
@@ -201,12 +213,22 @@ public sealed partial class TrackPreview
             return Take(selected);
         }
 
+        Vector3 Floor(Vector3 position)
+        {
+            if (talladega)
+            {
+                Vector3 sample = point + facing * new Vector3(position.x, 0f, position.z);
+                position.y = TalladegaDetailGrade(sample) - point.y;
+            }
+            return position;
+        }
+
         void Crew(Vector3 position, int pose, float yaw)
         {
             float scale = 1f + Offset(.055f);
             int skin = random.Next(3);
             if (!soloTestSession)
-                AddIowaPitCrewFigure(mesh, position, yaw, pose, scale, skin);
+                AddIowaPitCrewFigure(mesh, Floor(position), yaw, pose, scale, skin);
         }
     }
 

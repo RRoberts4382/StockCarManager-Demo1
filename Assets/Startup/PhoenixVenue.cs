@@ -12,6 +12,7 @@ public sealed partial class TrackPreview
         WatkinsGlenTrackId => "Watkins Glen",
         LasVegasTrackId => "Las Vegas",
         DoverTrackId => DoverVenueName,
+        TalladegaPracticeTrackId => "Talladega Superspeedway",
         RiversideModelledTrackId => "Riverside",
         MichiganTrackId => "Michigan",
         RichmondTrackId => "Richmond",

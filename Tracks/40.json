@@ -1,6 +1,6 @@
 {
   "id": 40,
-  "name": "Talladega Superspeedway (GIS Practice)",
+  "name": "Talladega Superspeedway",
   "location": {
     "city": "Lincoln",
     "state": "AL"
@@ -11,12 +11,11 @@
   "minorStyle": "Tri-Oval",
   "surface": "Asphalt",
   "restrictorPlate": true,
-  "practicePrototype": true,
-  "allowPrototypeTestRace": true,
   "widthMeters": 14.6304,
   "dashedLaneMarkings": 2,
   "pitStalls": 40,
   "raceLaps": 188,
+  "raceStageLaps": [98, 45, 45],
   "cautionSpeedMph": 70,
   "banking": {
     "turns12": 33.0,

@@ -11,11 +11,13 @@ internal static class GrandstandMeshBuilder
     {
         internal readonly Vector3 First;
         internal readonly int Count;
+        internal readonly float Spacing;
 
-        internal SeatStrip(Vector3 first, int count)
+        internal SeatStrip(Vector3 first, int count, float spacing = SeatSpacing)
         {
             First = first;
             Count = count;
+            Spacing = spacing;
         }
     }
 

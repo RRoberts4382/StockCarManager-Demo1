@@ -10,7 +10,10 @@ public sealed partial class TrackPreview
     private bool daytonaHaulerNoseForward;
     private readonly Dictionary<Texture2D, Material> daytonaHaulerDecalMaterials = new();
 
-    private void AddDaytonaGarageHaulers(IndianapolisTerrainGrid terrain, DaytonaGarageHauler[] haulers)
+    private void AddDaytonaGarageHaulers(IndianapolisTerrainGrid terrain, DaytonaGarageHauler[] haulers) =>
+        AddOvalGarageHaulers(haulers, point => DaytonaDetailGrade(terrain, point), "Daytona");
+
+    private void AddOvalGarageHaulers(DaytonaGarageHauler[] haulers, Func<Vector3, float> heightAt, string venue)
     {
         if (haulers == null || haulers.Length == 0)
             return;
@@ -18,18 +21,18 @@ public sealed partial class TrackPreview
         var prefab = Resources.Load<GameObject>("Startup/RaceHauler");
         if (prefab == null)
         {
-            Debug.LogWarning("Daytona garage parking could not load the race hauler model.", this);
+            Debug.LogWarning(venue + " garage parking could not load the race hauler model.", this);
             return;
         }
 
-        var group = CreateObject("Daytona garage haulers", transform).transform;
+        var group = CreateObject(venue + " garage haulers", transform).transform;
         var firstHauler = Instantiate(prefab, group, false).transform;
         var tractor = firstHauler.Find("Tractor")?.GetComponent<Renderer>();
         var trailer = firstHauler.Find("Trailer")?.GetComponent<Renderer>();
         var wheels = firstHauler.Find("Wheels")?.GetComponent<Renderer>();
         if (tractor == null || trailer == null || wheels == null)
         {
-            Debug.LogWarning("Daytona garage parking requires the race hauler tractor, trailer, and wheels.", this);
+            Debug.LogWarning(venue + " garage parking requires the race hauler tractor, trailer, and wheels.", this);
             Destroy(group.gameObject);
             return;
         }
@@ -44,7 +47,7 @@ public sealed partial class TrackPreview
 
         venueHaulers = new Transform[haulers.Length];
         venueGuestHaulerPaint = new (Color32, Color32)[haulers.Length];
-        var random = new System.Random(DaytonaGisPrototypeId);
+        var random = new System.Random(45);
         var paint = new MaterialPropertyBlock();
         for (int i = 0; i < haulers.Length; i++)
         {
@@ -56,7 +59,7 @@ public sealed partial class TrackPreview
             SeatOnPavement(hauler, center, heading);
             foreach (var child in hauler.GetComponentsInChildren<Transform>(true))
                 child.gameObject.layer = PreviewLayer;
-            hauler.name = $"Daytona garage hauler {i + 1:00}";
+            hauler.name = $"{venue} garage hauler {i + 1:00}";
             venueHaulers[i] = hauler;
             var guestPaint = (HoodAndTrunk: RandomHaulerPaint(random), RoofAndSides: RandomHaulerPaint(random));
             venueGuestHaulerPaint[i] = guestPaint;
@@ -80,10 +83,10 @@ public sealed partial class TrackPreview
                 new Vector3(axle.min.x, wheelBounds.min.y, axle.max.z),
                 new Vector3(axle.max.x, wheelBounds.min.y, axle.max.z)
             };
-            float leftBack = HeightAt(nominal + yaw * contact[0]);
-            float rightBack = HeightAt(nominal + yaw * contact[1]);
-            float leftFront = HeightAt(nominal + yaw * contact[2]);
-            float rightFront = HeightAt(nominal + yaw * contact[3]);
+            float leftBack = heightAt(nominal + yaw * contact[0]);
+            float rightBack = heightAt(nominal + yaw * contact[1]);
+            float leftFront = heightAt(nominal + yaw * contact[2]);
+            float rightFront = heightAt(nominal + yaw * contact[3]);
             float rise = (.5f * (leftFront + rightFront - leftBack - rightBack)) / axle.size.z;
             float crossfall = (.5f * (rightBack + rightFront - leftBack - leftFront)) / axle.size.x;
             Vector3 forward = yaw * Vector3.forward + Vector3.up * rise;
@@ -94,16 +97,10 @@ public sealed partial class TrackPreview
             foreach (Vector3 point in contact)
             {
                 Vector3 offset = rotation * point;
-                support = Mathf.Max(support, HeightAt(position + offset) - offset.y);
+                support = Mathf.Max(support, heightAt(position + offset) - offset.y);
             }
             position.y = support;
             hauler.SetLocalPositionAndRotation(position, rotation);
-        }
-
-        float HeightAt(Vector3 trackPoint)
-        {
-            Vector3 source = customLayout.ToSourceSpace(trackPoint);
-            return terrain.FinishedSurfaceHeightAt(source.x, source.z);
         }
     }
 
@@ -122,11 +119,12 @@ public sealed partial class TrackPreview
         return bounds;
     }
 
-    private void PaintDaytonaGarageHaulers(CarSimulationContext context, string seriesId)
+    private void PaintOvalGarageHaulers(CarSimulationContext context, string seriesId)
     {
-        if (venueHaulers == null || definition.id != DaytonaGisPrototypeId)
+        if (venueHaulers == null)
             return;
 
+        string venue = UsesTalladegaBakedVenue ? "Talladega" : "Daytona";
         var teamNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var teams = context.Cars.Select((entry, slot) => (Entry: entry, Slot: slot))
             .Where(item => item.Entry != null)
@@ -142,8 +140,8 @@ public sealed partial class TrackPreview
             var colors = entry == null ? venueGuestHaulerPaint[i]
                 : entry.teamPaint ?? entry.car?.Paint ?? TeamLivery(entry.carNumber);
             Color roofColor = Color.Lerp(colors.RoofAndSides, colors.HoodAndTrunk, .35f);
-            hauler.name = entry == null ? $"Daytona garage guest hauler {i + 1:00}"
-                : $"Daytona garage hauler No. {entry.DisplayCarNumber}";
+            hauler.name = entry == null ? $"{venue} garage guest hauler {i + 1:00}"
+                : $"{venue} garage hauler No. {entry.DisplayCarNumber}";
             PaintHauler(hauler, colors, roofColor, paint);
 
             var roofArt = hauler.Find("Trailer roof artwork");

@@ -17,6 +17,12 @@ public sealed partial class TrackPreview
         const float wallHeight = 1.10f;
         float inside = customLayout.InsideSign;
         float[] gradeSteps = { 0f, .06f, .15f, .30f, .50f, .75f, 1f };
+        if (UsesTalladegaBakedVenue)
+        {
+            AddTalladegaInfield(asphalt, ground, null);
+            AddTalladegaGrandstands(OutsideGroundHeight, wallSetback);
+            return;
+        }
         string[] pitNames = { "Pit entrance", "Pit road", "Pit exit" };
         var paving = new TalladegaPaving();
         var pitPaving = new TalladegaPaving();
@@ -101,7 +107,24 @@ public sealed partial class TrackPreview
             AddAsphaltTaper("Turn 4 taper", turnFourEnd, downstream: false);
             AddAsphaltTaper("Turn 1 taper", turnOneStart, downstream: true);
         }
+        AddTalladegaInfield(asphalt, ground, mergeCutout);
         AddGrades();
+        AddTalladegaGrandstands(OutsideGroundHeight, wallSetback);
+
+        float OutsideGroundHeight(float station, float offset)
+        {
+            float edgeHeight = Boundary(station, -inside).Point.y;
+            float fraction = Mathf.Clamp01(offset / outerShoulder);
+            int upper = 1;
+            while (upper < gradeSteps.Length - 1 && fraction > gradeSteps[upper])
+                upper++;
+            return Mathf.Lerp(GradeHeight(edgeHeight, gradeSteps[upper - 1]),
+                GradeHeight(edgeHeight, gradeSteps[upper]),
+                Mathf.InverseLerp(gradeSteps[upper - 1], gradeSteps[upper], fraction));
+        }
+
+        float GradeHeight(float edgeHeight, float fraction) =>
+            Mathf.SmoothStep(edgeHeight - .012f, ground + .004f, fraction);
 
         Mesh FindMesh(string name) => transform.Find(name)?.GetComponent<MeshFilter>().sharedMesh;
 
@@ -122,7 +145,7 @@ public sealed partial class TrackPreview
             {
                 float step = gradeSteps[j];
                 Vector3 point = edge[i] + outward[i] * (width * step);
-                point.y = Mathf.SmoothStep(edge[i].y - .012f, ground + .004f, step);
+                point.y = GradeHeight(edge[i].y, step);
                 if (trimAgainstPavement)
                     point.y = paving.LimitHeight(point);
                 vertices[i * columns + j] = point;
@@ -460,23 +483,23 @@ public sealed partial class TrackPreview
                 Vector3 right = vertices[i - 1];
                 Vector3 nextLeft = vertices[i];
                 Vector3 nextRight = vertices[i + columns - 1];
-                Add(left, nextLeft, right);
-                Add(right, nextLeft, nextRight);
+                AddTriangle(left, nextLeft, right);
+                AddTriangle(right, nextLeft, nextRight);
             }
+        }
 
-            void Add(Vector3 a, Vector3 b, Vector3 c)
-            {
-                double area = Side(a, b, c);
-                if (System.Math.Abs(area) < .00001)
-                    return;
-                if (area < 0f)
-                    (b, c) = (c, b);
-                var triangleBounds = PlanBounds(a, b, c);
-                bounds = footprint.Count == 0 ? triangleBounds : Rect.MinMaxRect(
-                    Mathf.Min(bounds.xMin, triangleBounds.xMin), Mathf.Min(bounds.yMin, triangleBounds.yMin),
-                    Mathf.Max(bounds.xMax, triangleBounds.xMax), Mathf.Max(bounds.yMax, triangleBounds.yMax));
-                footprint.Add((a, b, c, triangleBounds));
-            }
+        internal void AddTriangle(Vector3 a, Vector3 b, Vector3 c)
+        {
+            double area = Side(a, b, c);
+            if (System.Math.Abs(area) < .00001)
+                return;
+            if (area < 0f)
+                (b, c) = (c, b);
+            var triangleBounds = PlanBounds(a, b, c);
+            bounds = footprint.Count == 0 ? triangleBounds : Rect.MinMaxRect(
+                Mathf.Min(bounds.xMin, triangleBounds.xMin), Mathf.Min(bounds.yMin, triangleBounds.yMin),
+                Mathf.Max(bounds.xMax, triangleBounds.xMax), Mathf.Max(bounds.yMax, triangleBounds.yMax));
+            footprint.Add((a, b, c, triangleBounds));
         }
 
         internal void Clip(ref Vector3[] vertices, ref List<int> triangles)
@@ -628,11 +651,14 @@ public sealed partial class TrackPreview
         private static Vector2Int Cell(float x, float z) =>
             new(Mathf.FloorToInt(x / CellSize), Mathf.FloorToInt(z / CellSize));
 
-        internal void Add(Mesh mesh)
+        internal void Add(Mesh mesh, Matrix4x4? meshToTrack = null)
         {
             if (mesh == null)
                 return;
             var vertices = mesh.vertices;
+            if (meshToTrack is Matrix4x4 matrix)
+                for (int i = 0; i < vertices.Length; i++)
+                    vertices[i] = matrix.MultiplyPoint3x4(vertices[i]);
             var triangles = mesh.triangles;
             for (int i = 0; i < triangles.Length; i += 3)
             {
@@ -652,11 +678,17 @@ public sealed partial class TrackPreview
             }
         }
 
-        internal float LimitHeight(Vector3 point, float clearance = .018f)
+        internal float LimitHeight(Vector3 point, float clearance = .018f) =>
+            Mathf.Min(point.y, Height(point, findHighest: false) - clearance);
+
+        internal float SurfaceHeight(Vector3 point, float fallback) =>
+            Mathf.Max(fallback, Height(point, findHighest: true));
+
+        private float Height(Vector3 point, bool findHighest)
         {
+            float height = findHighest ? float.NegativeInfinity : float.PositiveInfinity;
             if (!cells.TryGetValue(Cell(point.x, point.z), out var faces))
-                return point.y;
-            float height = point.y;
+                return height;
             foreach (var (a, b, c) in faces)
             {
                 float area = Cross(b - a, c - a);
@@ -665,7 +697,10 @@ public sealed partial class TrackPreview
                 float u = Cross(point - a, c - a) / area;
                 float v = Cross(b - a, point - a) / area;
                 if (u >= 0f && v >= 0f && u + v <= 1f)
-                    height = Mathf.Min(height, a.y + u * (b.y - a.y) + v * (c.y - a.y) - clearance);
+                {
+                    float faceHeight = a.y + u * (b.y - a.y) + v * (c.y - a.y);
+                    height = findHighest ? Mathf.Max(height, faceHeight) : Mathf.Min(height, faceHeight);
+                }
             }
             return height;
         }

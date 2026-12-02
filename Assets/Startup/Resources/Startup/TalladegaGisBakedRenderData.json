@@ -1,0 +1,761 @@
+{
+  "sourceBlend": "Talladega Superspeedway - pavement markings.blend",
+  "sourceCommit": "58aba4646599f09f47a8e47c2d625c18733fcf10",
+  "captureSha256": "844fa153a26efb7ea43b936a53872c5821898058e6f058958240575cf5a8271b",
+  "sourceAxes": "Source X, source Z in Blender Y, elevation in Blender Z",
+  "unityOriginInSourceMetres": [
+    51.45477294921875,
+    -25.234481811523438,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 1.00457763671875,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Talladega GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Concrete pit wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Grass",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Grass",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Inner edge",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inner edge",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Road surface",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Road surface",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Talladega blaze orange",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Talladega blaze orange"
+    },
+    {
+      "name": "Talladega outside wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.51491779088974,
+        0.51491779088974,
+        0.4620770514011383,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147,
+      "capturedSourceName": "Talladega outside wall",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Talladega outside wall catch fence",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Talladega outside wall catch fence",
+      "capturedBaseTexture": "surface-texture-4.png",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ],
+      "capturedAlphaCutoff": 0.3400000035762787
+    },
+    {
+      "name": "Talladega outside wall catch fence posts",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.33245158195495605,
+        0.3515326976776123,
+        0.3613068759441376,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.550000011920929,
+      "roughness": 0.5699999928474426,
+      "capturedSourceName": "Talladega outside wall catch fence posts",
+      "capturedTextureScale": [
+        1.0,
+        1.0
+      ],
+      "capturedTextureOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Talladega paint outline black",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Talladega paint outline black"
+    },
+    {
+      "name": "Talladega pavement yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.520995557308197,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Talladega pavement yellow"
+    },
+    {
+      "name": "Talladega restart green",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295,
+      "capturedSourceName": "Talladega restart green"
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Road surface",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 9600
+    },
+    {
+      "name": "Outer edge",
+      "unitySourceName": "Outer edge",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 9600
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Flat apron",
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 9600
+    },
+    {
+      "name": "Start and finish",
+      "unitySourceName": "Start and finish",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 256
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 2040
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 2021
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 320
+    },
+    {
+      "name": "Concrete pit wall",
+      "unitySourceName": "Concrete pit wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall"
+      ],
+      "triangles": 772
+    },
+    {
+      "name": "Talladega outside wall",
+      "unitySourceName": "Talladega outside wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Talladega outside wall"
+      ],
+      "triangles": 17128
+    },
+    {
+      "name": "Talladega outside wall catch fence",
+      "unitySourceName": "Talladega outside wall catch fence",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Talladega outside wall catch fence"
+      ],
+      "triangles": 4282
+    },
+    {
+      "name": "Talladega outside wall catch fence posts",
+      "unitySourceName": "Talladega outside wall catch fence posts",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Talladega outside wall catch fence posts"
+      ],
+      "triangles": 8576
+    },
+    {
+      "name": "Talladega infield asphalt - pit exit",
+      "unitySourceName": "Talladega infield asphalt - pit exit",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 5904
+    },
+    {
+      "name": "Talladega infield asphalt - pit exit apron seam",
+      "unitySourceName": "Talladega infield asphalt - pit exit apron seam",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 246
+    },
+    {
+      "name": "Talladega infield asphalt - pit entry",
+      "unitySourceName": "Talladega infield asphalt - pit entry",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 5760
+    },
+    {
+      "name": "Talladega infield asphalt - pit entry apron seam",
+      "unitySourceName": "Talladega infield asphalt - pit entry apron seam",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 240
+    },
+    {
+      "name": "Talladega inside wall",
+      "unitySourceName": "Talladega inside wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Talladega outside wall"
+      ],
+      "triangles": 15784
+    },
+    {
+      "name": "Talladega inside wall catch fence",
+      "unitySourceName": "Talladega inside wall catch fence",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Talladega outside wall catch fence"
+      ],
+      "triangles": 3946
+    },
+    {
+      "name": "Talladega inside wall catch fence posts",
+      "unitySourceName": "Talladega inside wall catch fence posts",
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Talladega outside wall catch fence posts"
+      ],
+      "triangles": 7904
+    },
+    {
+      "name": "Talladega infield asphalt - backstretch",
+      "unitySourceName": "Talladega infield asphalt - backstretch",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 16976
+    },
+    {
+      "name": "Talladega infield asphalt - backstretch Turn 2 taper",
+      "unitySourceName": "Talladega infield asphalt - backstretch Turn 2 taper",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 883
+    },
+    {
+      "name": "Talladega infield asphalt - backstretch Turn 3 taper",
+      "unitySourceName": "Talladega infield asphalt - backstretch Turn 3 taper",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 881
+    },
+    {
+      "name": "Talladega infield asphalt - frontstretch pit approach",
+      "unitySourceName": "Talladega infield asphalt - frontstretch pit approach",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 5040
+    },
+    {
+      "name": "Talladega infield asphalt - frontstretch pit departure",
+      "unitySourceName": "Talladega infield asphalt - frontstretch pit departure",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 5248
+    },
+    {
+      "name": "Talladega infield asphalt - Turn 4 taper",
+      "unitySourceName": "Talladega infield asphalt - Turn 4 taper",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 865
+    },
+    {
+      "name": "Talladega infield asphalt - Turn 1 taper",
+      "unitySourceName": "Talladega infield asphalt - Turn 1 taper",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 887
+    },
+    {
+      "name": "Talladega infield asphalt - garage hardstand and service roads",
+      "unitySourceName": "Talladega infield asphalt - garage hardstand and service roads",
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Road surface"
+      ],
+      "triangles": 17855
+    },
+    {
+      "name": "Talladega outside grade",
+      "unitySourceName": "Talladega outside grade",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 57600
+    },
+    {
+      "name": "Talladega infield grade",
+      "unitySourceName": "Talladega infield grade",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 55118
+    },
+    {
+      "name": "Talladega Pit entrance verge 1",
+      "unitySourceName": "Talladega Pit entrance verge 1",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 411
+    },
+    {
+      "name": "Talladega Pit entrance verge 2",
+      "unitySourceName": "Talladega Pit entrance verge 2",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 1466
+    },
+    {
+      "name": "Talladega Pit road verge 1",
+      "unitySourceName": "Talladega Pit road verge 1",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 824
+    },
+    {
+      "name": "Talladega Pit road verge 2",
+      "unitySourceName": "Talladega Pit road verge 2",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 1570
+    },
+    {
+      "name": "Talladega Pit exit verge 1",
+      "unitySourceName": "Talladega Pit exit verge 1",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 714
+    },
+    {
+      "name": "Talladega Pit exit verge 2",
+      "unitySourceName": "Talladega Pit exit verge 2",
+      "category": "Terrain",
+      "castsShadow": false,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 1746
+    },
+    {
+      "name": "Talladega yellow-white-yellow apron seam",
+      "unitySourceName": "Talladega yellow-white-yellow apron seam",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Talladega pavement yellow",
+        "Inner edge"
+      ],
+      "triangles": 115200
+    },
+    {
+      "name": "Start and finish apron and pit exit continuation",
+      "unitySourceName": "Start and finish apron and pit exit continuation",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 112
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Talladega restart green"
+      ],
+      "triangles": 48
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Talladega restart green"
+      ],
+      "triangles": 48
+    },
+    {
+      "name": "Talladega choose cone",
+      "unitySourceName": "Talladega choose cone",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Talladega paint outline black",
+        "Talladega blaze orange"
+      ],
+      "triangles": 26
+    },
+    {
+      "name": "Talladega pit timing section lines",
+      "unitySourceName": "Talladega pit timing section lines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 252
+    },
+    {
+      "name": "Talladega pit travel lane divider dashes",
+      "unitySourceName": "Talladega pit travel lane divider dashes",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inner edge"
+      ],
+      "triangles": 588
+    },
+    {
+      "name": "Talladega pit entry yellow edge lines",
+      "unitySourceName": "Talladega pit entry yellow edge lines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Talladega pavement yellow"
+      ],
+      "triangles": 1930
+    },
+    {
+      "name": "Talladega pit exit yellow edge lines",
+      "unitySourceName": "Talladega pit exit yellow edge lines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Talladega pavement yellow"
+      ],
+      "triangles": 1752
+    }
+  ],
+  "duplicateTrianglesRemoved": {},
+  "woodland": "Startup/TalladegaBackgroundTrees"
+}

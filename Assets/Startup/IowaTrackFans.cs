@@ -10,7 +10,8 @@ public sealed partial class TrackPreview
     private List<IowaFanBatch> iowaWalkingFans;
     private float iowaFanElapsed;
 
-    private void QueueIowaStandingFan(Vector3 position, Vector3 facing, int seed, int teamIndex = -1)
+    private void QueueIowaStandingFan(Vector3 position, Vector3 facing, int seed, int teamIndex = -1,
+        float seatHeight = 0f)
     {
         if ((soloTestSession && IsInfieldPosition(position)) ||
             (UsesWatkinsGlenGeometry && WatkinsBetweenPitExitAndTrack(position)))
@@ -19,7 +20,7 @@ public sealed partial class TrackPreview
         if (facing.sqrMagnitude < .001f)
             facing = Vector3.forward;
         iowaFanRequests ??= new List<IowaFanRequest>();
-        iowaFanRequests.Add(new IowaFanRequest(position, position, facing, seed, teamIndex, false));
+        iowaFanRequests.Add(new IowaFanRequest(position, position, facing, seed, teamIndex, false, seatHeight: seatHeight));
     }
 
     private void QueueIowaWalkingFan(Vector3 start, Vector3 end, int seed, int teamIndex = -1,
@@ -140,11 +141,13 @@ public sealed partial class TrackPreview
         internal readonly Vector3 Start, End, Facing;
         internal readonly int Seed, Team;
         internal readonly bool Walking;
+        internal readonly float SeatHeight;
         internal readonly float[] GroundHeights;
 
         internal IowaFanRequest(Vector3 start, Vector3 end, Vector3 facing, int seed, int team, bool walking,
-            float[] groundHeights = null)
+            float[] groundHeights = null, float seatHeight = 0f)
         {
+            SeatHeight = seatHeight;
             Start = start;
             End = end;
             Facing = facing;
@@ -259,6 +262,10 @@ public sealed partial class TrackPreview
             float hip = h * (child ? .045f : .049f) * frame;
             float shoulderY = h * (older ? .738f : .755f);
             float hipY = h * (child ? .452f : .472f);
+            bool seated = fan.SeatHeight > 0f;
+            float sitDrop = seated ? hipY - fan.SeatHeight - .055f : 0f;
+            hipY -= sitDrop;
+            shoulderY -= sitDrop;
             float headRadius = h * (child ? .090f : teen ? .077f : .068f);
             int skin = palette.Add(SkinTones[random.Next(SkinTones.Length)]);
             int jersey = palette.Add(shirt);
@@ -269,7 +276,7 @@ public sealed partial class TrackPreview
             int visor = palette.Add(new Color32(43, 51, 56, 255));
             bool shorts = random.NextDouble() < (older ? .15 : .36);
             bool hat = random.NextDouble() < .39;
-            int pose = walking ? 0 : random.Next(5);
+            int pose = walking || seated ? 0 : random.Next(5);
             int start = vertices.Count;
 
             Pipe(new Vector3(0f, hipY * .94f, 0f), new Vector3(0f, hipY * 1.10f, 0f),
@@ -280,7 +287,7 @@ public sealed partial class TrackPreview
                 Box(new Vector3(0f, shoulderY - h * .056f, shoulders * .624f),
                     new Vector3(shoulders * 1.57f, h * .023f, h * .013f), seam, Bone.Body);
 
-            Vector3 head = new Vector3(0f, h - headRadius - .011f, older ? h * .016f : 0f);
+            Vector3 head = new Vector3(0f, h - headRadius - .011f - sitDrop, older ? h * .016f : 0f);
             Vector3 headSize = new Vector3(headRadius * .79f, headRadius, headRadius * .76f);
             Pipe(new Vector3(0f, shoulderY, 0f), new Vector3(0f, head.y - headRadius * .56f, head.z),
                 headRadius * .48f, headRadius * .45f, skin, Bone.Body);
@@ -317,6 +324,12 @@ public sealed partial class TrackPreview
                 }
                 else if (!walking && pose == 3)
                     hand = new Vector3(side * shoulders * .71f, h * .557f, h * .086f);
+                if (seated)
+                {
+                    elbow.y = hipY + .13f;
+                    elbow.z = .105f;
+                    hand = new Vector3(side * hip, hipY + .085f, .235f);
+                }
                 Vector3 sleeveEnd = Vector3.Lerp(shoulder, elbow, .62f);
                 Pipe(shoulder, sleeveEnd, h * .040f, h * .031f, jersey, arm);
                 Pipe(sleeveEnd, elbow, h * .026f, h * .022f, skin, arm);
@@ -328,6 +341,12 @@ public sealed partial class TrackPreview
                 Vector3 thigh = new Vector3(side * hip, hipY, 0f);
                 Vector3 knee = new Vector3(side * hip * 1.09f, h * .265f, shift + h * .012f);
                 Vector3 ankle = new Vector3(side * hip * 1.16f, h * .050f, shift);
+                if (seated)
+                {
+                    knee.y = hipY - .015f;
+                    knee.z = h * .19f;
+                    ankle.z = knee.z + .045f;
+                }
                 Pipe(thigh, knee, h * .044f * frame, h * .032f, trousers, leg);
                 Pipe(knee, ankle, h * .030f, h * .020f, shorts ? skin : trousers, leg);
                 Box(new Vector3(ankle.x, h * .027f, ankle.z + h * .036f),

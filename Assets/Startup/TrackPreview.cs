@@ -954,7 +954,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
         bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
         bool daytonaGisPrototype = track.id == DaytonaGisPrototypeId && customLayout != null;
-        if (daytonaGisPrototype)
+        if (daytonaGisPrototype || talladegaPractice)
             daytonaGaragePlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
@@ -984,6 +984,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             IndianapolisBakedTrackId => AddIndianapolisBakedVenue(grass),
             AceSpeedwayBakedTrackId => AddAceSpeedwayBakedVenue(grass),
             DaytonaGisPrototypeId => AddDaytonaBakedVenue(grass, road),
+            TalladegaPracticeTrackId => AddTalladegaBakedVenue(grass, road),
             _ => false
         });
         bool usesBankedOvalGeometry = UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
@@ -1060,7 +1061,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     AddAceSpeedwayInfieldBarriers(terrain);
                     AddAceSpeedwayInfieldBuildings(terrain);
                 });
-        else if (track.id is not (IndianapolisBakedTrackId or AceSpeedwayBakedTrackId))
+        else if (!UsesTalladegaBakedVenue && track.id is not (IndianapolisBakedTrackId or AceSpeedwayBakedTrackId))
             AddTrackScenery(track.id);
         AddSpecialtyGarageSite();
         if (track.id == BristolTrackId)
@@ -1119,6 +1120,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawWatkinsInfield(road);
             BuildIowaFans();
         }
+        if (UsesTalladegaBakedVenue)
+            AddTalladegaVenueDetails();
         if (track.id == IowaTrackId && importedTrackGeometry && pitRoute != null)
         {
             AddIowaScoringPylon();
@@ -1142,8 +1145,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddRichmondVenue();
         if (track.id == NorthWilkesboroTrackId && importedTrackGeometry && pitRoute != null)
             AddNorthWilkesboroVenue();
-        // Dover and baked IRP supply their own venue details.
+        // These baked venues supply their own venue details.
         bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue &&
+            !UsesTalladegaBakedVenue &&
             !(track.id == IndianapolisBakedTrackId && importedTrackGeometry);
         if (pitRoute != null && useSharedVenueDetails && !UsesRiversideVenue)
         {
@@ -1849,10 +1853,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (definition.id == BristolTrackId && simulation.Event != null && parkedHaulers == null)
             ParkBristolHaulers(simulation);
         EnsureSoloTeamHauler();
-        if (definition.id == DaytonaGisPrototypeId)
-            PaintDaytonaGarageHaulers(simulation, seriesId);
+        if (definition.id == DaytonaGisPrototypeId || UsesTalladegaBakedVenue)
+            PaintOvalGarageHaulers(simulation, seriesId);
         else
             PaintVenueHaulers(simulation);
+        ApplyOvalRvBannerNumbers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
         if (definition.id == IndianapolisBakedTrackId)
@@ -1871,6 +1876,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         var session = simulation.Session;
         TrackGrandstandScenery.SetAttendance(grandstandScenery, session.kind, MakeMaterial, roadMeshes, carPaintTextures);
         SetBakedSpectatorAttendance(session.kind);
+        ovalRaceCrowd?.SetActive(session.kind == RaceSessionKind.Race);
         drivingLanesReady = false;
         System.Array.Clear(trafficLaneControl, 0, trafficLaneControl.Length);
         draft = cars.Length > 1 && session.kind is RaceSessionKind.Race or RaceSessionKind.Practice
@@ -2306,6 +2312,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         AdvanceBodyContactEffects(Time.deltaTime);
         AdvancePlayerFire(Time.deltaTime);
         AnimateIowaFans(Time.deltaTime);
+        AnimateDaytonaCartTraffic(Time.deltaTime);
         if (UpdateWinnerBurnout(Time.deltaTime))
             return;
 
@@ -4622,7 +4629,9 @@ public sealed partial class TrackPreview : MonoBehaviour
     private bool UsesEarlyApronPitApproach => definition.id is MichiganTrackId or PoconoTrackId or LasVegasTrackId;
     private bool UsesSettledPlayerPitApproach => UsesAuthoredApronHandoffs ||
         UsesEarlyLowLanePitApproach || UsesEarlyApronPitApproach;
-    private bool UsesSharedPitConnectorSurface => !importedTrackGeometry && definition.majorStyle == "Oval" &&
+    // Talladega bakes the connector meshes but uses the same paths for cars and the track map.
+    private bool UsesSharedPitConnectorSurface => (!importedTrackGeometry || UsesTalladegaBakedVenue) &&
+        definition.majorStyle == "Oval" &&
         definition.id is not (BristolTrackId or MartinsvilleTrackId) && !UsesAuthoredApronHandoffs && !UsesEarlyLowLanePitApproach;
 
     private bool? continuousApron;
@@ -7927,7 +7936,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             for (int i = 0; i < cars.Length; i++)
                 trafficCars[i] = pitTraffic.CreateTrackCar(lapLength * i / cars.Length);
         }
-        if (!UsesAuthoredApronHandoffs || !importedTrackGeometry)
+        if (!UsesTalladegaBakedVenue && (!UsesAuthoredApronHandoffs || !importedTrackGeometry))
         {
             DrawPitLine("Pit speed-limit start", spline, pit.speedLimitStart, pit.widthMeters, markings, roadStart, roadEnd);
             DrawPitLine("Pit speed-limit end", spline, pit.speedLimitEnd, pit.widthMeters, markings, roadStart, roadEnd);
@@ -7992,6 +8001,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             else
                 DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd, startFraction: 0f, endFraction: 1f);
         }
+        else if (UsesTalladegaBakedVenue)
+            RegisterSharedInfieldWall(.035f, .965f);
         else if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
             AddInfieldGarageSite(spline, pit.widthMeters, roadStart, roadEnd);
         else if (definition.id != BristolTrackId && !importedTrackGeometry && !UsesWatkinsGlenGeometry &&
@@ -8206,6 +8217,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool detailedWork = workStations != null || (definition.id is PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or LasVegasTrackId) && count > 0;
         var workPaint = count > 0 ? IowaPitWorkMaterial(count) : null;
         var workConcrete = workStations != null ? IowaPitWorkConcrete() : null;
+        bool talladegaWork = UsesTalladegaBakedVenue;
+        bool colorMatchedSigns = talladegaWork;
+        var signHeights = colorMatchedSigns ? new System.Random(4007) : null;
+        var teamPaintCounts = talladegaWork ? new Dictionary<string, int>(System.StringComparer.OrdinalIgnoreCase) : null;
         for (int i = 0; i < count; i++)
         {
             var entry = context.Cars[i];
@@ -8233,9 +8248,19 @@ public sealed partial class TrackPreview : MonoBehaviour
                 inwardReach = Mathf.Max(inwardReach, ProjectPitRendererExtent(renderer, worldOutward) - projectedCenter);
             }
 
-            const float wallClearance = 0.30f;
+            float wallClearance = talladegaWork ? TalladegaWorkBoxClearance : .30f;
             float wallBack = PitWorkWallBack;
             box.transform.localPosition += outward * (wallBack + inwardReach + wallClearance);
+            if (talladegaWork && renderers.Length > 0)
+            {
+                Vector3 floor = box.transform.localPosition;
+                // Set the lowest rendered part on the sampled paved surface.
+                float bottom = float.PositiveInfinity;
+                foreach (var renderer in renderers)
+                    bottom = Mathf.Min(bottom, transform.InverseTransformPoint(renderer.bounds.min).y);
+                floor.y += TalladegaDetailGrade(floor) - bottom;
+                box.transform.localPosition = floor;
+            }
             var livery = renderedCarPaint[i];
             var stallCenterline = PitPosition(pitRoute[1], assignedFraction, pitHeights[1], pitHeights[2]);
             var stallHeading = PitTangent(pitRoute[1], assignedFraction, pitHeights[1], pitHeights[2]);
@@ -8260,20 +8285,57 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (renderers.Length > 0)
                 AddIowaPitWorkArea(box.transform, renderers, facing, entry.carNumber, i, count,
                     workPaint, workConcrete, compact: !detailedWork);
+            var signStyle = i == 0 && !colorMatchedSigns ? null : entry.car?.PaintStyle;
+            Color32? signOutline = null;
+            if (colorMatchedSigns)
+            {
+                var number = cars[i].GetComponentInChildren<CarNumberEffects>(true);
+                Color32 fill = signStyle?.NumberColor ?? (Color32)CarNumberFonts.ContrastColor(livery.RoofAndSides);
+                signOutline = number != null ? number.ResolvedOutlineColor
+                    : signStyle?.NumberOutlineColor ?? (Color32)CarNumberFonts.ContrastColor(fill);
+            }
+            Vector3? poleAnchor = null;
+            if (talladegaWork)
+            {
+                Vector3 anchor = stallCenterline + infield * (wallBack + 1.67f);
+                anchor.y = TalladegaDetailGrade(anchor);
+                poleAnchor = anchor;
+            }
             AddIowaPitStallSign(teamPitBoxes.transform, entry.DisplayCarNumber, practiceStallPositions[i], stallCenterline,
-                stallHeading, infield, livery.RoofAndSides, livery.HoodAndTrunk, i == 0 ? null : entry.car?.PaintStyle);
+                stallHeading, infield, livery.RoofAndSides, livery.HoodAndTrunk, signStyle,
+                poleAnchor: poleAnchor, numberOutline: signOutline,
+                heightOffset: signHeights == null ? 0f : (float)signHeights.NextDouble() * IowaPitMarkerHeight);
             foreach (var child in box.GetComponentsInChildren<Transform>(true))
                 child.gameObject.layer = PreviewLayer;
 
+            bool swapPanels = false;
+            if (talladegaWork)
+            {
+                string team = string.IsNullOrWhiteSpace(entry.teamName) ? entry.DisplayCarNumber : entry.teamName;
+                teamPaintCounts.TryGetValue(team, out int teamsSeen);
+                swapPanels = (teamsSeen & 1) != 0;
+                teamPaintCounts[team] = teamsSeen + 1;
+            }
             foreach (var renderer in renderers)
             {
                 var shared = renderer.sharedMaterials;
                 for (int j = 0; j < shared.Length; j++)
                 {
                     string name = shared[j]?.name;
+                    paint.Clear();
+                    if (talladegaWork && name == "Pit Box Metal")
+                    {
+                        paint.SetFloat("_Metallic", .72f);
+                        paint.SetFloat("_Smoothness", .36f);
+                        renderer.SetPropertyBlock(paint, j);
+                        continue;
+                    }
                     if (name != "Pit Box Primary" && name != "Pit Box Accent")
                         continue;
-                    Color color = name == "Pit Box Primary" ? livery.RoofAndSides : livery.HoodAndTrunk;
+                    bool primary = name == "Pit Box Primary";
+                    if (swapPanels)
+                        primary = !primary;
+                    Color color = primary ? livery.RoofAndSides : livery.HoodAndTrunk;
                     paint.SetColor("_BaseColor", color);
                     paint.SetColor("_Color", color);
                     renderer.SetPropertyBlock(paint, j);

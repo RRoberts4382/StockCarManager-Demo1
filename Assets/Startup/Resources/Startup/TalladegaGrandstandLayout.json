@@ -1,0 +1,10 @@
+{
+  "startStation": -180.0,
+  "endStation": 860.0,
+  "centerStation": 752.78489,
+  "pressBoxFrontageMetres": 28,
+  "pressBoxDepthMetres": 8,
+  "pressBoxCenterOffsetMetres": 43.151,
+  "setbackMetres": 3.21,
+  "depthMetres": 44.108
+}

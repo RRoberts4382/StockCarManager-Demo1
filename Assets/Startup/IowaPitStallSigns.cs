@@ -13,7 +13,7 @@ public sealed partial class TrackPreview
 
     private void AddIowaPitStallSign(Transform parent, string number, Vector3 stall, Vector3 center,
         Vector3 travel, Vector3 infield, Color primary, Color accent, CarPaintStyle? paint,
-        Vector3? poleAnchor = null, Color32? numberOutline = null)
+        Vector3? poleAnchor = null, Color32? numberOutline = null, float heightOffset = 0f)
     {
         Vector3 forward = Vector3.ProjectOnPlane(travel, Vector3.up).normalized;
         Vector3 right = Vector3.Cross(Vector3.up, forward);
@@ -51,7 +51,8 @@ public sealed partial class TrackPreview
         float widthScale = Mathf.Min(IowaPitMarkerHeight, 1.55f / widthUnits);
         float span = widthUnits * widthScale;
 
-        const float attachment = IowaPitMarkerBottom + IowaPitMarkerHeight - .075f;
+        float boardBottom = IowaPitMarkerBottom + heightOffset;
+        float attachment = boardBottom + IowaPitMarkerHeight - .075f;
         var support = new IowaPitWorkMesh();
         support.Box(pole + Vector3.up * .016f, new Vector3(.162f, .032f, .18f),
             Quaternion.identity, Part.DarkMetal);
@@ -68,8 +69,8 @@ public sealed partial class TrackPreview
         }
         else
         {
-            art.AddDigits(number, widthUnits, widthScale, 1f);
-            art.AddDigits(number, widthUnits, widthScale, -1f);
+            art.AddDigits(number, widthUnits, widthScale, boardBottom, 1f);
+            art.AddDigits(number, widthUnits, widthScale, boardBottom, -1f);
         }
         art.Apply(combined);
 
@@ -83,7 +84,7 @@ public sealed partial class TrackPreview
         {
             var field = CreateObject("Pit stall race number", sign.transform);
             field.transform.SetLocalPositionAndRotation(
-                new Vector3(0f, IowaPitMarkerBottom + IowaPitMarkerHeight * .5f, face * .018f),
+                new Vector3(0f, boardBottom + IowaPitMarkerHeight * .5f, face * .018f),
                 Quaternion.LookRotation(Vector3.back * face, Vector3.up));
             var text = field.AddComponent<TextMesh>();
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -180,7 +181,7 @@ public sealed partial class TrackPreview
             }
         }
 
-        internal void AddDigits(string digits, float width, float horizontalScale, float face)
+        internal void AddDigits(string digits, float width, float horizontalScale, float boardBottom, float face)
         {
             // Each face is culled from behind, so the reversed cutouts never
             // protrude past the legible silhouette when viewed from either end.
@@ -206,7 +207,7 @@ public sealed partial class TrackPreview
                             return vertex;
                         // Viewed from local +Z, right on the sign is local -X.
                         float x = -face * (next + glyph.Points[2 * index] * .001f) * horizontalScale;
-                        float y = IowaPitMarkerBottom + glyph.Points[2 * index + 1] * .001f * IowaPitMarkerHeight;
+                        float y = boardBottom + glyph.Points[2 * index + 1] * .001f * IowaPitMarkerHeight;
                         vertex = Vertex(new Vector3(x, y, face * .014f), normal, paint);
                         used.Add(index, vertex);
                         return vertex;

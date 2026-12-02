@@ -58,7 +58,7 @@ internal sealed class GrandstandAttendance : MonoBehaviour
     private static Vector3 SeatPosition(Seating seating, int index, out Vector3 rear)
     {
         Vector3 seat = seating.Strip.First;
-        seat.x += index * GrandstandMeshBuilder.SeatSpacing;
+        seat.x += index * seating.Strip.Spacing;
         float t = seat.x / seating.Frontage + .5f;
         rear = Vector3.LerpUnclamped(seating.OutwardA, seating.OutwardB, t).normalized;
         return Vector3.LerpUnclamped(seating.A, seating.B, t) + rear * seat.z + Vector3.up * seat.y;
