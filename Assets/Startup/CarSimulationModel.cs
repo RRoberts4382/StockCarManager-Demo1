@@ -18,6 +18,7 @@ internal sealed class CarSimulationContext
     public bool PreservePlayerCondition { get; }
     public Setup PlayerSetup { get; set; }
     public bool EqualConditionTesting { get; set; }
+    internal bool WidenRivalSetupVariation { get; set; } = true;
     internal int TireWearRate { get; set; } = 1;
     private Setup[] rivalSetups;
 
@@ -34,7 +35,7 @@ internal sealed class CarSimulationContext
         if (locking) EqualConditionTesting = false;
         if (EqualConditionTesting) return;
         rivalSetups = new Setup[Cars.Count];
-        var ovalBaselines = VehicleSpeed003.UsesNonPlateOvalSetupTuning(Track) ? new List<Setup>() : null;
+        var ovalBaselines = WidenRivalSetupVariation && VehicleSpeed003.UsesNonPlateOvalSetupTuning(Track) ? new List<Setup>() : null;
         for (int i = 0; i < Cars.Count; i++)
         {
             var car = Cars[i].car;

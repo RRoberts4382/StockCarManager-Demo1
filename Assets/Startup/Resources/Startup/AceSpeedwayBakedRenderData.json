@@ -1,6 +1,6 @@
 {
-  "sourceBlend": "Ace Speedway.blend",
-  "sourceCommit": "7aa18c6",
+  "sourceBlend": "Ace Speedway detailed.blend",
+  "sourceCommit": "0e07c0e77a014bc9f1506573fbe0b61670f8931c",
   "sourceAxes": "X east, Y north, Z elevation, in source metres",
   "unityOriginInSourceMetres": [
     -3.8624839782714844,
@@ -23,6 +23,376 @@
     ]
   },
   "finishes": [
+    {
+      "name": "Ace aluminum bench planks",
+      "shader": "",
+      "color": [
+        0.16202937066555023,
+        0.19806931912899017,
+        0.23074005544185638,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8899999856948853,
+      "materialResource": "Startup/AceExteriorMaterials/Ace aluminum bench planks"
+    },
+    {
+      "name": "Ace bleacher frame",
+      "shader": "",
+      "color": [
+        0.05612849071621895,
+        0.07036009430885315,
+        0.08228270709514618,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9100000262260437,
+      "materialResource": "Startup/AceExteriorMaterials/Ace bleacher frame"
+    },
+    {
+      "name": "Ace bleacher treads",
+      "shader": "",
+      "color": [
+        0.07421357184648514,
+        0.08437620848417282,
+        0.09305896610021591,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9100000262260437,
+      "materialResource": "Startup/AceExteriorMaterials/Ace bleacher treads"
+    },
+    {
+      "name": "Ace detail choose orange",
+      "shader": "",
+      "color": [
+        1.0,
+        0.1384316086769104,
+        0.006995410192757845,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail restart green",
+      "shader": "",
+      "color": [
+        0.024157632142305374,
+        0.3324515223503113,
+        0.07818742096424103,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail seam yellow",
+      "shader": "",
+      "color": [
+        0.6514056324958801,
+        0.37123769521713257,
+        0.022173885256052017,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail stencil border",
+      "shader": "",
+      "color": [
+        0.010960093699395657,
+        0.01032982300966978,
+        0.007499032188206911,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail stripe white",
+      "shader": "",
+      "color": [
+        0.7304607629776001,
+        0.6938717365264893,
+        0.5647115111351013,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace exterior cast concrete",
+      "shader": "",
+      "color": [
+        0.5520114302635193,
+        0.5149176716804504,
+        0.43965718150138855,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace galvanized fence mesh",
+      "shader": "",
+      "color": [
+        0.22696587443351746,
+        0.24228112399578094,
+        0.23839756846427917,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.1899999976158142,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "Ace galvanized frame",
+      "shader": "",
+      "color": [
+        0.15592646598815918,
+        0.17144110798835754,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.25,
+      "roughness": 0.5199999809265137
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 rail 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.24620133638381958,
+        0.26635560393333435,
+        0.2581828534603119,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 rail 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.24620133638381958,
+        0.26635560393333435,
+        0.2581828534603119,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Ace suite faded red fascia",
+      "shader": "",
+      "color": [
+        0.2622506618499756,
+        0.03310476616024971,
+        0.02518685907125473,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8700000047683716,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite faded red fascia"
+    },
+    {
+      "name": "Ace suite fascia lettering",
+      "shader": "",
+      "color": [
+        0.715693473815918,
+        0.5711248517036438,
+        0.37123769521713257,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8899999856948853,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite fascia lettering"
+    },
+    {
+      "name": "Ace suite foundation",
+      "shader": "",
+      "color": [
+        0.09758734703063965,
+        0.09530746936798096,
+        0.07618538290262222,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9300000071525574,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite foundation"
+    },
+    {
+      "name": "Ace suite glass",
+      "shader": "",
+      "color": [
+        0.020288562402129173,
+        0.039546236395835876,
+        0.04817182570695877,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite glass"
+    },
+    {
+      "name": "Ace suite ivory siding",
+      "shader": "",
+      "color": [
+        0.44520118832588196,
+        0.35640013217926025,
+        0.2462013214826584,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite ivory siding"
+    },
+    {
+      "name": "Ace suite red trim",
+      "shader": "",
+      "color": [
+        0.14702726900577545,
+        0.017641954123973846,
+        0.022173885256052017,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8899999856948853,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite red trim"
+    },
+    {
+      "name": "Ace suite weathered roof",
+      "shader": "",
+      "color": [
+        0.1946178376674652,
+        0.16826939582824707,
+        0.12213877588510513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142,
+      "materialResource": "Startup/AceExteriorMaterials/Ace suite weathered roof"
+    },
     {
       "name": "Concession_Black_rubber_and_vents",
       "shader": "Universal Render Pipeline/Lit",
@@ -456,6 +826,24 @@
       "roughness": 0.4399999976158142
     },
     {
+      "name": "Frontstretch and Turns 1-2 infield wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
       "name": "Grass",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
@@ -816,43 +1204,7 @@
       "roughness": 0.48000001907348633
     },
     {
-      "name": "Infield perimeter wall",
-      "shader": "Universal Render Pipeline/Lit",
-      "color": [
-        0.7304608821868896,
-        0.7379105687141418,
-        0.7011020183563232,
-        1.0
-      ],
-      "emission": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "metallic": 0.0,
-      "roughness": 0.5
-    },
-    {
       "name": "Outside track wall",
-      "shader": "Universal Render Pipeline/Lit",
-      "color": [
-        0.7304608821868896,
-        0.7379105687141418,
-        0.7011020183563232,
-        1.0
-      ],
-      "emission": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "metallic": 0.0,
-      "roughness": 0.5
-    },
-    {
-      "name": "Pit stall side wall 1",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
         0.7304608821868896,
@@ -922,6 +1274,1574 @@
       ],
       "metallic": 0.0,
       "roughness": 0.5
+    },
+    {
+      "name": "Ace chair fabric navy",
+      "shader": "",
+      "color": [
+        0.026241222396492958,
+        0.052860647439956665,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace chair fabric teal",
+      "shader": "",
+      "color": [
+        0.03189603239297867,
+        0.16513219475746155,
+        0.13563333451747894,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace chair fabric sand",
+      "shader": "",
+      "color": [
+        0.4564110338687897,
+        0.2462013214826584,
+        0.07618538290262222,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace chair fabric green",
+      "shader": "",
+      "color": [
+        0.10461648553609848,
+        0.15592646598815918,
+        0.040915198624134064,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace chair fabric red",
+      "shader": "",
+      "color": [
+        0.3324515223503113,
+        0.028426039963960648,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace billboard background limecrest-energy",
+      "shader": "",
+      "color": [
+        0.014443843625485897,
+        0.03071344457566738,
+        0.040915198624134064,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace detail dark coated steel",
+      "shader": "",
+      "color": [
+        0.05612849071621895,
+        0.06847816705703735,
+        0.07818742096424103,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail board support",
+      "shader": "",
+      "color": [
+        0.109461709856987,
+        0.1119324266910553,
+        0.08650045841932297,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace ad mark limecrest-energy",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-limecrest-energy"
+    },
+    {
+      "name": "Ace billboard background shatterglass",
+      "shader": "",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark shatterglass",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-shatterglass"
+    },
+    {
+      "name": "Ace ad mark shatterglass",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-shatterglass"
+    },
+    {
+      "name": "Ace billboard background amber-arc",
+      "shader": "",
+      "color": [
+        0.019382361322641373,
+        0.04373503103852272,
+        0.06847816705703735,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark amber-arc",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-amber-arc"
+    },
+    {
+      "name": "Ace billboard background pixel-otter",
+      "shader": "",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark pixel-otter",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-pixel-otter"
+    },
+    {
+      "name": "Ace billboard background drift-pike",
+      "shader": "",
+      "color": [
+        0.8468732237815857,
+        0.013702083379030228,
+        0.020288562402129173,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark drift-pike",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-drift-pike"
+    },
+    {
+      "name": "Ace ad wordmark drift-pike",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-drift-pike"
+    },
+    {
+      "name": "Ace billboard background tangerine-trail",
+      "shader": "",
+      "color": [
+        0.35640013217926025,
+        0.01850022003054619,
+        0.2746773064136505,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark tangerine-trail",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-tangerine-trail"
+    },
+    {
+      "name": "Ace billboard background mango-mile",
+      "shader": "",
+      "color": [
+        0.07818742096424103,
+        0.021219009533524513,
+        0.14702726900577545,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark mango-mile",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-mango-mile"
+    },
+    {
+      "name": "Ace ad wordmark mango-mile",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-mango-mile"
+    },
+    {
+      "name": "Ace billboard background blue-mesa-freight",
+      "shader": "",
+      "color": [
+        0.01599629409611225,
+        0.052860647439956665,
+        0.3277781009674072,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark blue-mesa-freight",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-blue-mesa-freight"
+    },
+    {
+      "name": "Ace ad wordmark blue-mesa-freight",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-blue-mesa-freight"
+    },
+    {
+      "name": "Ace billboard background atlas-tread",
+      "shader": "",
+      "color": [
+        0.0006070539820939302,
+        0.13563333451747894,
+        0.4564110338687897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark atlas-tread",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-atlas-tread"
+    },
+    {
+      "name": "Ace billboard background bristle-brush",
+      "shader": "",
+      "color": [
+        0.07818742096424103,
+        0.021219009533524513,
+        0.14702726900577545,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark bristle-brush",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-bristle-brush"
+    },
+    {
+      "name": "Ace billboard background gull-current",
+      "shader": "",
+      "color": [
+        0.35640013217926025,
+        0.01850022003054619,
+        0.2746773064136505,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark gull-current",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-gull-current"
+    },
+    {
+      "name": "Ace billboard background summit-crate",
+      "shader": "",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark summit-crate",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-summit-crate"
+    },
+    {
+      "name": "Ace billboard background bramble-spark",
+      "shader": "",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark bramble-spark",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-bramble-spark"
+    },
+    {
+      "name": "Ace billboard background pine-peak-gear",
+      "shader": "",
+      "color": [
+        0.109461709856987,
+        0.028426039963960648,
+        0.2917706370353699,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark pine-peak-gear",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-pine-peak-gear"
+    },
+    {
+      "name": "Ace billboard background gravel-bloom",
+      "shader": "",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark gravel-bloom",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-gravel-bloom"
+    },
+    {
+      "name": "Ace ad mark gravel-bloom",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-gravel-bloom"
+    },
+    {
+      "name": "Ace billboard background gritbeak-tools",
+      "shader": "",
+      "color": [
+        0.0006070539820939302,
+        0.13563333451747894,
+        0.4564110338687897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark gritbeak-tools",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-gritbeak-tools"
+    },
+    {
+      "name": "Ace billboard background summit-volt",
+      "shader": "",
+      "color": [
+        0.006512090563774109,
+        0.06480326503515244,
+        0.06301001459360123,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark summit-volt",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-summit-volt"
+    },
+    {
+      "name": "Ace ad wordmark summit-volt",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-summit-volt"
+    },
+    {
+      "name": "Ace billboard background iron-orchard",
+      "shader": "",
+      "color": [
+        0.08865558356046677,
+        0.03189603239297867,
+        0.18116424977779388,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark iron-orchard",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-iron-orchard"
+    },
+    {
+      "name": "Ace ad mark iron-orchard",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-iron-orchard"
+    },
+    {
+      "name": "Ace billboard background cedar-crest-fuel",
+      "shader": "",
+      "color": [
+        0.0006070539820939302,
+        0.13563333451747894,
+        0.4564110338687897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark cedar-crest-fuel",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-cedar-crest-fuel"
+    },
+    {
+      "name": "Ace billboard background iron-nest",
+      "shader": "",
+      "color": [
+        0.07818742096424103,
+        0.021219009533524513,
+        0.14702726900577545,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark iron-nest",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-iron-nest"
+    },
+    {
+      "name": "Ace ad wordmark iron-nest",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-iron-nest"
+    },
+    {
+      "name": "Ace billboard background cinder-orchard",
+      "shader": "",
+      "color": [
+        0.1441284716129303,
+        0.012286487966775894,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark cinder-orchard",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-cinder-orchard"
+    },
+    {
+      "name": "Ace billboard background meadow-coil",
+      "shader": "",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark meadow-coil",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-meadow-coil"
+    },
+    {
+      "name": "Ace billboard background nightjar-wireless",
+      "shader": "",
+      "color": [
+        0.020288562402129173,
+        0.010960093699395657,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark nightjar-wireless",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-nightjar-wireless"
+    },
+    {
+      "name": "Ace billboard background lime-quarry",
+      "shader": "",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark lime-quarry",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-lime-quarry"
+    },
+    {
+      "name": "Ace billboard background ember-current",
+      "shader": "",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark ember-current",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-ember-current"
+    },
+    {
+      "name": "Ace billboard background moss-kite",
+      "shader": "",
+      "color": [
+        0.0003035269910469651,
+        0.38642942905426025,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark moss-kite",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-moss-kite"
+    },
+    {
+      "name": "Ace ad mark moss-kite",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-moss-kite"
+    },
+    {
+      "name": "Ace billboard background river-parcel",
+      "shader": "",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad mark river-parcel",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-river-parcel"
+    },
+    {
+      "name": "Ace billboard background fallow-ridge-oil",
+      "shader": "",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    },
+    {
+      "name": "Ace ad wordmark fallow-ridge-oil",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/wordmark-fallow-ridge-oil"
+    },
+    {
+      "name": "Ace ad mark fallow-ridge-oil",
+      "shader": "",
+      "color": [
+        0.9734452962875366,
+        0.9734452962875366,
+        0.9734452962875366,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863,
+      "artworkResource": "SponsorBrands/mark-fallow-ridge-oil"
+    },
+    {
+      "name": "Ace parking color burgundy",
+      "shader": "",
+      "color": [
+        0.18782077729701996,
+        0.03433980792760849,
+        0.03310476616024971,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace parked vehicle glazing",
+      "shader": "",
+      "color": [
+        0.02955683507025242,
+        0.05780543014407158,
+        0.06847816705703735,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.3799999952316284
+    },
+    {
+      "name": "Ace detail light fabric and trim",
+      "shader": "",
+      "color": [
+        0.6514056324958801,
+        0.6239603757858276,
+        0.5088813304901123,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail equipment red",
+      "shader": "",
+      "color": [
+        0.35153260827064514,
+        0.02955683507025242,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace detail rubber",
+      "shader": "",
+      "color": [
+        0.015208514407277107,
+        0.015208514407277107,
+        0.014443843625485897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace parking color slate",
+      "shader": "",
+      "color": [
+        0.05780543014407158,
+        0.11953842639923096,
+        0.1946178376674652,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace parking color silver",
+      "shader": "",
+      "color": [
+        0.28744083642959595,
+        0.33716362714767456,
+        0.34191441535949707,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace parking color sand",
+      "shader": "",
+      "color": [
+        0.28314873576164246,
+        0.23839756846427917,
+        0.177888423204422,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace parking color pine",
+      "shader": "",
+      "color": [
+        0.06301001459360123,
+        0.16202937066555023,
+        0.09084171056747437,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace parking color black",
+      "shader": "",
+      "color": [
+        0.026241222396492958,
+        0.02518685907125473,
+        0.03071344457566738,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace blue restroom housing",
+      "shader": "",
+      "color": [
+        0.014443843625485897,
+        0.11443537473678589,
+        0.34191441535949707,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Ace blue restroom door",
+      "shader": "",
+      "color": [
+        0.03071344457566738,
+        0.1946178376674652,
+        0.42869049310684204,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
     }
   ],
   "renderers": [
@@ -934,6 +2854,16 @@
         "Grass"
       ],
       "triangles": 12
+    },
+    {
+      "name": "Ace procedural terrain",
+      "unitySourceName": "Ace procedural terrain",
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 214195
     },
     {
       "name": "Racing surface",
@@ -966,6 +2896,206 @@
       "triangles": 6844
     },
     {
+      "name": "Ace outer backstretch gate leaf 1 rail 1",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 rail 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 rail 2",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 rail 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 rail 3",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 rail 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 bar 1",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 bar 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 bar 2",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 bar 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 bar 3",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 bar 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 bar 4",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 bar 4",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 bar 5",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 bar 5",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 1 bar 6",
+      "unitySourceName": "Ace outer backstretch gate leaf 1 bar 6",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 rail 1",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 rail 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 rail 2",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 rail 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 rail 3",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 rail 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 bar 1",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 bar 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 bar 2",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 bar 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 bar 3",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 bar 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 bar 4",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 bar 4",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 bar 5",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 bar 5",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate leaf 2 bar 6",
+      "unitySourceName": "Ace outer backstretch gate leaf 2 bar 6",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate first post",
+      "unitySourceName": "Ace outer backstretch gate first post",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace outer backstretch gate second post",
+      "unitySourceName": "Ace outer backstretch gate second post",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace outer backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
       "name": "Outside track wall.001",
       "unitySourceName": "Outside track wall",
       "category": "Walls and fencing",
@@ -974,6 +3104,236 @@
         "Outside track wall"
       ],
       "triangles": 4020
+    },
+    {
+      "name": "Frontstretch and Turns 1-2 infield wall",
+      "unitySourceName": "Frontstretch and Turns 1-2 infield wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Frontstretch and Turns 1-2 infield wall"
+      ],
+      "triangles": 6268
+    },
+    {
+      "name": "Turns 3-4 infield wall",
+      "unitySourceName": "Turns 3-4 infield wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Frontstretch and Turns 1-2 infield wall"
+      ],
+      "triangles": 1852
+    },
+    {
+      "name": "Backstretch infield wall",
+      "unitySourceName": "Backstretch infield wall",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Frontstretch and Turns 1-2 infield wall"
+      ],
+      "triangles": 2396
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 rail 1",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 rail 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 rail 2",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 rail 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 rail 3",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 rail 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 bar 1",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 bar 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 bar 2",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 bar 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 bar 3",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 bar 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 bar 4",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 bar 4",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 bar 5",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 bar 5",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 1 bar 6",
+      "unitySourceName": "Ace inner backstretch gate leaf 1 bar 6",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 rail 1",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 rail 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 rail 2",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 rail 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 rail 3",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 rail 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 bar 1",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 bar 1",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 bar 2",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 bar 2",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 bar 3",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 bar 3",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 bar 4",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 bar 4",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 bar 5",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 bar 5",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate leaf 2 bar 6",
+      "unitySourceName": "Ace inner backstretch gate leaf 2 bar 6",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate first post",
+      "unitySourceName": "Ace inner backstretch gate first post",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
+    },
+    {
+      "name": "Ace inner backstretch gate second post",
+      "unitySourceName": "Ace inner backstretch gate second post",
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Ace inner backstretch gate leaf 1 rail 1"
+      ],
+      "triangles": 12
     },
     {
       "name": "Start finish checker 0",
@@ -1001,7 +3361,7 @@
       "category": "Race markings",
       "castsShadow": false,
       "materials": [
-        "Start finish checker 0"
+        "Ace detail restart green"
       ],
       "triangles": 2
     },
@@ -1011,9 +3371,19 @@
       "category": "Race markings",
       "castsShadow": false,
       "materials": [
-        "Start finish checker 0"
+        "Ace detail restart green"
       ],
       "triangles": 2
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 0"
+      ],
+      "triangles": 216
     },
     {
       "name": "Pit road asphalt",
@@ -1076,44 +3446,14 @@
       "triangles": 256
     },
     {
-      "name": "Pit stall side wall 1",
-      "unitySourceName": "Pit stall side wall 1",
-      "category": "Walls and fencing",
+      "name": "Ace perpendicular pit work and hauler pads",
+      "unitySourceName": "Ace perpendicular pit work and hauler pads",
+      "category": "Access and infield pavement",
       "castsShadow": true,
       "materials": [
-        "Pit stall side wall 1"
+        "Racing surface"
       ],
-      "triangles": 1860
-    },
-    {
-      "name": "Pit stall side wall 2",
-      "unitySourceName": "Pit stall side wall 2",
-      "category": "Walls and fencing",
-      "castsShadow": true,
-      "materials": [
-        "Pit stall side wall 1"
-      ],
-      "triangles": 188
-    },
-    {
-      "name": "Pit road apron divider",
-      "unitySourceName": "Pit road apron divider",
-      "category": "Walls and fencing",
-      "castsShadow": true,
-      "materials": [
-        "Pit stall side wall 1"
-      ],
-      "triangles": 2620
-    },
-    {
-      "name": "White rectangular pit stall outlines",
-      "unitySourceName": "White rectangular pit stall outlines",
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Start finish checker 0"
-      ],
-      "triangles": 120
+      "triangles": 56
     },
     {
       "name": "Ace emergency access asphalt",
@@ -1143,7 +3483,7 @@
       "materials": [
         "Racing surface"
       ],
-      "triangles": 147
+      "triangles": 2167
     },
     {
       "name": "Ace infield asphalt.001",
@@ -1153,67 +3493,7 @@
       "materials": [
         "Racing surface"
       ],
-      "triangles": 98
-    },
-    {
-      "name": "Ace infield asphalt.002",
-      "unitySourceName": "Ace infield asphalt",
-      "category": "Access and infield pavement",
-      "castsShadow": false,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 20
-    },
-    {
-      "name": "Ace infield asphalt.003",
-      "unitySourceName": "Ace infield asphalt",
-      "category": "Access and infield pavement",
-      "castsShadow": false,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 24
-    },
-    {
-      "name": "Ace infield asphalt.004",
-      "unitySourceName": "Ace infield asphalt",
-      "category": "Access and infield pavement",
-      "castsShadow": false,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 11
-    },
-    {
-      "name": "Ace infield asphalt.005",
-      "unitySourceName": "Ace infield asphalt",
-      "category": "Access and infield pavement",
-      "castsShadow": false,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 14
-    },
-    {
-      "name": "Infield perimeter wall",
-      "unitySourceName": "Infield perimeter wall",
-      "category": "Walls and fencing",
-      "castsShadow": true,
-      "materials": [
-        "Infield perimeter wall"
-      ],
-      "triangles": 1692
-    },
-    {
-      "name": "Infield perimeter wall.001",
-      "unitySourceName": "Infield perimeter wall",
-      "category": "Walls and fencing",
-      "castsShadow": true,
-      "materials": [
-        "Infield perimeter wall"
-      ],
-      "triangles": 1756
+      "triangles": 190
     },
     {
       "name": "Concession Stand Mesh",
@@ -1286,22 +3566,235 @@
       "triangles": 5948
     },
     {
-      "name": "Ace procedural terrain",
-      "unitySourceName": "Ace procedural terrain",
-      "category": "Terrain",
+      "name": "Ace exterior concrete walkway",
+      "unitySourceName": "Ace exterior concrete walkway",
+      "category": "Ace exterior facilities",
+      "castsShadow": false,
+      "materials": [
+        "Ace exterior cast concrete"
+      ],
+      "triangles": 10856,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace exterior walkway edge and ends",
+      "unitySourceName": "Ace exterior walkway edge and ends",
+      "category": "Ace exterior facilities",
+      "castsShadow": false,
+      "materials": [
+        "Ace exterior cast concrete"
+      ],
+      "triangles": 5444,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace perimeter spectator fence",
+      "unitySourceName": "Ace perimeter spectator fence",
+      "category": "Ace exterior facilities",
+      "castsShadow": false,
+      "materials": [
+        "Ace galvanized frame",
+        "Ace galvanized fence mesh"
+      ],
+      "triangles": 61172,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace Turn 4 VIP suites",
+      "unitySourceName": "Ace Turn 4 VIP suites",
+      "category": "Ace exterior facilities",
       "castsShadow": true,
       "materials": [
-        "Grass"
+        "Ace suite foundation",
+        "Ace suite ivory siding",
+        "Ace suite red trim",
+        "Ace suite glass",
+        "Ace galvanized frame",
+        "Ace suite faded red fascia",
+        "Ace suite weathered roof"
       ],
-      "triangles": 219422
+      "triangles": 496,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace VIP suite walkway connections",
+      "unitySourceName": "Ace VIP suite walkway connections",
+      "category": "Ace exterior facilities",
+      "castsShadow": true,
+      "materials": [
+        "Ace exterior cast concrete",
+        "Ace galvanized frame"
+      ],
+      "triangles": 148,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace VIP suites fascia lettering",
+      "unitySourceName": "Ace VIP suites fascia lettering",
+      "category": "Ace exterior facilities",
+      "castsShadow": false,
+      "materials": [
+        "Ace suite fascia lettering"
+      ],
+      "triangles": 535,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace VIP suites end sign",
+      "unitySourceName": "Ace VIP suites end sign",
+      "category": "Ace exterior facilities",
+      "castsShadow": false,
+      "materials": [
+        "Ace suite fascia lettering"
+      ],
+      "triangles": 396,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace frontstretch west grandstand",
+      "unitySourceName": "Ace frontstretch west grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Ace bleacher treads",
+        "Ace aluminum bench planks",
+        "Ace bleacher frame"
+      ],
+      "triangles": 5772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace frontstretch center grandstand",
+      "unitySourceName": "Ace frontstretch center grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Ace bleacher treads",
+        "Ace aluminum bench planks",
+        "Ace bleacher frame"
+      ],
+      "triangles": 4896,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace frontstretch east grandstand",
+      "unitySourceName": "Ace frontstretch east grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Ace bleacher treads",
+        "Ace aluminum bench planks",
+        "Ace bleacher frame"
+      ],
+      "triangles": 3180,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace backstretch west grandstand",
+      "unitySourceName": "Ace backstretch west grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Ace bleacher treads",
+        "Ace aluminum bench planks",
+        "Ace bleacher frame"
+      ],
+      "triangles": 1860,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace backstretch center grandstand",
+      "unitySourceName": "Ace backstretch center grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Ace bleacher treads",
+        "Ace aluminum bench planks",
+        "Ace bleacher frame"
+      ],
+      "triangles": 1932,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace backstretch east grandstand",
+      "unitySourceName": "Ace backstretch east grandstand",
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Ace bleacher treads",
+        "Ace aluminum bench planks",
+        "Ace bleacher frame"
+      ],
+      "triangles": 3792,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ace paint yellow apron seam",
+      "unitySourceName": "Ace paint yellow apron seam",
+      "category": "Ace pavement detailing",
+      "castsShadow": false,
+      "materials": [
+        "Ace detail seam yellow"
+      ],
+      "triangles": 2822
+    },
+    {
+      "name": "Ace paint yellow pit connector edges",
+      "unitySourceName": "Ace paint yellow pit connector edges",
+      "category": "Ace pavement detailing",
+      "castsShadow": false,
+      "materials": [
+        "Ace detail seam yellow"
+      ],
+      "triangles": 3434
+    },
+    {
+      "name": "Ace paint three racing lane dash rows",
+      "unitySourceName": "Ace paint three racing lane dash rows",
+      "category": "Ace pavement detailing",
+      "castsShadow": false,
+      "materials": [
+        "Ace detail stripe white"
+      ],
+      "triangles": 2322
+    },
+    {
+      "name": "Ace paint start finish apron and pit extensions",
+      "unitySourceName": "Ace paint start finish apron and pit extensions",
+      "category": "Ace pavement detailing",
+      "castsShadow": false,
+      "materials": [
+        "Ace detail stripe white"
+      ],
+      "triangles": 136
+    },
+    {
+      "name": "Ace paint pit timing sections",
+      "unitySourceName": "Ace paint pit timing sections",
+      "category": "Ace pavement detailing",
+      "castsShadow": false,
+      "materials": [
+        "Ace detail stripe white"
+      ],
+      "triangles": 58
+    },
+    {
+      "name": "Ace paint choose cone",
+      "unitySourceName": "Ace paint choose cone",
+      "category": "Ace pavement detailing",
+      "castsShadow": false,
+      "materials": [
+        "Ace detail stencil border",
+        "Ace detail choose orange"
+      ],
+      "triangles": 68
     }
   ],
-  "duplicateTrianglesRemoved": {
-    "Ace procedural terrain": 12
+  "duplicateTrianglesRemoved": {},
+  "detailProps": {
+    "models": "Startup/AceSpeedwayBakedDetailModels",
+    "placements": "Startup/AceSpeedwayBakedDetailPlacements"
   },
-  "pitEntranceAlignment": {
-    "sharedVertices": 9,
-    "verticesMoved": 8,
-    "maximumDisplacementMetres": 0.025763798005530077
-  }
+  "spectators": "Startup/AceSpeedwayBakedSpectators",
+  "woodland": "Startup/AceSpeedwayWoodland"
 }

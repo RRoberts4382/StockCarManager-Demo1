@@ -894,11 +894,12 @@ public sealed partial class StartupMenu : MonoBehaviour
         var car = career.cars[0];
         if (useCamaroTestPaint)
             car.primaryPaint = car.secondaryPaint = pettyBlue;
-        if (testRace)
-            car.setup = RivalSetup001.Create(definition, car.chassisNumber ?? car.number.ToString());
+        bool useAceLateModelSetup = TrackPreview.IsAceSpeedway(definition.id) && modelResource == "LateModelStockCar";
+        if (testRace || useAceLateModelSetup)
+            car.setup = RivalSetup001.Create(definition, car.chassisNumber ?? car.number.ToString(), nominal: useAceLateModelSetup);
         foreach (var entry in career.AllCars)
             entry.modelResource = modelResource;
-        BeginTestSession(track, career, car, kind);
+        BeginTestSession(track, career, car, kind, widenRivalSetups: !useAceLateModelSetup);
     }
 
     private Driver CreateTestDriver(int trackId) => activeCareer?.Driver is Driver driver
@@ -906,11 +907,13 @@ public sealed partial class StartupMenu : MonoBehaviour
         : Driver.Create(new System.Random(trackId), null);
 
     private void BeginTestSession(TrackCatalog.Entry track, Career career, TeamCar car, RaceSessionKind kind,
-        bool fromSchedule = false)
+        bool fromSchedule = false, bool widenRivalSetups = true)
     {
         var definition = track.Definition;
         bool testRace = kind == RaceSessionKind.Race;
-        int fieldSize = definition.practicePrototype ? definition.SessionFieldSize(TrackPreview.CarCount) : TrackPreview.CarCount;
+        bool usesStallCapacity = definition.practicePrototype ||
+            definition.pitRoad?.perpendicularStalls?.enabled == true;
+        int fieldSize = usesStallCapacity ? definition.SessionFieldSize(TrackPreview.CarCount) : TrackPreview.CarCount;
         var entries = fromSchedule ? TrackPreview.CreateSoloTimingEntries(car, career)
             : TrackPreview.CreateTimingEntries(car, career, fieldSize);
         if (definition.pitRoad?.Frontstretch != null &&
@@ -959,7 +962,8 @@ public sealed partial class StartupMenu : MonoBehaviour
         raceEventView.SetRunningSession(session);
         var simulation = new CarSimulationContext(definition, race, session, entries)
         {
-            EqualConditionTesting = !testRace && settings.EqualConditionPractice
+            EqualConditionTesting = !testRace && settings.EqualConditionPractice,
+            WidenRivalSetupVariation = widenRivalSetups
         };
         if (testRace)
         {

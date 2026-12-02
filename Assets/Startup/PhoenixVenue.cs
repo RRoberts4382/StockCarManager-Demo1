@@ -8,6 +8,7 @@ public sealed partial class TrackPreview
     private string VenueSceneryName => definition.id switch
     {
         IndianapolisBakedTrackId => "Lucas Oil Indianapolis Raceway Park",
+        AceSpeedwayBakedTrackId => "Ace Speedway",
         PhoenixTrackId => "Phoenix",
         WatkinsGlenTrackId => "Watkins Glen",
         LasVegasTrackId => "Las Vegas",

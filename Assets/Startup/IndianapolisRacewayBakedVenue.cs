@@ -30,14 +30,15 @@ public sealed partial class TrackPreview
     private sealed class BakedOvalMesh
     {
         public string name, unitySourceName, category;
-        public bool castsShadow;
+        public string[] materials;
+        public bool castsShadow, useAuthoredMaterialSlots;
     }
 
     [Serializable]
     private sealed class BakedOvalFinish
     {
         public string name;
-        public string artworkResource;
+        public string artworkResource, materialResource;
         public float[] color, emission;
         public float metallic, roughness;
     }
@@ -167,7 +168,7 @@ public sealed partial class TrackPreview
         "IRP Grandstands", AddIndianapolisBakedBuildings);
 
     private bool AddAceSpeedwayBakedVenue(Material grass) => AddBakedOvalVenue("Startup/AceSpeedwayBaked",
-        "Ace Speedway baked venue", "Ace Speedway import orientation", grass);
+        "Ace Speedway baked venue", "Ace Speedway import orientation", grass, "Ace grandstands");
 
     private bool AddBakedOvalVenue(string resource, string venueName, string orientationName, Material grass,
         string grandstandName = null, Action<IndianapolisBakedBuilding[]> addBuildings = null,
@@ -202,6 +203,17 @@ public sealed partial class TrackPreview
             {
                 palette.Add(finish.name, grass);
                 continue;
+            }
+
+            if (!string.IsNullOrEmpty(finish.materialResource))
+            {
+                var authored = Resources.Load<Material>(finish.materialResource);
+                if (authored != null)
+                {
+                    palette.Add(finish.name, authored);
+                    continue;
+                }
+                Debug.LogError($"{venueName} could not load the authored finish {finish.materialResource}.", this);
             }
 
             if (!string.IsNullOrEmpty(finish.artworkResource))
@@ -300,19 +312,26 @@ public sealed partial class TrackPreview
             if (!mesh.castsShadow)
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
 
-            var slots = renderer.sharedMaterials;
-            for (int index = 0; index < slots.Length; index++)
+            if (mesh.useAuthoredMaterialSlots)
             {
-                var slot = slots[index];
-                if (slot != null && palette.TryGetValue(slot.name, out var finish))
-                {
-                    RecordBakedOvalGrass(renderer, index, mesh, slot.name);
-                    slots[index] = finish;
-                }
-                else
-                    Debug.LogError($"{venueName} mesh {renderer.name} has an unmapped finish {slot?.name}.", this);
+                BindAuthoredBakedMaterials(venueName, renderer, mesh, palette);
             }
-            renderer.sharedMaterials = slots;
+            else
+            {
+                var slots = renderer.sharedMaterials;
+                for (int index = 0; index < slots.Length; index++)
+                {
+                    var slot = slots[index];
+                    if (slot != null && palette.TryGetValue(slot.name, out var finish))
+                    {
+                        RecordBakedOvalGrass(renderer, index, mesh, slot.name);
+                        slots[index] = finish;
+                    }
+                    else
+                        Debug.LogError($"{venueName} mesh {renderer.name} has an unmapped finish {slot?.name}.", this);
+                }
+                renderer.sharedMaterials = slots;
+            }
             configureRenderer?.Invoke(renderer, mesh);
         }
 
@@ -334,6 +353,26 @@ public sealed partial class TrackPreview
         ReadBakedTrackSpectators(layout.spectators);
         addBuildings?.Invoke(layout.buildings);
         return true;
+    }
+
+    private void BindAuthoredBakedMaterials(string venueName, MeshRenderer renderer, BakedOvalMesh entry,
+        Dictionary<string, Material> palette)
+    {
+        var authored = entry.materials;
+        var mesh = renderer.GetComponent<MeshFilter>()?.sharedMesh;
+        if (mesh == null || authored == null || mesh.subMeshCount != authored.Length ||
+            !Array.TrueForAll(authored, name => !string.IsNullOrEmpty(name) && palette.ContainsKey(name)))
+        {
+            Debug.LogError($"{venueName} mesh {entry.name} has invalid authored material slots.", this);
+            return;
+        }
+
+        // Preserve the importer's slot order when it retained every material name.
+        // Use the exported FBX connection order when Unity substitutes fallback names.
+        var imported = Array.ConvertAll(renderer.sharedMaterials, slot => slot != null ? slot.name : null);
+        var names = imported.Length == authored.Length && new HashSet<string>(authored, StringComparer.Ordinal).SetEquals(imported)
+            ? imported : authored;
+        renderer.sharedMaterials = Array.ConvertAll(names, name => palette[name]);
     }
 
     private void AddIndianapolisBakedBuildings(IndianapolisBakedBuilding[] buildings)

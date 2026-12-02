@@ -216,6 +216,9 @@ public sealed class TrackDefinition
         string pits = TrackUtilityGeometry.ValidatePitRoad(this);
         if (pits != null)
             yield return (TrackValidationSection.Pit, pits);
+        if (pitRoad?.perpendicularStalls?.enabled == true &&
+            pitRoad.perpendicularStalls.Validate(pitRoad) is { } perpendicular)
+            yield return (TrackValidationSection.Pit, perpendicular);
 
         if (!ValidWeights(weights))
             yield return (TrackValidationSection.Ratings, "Enter weights from 0 to 1.");
@@ -370,6 +373,7 @@ public sealed class TrackPitRoad
     public TrackPitPoint[] exit = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] stalls = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] stallSetupPath = Array.Empty<TrackPitPoint>();
+    public PerpendicularPitStalls perpendicularStalls;
     public TrackPitRoadSection frontstretch;
 
     // Unity creates an empty inline section when the JSON omits frontstretch.
@@ -378,6 +382,45 @@ public sealed class TrackPitRoad
         (section.points is { Length: > 0 } || section.entrance is { Length: > 0 } ||
          section.exit is { Length: > 0 } || section.stalls is { Length: > 0 } ||
          section.stallSetupPath is { Length: > 0 }) ? section : null;
+}
+
+[Serializable]
+public sealed class PerpendicularPitStalls
+{
+    public bool enabled;
+    public float turnRadiusMeters = 4.25f;
+    public PerpendicularPitStallOverride[] overrides = Array.Empty<PerpendicularPitStallOverride>();
+
+    internal PerpendicularPitStallOverride OverrideFor(int stall) =>
+        Array.Find(overrides ?? Array.Empty<PerpendicularPitStallOverride>(), item => item?.stallNumber == stall + 1);
+
+    internal string Validate(TrackPitRoad road)
+    {
+        if (!road.enabled || road.stalls is not { Length: > 0 } || road.Frontstretch != null)
+            return "Perpendicular stalls need marked stall centers on a single pit road.";
+        if (!(turnRadiusMeters > 0f) || !float.IsFinite(turnRadiusMeters))
+            return "Enter a positive turn radius for perpendicular stalls.";
+        var seen = new System.Collections.Generic.HashSet<int>();
+        foreach (var item in overrides ?? Array.Empty<PerpendicularPitStallOverride>())
+        {
+            if (item == null || item.stallNumber < 1 || item.stallNumber > road.stalls.Length || !seen.Add(item.stallNumber))
+                return "Each perpendicular stall override must refer to a different marked stall.";
+            if (!float.IsFinite(item.arrivalRadiusMeters) || item.arrivalRadiusMeters < 0f ||
+                !float.IsFinite(item.reverseRadiusMeters) || item.reverseRadiusMeters < 0f)
+                return "Enter nonnegative turn radius overrides for perpendicular stalls.";
+        }
+        return null;
+    }
+}
+
+[Serializable]
+public sealed class PerpendicularPitStallOverride
+{
+    public int stallNumber;
+    public bool parallel;
+    // Zero uses the road-wide turn radius. Each direction can be tuned independently.
+    public float arrivalRadiusMeters;
+    public float reverseRadiusMeters;
 }
 
 [Serializable]
@@ -427,6 +470,7 @@ public sealed class TrackCatalog
         20 => 40, // Talladega
         25 => 32, // Kansas
         41 => 42, // Indianapolis Raceway Park
+        43 => 44, // Ace Speedway
         _ => id
     };
 

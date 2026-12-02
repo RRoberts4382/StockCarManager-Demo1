@@ -4,7 +4,7 @@ using UnityEngine;
 
 public sealed partial class TrackPreview
 {
-    private const int AceSpeedwayTrackId = 43;
+    internal const int AceSpeedwayTrackId = 43;
     private const int AceSpeedwayBakedTrackId = 44;
     private const float AcePitApproachBraking = .9f * 9.80665f;
     private const string AcePitStallDeck = "Pit stall deck asphalt";
@@ -12,8 +12,9 @@ public sealed partial class TrackPreview
     private const float AcePitDeckOverlap = .045f;
     private AceSpeedwayLayout aceSpeedwayLayout;
 
-    private bool UsesAceSpeedwayLayout => customLayout != null &&
-        definition.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId;
+    internal static bool IsAceSpeedway(int trackId) => trackId is AceSpeedwayTrackId or AceSpeedwayBakedTrackId;
+
+    private bool UsesAceSpeedwayLayout => customLayout != null && IsAceSpeedway(definition.id);
 
     [Serializable]
     private sealed class AceSpeedwayLayout
@@ -119,6 +120,11 @@ public sealed partial class TrackPreview
             far[i] = center + side * (stallEdge + AcePitDeckOverlap);
         }
         AddIndianapolisStrip(AcePitStallDeck, asphalt, near, far, loop: false);
+        if (UsesAcePerpendicularStalls)
+            AddAcePerpendicularPitPads(spline, asphalt, roadStart, roadEnd, stallEdge);
+
+        if (UsesAceApprovedLayout)
+            return;
 
         Material wall = MakeMaterial(new Color32(222, 223, 218, 255));
         AddWalls("Pit stall side wall", layout.stallWallSections, stallEdge);
@@ -156,6 +162,14 @@ public sealed partial class TrackPreview
         foreach (var opening in GetAceSpeedwayLayout().outerWallOpenings)
         {
             AddRun(start, opening.start);
+            if (UsesAceApprovedLayout)
+            {
+                Vector3 first = IndianapolisOuterEdge(opening.start * lapLength, out var firstOutward);
+                Vector3 last = IndianapolisOuterEdge(opening.end * lapLength, out var lastOutward);
+                // Centre the gate posts on the thickness of the adjacent wall.
+                AddAceServiceGate("Ace outer backstretch gate", first + firstOutward * .20f,
+                    last + lastOutward * .20f);
+            }
             start = opening.end;
         }
         AddRun(start, 1f);
@@ -170,6 +184,11 @@ public sealed partial class TrackPreview
 
     private void AddAceSpeedwayInfieldBarriers(IndianapolisTerrainGrid terrain)
     {
+        if (UsesAceApprovedLayout)
+        {
+            AddAceApprovedWallsAndGate(terrain);
+            return;
+        }
         var runs = GetAceSpeedwayLayout().infieldWallSections;
         if (runs == null || runs.Length == 0)
             return;

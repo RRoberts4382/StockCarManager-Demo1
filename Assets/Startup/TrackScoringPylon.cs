@@ -72,13 +72,14 @@ public sealed partial class TrackPreview
         BuildScoringPylon(position, -infield);
     }
 
-    private void BuildScoringPylon(Vector3 position, Vector3 towardTrack)
+    private void BuildScoringPylon(Vector3 position, Vector3 towardTrack, float scale = 1f)
     {
         if (pylonDisplay != null)
             return;
 
         var tower = CreateObject("Track scoring pylon", transform).transform;
         tower.SetLocalPositionAndRotation(position, Quaternion.LookRotation(towardTrack, Vector3.up));
+        tower.localScale = Vector3.one * scale;
         var steel = MakeMaterial(new Color32(33, 41, 53, 255));
         var concrete = MakeMaterial(new Color32(164, 161, 152, 255));
         var cap = MakeMaterial(new Color32(19, 50, 81, 255));

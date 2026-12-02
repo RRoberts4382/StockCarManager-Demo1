@@ -634,8 +634,8 @@ internal sealed class TrackState001Stages
         }
     }
 
-    private static float FinishStop(TrackPitTraffic.Car car, float stall) =>
-        car.BypassingBlockedStall || car.InPit && car.PitDistance > stall ? float.PositiveInfinity : stall;
+    private float FinishStop(TrackPitTraffic.Car car, float stall) =>
+        car.BypassingBlockedStall || car.InPit && pit.PassedServiceStall(car, stall) ? float.PositiveInfinity : stall;
 
     public void AfterStep(RaceSessionRun run, TrackPitTraffic.Car[] cars, bool restartReady = true,
         bool extendFinalCaution = false)

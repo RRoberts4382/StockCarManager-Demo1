@@ -85,7 +85,7 @@ internal sealed class TrackState001Practice
     {
         var car = cars[index];
         // A car past its stall must clear pit road and come back on the next lap.
-        return car.InPit && (car.BackExit || car.PitDistance > stalls[index])
+        return car.InPit && (car.BackExit || traffic.PassedServiceStall(car, stalls[index]))
             ? float.PositiveInfinity : stalls[index];
     }
 
@@ -119,7 +119,7 @@ internal sealed class TrackState001Practice
         {
             if (i == PlayerIndex && playerParkedElsewhere)
                 continue;
-            if (!cars[i].Retired && (!cars[i].InPit || cars[i].BackExit || cars[i].PitDistance != stalls[i]))
+            if (!cars[i].Retired && (cars[i].BackExit || !traffic.AtServiceStall(cars[i], stalls[i])))
                 return;
         }
         State = SessionTrackState.Complete;

@@ -37,6 +37,7 @@ public sealed partial class TrackPreview
     {
         public Vector3 position, facing;
         public int seed;
+        public float seatHeight;
     }
 
     [Serializable]
@@ -136,7 +137,7 @@ public sealed partial class TrackPreview
     {
         if (standing != null)
             foreach (var fan in standing)
-                QueueIowaStandingFan(customLayout.ToTrackSpace(fan.position), fan.facing, fan.seed);
+                QueueIowaStandingFan(customLayout.ToTrackSpace(fan.position), fan.facing, fan.seed, seatHeight: fan.seatHeight);
         if (walking != null)
             foreach (var fan in walking)
                 QueueIowaWalkingFan(customLayout.ToTrackSpace(fan.start), customLayout.ToTrackSpace(fan.end),

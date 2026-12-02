@@ -74,7 +74,7 @@ internal sealed class TrackState001Qualifying
             traffic.Advance(Car, seconds, speed, stall);
             timing.RecordTravel(0, Car.Odometer - beforeParking,
                 (Car.Odometer - beforeParking) / seconds, Car.PreciseTrackDistance, reducedBurn: true, onTrack: !Car.InPit);
-            if (Car.InPit && Car.PitDistance == stall)
+            if (traffic.AtServiceStall(Car, stall))
                 State = SessionTrackState.Complete;
             return;
         }
@@ -90,7 +90,7 @@ internal sealed class TrackState001Qualifying
             traffic.CallToStall(Car, stopAt);
         speed = timing.FlatTireSpeed(speed, flats);
         traffic.Advance(Car, seconds, speed, stopAt);
-        if (flats != 0 && Car.InPit && Car.PitDistance == stall)
+        if (flats != 0 && traffic.AtServiceStall(Car, stall))
             for (int tire = 0; tire < 4; tire++)
                 if ((flats & (1 << tire)) != 0)
                 {

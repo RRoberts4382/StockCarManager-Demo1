@@ -143,7 +143,7 @@ internal sealed class SessionPitStops
         elapsed = repairPoints * RepairSecondsPerPoint - remaining;
         var car = cars[index];
         return stop.Duration.HasValue && repairPoints > 0f && elapsed >= 0f && remaining > 0f &&
-            car.InPit && !car.InGarage && !car.Retired && !car.Maneuver && car.PitDistance == stalls[index];
+            !car.InGarage && !car.Retired && !car.Maneuver && pit.AtServiceStall(car, stalls[index]);
     }
 
     private bool TryGetTireServicePhase(int index, Func<int, int> trackFacingSide,
@@ -153,7 +153,7 @@ internal sealed class SessionPitStops
         ref var stop = ref stops[index];
         var car = cars[index];
         if (!stop.Duration.HasValue || stop.FittedTireMask == 0 || !car.InPit ||
-            car.InGarage || car.Retired || car.Maneuver || car.PitDistance != stalls[index])
+            car.InGarage || car.Retired || car.Maneuver || !pit.AtServiceStall(car, stalls[index]))
             return false;
 
         int right = RaceSessionRun.TireCount(stop.FittedTireMask & 0b1010);
@@ -366,7 +366,7 @@ internal sealed class SessionPitStops
         double before = car.Odometer;
         if (!car.InGarage)
         {
-            Action beforeMovement = index == 0 && playerRacePitReleasePending && car.InPit && car.PitDistance == stalls[0]
+            Action beforeMovement = index == 0 && playerRacePitReleasePending && pit.AtServiceStall(car, stalls[0])
                 ? beforePlayerRacePitDeparture : null;
             pit.Advance(car, seconds, speed, StopTarget(index), beforeMovement);
         }
@@ -376,7 +376,7 @@ internal sealed class SessionPitStops
             stop.Servicing = true;
             if (index == 0)
                 PlayerStatus = "On pit road";
-            if (car.PitDistance == stalls[index])
+            if (pit.AtServiceStall(car, stalls[index]))
             {
                 if (!stop.Duration.HasValue)
                 {

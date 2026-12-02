@@ -1,6 +1,6 @@
 using UnityEngine;
 
-internal sealed class TrackPitTraffic
+internal sealed partial class TrackPitTraffic
 {
     private const float MphToMetersPerSecond = 0.44704f;
     private const float StallLaneClearance = 2.2f;
@@ -145,6 +145,13 @@ internal sealed class TrackPitTraffic
                     }
                     if (gap > 100f) continue;
                     if (aligned < .5f) continue;
+                    // The leader needs room to pull away at separation speed.
+                    // Predict the stopped follower holding its position until then.
+                    if (PerpendicularQueueOverlapBehind(leader, car))
+                    {
+                        target = 0f;
+                        break;
+                    }
                     float leaderSpeed = plannedStepSpeeds[j] * aligned;
                     // 3.8 m center spacing leaves room outside the physical guard's
                     // 3.14 m padded footprint, including curved-connector compression.
@@ -182,6 +189,7 @@ internal sealed class TrackPitTraffic
     internal System.Func<Car, bool, bool> ExitGapClear;
     internal System.Func<bool> ExitCheckAvailable;
     internal float ExitMergeSetback;
+    internal bool ExitConnectorBlendsLane { get; set; }
     internal const float PitApproachDeceleration = 6f;
     internal const float PitEntryClearance = 5.5f;
 
@@ -206,7 +214,7 @@ internal sealed class TrackPitTraffic
     {
         float blend = distance < RoadStart
             ? Mathf.SmoothStep(0f, 1f, distance / Mathf.Min(20f, RoadStart))
-            : distance > RoadEnd
+            : distance > RoadEnd && !ExitConnectorBlendsLane
                 ? Mathf.SmoothStep(0f, 1f, (RouteLength - distance) / Mathf.Min(20f, RouteLength - RoadEnd)) : 1f;
         return (secondLane && hasPassingLane ? secondThroughLane : throughLane) * blend;
     }
@@ -255,6 +263,9 @@ internal sealed class TrackPitTraffic
         public float ConnectorDistance;
         public float ConnectorEntryLane;
         internal float PitYaw, ActualPitSpeed, ManeuverRetrySeconds;
+        internal BayPhase StallPhase;
+        internal float BayTravel;
+        internal float BayScoringFloor = float.NegativeInfinity;
         internal bool ExitMergeGranted, WaitingForExitMerge;
         internal bool ApronExitActive, ApronMergeGranted, ApronExitInitialized;
         internal float ApronExitId, ApronMergeStart, ApronMergeEnd;
@@ -295,6 +306,9 @@ internal sealed class TrackPitTraffic
             target.ConnectorDistance = ConnectorDistance;
             target.ConnectorEntryLane = ConnectorEntryLane;
             target.PitYaw = PitYaw;
+            target.StallPhase = StallPhase;
+            target.BayTravel = BayTravel;
+            target.BayScoringFloor = BayScoringFloor;
             target.ActualPitSpeed = ActualPitSpeed;
             target.ManeuverRetrySeconds = ManeuverRetrySeconds;
             target.ExitMergeGranted = ExitMergeGranted;
@@ -381,7 +395,7 @@ internal sealed class TrackPitTraffic
         float distance = car.TrackDistance;
         if (car.InPit)
         {
-            if (car.PitDistance <= stall)
+            if (!PassedServiceStall(car, stall))
                 return;
             distance += independentRoads
                 ? car.FrontEntry ? Mathf.Repeat(ExitDistance - frontEntry, lapLength) : Mathf.Repeat(backExit - entryDistance, lapLength)
@@ -520,7 +534,7 @@ internal sealed class TrackPitTraffic
             float exit = Mathf.Repeat(backExit - entryDistance, lapLength);
             return car.TrackDistance + Mathf.Lerp(leave, exit, car.ConnectorDistance / backExitLength);
         }
-        float progress = RouteProgress(car.PitDistance);
+        float progress = RouteProgress(Mathf.Max(car.PitDistance, car.BayScoringFloor));
         if (!car.FrontEntry)
             return car.TrackDistance + progress;
 
@@ -625,9 +639,12 @@ internal sealed class TrackPitTraffic
     {
         int index = car.FieldIndex;
         if (index < 0 || seconds <= 0f) return speed;
-        bool arrival = stopAt == stalls[index] && !car.BypassingBlockedStall;
+        // A car in the through lane can pass the station of its own stall after
+        // reversing out. Perpendicular arrivals and departures use their bay phase.
+        bool parallelStall = BayFor(car) == null;
+        bool arrival = parallelStall && stopAt == stalls[index] && !car.BypassingBlockedStall;
         if (arrival && car.PitDistance == stopAt) return 0f;
-        bool departure = !arrival && Mathf.Abs(car.PitDistance - stalls[index]) < .001f;
+        bool departure = parallelStall && !arrival && Mathf.Abs(car.PitDistance - stalls[index]) < .001f;
         if (car.Maneuver && (car.ArrivalManeuver != arrival ||
             car.PitDistance > car.ManeuverStart + car.ManeuverLength + .01f)) car.Maneuver = false;
         car.ManeuverRetrySeconds = Mathf.Max(0f, car.ManeuverRetrySeconds - seconds);
@@ -697,7 +714,7 @@ internal sealed class TrackPitTraffic
                     Mathf.Max(0f, car.ManeuverStart - car.PitDistance), seconds));
         }
         float laneVariation = 0f;
-        if (!car.Maneuver && !car.WaitingForExitMerge && (!arrival || stopAt - car.PitDistance > 40f))
+        if (pitBays == null && !car.Maneuver && !car.WaitingForExitMerge && (!arrival || stopAt - car.PitDistance > 40f))
         {
             // Fade the lateral variation before the connectors.
             float room = Mathf.Min(car.PitDistance - Mathf.Max(RoadStart, boundaries[0]),
@@ -770,6 +787,25 @@ internal sealed class TrackPitTraffic
 
     internal float PlannedSpeed(Car car, float freeSpeed, float stopAt, float seconds)
     {
+        float turnInSpeed = 0f;
+        if (car.InPit && BayFor(car) is { } bay)
+        {
+            if (car.StallPhase == BayPhase.Entering) return Mathf.Min(freeSpeed, BayEntrySpeed);
+            if (car.StallPhase is BayPhase.Reversing or BayPhase.Aligned)
+                return Mathf.Min(freeSpeed, BayReverseSpeed);
+            if (car.StallPhase == BayPhase.Parked)
+                return stopAt == stalls[car.FieldIndex] ? 0f : Mathf.Min(freeSpeed, BayReverseSpeed);
+            if (stopAt == stalls[car.FieldIndex])
+            {
+                stopAt = BayApproachTarget(car, bay);
+                if (car.PitDistance >= stopAt - BayGateTolerance)
+                    return Mathf.Min(freeSpeed, BayEntrySpeed);
+                float distanceToTurn = stopAt - car.PitDistance;
+                float brakingDistance = speedLimit * speedLimit / (2f * PitApproachDeceleration);
+                if (distanceToTurn > brakingDistance + .5f || BayWindowClear(car, bay.Arrival, reverse: false))
+                    turnInSpeed = BayEntrySpeed;
+            }
+        }
         UpdateExitClearance(car, stopAt, seconds);
         if (car.InPit && car.CautionPitTailRequired)
         {
@@ -790,6 +826,7 @@ internal sealed class TrackPitTraffic
         float beforeEntry = car.InPit ? 0f : Mathf.Max(0f, car.NextEntry - car.TrackDistance);
         float roadBegin = front ? frontJoin : RoadStart;
         float speed = StallEntryReservationSpeed(car, freeSpeed, seconds);
+        if (car.InPit) speed = LimitForBayReservation(car, speed, seconds);
         if (!car.InPit && EntryAlignmentSpeed != null)
             speed = Mathf.Min(speed, EntryAlignmentSpeed(car, seconds));
         if (car.WaitingForExitMerge)
@@ -801,9 +838,9 @@ internal sealed class TrackPitTraffic
         if (!float.IsInfinity(stopAt))
         {
             float distance = beforeEntry + PhysicalDistance(from, stopAt);
-            float stopSpeed = ApproachLimit(0f, distance, seconds);
+            float stopSpeed = ApproachLimit(turnInSpeed, distance, seconds);
             // Alternate pit handoffs also need to reach the exact stop station at low speed.
-            if (distance > 0f && distance < .001f && seconds > 0f &&
+            if (turnInSpeed == 0f && distance > 0f && distance < .001f && seconds > 0f &&
                 car.FieldIndex >= 0 && stopAt != stalls[car.FieldIndex])
                 stopSpeed = distance / seconds;
             speed = Mathf.Min(speed, stopSpeed);
@@ -928,10 +965,11 @@ internal sealed class TrackPitTraffic
         return Mathf.Min(speed, ApproachLimit(reservationSpeed, distance, seconds));
     }
 
-    internal bool ParkedInStall(Car car) =>
-        car.InPit && car.FieldIndex >= 0 && !car.Maneuver &&
-        Mathf.Abs(car.PitDistance - stalls[car.FieldIndex]) < .05f &&
-        Mathf.Abs(car.PitLane - stallLanes[car.FieldIndex]) < .1f;
+    internal bool ParkedInStall(Car car) => BayFor(car) != null
+        ? car.InPit && car.StallPhase == BayPhase.Parked
+        : car.InPit && car.FieldIndex >= 0 && !car.Maneuver &&
+            Mathf.Abs(car.PitDistance - stalls[car.FieldIndex]) < .05f &&
+            Mathf.Abs(car.PitLane - stallLanes[car.FieldIndex]) < .1f;
 
     private static bool PullingOut(Car car) => car.Maneuver && !car.ArrivalManeuver &&
         (Mathf.Abs(car.PitLane - car.ManeuverTo) > .25f || Mathf.Abs(car.PitYaw) > 8f);
@@ -1093,8 +1131,13 @@ internal sealed class TrackPitTraffic
             PitFootprint.Overlaps(gap, side, car.PitYaw, other.PitYaw, .08f);
     }
 
+    private bool PerpendicularQueueOverlapBehind(Car car, Car other) =>
+        recoverStoppedQueueOverlap && BayFor(car) != null && car.StallPhase == BayPhase.None &&
+        other.StallPhase == BayPhase.None && StoppedQueueOverlapBehind(car, other);
+
     private bool ClearPhysicalPose(Car car, float distance, float lane, float localYaw, float seconds, bool parkedOnly)
     {
+        const float footprintMargin = .12f;
         seconds = parkedOnly ? 0f : seconds + predictionOffset;
         Vector3 before = PositionAtStepStart(car), next = RoutePosition(car, distance, lane);
         float heading = HeadingAtStepStart(car);
@@ -1115,14 +1158,22 @@ internal sealed class TrackPitTraffic
             Vector3 delta = otherNext - next;
             if (Mathf.Abs(delta.y) >= 1.5f) continue;
             float otherHeading = HeadingAtStepStart(other);
-            float otherNextHeading = RearAxleHeading.Advance(otherHeading, otherNext - otherBefore, RearAxleHeading.CenterToRearAxle);
-            if (!PitFootprint.Overlaps(delta.z, delta.x, nextHeading, otherNextHeading, .12f)) continue;
+            float otherNextHeading = TryPredictBayPose(other, seconds, out var bayPose)
+                ? bayPose.Heading : RearAxleHeading.Advance(otherHeading, otherNext - otherBefore, RearAxleHeading.CenterToRearAxle);
+            if (!PitFootprint.Overlaps(delta.z, delta.x, nextHeading, otherNextHeading, footprintMargin)) continue;
             Vector3 old = otherBefore - before;
             bool clearBodies = !PitFootprint.Overlaps(old.z, old.x, heading, otherHeading) &&
                 !PitFootprint.Overlaps(delta.z, delta.x, nextHeading, otherNextHeading);
-            float oldClearance = PitFootprint.Clearance(old.z, old.x, heading, otherHeading, .12f);
-            float newClearance = PitFootprint.Clearance(delta.z, delta.x, nextHeading, otherNextHeading, .12f);
-            if (parkedOnly || !clearBodies || oldClearance >= 0f || delta.sqrMagnitude <= old.sqrMagnitude + .0000001f ||
+            float oldClearance = PitFootprint.Clearance(old.z, old.x, heading, otherHeading, footprintMargin);
+            float newClearance = PitFootprint.Clearance(delta.z, delta.x, nextHeading, otherNextHeading, footprintMargin);
+            bool movingApart = delta.sqrMagnitude > old.sqrMagnitude + .0000001f;
+            // Let the front car pull away from slight bumper overlap in an
+            // already-stopped perpendicular-stall queue.
+            if (!parkedOnly && PerpendicularQueueOverlapBehind(car, other) &&
+                Mathf.Abs(lane - car.PitLane) <= .02f && oldClearance >= -2f * footprintMargin - .02f &&
+                movingApart && newClearance > oldClearance)
+                continue;
+            if (parkedOnly || !clearBodies || oldClearance >= 0f || !movingApart ||
                 newClearance < oldClearance - .00001f)
                 return parkedOnly ? BlockDeparture(car, other, "Parked neighbor footprint") : BlockMovement(car, other, "Physical footprint clearance", newClearance, seconds);
         }
@@ -1134,7 +1185,8 @@ internal sealed class TrackPitTraffic
     {
         float before = car.PitDistance, lane = car.PitLane;
         bool wasInPit = car.InPit;
-        UpdateExitClearance(car, stopAt, 0f);
+        if (car.StallPhase == BayPhase.None)
+            UpdateExitClearance(car, stopAt, 0f);
         AdvanceCore(car, seconds, trackSpeed, stopAt, beforePitMovement);
         predictionOffset = 0f;
         // Release the arrival reservation at the stall, even on a zero-speed step.
@@ -1145,6 +1197,7 @@ internal sealed class TrackPitTraffic
             car.ArrivalManeuver = false;
         }
 
+        if (car.StallPhase != BayPhase.None) return;
         if (wasInPit && car.InPit && !car.BackExit)
         {
             car.PitYaw = RearAxleHeading.Advance(car.PitYaw,
@@ -1198,6 +1251,8 @@ internal sealed class TrackPitTraffic
                 car.PreferredLineRejoinWeight = null;
                 car.PitDistance = 0f;
                 car.PitLane = 0f;
+                car.StallPhase = BayPhase.None;
+                car.BayScoringFloor = float.NegativeInfinity;
                 car.Maneuver = false;
                 car.ExitMergeGranted = false;
                 car.ExitMergeRetrySeconds = 0f;
@@ -1250,13 +1305,18 @@ internal sealed class TrackPitTraffic
                 continue;
             }
 
+            if (TryAdvanceBay(car, seconds, trackSpeed, stopAt, beforePitMovement)) return;
+            var bay = BayFor(car);
+            bool approachingBay = bay != null && stopAt == stalls[car.FieldIndex];
+            float movementStop = approachingBay ? BayApproachTarget(car, bay) : stopAt;
             int segment = car.PitDistance < boundaries[0] ? 0 : car.PitDistance < boundaries[1] ? 1 : 2;
             float speed = HoldsPitSpeed(car) ? Mathf.Min(trackSpeed, speedLimit) : trackSpeed;
-            speed = TrafficSpeed(car, seconds, speed, stopAt);
-            if (car.BypassingBlockedStall) stopAt = float.PositiveInfinity;
-            bool stopInSegment = stopAt >= car.PitDistance && stopAt <= boundaries[segment];
-            float target = stopInSegment ? stopAt : boundaries[segment];
-            bool takeBackExit = CanUseBackExit(car, stopAt) && backLeave <= target;
+            speed = LimitForBayReservation(car, speed, seconds);
+            speed = TrafficSpeed(car, seconds, speed, movementStop);
+            if (car.BypassingBlockedStall) stopAt = movementStop = float.PositiveInfinity;
+            bool stopInSegment = movementStop >= car.PitDistance && movementStop <= boundaries[segment];
+            float target = stopInSegment ? movementStop : boundaries[segment];
+            bool takeBackExit = CanUseBackExit(car, movementStop) && backLeave <= target;
             if (takeBackExit)
             {
                 target = backLeave;
@@ -1267,7 +1327,7 @@ internal sealed class TrackPitTraffic
                 }
                 takeBackExit = target == backLeave;
             }
-            bool waitingForBackExit = !takeBackExit && target < (stopInSegment ? stopAt : boundaries[segment]);
+            bool waitingForBackExit = !takeBackExit && target < (stopInSegment ? movementStop : boundaries[segment]);
             bool waitingForMerge = car.WaitingForExitMerge && car.ExitHoldDistance <= target;
             if (waitingForMerge) target = car.ExitHoldDistance;
             bool waitingForCautionTail = segment == 2 && car.CautionPitTailRequired &&
@@ -1317,10 +1377,19 @@ internal sealed class TrackPitTraffic
                 car.ConnectorEntryLane = car.PitLane;
                 continue;
             }
-            if (target < (stopInSegment ? stopAt : boundaries[segment]))
+            if (target < (stopInSegment ? movementStop : boundaries[segment]))
                 continue;
             if (stopInSegment)
+            {
+                // Spend the rest of this step turning instead of stopping at the gate.
+                if (approachingBay && seconds > 0f)
+                {
+                    car.ActualPitSpeed = speed;
+                    predictionOffset = duration - seconds;
+                    TryAdvanceBay(car, seconds, trackSpeed, stopAt, beforePitMovement);
+                }
                 return;
+            }
 
             if (segment == 2)
             {

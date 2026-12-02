@@ -23,7 +23,7 @@ public sealed partial class TrackPreview
         {
             BristolTrackId or MichiganTrackId => true,
             IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or
-                RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId =>
+                RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or AceSpeedwayBakedTrackId =>
                 track.pitRoad?.enabled == true && track.pitRoad.points?.Length >= 2 &&
                 track.pitRoad.entrance?.Length >= 2 && track.pitRoad.exit?.Length >= 2,
             _ => false
@@ -51,7 +51,8 @@ public sealed partial class TrackPreview
     private void AssignTrackLightingLayers()
     {
         if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or
-            MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId))
+            MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or
+            AceSpeedwayBakedTrackId))
         {
             AssignBristolLighting(transform);
             return;
@@ -64,6 +65,7 @@ public sealed partial class TrackPreview
                 IowaTrackId => IowaLightingZone(renderer),
                 IndianapolisBakedTrackId => IndianapolisLightingZone(renderer),
                 DaytonaTrackId => DaytonaLightingZone(renderer),
+                AceSpeedwayBakedTrackId => AceLightingZone(renderer),
                 _ => AuthoredVenueLightingZone(renderer)
             };
             renderer.renderingLayerMask = BristolLightingLayer | zone;

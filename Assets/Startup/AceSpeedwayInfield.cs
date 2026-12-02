@@ -42,7 +42,8 @@ public sealed partial class TrackPreview
     private void AddAceSpeedwayInfieldPavement(Material asphalt)
     {
         float grade = definition.layoutPoints[0].elevationMeters;
-        foreach (var mesh in GetAceInfieldLayout().pavementMeshes)
+        var meshes = UsesAceApprovedLayout ? GetAceApprovedLayout().pavementMeshes : GetAceInfieldLayout().pavementMeshes;
+        foreach (var mesh in meshes)
         {
             var points = new Vector3[mesh.points.Length];
             for (int i = 0; i < points.Length; i++)

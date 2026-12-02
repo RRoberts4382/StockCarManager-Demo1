@@ -154,7 +154,8 @@ public sealed partial class TrackPreview
         IowaFlagStandMesh("Iowa flag stand fascia", stand, fascia, paint);
 
         var trackLogo = UsesWatkinsGlenGeometry ? Resources.Load<Texture2D>("Startup/WatkinsGlenFlagStandLogo") :
-            UsesTalladegaBakedVenue ? Resources.Load<Texture2D>("Startup/TalladegaFlagStandLogo") : null;
+            UsesTalladegaBakedVenue ? Resources.Load<Texture2D>("Startup/TalladegaFlagStandLogo") :
+            definition.id == AceSpeedwayBakedTrackId ? SeriesSettingsStore.LoadArtwork(definition.logo) : null;
         if (trackLogo != null)
         {
             var logo = CreateObject(venue + " flag stand logo", stand);
