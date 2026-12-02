@@ -2279,6 +2279,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentBodySuspension();
         PresentTrackBodyDamage();
         PresentRearViewCarLods();
+        LimitDoverVisuals();
         PresentModelSteeringWheel();
         UpdateScoringPylon();
         RenderIowaFlagStand();
@@ -3846,15 +3847,19 @@ public sealed partial class TrackPreview : MonoBehaviour
             TryWatkinsInsideWallLane(after, out insideWallLimit);
         insideWallLimit = Mathf.Max(0f, insideWallLimit - spinningCarRadius);
         bool hitsInsideWall = hasInsideWall && nextLane * customLayout.InsideSign >= insideWallLimit;
-        bool useLegacyBoundary = (definition.id == BristolTrackId && customLayout != null || runoff > 0f) &&
+        bool doverWall = UsesDoverVenue;
+        float nextYaw = crash.Yaw + crash.Spin * seconds;
+        bool useOuterBoundary = (doverWall || definition.id == BristolTrackId && customLayout != null || runoff > 0f) &&
             !(hasInsideWall && runoffSide == customLayout.InsideSign);
-        if (hitsInsideWall || useLegacyBoundary)
+        if (hitsInsideWall || useOuterBoundary)
         {
             // Clear the wall with the whole car, including when it rotates broadside.
             float outerSide = hitsInsideWall ? customLayout.InsideSign :
                 runoff > 0f ? runoffSide : -customLayout.InsideSign;
             float wallLimit = hitsInsideWall ? insideWallLimit : RoadWidths(after).x * 0.5f - spinningCarRadius;
-            if (!hitsInsideWall && runoff > 0f)
+            if (doverWall)
+                wallLimit = DoverOuterLaneLimit(index, after, nextYaw);
+            else if (!hitsInsideWall && runoff > 0f)
                 wallLimit += runoff + WatkinsTrackBarrierOffset - WatkinsSteelHalfWidth;
             if (nextLane * outerSide >= wallLimit)
             {
@@ -3876,7 +3881,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         float rightEdge = hasInsideWall && customLayout.InsideSign > 0f ? insideWallLimit :
             edge + (runoffSide > 0f ? runoff : 0f);
         crash.Lane = Mathf.Clamp(nextLane, -leftEdge, rightEdge);
-        crash.Yaw += crash.Spin * seconds;
+        crash.Yaw = nextYaw;
         crash.ForwardSpeed = Mathf.MoveTowards(crash.ForwardSpeed, 0f, 7f * seconds);
         crash.SideSpeed = Mathf.MoveTowards(crash.SideSpeed, 0f, 6f * seconds);
         crash.Spin = Mathf.MoveTowards(crash.Spin, 0f, 44f * seconds);
@@ -3917,6 +3922,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         AdvanceCornerYaw(seconds);
         for (int i = 0; i < cars.Length; i++)
             contactWiggles[i].Advance(seconds);
+        bool doverWall = UsesDoverVenue;
+        if (doverWall)
+            LimitDoverTrafficLanes();
         if (!collisionsEnabled)
             return;
 
@@ -3995,10 +4003,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
         }
         VehicleCollision001.Separate(lapLength, collisionParticipants, collisionEndDistances, collisionTireEndLanes, drivingWidths,
-            UsesOvalTraffic007 ? raceCarHalfWidths : null);
+            UsesOvalTraffic007 ? raceCarHalfWidths : null, doverWall ? doverContactLaneLimit ??= LimitDoverContactLane : null);
         for (int i=0;i<cars.Length;i++)
         {
             if (!collisionParticipants[i]) continue;
+            if (doverWall)
+                collisionTireEndLanes[i] = LimitDoverContactLane(i, collisionEndDistances[i], collisionTireEndLanes[i]);
             if (laneSamples != null)
             {
                 laneSamples[i].overlapLaneAdjustmentMeters = collisionTireEndLanes[i] - laneSamples[i].laneBeforeOverlapSeparationMeters;
@@ -4006,6 +4016,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             // Keep the traffic controller's lane separate from the tire-induced drift.
             drivingLanes[i] = collisionTireEndLanes[i] - collisionTireOffsets[i];
+            if (doverWall)
+                drivingLanes[i] = LimitDoverContactLane(i, collisionEndDistances[i], drivingLanes[i]);
             // Preserve double-precision progress and speed/fuel telemetry; this is a contact correction.
             if (trafficCars?[i] != null)
                 trafficCars[i].PreciseTrackDistance += collisionEndDistances[i]-trafficCars[i].TrackDistance;
@@ -4379,11 +4391,14 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         yawDegrees = 0f;
         if (raceReleased && cautionWeaveSession && stages?.IsCaution == true)
-            return lane + formationTireWeaves[index].Offset;
-        if (!CanApplyTireHandling(index, traffic))
-            return lane;
+            lane += formationTireWeaves[index].Offset;
+        else if (CanApplyTireHandling(index, traffic))
+            lane = TireHandlingLaneAt(index, distance, lane, out yawDegrees);
 
-        return TireHandlingLaneAt(index, distance, lane, out yawDegrees);
+        if (!UsesDoverVenue)
+            return lane;
+        return crashes[index].Active ? LimitDoverContactLane(index, distance, lane) :
+            LimitDoverLane(index, distance, lane, yawDegrees);
     }
 
     private float TireHandlingLaneAt(int index, float distance, float lane, out float yawDegrees)
@@ -4556,7 +4571,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                     continue;
                 }
 
-                PositionTrackCar(cars[i], distance, crashes[i].Lane);
+                float crashLane = UsesDoverVenue ? LimitDoverContactLane(i, distance, crashes[i].Lane) : crashes[i].Lane;
+                PositionTrackCar(cars[i], distance, crashLane);
                 if (!previewCollisionPose && crashes[i].Yaw != 0f)
                     chasePoseBeforeYaw[i] = new Pose(cars[i].localPosition, cars[i].localRotation);
                 cars[i].localRotation *= Quaternion.Euler(0f, crashes[i].Yaw, 0f);

@@ -36,6 +36,8 @@ public sealed partial class TrackPreview
         public bool SupportsBodyTravel;
         public RaceWheelAnimation Wheels;
         public TrackBodyDamageSurface DamageSurface;
+        public Bounds DoverBodyBounds;
+        public MeshRenderer[] DoverUnsprungRenderers;
     }
 
     private sealed class CarVisualLods
@@ -167,6 +169,12 @@ public sealed partial class TrackPreview
                 SupportsBodyTravel = wheels?.HasFourCorners == true || (frontTires != null && rearTires != null)
             };
             RemoveLegacyCockpitParts(visual);
+            if (UsesDoverVenue)
+            {
+                visual.DoverBodyBounds = RaceCarBounds(body.GetComponentsInChildren<MeshRenderer>(), body.worldToLocalMatrix);
+                visual.DoverUnsprungRenderers = Array.FindAll(root.GetComponentsInChildren<MeshRenderer>(),
+                    renderer => !renderer.transform.IsChildOf(body));
+            }
             SetCarVisualLayer(visual, layer);
             return visual;
         }

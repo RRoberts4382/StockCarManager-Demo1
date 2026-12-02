@@ -5,6 +5,9 @@ public sealed partial class TrackPreview
     private const string DoverVenueName = "Dover";
     private const float DoverPitCorridorWidth = 47f * 0.3048f;
     private const float DoverPitRearWallDepth = 2.4f * 0.335f;
+    // The baked face closely follows the sampled edge. Allow for the measured
+    // offset between them and the edge curvature across a full car length.
+    private const float DoverWallClearance = .12f;
 
     private static readonly (string Name, Vector2 Position)[] DoverSafetySites =
     {
@@ -18,11 +21,106 @@ public sealed partial class TrackPreview
         ("Frontstretch entrance", new Vector2(163.98f, 151.75f))
     };
 
-    private bool UsesDoverVenue => definition.id == DoverTrackId && importedTrackGeometry;
+    private bool UsesDoverVenue => importedTrackGeometry && definition.id == DoverTrackId;
+    private System.Func<int, float, float, float> doverContactLaneLimit;
 
     private float PitWorkWallBack => UsesDoverVenue
         ? DoverPitCorridorWidth - definition.pitRoad.widthMeters * .5f + DoverPitRearWallDepth
         : definition.pitRoad.widthMeters * .5f + PitWallThickness;
+
+    private float DoverOuterLaneLimit(int index, float distance, float yaw)
+    {
+        float halfWidth = VehicleCollision001.TrackContactWidth(raceCarHalfWidths, index, index) * .5f;
+        const float halfLength = VehicleCollision001.ContactLength * .5f;
+        float angle = yaw * Mathf.Deg2Rad;
+        float reach = halfWidth * Mathf.Abs(Mathf.Cos(angle)) + halfLength * Mathf.Abs(Mathf.Sin(angle));
+        return Mathf.Max(0f, RoadWidths(distance).x * .5f - reach - DoverWallClearance);
+    }
+
+    private float LimitDoverLane(int index, float distance, float lane, float yaw)
+    {
+        float outside = -customLayout.InsideSign;
+        return outside * Mathf.Min(lane * outside, DoverOuterLaneLimit(index, distance, yaw));
+    }
+
+    private float LimitDoverContactLane(int index, float distance, float lane)
+    {
+        var crash = crashes[index];
+        return crash.Active && crash.Cause == CrashCause.FrontTireWear
+            ? lane : LimitDoverLane(index, distance, lane, crash.Active ? crash.Yaw : 0f);
+    }
+
+    private void LimitDoverTrafficLanes()
+    {
+        for (int i = 0; i < cars.Length; i++)
+        {
+            var traffic = trafficCars?[i];
+            if (!cars[i].gameObject.activeSelf || iowaRecoveredCars[i].HasValue || crashes[i].Active ||
+                traffic?.InPit == true)
+                continue;
+
+            float distance = traffic?.TrackDistance ?? sessionDistances[i];
+            drivingLanes[i] = LimitDoverLane(i, distance, drivingLanes[i], 0f);
+        }
+    }
+
+    private void LimitDoverVisuals()
+    {
+        if (!UsesDoverVenue || SessionRun == null || (raceStart != null && !raceReleased))
+            return;
+
+        float outside = -customLayout.InsideSign;
+        for (int i = 0; i < cars.Length; i++)
+        {
+            var car = cars[i];
+            var visuals = carVisualLods[i];
+            var traffic = isQualifying ? (i == 0 ? qualifying?.Car : null) : trafficCars?[i];
+            if (visuals?.Current == null || !car.gameObject.activeSelf || iowaRecoveredCars[i].HasValue ||
+                traffic?.InPit == true)
+                continue;
+
+            float distance = traffic?.TrackDistance ?? sessionDistances[i];
+            Vector3 edge = TrackPoint(distance, outside * RoadWidths(distance).x * .5f, out var forward, out var up);
+            Vector3 outward = Vector3.Cross(Vector3.up, forward).normalized * outside;
+            Vector3 bankOutward = Vector3.Cross(up, forward).normalized * outside;
+            Quaternion toCar = Quaternion.Inverse(car.localRotation);
+            Vector3 normal = toCar * outward;
+            // Convert horizontal wall clearance to motion along the banked surface.
+            Vector3 shift = toCar * bankOutward / Vector3.Dot(bankOutward, outward);
+            float wallDistance = Vector3.Dot(edge - car.localPosition, outward) - DoverWallClearance;
+            LimitDoverVisual(visuals.Current, normal, shift, wallDistance);
+            if (visuals.RearView != null && visuals.RearView.Root.gameObject.activeSelf)
+                LimitDoverVisual(visuals.RearView, normal, shift, wallDistance);
+        }
+    }
+
+    private static void LimitDoverVisual(CarVisual visual, Vector3 normal, Vector3 shift, float wallDistance)
+    {
+        // Project the suspension pose and each independently steered wheel.
+        Vector3 rootNormal = Quaternion.Inverse(visual.Root.localRotation) * normal;
+        Vector3 bodyNormal = Quaternion.Inverse(visual.Body.localRotation) * rootNormal;
+        float reach = Vector3.Dot(visual.Body.localPosition, rootNormal) +
+            DoverBoundsReach(visual.DoverBodyBounds, bodyNormal);
+        Matrix4x4 toRoot = visual.Root.worldToLocalMatrix;
+        foreach (var renderer in visual.DoverUnsprungRenderers)
+        {
+            Matrix4x4 meshToRoot = toRoot * renderer.transform.localToWorldMatrix;
+            Vector3 meshNormal = meshToRoot.transpose.MultiplyVector(rootNormal);
+            float wheelReach = Vector3.Dot(meshToRoot.MultiplyPoint3x4(Vector3.zero), rootNormal) +
+                DoverBoundsReach(renderer.localBounds, meshNormal);
+            reach = Mathf.Max(reach, wheelReach);
+        }
+        reach += Vector3.Dot(visual.Root.localPosition, normal);
+        if (reach > wallDistance)
+            visual.Root.localPosition -= shift * (reach - wallDistance);
+    }
+
+    private static float DoverBoundsReach(Bounds bounds, Vector3 normal)
+    {
+        Vector3 extents = bounds.extents;
+        return Vector3.Dot(bounds.center, normal) + extents.x * Mathf.Abs(normal.x) +
+            extents.y * Mathf.Abs(normal.y) + extents.z * Mathf.Abs(normal.z);
+    }
 
     private void AdvanceDoverApronLanes()
     {

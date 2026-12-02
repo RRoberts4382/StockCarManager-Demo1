@@ -485,7 +485,7 @@ internal sealed class VehicleCollision001
     // Position projection resolves penetration without changing commanded velocities.
     // Trailing cars move backward, never forward through another car or across a finish line.
     internal static void Separate(float lapLength, bool[] active, float[] distances, float[] lanes, float[] widths,
-        float[] trackHalfWidths = null)
+        float[] trackHalfWidths = null, Func<int, float, float, float> limitLane = null)
     {
         for (int pass = 0; pass < active.Length; pass++)
         {
@@ -506,6 +506,11 @@ internal sealed class VehicleCollision001
                 float halfJ = Mathf.Max(0f,widths[j]*.5f-halfWidthJ);
                 float moveI = Mathf.Clamp(lanes[i]-direction*(lateral+.002f)*.5f,-halfI,halfI);
                 float moveJ = Mathf.Clamp(lanes[j]+direction*(lateral+.002f)*.5f,-halfJ,halfJ);
+                if (limitLane != null)
+                {
+                    moveI = limitLane(i, distances[i], moveI);
+                    moveJ = limitLane(j, distances[j], moveJ);
+                }
                 if (lateral < longitudinal && Mathf.Abs(moveJ-moveI) >= contactWidth)
                 { lanes[i]=moveI; lanes[j]=moveJ; }
                 else if (gap >= 0f) distances[i] -= longitudinal+.002f;
