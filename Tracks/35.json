@@ -28,6 +28,7 @@
     140
   ],
   "qualifyingReferenceMph": 136.93270735524257,
+  "cornerSpeedCalibration": 1.32,
   "weights": {
     "surfaceRoughness": 0.55,
     "aerodynamics": 0.38,
@@ -2320,8 +2321,8 @@
     "hasStartFinish": true,
     "startFinish": 0.05851576266747223,
     "hasRestartZone": true,
-    "restartZoneStart": 0.025139252913009717,
-    "restartZoneEnd": 0.05070423910791717
+    "restartZoneStart": 0.9469507764725648,
+    "restartZoneEnd": 0.9725157626674722
   },
   "pitRoad": {
     "enabled": true,

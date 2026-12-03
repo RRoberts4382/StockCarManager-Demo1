@@ -8,6 +8,7 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt, tessellate_polygon
 
 OUT = Path(__file__).resolve().parent
@@ -29,6 +30,7 @@ METERS_PER_PIXEL = 1.2584012899481174
 REFERENCE_SECONDS = 23.004
 REFERENCE_MPH = .875 * 3600 / REFERENCE_SECONDS
 REFERENCE = "https://www.nascar.com/news-media/2025/08/02/another-one-briscoe-captures-busch-light-pole-with-strong-iowa-showing/"
+CORNER_SPEED_CALIBRATION = 1.32
 
 CONTROL_COUNT = 256
 LAYOUT_SEGMENTS = 24
@@ -325,10 +327,9 @@ def data_point(point):
 
 
 timing_stripe = station_pixels((379.5,136.7))
-# No surveyed restart marking appears in the supplied drawing. Estimate a short zone
-# immediately before the checker on the frontstretch, in the actual CCW direction.
-restart_start = timing_stripe - 47.
-restart_end = timing_stripe - 11.
+# Match the start/finish-side end of Turn Four Bleachers in TrackGrandstandScenery.
+restart_end = timing_stripe - .086 * LAP
+restart_start = restart_end - 36.
 transitions = [dict(start=a/LAP,end=b/LAP,fromDegrees=c,toDegrees=d) for a,b,c,d,_,_ in profile]
 definition = dict(
     id=35, name='Iowa Speedway', location=dict(city='Newton', state='IA'),
@@ -336,7 +337,7 @@ definition = dict(
     majorStyle='Oval', minorStyle='Tri-Oval', surface='Asphalt', restrictorPlate=False,
     banking=dict(turns12=TURN_BANK,turns34=TURN_BANK,frontStraight=STRAIGHT_BANK,backStraight=BACK_BANK),
     widthMeters=WIDTH,pitStalls=40,NumberOfQualifyingLaps=2,raceLaps=350,raceStageLaps=[70,140,140],
-    qualifyingReferenceMph=REFERENCE_MPH,
+    qualifyingReferenceMph=REFERENCE_MPH,cornerSpeedCalibration=CORNER_SPEED_CALIBRATION,
     weights=dict(surfaceRoughness=.55,aerodynamics=.38,horsepower=.58,brakes=.75,
                  suspension=.85,transmission=.38,handling=.9,tireWear=.62),
     layoutPoints=[dict(data_point(point),banking=angle_at(s),bankingSpread=angle_at(s,True),
@@ -380,7 +381,7 @@ promenade_concrete=material('Iowa walkway concrete',(.48,.46,.43))
 white=material('Iowa white paint',(.88,.88,.83))
 black=material('Iowa black paint',(.028,.028,.030))
 yellow=material('Iowa safety yellow',(.90,.64,.035))
-red=material('Iowa restart red',(.67,.035,.035))
+green=material('Iowa restart green',(.055,.57,.14))
 
 
 def mesh(name, vertices, faces, mat, pavement=False, smooth=False):
@@ -657,6 +658,10 @@ flat_surfaces.extend((
     ribbon('Iowa pit road',road_rows,asphalt),
     ribbon('Iowa pit exit to apron',exit_rows,asphalt),
 ))
+# Close the small grass tip trapped between the loop access, apron and pit entry.
+# The rest of the median stays grass, and the entrance driving spline is unchanged.
+flat_surfaces.append(flat_polygon('Iowa pit entrance median join',
+              ((535.5,179.7),(539.3,178.6),(543.3,182.8),(540.,185.1),(536.,182.8)),height=0.))
 
 
 def wall_straight(name, x0, x1, side):
@@ -683,8 +688,7 @@ for name,points,width in (
     ('Iowa east lot access',((511,193),(522,205),(506,223),(482,233),(442,251),
                             (413,262),(398,277),(393,298),(400,319),(418,330),(455,326),(480,313)),5.1),
     ('Iowa east return drive',((472,319),(483,302),(484,281),(504,267),(534,254),
-                              (550,260),(556,278),(544,299),(527,319),(507,339),(482,356)),4.8),
-    ('Iowa infield south spur',((461,356),(481,356),(507,356),(525,348),(544,329)),6.0),
+                              (550,260),(556,278),(544,299),(527,319),(507,339),(493,348.5)),4.8),
 ):
     flat_surfaces.append(ribbon_widths(name,piecewise_path(points),width,asphalt))
 
@@ -721,8 +725,9 @@ for name,points in (
     ('Iowa curved left infield concrete wall',((227.,196.),(213.,202.),(194.,218.),
           (184.,241.),(183.,268.),(187.,292.),(202.,318.),(218.,333.),(237.,344.))),
     ('Iowa low south infield concrete wall',((243.,336.),(270.,345.),(300.,351.),
-          (339.,356.),(381.,357.),(429.,357.),(475.,357.))),
-    ('Iowa right infield concrete wall',((513.,349.),(543.,328.),(564.,303.),
+          (339.,356.),(381.,357.),(429.,357.),(475.,357.),(491.9,357.))),
+    # Gate 4 crosses the ends nearly square, with the full paved response lane open.
+    ('Iowa right infield concrete wall',((496.9,355.),(504.,352.5),(513.,349.),(543.,328.),(564.,303.),
           (579.,273.),(579.,245.),(566.,221.),(537.,198.))),
 ):
     positions=piecewise_path(points)
@@ -758,13 +763,21 @@ for checker_mat in (white,black):
     suffix='white' if checker_mat==white else 'black'
     mesh('Start finish checker '+suffix,vertices,faces,checker_mat,pavement=True)
 
-paint('Iowa restart zone band',
-      [[surface(s,lane)+Vector((0,0,.017)) for lane in (WIDTH*.5-.36,WIDTH*.5-1.05)]
-       for s in segment_stations(restart_start,restart_end,.55)],mat=red)
+deck = BVHTree.FromObject(racing, bpy.context.evaluated_depsgraph_get())
+up = Vector((0.,0.,1.))
+
+def restart_stripe_point(station, lane):
+    hit, normal, _, _ = deck.ray_cast(surface(station, lane) + up, -up, 2.)
+    assert hit is not None, (station, lane)
+    return hit + normal * .009
+
+
+# Use the saved race markers and the previous 38 cm width. Stop inside the white edge paint.
+stripe_lanes = np.linspace(-WIDTH*.5+.24,WIDTH*.5-.24,49)
 for number,s in enumerate((restart_start,restart_end),1):
     paint('Iowa restart endpoint '+str(number),
-          [[surface(v,lane)+Vector((0,0,.022)) for lane in (WIDTH*.5-.35,WIDTH*.5-2.25)]
-           for v in (s-.19,s+.19)],mat=yellow)
+          [[restart_stripe_point(v,lane) for lane in stripe_lanes]
+           for v in (s-.19,s+.19)],mat=green)
 
 for stall_index,position in enumerate(stalls,1):
     stripe_center=position-road_heading*3.46

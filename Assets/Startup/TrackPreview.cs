@@ -1345,9 +1345,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         ApplyCameraPose();
     }
 
-    internal void GetMapSurface(out Vector2[] inside, out Vector2[] outside, out Vector2[] apron)
+    internal void GetMapSurface(out Vector2[] inside, out Vector2[] outside, out Vector2[] apron, out Vector2 down)
     {
-        const int samples = 320;
+        const int samples = TrackMapOrientation.Samples;
+        var centerline = new Vector2[samples];
         inside = new Vector2[samples];
         outside = new Vector2[samples];
         apron = new Vector2[samples];
@@ -1360,7 +1361,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             inside[i] = MapPoint(TrackPoint(distance, insideLane, out _, out _));
             outside[i] = MapPoint(TrackPoint(distance, -insideLane, out _, out _));
             apron[i] = MapPoint(TrackPoint(distance, insideLane + side * widths.y, out _, out _));
+            centerline[i] = MapPoint(TrackPoint(distance, 0f, out _, out _));
         }
+
+        Vector3 finish = TrackPoint(definition.StartFinishFraction * lapLength, 0f, out Vector3 forward, out _);
+        down = TrackMapOrientation.FindDown(centerline, finish, forward, lapLength);
     }
 
     internal int MapCarCount => cars.Length;
@@ -1403,7 +1408,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         return true;
     }
 
-    private static Vector2 MapPoint(Vector3 position) => new Vector2(position.x, -position.z);
+    private static Vector2 MapPoint(Vector3 position) => TrackMapOrientation.PlanPoint(position);
 
     internal bool? TimingCarPitStatus(int index)
     {

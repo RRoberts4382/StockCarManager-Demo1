@@ -121,6 +121,15 @@
 
 - [ ] Add driver radio phrases for when the car is doing well.
 
+## Built Tracks
+
+- Lucas Oil Indianapolis Raceway Park
+- Daytona International Speedway
+- Dover International Speedway
+- Talladega Superspeedway
+- Ace Speedway
+- Iowa Speedway
+
 ## Convert procedural racing surfaces to imported geometry
 
 - [ ] Convert Bowman Gray Stadium to imported racing geometry.

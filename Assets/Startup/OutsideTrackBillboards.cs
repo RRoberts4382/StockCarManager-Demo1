@@ -41,14 +41,13 @@ public sealed partial class TrackPreview
         "CHASSIS PARTS", "COOLING SYSTEMS", "RACING SEATS", "TRANSMISSION FLUID"
     };
 
-    private static readonly Vector2[] IowaBillboardAnchors =
-    {
-        new Vector2(156f, 319f), new Vector2(179f, 352f), new Vector2(215f, 375f),
-        new Vector2(253f, 387f), new Vector2(299f, 391f)
-    };
-
     private void AddOutsideBillboards()
     {
+        if (definition.id == IowaTrackId)
+        {
+            if (importedTrackGeometry) AddIowaBillboards();
+            return;
+        }
         if (customLayout == null || definition.majorStyle == "Road" ||
             !Array.Exists(GetComponentsInChildren<MeshRenderer>(), renderer =>
                 (renderer.name.Contains("outside", StringComparison.OrdinalIgnoreCase) ||
@@ -62,7 +61,7 @@ public sealed partial class TrackPreview
         var paper = MakeBillboardPaint(new Color32(245, 247, 236, 255), .40f);
         var backgrounds = new Material[BillboardSponsors.Length];
         var accents = new Material[backgrounds.Length];
-        string venue = definition.id == IowaTrackId ? "Iowa" : definition.name;
+        string venue = definition.name;
 
         Vector3[] riversideWall = null;
         if (definition.id == RiversideModelledTrackId)
@@ -73,18 +72,6 @@ public sealed partial class TrackPreview
             {
                 Matrix4x4 wallToTrack = transform.worldToLocalMatrix * wall.transform.localToWorldMatrix;
                 riversideWall = Array.ConvertAll(wall.sharedMesh.vertices, wallToTrack.MultiplyPoint3x4);
-            }
-        }
-
-        if (definition.id == IowaTrackId)
-        {
-            foreach (Vector2 anchor in IowaBillboardAnchors)
-            {
-                var foot = IowaLayoutPoint(anchor.x, anchor.y, groundHeight);
-                float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, foot);
-                var edge = SampleOutsideEdge(station);
-                var outward = Vector3.ProjectOnPlane(foot - edge.Position, Vector3.up);
-                Place(foot, outward.sqrMagnitude > .01f ? outward.normalized : edge.Outward, edge.Position.y);
             }
         }
 
@@ -152,6 +139,49 @@ public sealed partial class TrackPreview
             AddBillboardLogo(board, height, index, accent, paper, panel);
             AddBillboardText(board, "Billboard sponsor", sponsor.Name, new Vector3(1.55f, height + .43f, -.187f), 1.18f, Color.white, font);
             AddBillboardText(board, "Billboard product", product, new Vector3(1.55f, height - .67f, -.187f), .48f, sponsor.Accent, font);
+        }
+    }
+
+    private void AddIowaBillboards()
+    {
+        var palette = new Dictionary<string, Material>(StringComparer.Ordinal)
+        {
+            ["Iowa billboard face"] = MakeBillboardPaint(new Color32(60, 79, 107, 255), .30f),
+            ["Iowa billboard steel"] = MakeMaterial(new Color32(74, 85, 92, 255))
+        };
+        BakedTrackDetailPlacement details;
+        try
+        {
+            details = BakedTrackDetailPlacement.Read(
+                Resources.Load<TextAsset>("Startup/IowaBillboardModels"),
+                Resources.Load<TextAsset>("Startup/IowaBillboardPlacements"),
+                palette, new HashSet<string>(StringComparer.Ordinal));
+        }
+        catch (Exception ex) when (ex is System.IO.IOException || ex is System.IO.InvalidDataException)
+        {
+            Debug.LogError($"Could not load Iowa's billboard run. {ex.Message}", this);
+            return;
+        }
+
+        var run = CreateObject("Iowa Turn 2 billboards", transform).transform;
+        Vector3 origin = customLayout.ToTrackSpace(Vector3.zero);
+        float scale = customLayout.ToTrackSpace(Vector3.right).x - origin.x;
+        details.Place(run, origin, scale, PreviewLayer, roadMeshes);
+        Transform faces = run.Find("Placed track details/Faces");
+        for (int i = 0; i < faces.childCount; i++)
+        {
+            var face = faces.GetChild(i);
+            var brand = GetBillboardBrand(i);
+            if (brand?.Logo == null || brand.Wordmark == null)
+            {
+                Debug.LogError($"Iowa billboard {i + 1} requires a sponsor logo and wordmark.", this);
+                continue;
+            }
+
+            face.GetComponent<MeshRenderer>().sharedMaterial = GetSponsorBillboardPaint(SponsorBillboardFaceColor(brand, i));
+            Vector3 size = face.GetComponent<MeshFilter>().sharedMesh.bounds.size;
+            AddSponsorBillboardArtwork(face, brand, i, Vector3.back * (size.z * .5f + .045f),
+                size.x, size.y, requireNameAndLogo: true);
         }
     }
 
@@ -411,18 +441,18 @@ public sealed partial class TrackPreview
     }
 
     private void AddSponsorBillboardArtwork(Transform board, SponsorBrand brand, int index, Vector3 center,
-        float width, float height)
+        float width, float height, bool requireNameAndLogo = false)
     {
         int layout = (int)((unchecked((uint)definition.id * 3) + (uint)index + (uint)(index / 8)) % 8);
         Texture2D logo = brand.Logo;
         Texture2D wordmark = brand.Wordmark;
         Vector2 area = new Vector2(width, height) * .98f;
-        if (wordmark == null || layout == 0 && logo != null)
+        if (wordmark == null || !requireNameAndLogo && layout == 0 && logo != null)
         {
             Place("Sponsor logo", logo, Vector2.zero, FitArtwork(logo, area));
             return;
         }
-        if (logo == null || layout == 4)
+        if (logo == null || !requireNameAndLogo && layout == 4)
         {
             Place("Sponsor name", wordmark, Vector2.zero, FitArtwork(wordmark, area));
             return;

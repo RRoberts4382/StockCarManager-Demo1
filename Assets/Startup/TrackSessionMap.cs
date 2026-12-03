@@ -18,6 +18,7 @@ internal sealed class TrackSessionMap
     private Vector2[] inside;
     private Vector2[] outside;
     private Vector2[] apron;
+    private Vector2 down;
     private Rect bounds;
 
     public TrackSessionMap(VisualElement container)
@@ -75,8 +76,8 @@ internal sealed class TrackSessionMap
         for (int i = 0; i < preview.MapCarCount; i++)
             preview.StyleMapNumber(markers[i], i);
 
-        preview.GetMapSurface(out inside, out outside, out apron);
-        Vector2 min = inside[0];
+        preview.GetMapSurface(out inside, out outside, out apron, out down);
+        Vector2 min = TrackMapOrientation.Rotate(inside[0], down);
         Vector2 max = min;
         Include(inside);
         Include(outside);
@@ -90,8 +91,9 @@ internal sealed class TrackSessionMap
         {
             foreach (var point in points)
             {
-                min = Vector2.Min(min, point);
-                max = Vector2.Max(max, point);
+                Vector2 rotated = TrackMapOrientation.Rotate(point, down);
+                min = Vector2.Min(min, rotated);
+                max = Vector2.Max(max, rotated);
             }
         }
     }
@@ -104,6 +106,9 @@ internal sealed class TrackSessionMap
         offset = viewport.center - bounds.center * scale;
         return expanded && preview != null && scale > 0f;
     }
+
+    private Vector2 Project(Vector2 point, float scale, Vector2 offset) =>
+        TrackMapOrientation.Rotate(point, down) * scale + offset;
 
     public void UpdateCars()
     {
@@ -119,7 +124,7 @@ internal sealed class TrackSessionMap
             if (!visible)
                 continue;
 
-            var point = position * scale + offset;
+            var point = Project(position, scale, offset);
             marker.style.translate = new Translate(point.x - MarkerRadius, point.y - MarkerRadius);
             if (markerNumbers[i] != number)
             {
@@ -133,7 +138,7 @@ internal sealed class TrackSessionMap
         paceMarker.style.display = paceVisible ? DisplayStyle.Flex : DisplayStyle.None;
         if (paceVisible)
         {
-            Vector2 point = pacePosition * scale + offset;
+            Vector2 point = Project(pacePosition, scale, offset);
             paceMarker.style.translate = new Translate(point.x - MarkerRadius, point.y - MarkerRadius);
             Color paceColor = lightsOn
                 ? new Color32(255, 215, 75, 255)
@@ -175,8 +180,8 @@ internal sealed class TrackSessionMap
         {
             painter.lineWidth = Mathf.Max(1f, join.Width * scale);
             painter.BeginPath();
-            painter.MoveTo(join.From * scale + offset);
-            painter.LineTo(join.To * scale + offset);
+            painter.MoveTo(Project(join.From, scale, offset));
+            painter.LineTo(Project(join.To, scale, offset));
             painter.Stroke();
         }
 
@@ -201,9 +206,9 @@ internal sealed class TrackSessionMap
 
         void AddContour(Vector2[] points)
         {
-            painter.MoveTo(points[0] * scale + offset);
+            painter.MoveTo(Project(points[0], scale, offset));
             for (int i = 1; i < points.Length; i++)
-                painter.LineTo(points[i] * scale + offset);
+                painter.LineTo(Project(points[i], scale, offset));
             painter.ClosePath();
         }
     }
