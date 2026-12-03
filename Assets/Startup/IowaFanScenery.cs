@@ -200,8 +200,12 @@ public sealed partial class TrackPreview
             mesh.Box(floor + face * new Vector3(x, y, z), new Vector3(w, h, d), face, part);
     }
 
-    private static void AddIowaPortableToilet(IowaPitWorkMesh mesh, Vector3 floor, Quaternion face)
+    private void AddIowaPortableToilet(IowaPitWorkMesh mesh, Vector3 floor, Quaternion face)
     {
+        var footprint = new Vector3(1.17f, 2.22f, 1.16f);
+        if (TrackPortableToilet.TryPlace(transform, "Portable toilet", floor, face, footprint, PreviewLayer))
+            return;
+
         mesh.Box(floor + Vector3.up * 1.08f, new Vector3(1.10f, 2.10f, 1.08f), face, Part.Primary);
         mesh.Box(floor + Vector3.up * 2.15f, new Vector3(1.17f, .14f, 1.14f), face, Part.Light);
         mesh.Box(floor + face * new Vector3(0f, 1.06f, .547f), new Vector3(.81f, 1.88f, .035f), face, Part.Secondary);

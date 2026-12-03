@@ -62,6 +62,7 @@ public sealed partial class TrackPreview
         // Spatial batches keep the trees around the whole venue easy to cull.
         const float tileSize = 110f;
         var batches = new Dictionary<Vector2Int, (WoodlandMeshBatch Near, WoodlandMeshBatch Far)>();
+        var imported = new CGTraderWoodland(transform);
         foreach (var tree in plan.trees)
         {
             if (tree == null || tree.height <= 0f || tree.radius <= 0f)
@@ -84,11 +85,14 @@ public sealed partial class TrackPreview
             else
                 continue;
             var tile = new Vector2Int(Mathf.FloorToInt(point.x / tileSize), Mathf.FloorToInt(point.z / tileSize));
+            Quaternion rotation = Quaternion.AngleAxis(tree.variant * 137.50776f, Vector3.up);
+            if (imported.TryReplace(tile, point, rotation, tree.radius, tree.height))
+                continue;
+
             if (!batches.TryGetValue(tile, out var batch))
                 batches.Add(tile, batch = (new WoodlandMeshBatch(), new WoodlandMeshBatch()));
             int model = tree.variant % modelCount;
             Vector3 scale = new Vector3(tree.radius, tree.height, tree.radius);
-            Quaternion rotation = Quaternion.AngleAxis(tree.variant * 137.50776f, Vector3.up);
             Vector3 position = point - TileOrigin(tile);
             batch.Near.Add(position, rotation, scale, nearModels[model]);
             batch.Far.Add(position, rotation, scale, farModels[model]);

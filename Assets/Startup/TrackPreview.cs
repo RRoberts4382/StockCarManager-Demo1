@@ -2646,7 +2646,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         paceLights = null;
         if (usePaceTruck && TryCreatePaceTruck())
             return;
-        paceCarVisual = ExorcistPaceCarVisual.TryCreate(paceCar, PreviewLayer, CarDetailIndex);
+        paceCarVisual = ExorcistPaceCarVisual.TryCreate(paceCar, PreviewLayer, CarDetailIndex, definition.name);
         if (paceCarVisual != null)
             return;
         var body = MakeMaterial(new Color32(237, 239, 244, 255));
@@ -7661,7 +7661,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (definition.id == LasVegasTrackId)
             ApplyLasVegasGrass(venue);
         if (definition.id == DoverTrackId)
+        {
             ApplyDoverTrackFinish(venue);
+            ReplaceDoverPortableToilets(venue);
+        }
         foreach (var child in venue.GetComponentsInChildren<Transform>(true))
             child.gameObject.layer = PreviewLayer;
         if (definition.id == MichiganTrackId)

@@ -11,6 +11,7 @@ internal sealed class GrandstandAttendance : MonoBehaviour
     private Material material;
     internal int SeatCount { get; private set; }
     internal Action RegisterImportedSeats { private get; set; }
+    internal Camera DetailedSpectatorCamera { private get; set; }
 
     private readonly struct Seating
     {
@@ -107,10 +108,18 @@ internal sealed class GrandstandAttendance : MonoBehaviour
 
         var root = new GameObject("AttendanceTier" + (tier + 1)) { layer = gameObject.layer };
         root.transform.SetParent(transform, false);
+        var seatedModels = DetailedSpectatorCamera != null
+            ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
+        IowaSpectatorDetail detail = null;
+        const int detailBudgetPerSection = 5;
+        const int detailBudgetPerTier = 28;
+        int detailedSeats = 0;
         int seatIndex = 0;
         foreach (var section in sections)
         {
             var crowd = new CrowdMesh();
+            int detailedSectionSeats = 0;
+            var covered = seatedModels.Length > 0 ? new HashSet<(int X, int Z)>() : null;
             foreach (Seating seating in section.Value)
             {
                 for (int i = 0; i < seating.Strip.Count; i++, seatIndex++)
@@ -122,13 +131,45 @@ internal sealed class GrandstandAttendance : MonoBehaviour
                         continue;
 
                     Vector3 position = SeatPosition(seating, i, out Vector3 rear);
-                    crowd.Add(position, rear, Scramble((uint)seatIndex + 13579u));
+                    uint seed = Scramble((uint)seatIndex + 13579u);
+                    if (covered != null && detailedSeats < detailBudgetPerTier &&
+                        detailedSectionSeats < detailBudgetPerSection &&
+                        seating.Strip.First.z < 1.55f && i % 6 == 3 &&
+                        covered.Add((Mathf.FloorToInt(position.x / 5f), Mathf.FloorToInt(position.z / 5f))))
+                    {
+                        if (detail == null)
+                        {
+                            detail = root.AddComponent<IowaSpectatorDetail>();
+                            detail.Initialize(DetailedSpectatorCamera);
+                        }
+                        var original = new CrowdMesh();
+                        original.Add(position, rear, seed);
+                        var originalRenderer = AddSpectatorMesh(original, "Iowa original seated spectator");
+                        if (detail.TryAdd(seatedModels, seed, originalRenderer.gameObject, position, -rear,
+                            benchSeat: true))
+                        {
+                            detailedSeats++;
+                            detailedSectionSeats++;
+                        }
+                        continue;
+                    }
+                    crowd.Add(position, rear, seed);
                 }
             }
 
             if (crowd.Vertices.Count == 0)
                 continue;
-            var item = new GameObject(section.Key + " spectators") { layer = gameObject.layer };
+            var renderer = AddSpectatorMesh(crowd, section.Key + " spectators");
+            var lod = renderer.gameObject.AddComponent<LODGroup>();
+            lod.SetLODs(new[] { new LOD(.004f, new Renderer[] { renderer }) });
+            lod.RecalculateBounds();
+        }
+        detail?.UpdateForCamera();
+        return root;
+
+        MeshRenderer AddSpectatorMesh(CrowdMesh crowd, string objectName)
+        {
+            var item = new GameObject(objectName) { layer = gameObject.layer };
             item.transform.SetParent(root.transform, false);
             var mesh = crowd.Build(item.name);
             meshes.Add(mesh);
@@ -136,11 +177,8 @@ internal sealed class GrandstandAttendance : MonoBehaviour
             var renderer = item.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
-            var lod = item.AddComponent<LODGroup>();
-            lod.SetLODs(new[] { new LOD(.004f, new Renderer[] { renderer }) });
-            lod.RecalculateBounds();
+            return renderer;
         }
-        return root;
     }
 
     private static uint Scramble(uint value)

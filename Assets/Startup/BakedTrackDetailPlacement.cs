@@ -20,6 +20,21 @@ internal sealed class BakedTrackDetailPlacement
         internal Vector2[] uv;
         internal int[][] subMeshes;
 
+        internal Bounds LocalBounds(Adjustment[] adjustments)
+        {
+            var positions = vertices;
+            if (adjustments.Length != 0)
+            {
+                positions = (Vector3[])vertices.Clone();
+                foreach (var adjust in adjustments)
+                    positions[adjust.vertex] += adjust.position;
+            }
+            var bounds = new Bounds(positions[0], Vector3.zero);
+            foreach (var vertex in positions)
+                bounds.Encapsulate(vertex);
+            return bounds;
+        }
+
         internal Mesh CreateMesh(string name, Adjustment[] adjustments)
         {
             var positions = vertices;
@@ -226,9 +241,13 @@ internal sealed class BakedTrackDetailPlacement
                 group.SetParent(details.transform, false);
                 groups.Add(item.group, group);
             }
+            Quaternion facing = Quaternion.LookRotation(item.forward, Vector3.up);
+            if (TryPlacePortableToilet(item, group, facing, layer))
+                continue;
+
             var prop = new GameObject(item.name) { layer = layer };
             prop.transform.SetParent(group, false);
-            prop.transform.SetLocalPositionAndRotation(item.position, Quaternion.LookRotation(item.forward, Vector3.up));
+            prop.transform.SetLocalPositionAndRotation(item.position, facing);
             bool reusable = item.adjustments.Length == 0;
             var mesh = reusable ? shared[item.model] : null;
             if (mesh == null)
@@ -244,6 +263,22 @@ internal sealed class BakedTrackDetailPlacement
             if (!item.castsShadow)
                 render.shadowCastingMode = ShadowCastingMode.Off;
         }
+    }
+
+    private bool TryPlacePortableToilet(Instance item, Transform group, Quaternion facing, int layer)
+    {
+        bool portableToilet = item.name.StartsWith("IRP pit toilet ", StringComparison.Ordinal)
+            || item.name.StartsWith("Ace pit-area portable restroom ", StringComparison.Ordinal)
+            || item.name.StartsWith("Ace exterior portable restroom ", StringComparison.Ordinal)
+            || item.group == "Charlotte fan fixtures" && item.name.Contains(" toilet ", StringComparison.Ordinal);
+        if (!portableToilet)
+            return false;
+
+        // The baked props are roof-anchored. The separate foundation meshes stay in the venue.
+        var bounds = models[item.model].LocalBounds(item.adjustments);
+        var floor = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+        return TrackPortableToilet.TryPlace(group, item.name, item.position + facing * floor, facing,
+            bounds.size, layer, item.castsShadow);
     }
 
     private static BinaryReader Open(TextAsset asset, int header)

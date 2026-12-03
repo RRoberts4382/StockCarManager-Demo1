@@ -12,7 +12,8 @@ internal sealed class ExorcistPaceCarVisual
     private const float TrackCarLength = 2.9f;
     private static readonly Vector3 RoofMount = new(0f, 1.34f, -0.40f);
     private static readonly Color FlashYellow = new(5.5f, 3.795f, .00055f, 1f);
-    private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
+    private static readonly Color DimYellow = new(.35f, .20f, .029f, 1f);
+    private static readonly int LampColor = Shader.PropertyToID("_BaseColor");
 
     private enum Bank { Off, Left, Right }
 
@@ -39,7 +40,7 @@ internal sealed class ExorcistPaceCarVisual
 
     internal bool LightsOn => activeBank != Bank.Off;
 
-    internal static ExorcistPaceCarVisual TryCreate(Transform parent, int layer, int detailIndex)
+    internal static ExorcistPaceCarVisual TryCreate(Transform parent, int layer, int detailIndex, string trackName)
     {
         var carAsset = Resources.Load<GameObject>(CarResource);
         var barAsset = Resources.Load<GameObject>(BarResource);
@@ -77,11 +78,46 @@ internal sealed class ExorcistPaceCarVisual
             return null;
         }
 
-        foreach (var renderer in car.GetComponentsInChildren<MeshRenderer>())
+        var renderers = car.GetComponentsInChildren<MeshRenderer>();
+        ApplyBodyPaintToShell(renderers);
+        foreach (var renderer in renderers)
+        {
             renderer.gameObject.layer = layer;
+            // The quarter-panel overlay intersects the shell on lower LODs. Keep the livery stripe-free.
+            if (renderer.name is "SCM_chassis_de_001" or "SCM_stripe_lf__001" or "SCM_stripe_rf__001")
+                renderer.forceRenderingOff = true;
+        }
+        ExorcistPaceCarLettering.Add(car.transform, trackName, layer);
         var lods = car.GetComponent<LODGroup>();
         var wheelLods = NameWheelCorners(parent, lods.GetLODs());
         return new ExorcistPaceCarVisual(lods, RaceWheelAnimation.Bind(parent), wheelLods, leftLamps, rightLamps, detailIndex);
+    }
+
+    private static void ApplyBodyPaintToShell(MeshRenderer[] renderers)
+    {
+        Material bodyPaint = null;
+        foreach (var renderer in renderers)
+        {
+            var material = renderer.sharedMaterial;
+            if (material != null && material.name.StartsWith("PaceCar_BodyPaint_", StringComparison.Ordinal))
+            {
+                bodyPaint = material;
+                break;
+            }
+        }
+
+        if (bodyPaint == null)
+            return;
+
+        // The main chassis mesh includes the roof and quarter panels. The named chassis subparts are mechanical.
+        const string shellPrefix = "SCM_chassis_";
+        foreach (var renderer in renderers)
+        {
+            string name = renderer.name;
+            if (name.StartsWith(shellPrefix, StringComparison.Ordinal) &&
+                int.TryParse(name.AsSpan(shellPrefix.Length), out _))
+                renderer.sharedMaterial = bodyPaint;
+        }
     }
 
     internal void SetDetail(int detailIndex)
@@ -110,7 +146,7 @@ internal sealed class ExorcistPaceCarVisual
 
     private void ApplyLamp(MeshRenderer renderer, bool illuminated)
     {
-        lampProperties.SetColor(EmissionColor, illuminated ? FlashYellow : Color.black);
+        lampProperties.SetColor(LampColor, illuminated ? FlashYellow : DimYellow);
         renderer.SetPropertyBlock(lampProperties);
     }
 

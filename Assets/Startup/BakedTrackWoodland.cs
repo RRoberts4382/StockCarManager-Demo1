@@ -35,8 +35,6 @@ public sealed partial class TrackPreview
             return;
         }
 
-        const float tileSize = 90f;
-        var batches = new Dictionary<Vector2Int, WoodlandMeshBatch>();
         foreach (var tree in layout.trees)
         {
             var variants = tree?.distant == true ? distant : detailed;
@@ -47,20 +45,30 @@ public sealed partial class TrackPreview
                 Debug.LogError($"{definition.name}: woodland contains an invalid tree placement.", this);
                 return;
             }
+        }
 
+        var woodland = CreateObject("Background woodland", transform).transform;
+        woodland.localPosition = origin;
+        woodland.localScale = new Vector3(planScale, 1f, planScale);
+        var imported = new CGTraderWoodland(woodland);
+        const float tileSize = 90f;
+        var batches = new Dictionary<Vector2Int, WoodlandMeshBatch>();
+        foreach (var tree in layout.trees)
+        {
             var point = tree.position;
             var tile = new Vector2Int(Mathf.FloorToInt(point.x / tileSize), Mathf.FloorToInt(point.z / tileSize));
+            var rotation = Quaternion.AngleAxis(tree.yaw, Vector3.up);
+            if (!tree.distant && imported.TryReplace(tile, point, rotation, tree.radius, tree.height))
+                continue;
+
             if (!batches.TryGetValue(tile, out var batch))
                 batches.Add(tile, batch = new WoodlandMeshBatch());
-            var rotation = Quaternion.AngleAxis(tree.yaw, Vector3.up);
+            var variants = tree.distant ? distant : detailed;
             var scale = new Vector3(tree.radius, tree.height, tree.radius);
             batch.Add(point - TileOrigin(tile), rotation, scale, variants[tree.variant]);
         }
 
         var materials = MakeWoodlandMaterials();
-        var woodland = CreateObject("Background woodland", transform).transform;
-        woodland.localPosition = origin;
-        woodland.localScale = new Vector3(planScale, 1f, planScale);
         foreach (var pair in batches)
         {
             string name = $"Woodland {pair.Key.x}, {pair.Key.y}";

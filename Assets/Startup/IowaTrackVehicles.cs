@@ -5,6 +5,8 @@ using UnityEngine.Rendering;
 
 public sealed partial class TrackPreview
 {
+    private TrackParkedCarDetail parkedCarDetail;
+
     private void AddIowaTrackVehicles()
     {
         if (customLayout == null)
@@ -96,6 +98,7 @@ public sealed partial class TrackPreview
             const float parkingPitch = 4.8f;
             var geometry = new IowaRvMesh();
             var spaces = new List<IowaParkingSpace>();
+            var reserved = new List<(IowaRvPlacement Placement, float PavementDistance)>();
             var parking = new System.Random(350217);
 
             // Keep the seven supplied RV rows, shifting their centers by the nearby road clearance.
@@ -110,6 +113,15 @@ public sealed partial class TrackPreview
             AddRow(groundHeight, new Vector2(401f, 390.5f), new Vector2(471f, 390.5f), new Vector2(508f, 386f),
                 new Vector2(537f, 378f), new Vector2(559f, 367.5f), new Vector2(576f, 352.5f),
                 new Vector2(590f, 334f), new Vector2(606f, 307f));
+
+            var detailed = AddDetailedRecreationalVehicles(reserved);
+            var replacedGeometry = new IowaRvMesh();
+            for (int i = 0; i < reserved.Count; i++)
+                (detailed.Contains(i) ? replacedGeometry : geometry).DrawRv(reserved[i].Placement);
+
+            Debug.Log($"[Iowa CGTrader RVs] {spaces.Count} reserved slots, {detailed.Count} detailed and " +
+                $"{spaces.Count - detailed.Count} original. Original batch uses {geometry.TriangleCount} triangles. " +
+                $"The replaced original vehicles used {replacedGeometry.TriangleCount} triangles.", this);
 
             Material[] surfaces =
             {
@@ -156,10 +168,121 @@ public sealed partial class TrackPreview
                     facing.y = 0f;
                     float yaw = 1.5f + (float)parking.NextDouble() * 3.5f;
                     if (parking.Next(2) == 0) yaw = -yaw;
-                    IowaParkingSpace? parked = geometry.AddRv(site, position, Quaternion.LookRotation(facing), yaw);
-                    if (parked.HasValue) spaces.Add(parked.Value);
+                    IowaRvPlacement? parked = geometry.ReserveRv(site, position, Quaternion.LookRotation(facing), yaw);
+                    if (!parked.HasValue)
+                        continue;
+                    spaces.Add(parked.Value.Space);
+                    float pavementDistance = Mathf.Max(0f, facing.magnitude - RoadWidths(trackStation).x * .5f);
+                    reserved.Add((parked.Value, pavementDistance));
                 }
             }
+        }
+    }
+
+    private HashSet<int> AddDetailedRecreationalVehicles(
+        List<(IowaRvPlacement Placement, float PavementDistance)> reserved)
+    {
+        const int detailedLimit = 12;
+        string[] resources = { "RV_1", "RV_2_Motorhome", "RV_3_Camper_Van" };
+        var models = new List<(GameObject Prefab, Bounds Bounds, string LodTriangles)>(resources.Length);
+        foreach (string resource in resources)
+        {
+            var prefab = Resources.Load<GameObject>("Startup/CGTraderIowa/" + resource);
+            var lods = prefab == null ? null : prefab.GetComponent<LODGroup>()?.GetLODs();
+            if (lods == null || lods.Length == 0)
+            {
+                Debug.LogWarning($"[Iowa CGTrader RVs] Could not load LODs for {resource}.", this);
+                continue;
+            }
+
+            Bounds bounds = default;
+            bool hasBounds = false;
+            var counts = new long[lods.Length];
+            for (int level = 0; level < lods.Length; level++)
+            foreach (var renderer in lods[level].renderers)
+            {
+                if (renderer == null || !renderer.TryGetComponent<MeshFilter>(out var filter) || filter.sharedMesh == null)
+                    continue;
+                Mesh mesh = filter.sharedMesh;
+                for (int submesh = 0; submesh < mesh.subMeshCount; submesh++)
+                    counts[level] += mesh.GetIndexCount(submesh) / 3;
+                Matrix4x4 toPrefab = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    Vector3 p = mesh.bounds.center + Vector3.Scale(mesh.bounds.extents, new Vector3(
+                        (corner & 1) == 0 ? -1f : 1f, (corner & 2) == 0 ? -1f : 1f, (corner & 4) == 0 ? -1f : 1f));
+                    p = toPrefab.MultiplyPoint3x4(p);
+                    if (hasBounds) bounds.Encapsulate(p);
+                    else
+                    {
+                        bounds = new Bounds(p, Vector3.zero);
+                        hasBounds = true;
+                    }
+                }
+            }
+            if (!hasBounds || bounds.size.x <= 0f || bounds.size.y <= 0f || bounds.size.z <= 0f ||
+                Array.Exists(counts, count => count <= 0))
+            {
+                Debug.LogWarning($"[Iowa CGTrader RVs] Invalid mesh bounds or LODs for {resource}.", this);
+                continue;
+            }
+            models.Add((prefab, bounds, string.Join("/", counts)));
+        }
+
+        var detailed = new HashSet<int>();
+        if (models.Count == 0 || reserved.Count == 0)
+            return detailed;
+
+        var ranked = new List<int>(reserved.Count);
+        for (int i = 0; i < reserved.Count; i++)
+            ranked.Add(i);
+        ranked.Sort((a, b) =>
+        {
+            int distanceOrder = reserved[a].PavementDistance.CompareTo(reserved[b].PavementDistance);
+            return distanceOrder != 0 ? distanceOrder : a.CompareTo(b);
+        });
+
+        var group = CreateObject("Iowa CGTrader RVs", transform).transform;
+        var placements = new List<string>(detailedLimit);
+        for (int i = 0; i < Mathf.Min(detailedLimit, ranked.Count); i++)
+        {
+            int index = ranked[i];
+            IowaParkingSpace space = reserved[index].Placement.Space;
+            var model = models[i % models.Count];
+            Vector3 size = model.Bounds.size;
+            float scale = Mathf.Min(1f, Mathf.Min(space.HalfWidth * 2f / size.x, space.HalfLength * 2f / size.z));
+            var rv = Instantiate(model.Prefab, group, false);
+            rv.name = $"Iowa detailed RV {i + 1}";
+            rv.transform.localRotation = space.Heading;
+            rv.transform.localScale = Vector3.one * scale;
+            Vector3 groundCenter = new Vector3(model.Bounds.center.x, model.Bounds.min.y, model.Bounds.center.z);
+            rv.transform.localPosition = space.Center - space.Heading * (groundCenter * scale);
+            foreach (var child in rv.GetComponentsInChildren<Transform>(true))
+                child.gameObject.layer = PreviewLayer;
+            detailed.Add(index);
+            placements.Add($"{rv.name}={model.Prefab.name} at {reserved[index].PavementDistance:F2} m, " +
+                $"bounds {(size * scale).ToString("F2")} m, LOD triangles {model.LodTriangles}");
+        }
+        Debug.Log($"[Iowa CGTrader RVs] Nearest-to-farthest detailed placements: {string.Join("; ", placements)}", this);
+        return detailed;
+    }
+
+    private readonly struct IowaRvPlacement
+    {
+        internal readonly IowaParkingSpace Space;
+        internal readonly int Style, Body, Accent;
+        internal readonly float HalfWidth, HalfLength, Top;
+
+        internal IowaRvPlacement(IowaParkingSpace space, int style, int body, int accent,
+            float halfWidth, float halfLength, float top)
+        {
+            Space = space;
+            Style = style;
+            Body = body;
+            Accent = accent;
+            HalfWidth = halfWidth;
+            HalfLength = halfLength;
+            Top = top;
         }
     }
 
@@ -171,6 +294,7 @@ public sealed partial class TrackPreview
         private const int TailLight = 11;
         private readonly List<Vector3> vertices = new List<Vector3>();
         private readonly List<int>[] triangles = new List<int>[12];
+        private readonly List<TrackParkedCarDetail.Placement> parkedCars = new();
         private readonly System.Random appearance;
         private Vector3 origin;
         private Quaternion rotation;
@@ -185,6 +309,15 @@ public sealed partial class TrackPreview
         internal IowaParkingSpace? AddRv(IowaVehicleSite site, Vector3 position, Quaternion heading, float yaw,
             Action<IowaParkingSpace, float, float> placeRoofDeck = null,
             Action<IowaParkingSpace, Bounds> placeRearBanner = null)
+        {
+            var parked = ReserveRv(site, position, heading, yaw);
+            if (!parked.HasValue)
+                return null;
+            DrawRv(parked.Value, placeRoofDeck, placeRearBanner);
+            return parked.Value.Space;
+        }
+
+        internal IowaRvPlacement? ReserveRv(IowaVehicleSite site, Vector3 position, Quaternion heading, float yaw)
         {
             int style = appearance.Next(3);
             int body = appearance.Next(4);
@@ -205,6 +338,16 @@ public sealed partial class TrackPreview
                 }
             }
 
+            return new IowaRvPlacement(space, style, body, accent, halfWidth, halfLength, top);
+        }
+
+        internal void DrawRv(IowaRvPlacement parked,
+            Action<IowaParkingSpace, float, float> placeRoofDeck = null,
+            Action<IowaParkingSpace, Bounds> placeRearBanner = null)
+        {
+            var space = parked.Space;
+            int style = parked.Style, body = parked.Body, accent = parked.Accent;
+            float halfWidth = parked.HalfWidth, halfLength = parked.HalfLength, top = parked.Top;
             origin = space.Center;
             rotation = space.Heading;
             placeRoofDeck?.Invoke(space, top, halfLength);
@@ -248,7 +391,7 @@ public sealed partial class TrackPreview
             {
                 Box(-.49f, 2.27f, halfLength, .49f, 2.68f, halfLength + .025f, Glass);
                 Box(-.13f, .34f, halfLength, .13f, .48f, halfLength + .70f, Metal);
-                return space;
+                return;
             }
 
             float windshieldBottom = style == 0 ? 1.72f : 1.55f;
@@ -258,11 +401,11 @@ public sealed partial class TrackPreview
             Box(-halfWidth + .08f, .62f, halfLength, halfWidth - .08f, .78f, halfLength + .075f, accent);
             if (style == 1)
                 Box(-halfWidth, 2.66f, bodyFront - .15f, halfWidth, top - .18f, halfLength + .15f, body);
-            return space;
         }
 
         internal void AddParkedCar(Vector3 position, Quaternion heading, int style, float halfLength, int color)
         {
+            var firstIndex = Array.ConvertAll(triangles, indices => indices.Count);
             origin = position;
             rotation = heading;
             float width = style == 0 ? .91f : .96f;
@@ -299,7 +442,14 @@ public sealed partial class TrackPreview
                 Box(.62f * side - .20f, .62f, front - .125f, .62f * side + .20f, .76f, front - .082f, Metal);
                 Box(.65f * side - .17f, .66f, rear + .048f, .65f * side + .17f, .78f, rear + .079f, TailLight);
             }
+            parkedCars.Add(new TrackParkedCarDetail.Placement(position, heading, halfLength, width,
+                firstIndex, Array.ConvertAll(triangles, indices => indices.Count)));
         }
+
+        internal bool HasParkedCars => parkedCars.Count > 0;
+
+        internal void RegisterParkedCars(TrackParkedCarDetail detail, MeshRenderer renderer, Mesh mesh) =>
+            detail.AddBatch(renderer, mesh, triangles, parkedCars);
 
         private void CarCabin(float rear, float front, float belt, float roof, float halfWidth,
             float rearSlope, float windscreenSlope, int paint)
@@ -388,6 +538,16 @@ public sealed partial class TrackPreview
                 new Vector3(0f,1.06f,1.295f), Tire);
         }
         internal bool HasGeometry => vertices.Count > 0;
+        internal int TriangleCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (var indices in triangles)
+                    count += indices.Count / 3;
+                return count;
+            }
+        }
 
         internal Mesh Build()
         {
@@ -397,6 +557,8 @@ public sealed partial class TrackPreview
                 indexFormat = vertices.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16,
                 subMeshCount = triangles.Length
             };
+            if (HasParkedCars)
+                mesh.MarkDynamic();
             mesh.SetVertices(vertices);
             for (int i = 0; i < triangles.Length; i++)
                 mesh.SetTriangles(triangles[i], i, false);
@@ -479,7 +641,16 @@ public sealed partial class TrackPreview
         roadMeshes.Add(mesh);
         var group = CreateObject(name, transform);
         group.AddComponent<MeshFilter>().sharedMesh = mesh;
-        group.AddComponent<MeshRenderer>().sharedMaterials = surfaces;
+        var renderer = group.AddComponent<MeshRenderer>();
+        renderer.sharedMaterials = surfaces;
+        if (!geometry.HasParkedCars)
+            return;
+        if (parkedCarDetail == null)
+        {
+            parkedCarDetail = CreateObject("Close parked vehicles", transform).AddComponent<TrackParkedCarDetail>();
+            parkedCarDetail.Initialize(raceCamera);
+        }
+        geometry.RegisterParkedCars(parkedCarDetail, renderer, mesh);
     }
 
     private void AddIowaParkingLots(IowaVehicleSite site, Material[] surfaces)
