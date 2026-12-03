@@ -1,11 +1,10 @@
 {
   "id": 46,
-  "name": "Charlotte Motor Speedway (GIS Prototype)",
+  "name": "Charlotte Motor Speedway",
   "location": {
     "city": "Concord",
     "state": "NC"
   },
-  "practicePrototype": true,
   "omitPitWorkProps": true,
   "lengthMiles": 1.5,
   "qualifyingReferenceMph": 198.771,

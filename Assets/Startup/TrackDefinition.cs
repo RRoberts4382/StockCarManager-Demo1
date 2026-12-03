@@ -446,6 +446,8 @@ internal sealed class TrackSettingsValues
 
 public sealed class TrackCatalog
 {
+    private const int RetiredCharlotteTrackId = 6;
+
     public sealed class Entry
     {
         public string Path { get; }
@@ -468,6 +470,7 @@ public sealed class TrackCatalog
     {
         2 => 33,  // Martinsville
         3 or 45 => 30, // Daytona
+        RetiredCharlotteTrackId => 46, // Charlotte
         8 => 31,  // Texas
         20 => 40, // Talladega
         25 => 32, // Kansas
@@ -541,6 +544,10 @@ public sealed class TrackCatalog
 
             yield return .05f + .45f * (i + 1) / files.Length;
         }
+
+        // Upgrades can retain the old definition on disk along with the imported replacement.
+        if (ids.Contains(CurrentTrackId(RetiredCharlotteTrackId)))
+            tracks.RemoveAll(entry => entry.Definition.id == RetiredCharlotteTrackId);
 
         bool settingsLoaded = true;
         if (tracks.Count > 0)

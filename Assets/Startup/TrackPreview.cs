@@ -1186,7 +1186,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         // These baked venues supply their own venue details.
         bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue && !usesDaytonaLayout &&
             !UsesTalladegaBakedVenue && aceDetailLayout == null &&
-            !(track.id == IndianapolisBakedTrackId && importedTrackGeometry);
+            !(importedTrackGeometry && track.id is IndianapolisBakedTrackId or CharlottePrototypeTrackId);
         if (pitRoute != null && useSharedVenueDetails && !UsesRiversideVenue)
         {
             AddSharedTrackResponse();

@@ -129,12 +129,13 @@
 - Talladega Superspeedway
 - Ace Speedway
 - Iowa Speedway
+- Charlotte Motor Speedway
 
 ## Convert procedural racing surfaces to imported geometry
 
 - [ ] Convert Bowman Gray Stadium to imported racing geometry.
 - [ ] Convert Bristol Motor Speedway to imported racing geometry.
-- [ ] Convert Charlotte Motor Speedway to imported racing geometry.
+- [x] Convert Charlotte Motor Speedway to imported racing geometry.
 - [ ] Convert Chicagoland Speedway to imported racing geometry.
 - [ ] Convert Darlington Raceway to imported racing geometry.
 - [ ] Convert Daytona International Speedway to imported racing geometry.
