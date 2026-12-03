@@ -8,6 +8,8 @@ internal sealed class TrackParkedCarDetail : MonoBehaviour
     private const string RecreationalVehicleResourceRoot = "Startup/CGTraderIowa/";
     private const float EnterDistance = 44f;
     private const float ExitDistance = 49f;
+    private const float RecreationalVehicleEnterDistance = 90f;
+    private const float RecreationalVehicleExitDistance = 105f;
     private const float RefreshInterval = .1f;
     private const int DetailLimit = 14;
     private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
@@ -151,12 +153,14 @@ internal sealed class TrackParkedCarDetail : MonoBehaviour
 
         candidates.Clear();
         Vector3 viewPosition = view.transform.position;
+        float enterDistance = recreationalVehicles ? RecreationalVehicleEnterDistance : EnterDistance;
+        float exitDistance = recreationalVehicles ? RecreationalVehicleExitDistance : ExitDistance;
         foreach (var slot in slots)
         {
             slot.Wanted = false;
             Vector3 position = transform.TransformPoint(slot.Placement.Position + Vector3.up * .75f);
             float squareDistance = (position - viewPosition).sqrMagnitude;
-            float limit = slot.Detail == null ? EnterDistance : ExitDistance;
+            float limit = slot.Detail == null ? enterDistance : exitDistance;
             if (squareDistance > limit * limit)
                 continue;
 
