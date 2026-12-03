@@ -327,9 +327,9 @@ def data_point(point):
 
 
 timing_stripe = station_pixels((379.5,136.7))
-# Match the Turn 4-side end of Turn Four Bleachers in TrackGrandstandScenery.
-restart_start = timing_stripe - .156 * LAP
-restart_end = restart_start + 36.
+# Match the start/finish-side end of Turn Four Bleachers in TrackGrandstandScenery.
+restart_end = timing_stripe - .086 * LAP
+restart_start = restart_end - 36.
 transitions = [dict(start=a/LAP,end=b/LAP,fromDegrees=c,toDegrees=d) for a,b,c,d,_,_ in profile]
 definition = dict(
     id=35, name='Iowa Speedway', location=dict(city='Newton', state='IA'),
