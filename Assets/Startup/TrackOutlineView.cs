@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 internal sealed class TrackOutlineView
 {
     private readonly VisualElement element;
-    private readonly Vector2[] points = new Vector2[256];
+    private readonly Vector2[] points = new Vector2[TrackMapOrientation.Samples];
     private Rect bounds;
 
     public TrackOutlineView(VisualElement element)
@@ -22,12 +22,17 @@ internal sealed class TrackOutlineView
         float lapLength = track.lengthMiles * TrackDefinition.MetersPerMile;
         var path = track.layoutPoints?.Length >= 3 ? track.layoutPoints : TrackUtilityGeometry.EditableOval(track);
         var layout = new TrackLayout(path, lapLength, track.widthMeters);
+        for (int i = 0; i < points.Length; i++)
+            points[i] = TrackMapOrientation.PlanPoint(layout.Sample(lapLength * i / points.Length, out _, out _));
+
+        float finishDistance = Mathf.Repeat(track.StartFinishFraction, 1f) * lapLength;
+        Vector3 finish = layout.Sample(finishDistance, out Vector3 forward, out _);
+        Vector2 down = TrackMapOrientation.FindDown(points, finish, forward, lapLength);
         Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
         Vector2 max = -min;
         for (int i = 0; i < points.Length; i++)
         {
-            Vector3 position = layout.Sample(lapLength * i / points.Length, out _, out _);
-            var point = new Vector2(position.x, -position.z);
+            Vector2 point = TrackMapOrientation.Rotate(points[i], down);
             points[i] = point;
             min = Vector2.Min(min, point);
             max = Vector2.Max(max, point);
