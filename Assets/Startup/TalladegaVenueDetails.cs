@@ -44,7 +44,8 @@ public sealed partial class TrackPreview
             var bays = Array.ConvertAll(layout.teamHaulers, site => new DaytonaGarageHauler
             {
                 center = new Vector2(site.x, site.z),
-                headingDegrees = site.heading
+                headingDegrees = site.heading,
+                liftRaised = site.liftRaised
             });
             AddOvalGarageHaulers(bays, TalladegaDetailGrade, "Talladega");
         }

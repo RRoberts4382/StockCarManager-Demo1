@@ -10,6 +10,7 @@ public sealed partial class TrackPreview
         public float x, y, z, heading;
         public Vector3 up;
         public int campRow;
+        public bool liftRaised;
     }
 
     [Serializable]

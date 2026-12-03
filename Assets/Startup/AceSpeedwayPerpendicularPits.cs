@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public sealed partial class TrackPreview
 {
     private const float AceToolboxDepth = 10.10f;
     private const float AceToolboxWidthScale = .85f;
-    private const float AceHaulerLength = 20.13f;
+    private const float AceFoldedRearReach = 10.76f;
     // Meet the next pad at the midpoint of the 3.35 m stall pitch.
     private const float AcePitPadHalfWidth = 1.675f;
     private AcePerpendicularWork acePerpendicularWork;
@@ -20,6 +21,7 @@ public sealed partial class TrackPreview
     {
         public float nearEdgeMeters;
         public float lengthMeters;
+        public float foldedHaulerRearEdgeMeters;
     }
 
     private AcePerpendicularWork AcePitWork()
@@ -77,13 +79,12 @@ public sealed partial class TrackPreview
     private void AddAcePerpendicularPitProps()
     {
         var boxModel = Resources.Load<GameObject>("Startup/TeamPitBox");
-        var haulerModel = Resources.Load<GameObject>("Startup/RaceHauler");
-        if (boxModel == null || haulerModel == null) return;
+        if (boxModel == null) return;
         var placements = AcePitWork().haulers;
         var slotsParent = CreateObject("Ace perpendicular pit equipment", transform).transform;
         teamPitBoxes = slotsParent.gameObject;
-        venueHaulers = new Transform[placements.Length];
-        venueGuestHaulerPaint = new (Color32, Color32)[placements.Length];
+        var haulers = new List<Transform>();
+        var guestPaint = new List<(Color32, Color32)>();
         var paint = new MaterialPropertyBlock();
         for (int i = 0; i < placements.Length; i++)
         {
@@ -114,29 +115,22 @@ public sealed partial class TrackPreview
                 }
             }
 
-            var hauler = Instantiate(haulerModel, slotsParent, false).transform;
-            var tractor = hauler.Find("Tractor")?.GetComponent<Renderer>();
-            var trailer = hauler.Find("Trailer")?.GetComponent<Renderer>();
-            bool noseForward = tractor == null || trailer == null ||
-                hauler.InverseTransformDirection(tractor.bounds.center - trailer.bounds.center).z > 0f;
-            AceHaulerPlacement placement = placements[i];
-            float scale = placement.lengthMeters / AceHaulerLength;
-            hauler.localScale = Vector3.Scale(hauler.localScale, new Vector3(1f, 1f, scale));
-            hauler.SetLocalPositionAndRotation(center, Quaternion.LookRotation(noseForward ? nose : -nose));
-            var worldNose = transform.TransformDirection(nose);
-            var worldCenter = transform.TransformPoint(center);
-            float nearEdge = float.PositiveInfinity;
-            foreach (var renderer in hauler.GetComponentsInChildren<Renderer>())
-            {
-                float offset = Vector3.Dot(renderer.transform.TransformPoint(renderer.localBounds.center) - worldCenter, worldNose);
-                nearEdge = Mathf.Min(nearEdge, offset - ProjectPitRendererExtent(renderer, worldNose));
-            }
-            if (float.IsFinite(nearEdge))
-                hauler.localPosition += nose * (placement.nearEdgeMeters - nearEdge);
-            CoverPreviewLayer(hauler);
-            venueHaulers[i] = hauler;
-            venueGuestHaulerPaint[i] = TeamLivery(27 + i);
+            // Keep each pit box and maneuver. Only the full-size folded rigs that fit the
+            // existing pavement and service clearances occupy the truck side of the row.
+            float rearEdge = placements[i].foldedHaulerRearEdgeMeters;
+            if (rearEdge <= 0f)
+                continue;
+            Vector3 bayCenter = center + nose * (rearEdge + AceFoldedRearReach);
+            var hauler = PlaceTeamHauler(slotsParent, haulers.Count, bayCenter, Quaternion.LookRotation(nose),
+                liftRaised: false);
+            if (hauler == null)
+                continue;
+            hauler.name = $"Ace pit stall {i + 1:00} folded hauler";
+            haulers.Add(hauler);
+            guestPaint.Add(TeamLivery(27 + i));
         }
+        venueHaulers = haulers.ToArray();
+        venueGuestHaulerPaint = guestPaint.ToArray();
 
         void CoverPreviewLayer(Transform prop)
         {

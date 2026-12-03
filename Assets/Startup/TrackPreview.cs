@@ -965,10 +965,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
         bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
         bool usesDaytonaLayout = track.id == DaytonaTrackId && customLayout != null;
-        if (usesDaytonaLayout || talladegaPractice)
-            daytonaGaragePlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
-        if (track.id == IowaTrackId)
-            iowaTeamHaulerPlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
+        teamHaulerPlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
@@ -1186,6 +1183,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddRichmondVenue();
         if (track.id == NorthWilkesboroTrackId && importedTrackGeometry && pitRoute != null)
             AddNorthWilkesboroVenue();
+        AddFittedBakedTeamHaulers();
         // These baked venues supply their own venue details.
         bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue && !usesDaytonaLayout &&
             !UsesTalladegaBakedVenue && aceDetailLayout == null &&
@@ -1910,11 +1908,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             EnsureSoloTeamHauler();
         if (definition.id == CharlottePrototypeTrackId && importedTrackGeometry)
             AddCharlotteSupportHaulers(seriesId);
-        if (definition.id == DaytonaTrackId || UsesTalladegaBakedVenue)
-            PaintOvalGarageHaulers(simulation, seriesId);
-        else if (definition.id == IowaTrackId)
-            PaintIowaTeamHaulers(simulation, seriesId);
-        else
+        if (!PaintTeamHaulersForSession(simulation, seriesId))
             PaintVenueHaulers(simulation);
         ApplyOvalRvBannerNumbers(simulation);
         if (definition.pitRoad?.Frontstretch != null)

@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 public sealed partial class TrackPreview
 {
     private TrackParkedCarDetail parkedCarDetail;
-    private SponsorBrand iowaTeamHaulerPlayerSponsor;
 
     private void AddIowaTrackVehicles()
     {
@@ -162,33 +160,6 @@ public sealed partial class TrackPreview
 
         venueHaulers = haulers.ToArray();
         Debug.Log($"[Iowa team haulers] Placed {venueHaulers.Length} of {bayCount} haulers with raised lifts.", this);
-    }
-
-    private void PaintIowaTeamHaulers(CarSimulationContext context, string seriesId)
-    {
-        if (venueHaulers is not { Length: > 0 })
-            return;
-
-        var teamNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var teams = context.Cars.Select((entry, slot) => (Entry: entry, Slot: slot))
-            .Where(item => item.Entry != null && (!soloTestSession || item.Entry.playerEntry))
-            .OrderByDescending(item => item.Entry.playerEntry)
-            .Where(item => string.IsNullOrWhiteSpace(item.Entry.teamName) || teamNames.Add(item.Entry.teamName.Trim()))
-            .Take(venueHaulers.Length).ToArray();
-        int loadedLifts = 0;
-        for (int slot = 0; slot < venueHaulers.Length; slot++)
-        {
-            SessionCarResult entry = slot < teams.Length ? teams[slot].Entry : null;
-            SponsorBrand sponsor = entry == null ? null : entry.playerEntry ? iowaTeamHaulerPlayerSponsor :
-                SponsorCarDecals.ForRival(entry.car) ?? SponsorBrandCatalog.RivalFor(seriesId, teams[slot].Slot);
-            var colors = entry?.teamPaint ?? entry?.car?.Paint ?? TeamLivery(slot + 1);
-            bool loadLift = entry != null && slot % 5 == 0;
-            SetTeamHaulerAppearance(venueHaulers[slot], entry, sponsor, colors, slot % 3, loadLift);
-            if (loadLift)
-                loadedLifts++;
-        }
-
-        Debug.Log($"[Iowa team haulers] Assigned {teams.Length} team liveries and requested {loadedLifts} loaded lifts.", this);
     }
 
     private HashSet<int> AddDetailedRecreationalVehicles(

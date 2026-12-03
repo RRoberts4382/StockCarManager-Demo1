@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -37,8 +38,18 @@ public sealed partial class TrackPreview
         hauler.Cab = cab;
         var cabRenderers = cab.GetComponentsInChildren<Renderer>(true);
         Bounds cabBounds = TeamHaulerBounds(cab, cabRenderers);
-        var body = Array.Find(cabRenderers, renderer => IsTractorBody(renderer));
-        if (body != null && cab.InverseTransformPoint(body.bounds.center).z < cabBounds.center.z)
+        var tireStations = TractorWheelRenderers(cab)
+            .Select(wheel => HaulerBounds(wheel, cab).center.z).OrderBy(station => station).ToArray();
+        if (tireStations.Length != 6)
+        {
+            Destroy(root);
+            Debug.LogError($"Team tractor {tractorVariant + 1} needs six wheel positions for its hitch orientation.", this);
+            return null;
+        }
+        // The steer axle is isolated from the two closely spaced drive axles.
+        // The painted sleeper mesh can extend across either side of the model origin.
+        float middleAxle = (tireStations[2] + tireStations[3]) * .5f;
+        if (middleAxle - tireStations[0] > tireStations[^1] - middleAxle)
             cab.localRotation = Quaternion.Euler(0f, 180f, 0f);
         cab.localPosition = new Vector3(0f, -cabBounds.min.y,
             TeamHauler.BayOriginBehindTrailerNose - 1.20f + TractorHitchDistance[tractorVariant]);
@@ -101,6 +112,10 @@ public sealed partial class TrackPreview
 
     private static bool IsTractorBody(Renderer renderer) =>
         renderer.name.StartsWith("SCM_truck_body_", StringComparison.OrdinalIgnoreCase);
+
+    private static IEnumerable<Renderer> TractorWheelRenderers(Transform cab) =>
+        cab.GetComponent<LODGroup>().GetLODs()[0].renderers.Where(renderer => renderer != null &&
+            renderer.name.StartsWith("SCM_wheel_", StringComparison.OrdinalIgnoreCase));
 
     private static void OffsetTrailerPart(Transform[] nodes, string name, float up)
     {
