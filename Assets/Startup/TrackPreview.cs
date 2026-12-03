@@ -967,6 +967,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         bool usesDaytonaLayout = track.id == DaytonaTrackId && customLayout != null;
         if (usesDaytonaLayout || talladegaPractice)
             daytonaGaragePlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
+        if (track.id == IowaTrackId)
+            iowaTeamHaulerPlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
@@ -1904,11 +1906,14 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             UpdateAceStallNumbers();
         }
-        EnsureSoloTeamHauler();
+        if (definition.id != IowaTrackId)
+            EnsureSoloTeamHauler();
         if (definition.id == CharlottePrototypeTrackId && importedTrackGeometry)
             AddCharlotteSupportHaulers(seriesId);
         if (definition.id == DaytonaTrackId || UsesTalladegaBakedVenue)
             PaintOvalGarageHaulers(simulation, seriesId);
+        else if (definition.id == IowaTrackId)
+            PaintIowaTeamHaulers(simulation, seriesId);
         else
             PaintVenueHaulers(simulation);
         ApplyOvalRvBannerNumbers(simulation);
