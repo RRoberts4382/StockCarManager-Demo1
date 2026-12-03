@@ -68,7 +68,7 @@ internal sealed class GameSettings
     private readonly DropdownField vehicleSpeedModel = new DropdownField("Vehicle Speed Model",
         VehicleSpeedModels.Available.Select(model => model.Name).ToList(), 0);
     private readonly DropdownField paceVehicle = new DropdownField("Pace vehicle",
-        new List<string> { "Impala", "Ford F-350" }, 0);
+        new List<string> { "Camaro", "Ford F-350" }, 0);
     private readonly DropdownField vehicleBehaviorModel = new DropdownField("Vehicle Behavior Model",
         VehicleBehaviorModels.Available.Select(model => model.Name).ToList(), 0);
     private readonly TextField[] colorFields = new TextField[Defaults.Length];

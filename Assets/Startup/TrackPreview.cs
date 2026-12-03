@@ -684,6 +684,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal bool? PitRoadOpen => stages?.PitOpen;
     private Transform paceCar;
     private GameObject paceLights;
+    private ExorcistPaceCarVisual paceCarVisual;
     private bool raceReleased;
     internal bool AwaitingInitialRaceGreen => raceStart != null && !raceReleased;
 
@@ -1235,6 +1236,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         CarDetailIndex = index;
+        paceCarVisual?.SetDetail(index);
         ResetCarLodBudget();
         int maximum = EffectiveMaximumCarLod;
         for (int i = 0; i < cars.Length; i++)
@@ -1412,7 +1414,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         position = MapPoint(paceCar.localPosition);
-        lightsOn = paceLights != null && paceLights.activeInHierarchy;
+        lightsOn = paceCarVisual?.LightsOn ?? (paceLights != null && paceLights.activeInHierarchy);
         return true;
     }
 
@@ -2022,6 +2024,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         ovalGreenSeconds = 0f;
         if (paceCar != null)
             Destroy(paceCar.gameObject);
+        paceCar = null;
+        paceLights = null;
+        paceCarVisual = null;
         paceWheels = null;
         trackClosedSince = null;
         pausedAt = null;
@@ -2409,6 +2414,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentSessionSkids();
         PositionCars();
         paceWheels?.Present();
+        paceCarVisual?.PresentWheels();
         if (ViewAngle != CameraAngle.Overhead && (ViewAngle != CameraAngle.Player || followedCar != null))
             ApplyCameraPose();
     }
@@ -2636,7 +2642,12 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         paceCar = CreateObject("Pace Car", transform).transform;
         paceWheels = null;
+        paceCarVisual = null;
+        paceLights = null;
         if (usePaceTruck && TryCreatePaceTruck())
+            return;
+        paceCarVisual = ExorcistPaceCarVisual.TryCreate(paceCar, PreviewLayer, CarDetailIndex);
+        if (paceCarVisual != null)
             return;
         var body = MakeMaterial(new Color32(237, 239, 244, 255));
         var accent = MakeMaterial(new Color32(22, 69, 132, 255));
@@ -4567,7 +4578,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (!previewCollisionPose && raceStart != null)
         {
-            var pace = stages?.HasPaceCar == true ? stages.PacePosition() : raceStart.PacePosition();
+            bool stagePace = stages?.HasPaceCar == true;
+            var pace = stagePace ? stages.PacePosition() : raceStart.PacePosition();
             if (!PositionRichmondPaceBay(pace))
             {
                 if (pace.OnPitRoad)
@@ -4577,14 +4589,24 @@ public sealed partial class TrackPreview : MonoBehaviour
                 {
                     if (raceReleased)
                         PositionTrackCar(paceCar, pace.Distance,
-                            stages?.HasPaceCar == true ? PacePavedLane(pace.Distance, cautionPaceAvoidanceLane) : 0f);
+                            stagePace ? PacePavedLane(pace.Distance, cautionPaceAvoidanceLane) : 0f);
                     else
                         PositionFormationTrackCar(paceCar, pace.Distance, 0f);
                 }
             }
-            paceWheels?.Sample(paceCar, false);
-            paceLights.SetActive(!RichmondPaceIsParked &&
-                (stages?.HasPaceCar == true ? stages.LightsVisible : raceStart.LightsVisible));
+            if (paceCarVisual != null)
+            {
+                paceCarVisual.SampleWheels(paceCar);
+                bool enabled = stagePace ? stages.PaceLightsEnabled : raceStart.PaceLightsEnabled;
+                float elapsed = stagePace ? stages.PaceLightTime : raceStart.PaceLightTime;
+                paceCarVisual.SetLights(!RichmondPaceIsParked && enabled, elapsed);
+            }
+            else
+            {
+                paceWheels?.Sample(paceCar, false);
+                paceLights.SetActive(!RichmondPaceIsParked &&
+                    (stagePace ? stages.LightsVisible : raceStart.LightsVisible));
+            }
         }
         for (int i = 0; i < cars.Length; i++)
         {
