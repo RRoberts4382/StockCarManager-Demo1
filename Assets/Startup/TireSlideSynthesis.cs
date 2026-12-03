@@ -74,7 +74,7 @@ internal sealed class TireSlideSynthesis
     }
 
     // Unity invokes this callback on its audio thread. Keep the mutable playback state here.
-    internal void Read(float[] output, int channels)
+    internal void Read(float[] output)
     {
         int version = Volatile.Read(ref resetVersion);
         if (appliedReset != version)
@@ -86,7 +86,7 @@ internal sealed class TireSlideSynthesis
         }
 
         bool sustained = sliding;
-        for (int i = 0; i < output.Length; i += channels)
+        for (int i = 0; i < output.Length; i++)
         {
             if (section == Section.Silent)
             {
@@ -126,8 +126,7 @@ internal sealed class TireSlideSynthesis
             if (fadeSize == 0 && position >= end)
                 section = Section.Silent;
 
-            for (int channel = 0; channel < channels; channel++)
-                output[i + channel] = value;
+            output[i] = value;
         }
     }
 

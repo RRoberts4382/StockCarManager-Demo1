@@ -8,7 +8,6 @@ public sealed partial class TrackPreview
     private const float TireSlideStoppedSpeed = .10f;
     private (float Strength, float Speed)[] tireSlideSignals;
     private TireSlideVoice[] tireSlideVoices;
-    private AudioClip tireSlideClip;
     private float[] tireSlideSamples;
     private int tireSlideSampleRate;
     private bool triedTireSlideClip;
@@ -123,7 +122,6 @@ public sealed partial class TrackPreview
         var samples = new float[clip.samples];
         if (clip.GetData(samples, 0))
         {
-            tireSlideClip = clip;
             tireSlideSampleRate = AudioSettings.outputSampleRate;
             tireSlideSamples = TireSlideSynthesis.Resample(samples, clip.frequency, tireSlideSampleRate);
         }
@@ -141,10 +139,9 @@ public sealed partial class TrackPreview
         source.playOnAwake = false;
         source.spatialBlend = 0f;
         source.dopplerLevel = 0f;
-        // A preloaded clip drives the source. The filter replaces its samples directly in the mixer.
-        source.clip = tireSlideClip;
+        // Feed the generated samples through the source so Unity applies source and listener volume.
+        source.clip = AudioClip.Create("Tire slide", tireSlideSamples.Length, 1, tireSlideSampleRate, true, synthesis.Read);
         source.loop = true;
-        emitter.AddComponent<TireSlideAudioFilter>().Bind(synthesis);
         var voice = new TireSlideVoice(source, synthesis);
         tireSlideVoices ??= new TireSlideVoice[cars.Length];
         tireSlideVoices[index] = voice;
@@ -189,6 +186,7 @@ public sealed partial class TrackPreview
             if (voice == null)
                 continue;
             voice.Stop();
+            Destroy(voice.Source.clip);
             Destroy(voice.Source.gameObject);
         }
         tireSlideVoices = null;
