@@ -28,6 +28,7 @@
     140
   ],
   "qualifyingReferenceMph": 136.93270735524257,
+  "cornerSpeedCalibration": 1.32,
   "weights": {
     "surfaceRoughness": 0.55,
     "aerodynamics": 0.38,

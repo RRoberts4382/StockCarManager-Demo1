@@ -29,6 +29,7 @@ METERS_PER_PIXEL = 1.2584012899481174
 REFERENCE_SECONDS = 23.004
 REFERENCE_MPH = .875 * 3600 / REFERENCE_SECONDS
 REFERENCE = "https://www.nascar.com/news-media/2025/08/02/another-one-briscoe-captures-busch-light-pole-with-strong-iowa-showing/"
+CORNER_SPEED_CALIBRATION = 1.32
 
 CONTROL_COUNT = 256
 LAYOUT_SEGMENTS = 24
@@ -336,7 +337,7 @@ definition = dict(
     majorStyle='Oval', minorStyle='Tri-Oval', surface='Asphalt', restrictorPlate=False,
     banking=dict(turns12=TURN_BANK,turns34=TURN_BANK,frontStraight=STRAIGHT_BANK,backStraight=BACK_BANK),
     widthMeters=WIDTH,pitStalls=40,NumberOfQualifyingLaps=2,raceLaps=350,raceStageLaps=[70,140,140],
-    qualifyingReferenceMph=REFERENCE_MPH,
+    qualifyingReferenceMph=REFERENCE_MPH,cornerSpeedCalibration=CORNER_SPEED_CALIBRATION,
     weights=dict(surfaceRoughness=.55,aerodynamics=.38,horsepower=.58,brakes=.75,
                  suspension=.85,transmission=.38,handling=.9,tireWear=.62),
     layoutPoints=[dict(data_point(point),banking=angle_at(s),bankingSpread=angle_at(s,True),
@@ -657,6 +658,10 @@ flat_surfaces.extend((
     ribbon('Iowa pit road',road_rows,asphalt),
     ribbon('Iowa pit exit to apron',exit_rows,asphalt),
 ))
+# Close the small grass tip trapped between the loop access, apron and pit entry.
+# The rest of the median stays grass, and the entrance driving spline is unchanged.
+flat_surfaces.append(flat_polygon('Iowa pit entrance median join',
+              ((535.5,179.7),(539.3,178.6),(543.3,182.8),(540.,185.1),(536.,182.8)),height=0.))
 
 
 def wall_straight(name, x0, x1, side):
@@ -683,8 +688,7 @@ for name,points,width in (
     ('Iowa east lot access',((511,193),(522,205),(506,223),(482,233),(442,251),
                             (413,262),(398,277),(393,298),(400,319),(418,330),(455,326),(480,313)),5.1),
     ('Iowa east return drive',((472,319),(483,302),(484,281),(504,267),(534,254),
-                              (550,260),(556,278),(544,299),(527,319),(507,339),(482,356)),4.8),
-    ('Iowa infield south spur',((461,356),(481,356),(507,356),(525,348),(544,329)),6.0),
+                              (550,260),(556,278),(544,299),(527,319),(507,339),(493,348.5)),4.8),
 ):
     flat_surfaces.append(ribbon_widths(name,piecewise_path(points),width,asphalt))
 
@@ -721,8 +725,9 @@ for name,points in (
     ('Iowa curved left infield concrete wall',((227.,196.),(213.,202.),(194.,218.),
           (184.,241.),(183.,268.),(187.,292.),(202.,318.),(218.,333.),(237.,344.))),
     ('Iowa low south infield concrete wall',((243.,336.),(270.,345.),(300.,351.),
-          (339.,356.),(381.,357.),(429.,357.),(475.,357.))),
-    ('Iowa right infield concrete wall',((513.,349.),(543.,328.),(564.,303.),
+          (339.,356.),(381.,357.),(429.,357.),(475.,357.),(491.9,357.))),
+    # Gate 4 crosses the ends nearly square, with the full paved response lane open.
+    ('Iowa right infield concrete wall',((496.9,355.),(504.,352.5),(513.,349.),(543.,328.),(564.,303.),
           (579.,273.),(579.,245.),(566.,221.),(537.,198.))),
 ):
     positions=piecewise_path(points)

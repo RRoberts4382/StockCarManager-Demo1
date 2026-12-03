@@ -84,8 +84,9 @@ public sealed partial class TrackPreview
         AddRow(new Vector2(227,196), new Vector2(213,202), new Vector2(194,218), new Vector2(184,241),
             new Vector2(183,268), new Vector2(187,292), new Vector2(202,318), new Vector2(218,333), new Vector2(237,344));
         AddRow(new Vector2(243,336), new Vector2(270,345), new Vector2(300,351), new Vector2(339,356),
-            new Vector2(381,357), new Vector2(429,357), new Vector2(475,357));
-        AddRow(new Vector2(513,349), new Vector2(543,328), new Vector2(564,303), new Vector2(579,273),
+            new Vector2(381,357), new Vector2(429,357), new Vector2(475,357), new Vector2(491.9f,357));
+        AddRow(new Vector2(496.9f,355), new Vector2(504,352.5f), new Vector2(513,349),
+            new Vector2(543,328), new Vector2(564,303), new Vector2(579,273),
             new Vector2(579,245), new Vector2(566,221), new Vector2(537,198));
 
         void AddRow(params Vector2[] points)
@@ -115,7 +116,6 @@ public sealed partial class TrackPreview
         Walk(363f, 241f, 363f, 309f, true);
         Walk(483f, 227f, 447f, 244f, false);
         Walk(536f, 249f, 551f, 252f, false);
-        Walk(363f, 165f, 395f, 165f, false);
 
         void Walk(float aX, float aY, float bX, float bY, bool paved)
         {
