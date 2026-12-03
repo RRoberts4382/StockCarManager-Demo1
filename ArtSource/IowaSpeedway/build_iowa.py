@@ -327,10 +327,9 @@ def data_point(point):
 
 
 timing_stripe = station_pixels((379.5,136.7))
-# No surveyed restart marking appears in the supplied drawing. Estimate a short zone
-# immediately before the checker on the frontstretch, in the actual CCW direction.
-restart_start = timing_stripe - 47.
-restart_end = timing_stripe - 11.
+# Match the Turn 4-side end of Turn Four Bleachers in TrackGrandstandScenery.
+restart_start = timing_stripe - .156 * LAP
+restart_end = restart_start + 36.
 transitions = [dict(start=a/LAP,end=b/LAP,fromDegrees=c,toDegrees=d) for a,b,c,d,_,_ in profile]
 definition = dict(
     id=35, name='Iowa Speedway', location=dict(city='Newton', state='IA'),
