@@ -20,7 +20,7 @@ public sealed partial class TrackPreview
         "Iowa white paint" => new Color32(237, 237, 226, 255),
         "Iowa black paint" => new Color32(26, 27, 29, 255),
         "Iowa safety yellow" => new Color32(231, 179, 43, 255),
-        "Iowa restart red" => new Color32(173, 39, 32, 255),
+        "Iowa restart green" => new Color32(37, 183, 73, 255),
         _ => source.color
     };
 
