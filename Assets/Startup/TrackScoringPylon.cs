@@ -74,7 +74,7 @@ public sealed partial class TrackPreview
     }
 
     private void BuildScoringPylon(Vector3 position, Vector3 towardTrack, float scale = 1f,
-        int? positions = null, bool timedLapsOnly = false)
+        int? positions = null, bool timedLapsOnly = false, string displayName = null)
     {
         if (pylonDisplay != null)
             return;
@@ -127,7 +127,7 @@ public sealed partial class TrackPreview
             pylonNumberCellSize = new Vector2((bodyWidth - .19f) * 24f / PylonDisplayWidth,
                 (displayHeight - .09f) * 14f / height);
         }
-        string venueName = definition.name.ToUpperInvariant();
+        string venueName = (displayName ?? definition.name).ToUpperInvariant();
         int wrap = venueName.LastIndexOf(' ', venueName.Length / 2);
         if (wrap < 0)
             wrap = venueName.IndexOf(' ');

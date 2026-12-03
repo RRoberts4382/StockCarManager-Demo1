@@ -227,7 +227,7 @@ public sealed partial class TrackPreview
 
     private void BuildIowaTowDeliveryTrips(IowaResponseCall response)
     {
-        if (definition.id == DaytonaTrackId)
+        if (UsesKansasGisPrototype || definition.id == DaytonaTrackId)
         {
             BuildDaytonaTowDeliveryTrips(response);
             return;

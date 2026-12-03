@@ -215,10 +215,11 @@ public sealed partial class TrackPreview
                 label.text = simulation.Cars[i].DisplayCarNumber;
                 var paint = simulation.Cars[i].car?.PaintStyle;
                 CarNumberFonts.Apply(label, paint);
-                label.color = paint?.NumberColor ?? (Color32)CarNumberFonts.ContrastColor(renderedCarPaint[i].RoofAndSides);
+                Color32 fill = paint?.NumberColor ?? (Color32)CarNumberFonts.ContrastColor(renderedCarPaint[i].RoofAndSides);
                 var carNumber = cars[i].GetComponentInChildren<CarNumberEffects>(true);
                 Color32 outline = carNumber != null ? carNumber.ResolvedOutlineColor :
-                    paint?.NumberOutlineColor ?? (Color32)CarNumberFonts.ContrastColor(label.color);
+                    paint?.NumberOutlineColor ?? (Color32)CarNumberFonts.ContrastColor(fill);
+                label.color = fill.Equals(outline) ? CarNumberFonts.ContrastColor(outline) : (Color)fill;
                 var effects = label.GetComponent<CarNumberEffects>() ?? label.gameObject.AddComponent<CarNumberEffects>();
                 effects.Bind(label, label.GetComponent<MeshRenderer>(), drawOutline: true, drawShadow: false, outlineTint: outline);
             }

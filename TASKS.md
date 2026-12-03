@@ -130,6 +130,7 @@
 - Ace Speedway
 - Iowa Speedway
 - Charlotte Motor Speedway
+- Kansas Speedway
 
 ## Convert procedural racing surfaces to imported geometry
 

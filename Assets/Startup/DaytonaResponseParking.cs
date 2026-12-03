@@ -41,13 +41,16 @@ public sealed partial class TrackPreview
 
     private void BuildDaytonaTowDeliveryTrips(IowaResponseCall response)
     {
-        const float roadOffset = .016f;
+        float roadOffset = UsesKansasGisPrototype ? KansasRecoveryRoadOffset : .016f;
         const float rolloutMetres = 10f;
+        float apronTransition = UsesKansasGisPrototype ? KansasRecoveryPitTransition : 0f;
         var pickup = response.Tow;
         var unit = pickup.Unit;
         int car = response.Incident.CarIndex;
         float stall = practiceStallDistances[car];
-        float approach = Mathf.Max(0f, stall - 24f);
+        // Begin the Kansas turn-in later to clear parked cars in the preceding stall.
+        float approachMetres = UsesKansasGisPrototype ? 14f : 24f;
+        float approach = Mathf.Max(0f, stall - approachMetres);
         float entry = pitTraffic.EntryDistance;
         float exit = pitTraffic.ExitDistance;
         float pitEnd = pitTraffic.RouteLength;
@@ -57,9 +60,11 @@ public sealed partial class TrackPreview
             + Vector3.up * roadOffset, tailUp);
         loaded.Add(unit.Vehicle.localPosition, unit.Vehicle.localRotation * Vector3.up);
         bool needsLaneChange = Mathf.Abs(pickup.CourseLane - ApronLane(pickup.CourseStation)) > .3f;
-        AppendIowaTowCourse(loaded, pickup.CourseStation, entry, pickup.CourseLane, roadOffset,
+        AppendIowaTowCourse(loaded, pickup.CourseStation, entry - apronTransition, pickup.CourseLane, roadOffset,
             minimumRunUp: needsLaneChange ? 25f : 0f, ignoredWreck: car);
         response.LoadedYardAt = loaded.Length;
+        if (UsesKansasGisPrototype)
+            AppendKansasRecoveryPitTransition(loaded, entry, entering: true);
 
         int arrivalSteps = Mathf.CeilToInt(stall / .5f);
         for (int i = 0; i <= arrivalSteps; i++)
@@ -97,7 +102,14 @@ public sealed partial class TrackPreview
             empty.Add(LeavingStall(distance), Vector3.up);
         }
         response.EmptyCourseAt = empty.Length;
-        response.EmptyHomeAt = AppendDaytonaResponseHome(empty, unit, exit, ApronLane(exit));
+        if (UsesKansasGisPrototype)
+        {
+            AppendKansasRecoveryPitTransition(empty, exit, entering: false);
+            float apron = exit + apronTransition;
+            response.EmptyHomeAt = AppendKansasResponseHome(empty, unit, apron, ApronLane(apron));
+        }
+        else
+            response.EmptyHomeAt = AppendDaytonaResponseHome(empty, unit, exit, ApronLane(exit));
         response.EmptyTow = empty.Trip(unit);
 
         Vector3 LeavingStall(float distance) => SamplePacePitPoint(distance,

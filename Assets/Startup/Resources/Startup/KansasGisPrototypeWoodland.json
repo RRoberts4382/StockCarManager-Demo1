@@ -1,0 +1,746 @@
+{
+  "trees": [
+    {
+      "position": {
+        "x": -123.875144,
+        "y": 0.0,
+        "z": 581.01592
+      },
+      "radius": 6.09487,
+      "height": 19.62575,
+      "yaw": -38.588,
+      "variant": 0,
+      "distant": false,
+      "row": 1,
+      "wallSetbackMetres": 204.78844
+    },
+    {
+      "position": {
+        "x": -146.668284,
+        "y": 0.0,
+        "z": 583.820002
+      },
+      "radius": 5.92727,
+      "height": 25.18075,
+      "yaw": -160.1692,
+      "variant": 0,
+      "distant": false,
+      "row": 1,
+      "wallSetbackMetres": 207.31299
+    },
+    {
+      "position": {
+        "x": -162.80466,
+        "y": 0.0,
+        "z": 578.16344
+      },
+      "radius": 5.43321,
+      "height": 20.19185,
+      "yaw": 140.70611,
+      "variant": 0,
+      "distant": false,
+      "row": 1,
+      "wallSetbackMetres": 201.65225
+    },
+    {
+      "position": {
+        "x": -186.16384,
+        "y": 0.0,
+        "z": 588.982531
+      },
+      "radius": 6.84828,
+      "height": 28.36979,
+      "yaw": 94.98697,
+      "variant": 0,
+      "distant": false,
+      "row": 1,
+      "wallSetbackMetres": 211.97462
+    },
+    {
+      "position": {
+        "x": -209.105217,
+        "y": 0.0,
+        "z": 579.373043
+      },
+      "radius": 7.27806,
+      "height": 21.42517,
+      "yaw": 134.26633,
+      "variant": 2,
+      "distant": false,
+      "row": 1,
+      "wallSetbackMetres": 202.5985
+    },
+    {
+      "position": {
+        "x": -240.96825,
+        "y": 0.0,
+        "z": 580.084108
+      },
+      "radius": 6.35244,
+      "height": 21.8952,
+      "yaw": -85.89151,
+      "variant": 2,
+      "distant": false,
+      "row": 1,
+      "wallSetbackMetres": 203.94572
+    },
+    {
+      "position": {
+        "x": -94.417306,
+        "y": 0.0,
+        "z": 608.520676
+      },
+      "radius": 5.63294,
+      "height": 18.57624,
+      "yaw": 88.26378,
+      "variant": 0,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 231.86663
+    },
+    {
+      "position": {
+        "x": -109.587665,
+        "y": 0.0,
+        "z": 609.947673
+      },
+      "radius": 5.9977,
+      "height": 23.78869,
+      "yaw": 39.12546,
+      "variant": 1,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 233.11585
+    },
+    {
+      "position": {
+        "x": -124.717972,
+        "y": 0.0,
+        "z": 601.899143
+      },
+      "radius": 5.61231,
+      "height": 18.21639,
+      "yaw": 86.48889,
+      "variant": 1,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 225.13249
+    },
+    {
+      "position": {
+        "x": -141.027913,
+        "y": 0.0,
+        "z": 608.42256
+      },
+      "radius": 4.61315,
+      "height": 22.07207,
+      "yaw": 53.65733,
+      "variant": 2,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 231.34092
+    },
+    {
+      "position": {
+        "x": -156.665701,
+        "y": 0.0,
+        "z": 601.468852
+      },
+      "radius": 6.08795,
+      "height": 22.55532,
+      "yaw": -13.03368,
+      "variant": 2,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 224.42075
+    },
+    {
+      "position": {
+        "x": -164.216401,
+        "y": 0.0,
+        "z": 613.081734
+      },
+      "radius": 5.92347,
+      "height": 20.22574,
+      "yaw": 40.2424,
+      "variant": 2,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 235.66912
+    },
+    {
+      "position": {
+        "x": -190.186929,
+        "y": 0.0,
+        "z": 609.69839
+      },
+      "radius": 5.99437,
+      "height": 16.34276,
+      "yaw": -138.08236,
+      "variant": 0,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 232.13771
+    },
+    {
+      "position": {
+        "x": -202.374086,
+        "y": 0.0,
+        "z": 605.015086
+      },
+      "radius": 5.7416,
+      "height": 16.11312,
+      "yaw": 15.14199,
+      "variant": 2,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 227.56287
+    },
+    {
+      "position": {
+        "x": -229.684713,
+        "y": 0.0,
+        "z": 602.175836
+      },
+      "radius": 5.79282,
+      "height": 20.30573,
+      "yaw": -83.06224,
+      "variant": 1,
+      "distant": false,
+      "row": 2,
+      "wallSetbackMetres": 225.12939
+    },
+    {
+      "position": {
+        "x": -69.193388,
+        "y": 0.0,
+        "z": 634.161976
+      },
+      "radius": 6.2504,
+      "height": 20.51013,
+      "yaw": -26.31739,
+      "variant": 2,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 257.09318
+    },
+    {
+      "position": {
+        "x": -96.743329,
+        "y": 0.0,
+        "z": 625.520255
+      },
+      "radius": 7.33303,
+      "height": 18.68703,
+      "yaw": -92.01821,
+      "variant": 1,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 248.41174
+    },
+    {
+      "position": {
+        "x": -112.318054,
+        "y": 0.0,
+        "z": 632.495897
+      },
+      "radius": 5.86809,
+      "height": 18.94405,
+      "yaw": -32.70688,
+      "variant": 0,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 255.06502
+    },
+    {
+      "position": {
+        "x": -132.698083,
+        "y": 0.0,
+        "z": 632.06747
+      },
+      "radius": 5.39917,
+      "height": 17.24237,
+      "yaw": -15.46816,
+      "variant": 0,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 254.46011
+    },
+    {
+      "position": {
+        "x": -162.869876,
+        "y": 0.0,
+        "z": 628.798329
+      },
+      "radius": 6.12391,
+      "height": 18.65353,
+      "yaw": -162.26138,
+      "variant": 1,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 250.99799
+    },
+    {
+      "position": {
+        "x": -183.639809,
+        "y": 0.0,
+        "z": 625.846238
+      },
+      "radius": 5.90027,
+      "height": 22.83154,
+      "yaw": 154.54596,
+      "variant": 0,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 247.92142
+    },
+    {
+      "position": {
+        "x": -199.567411,
+        "y": 0.0,
+        "z": 630.887576
+      },
+      "radius": 7.31368,
+      "height": 23.80143,
+      "yaw": 45.90649,
+      "variant": 0,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 252.77357
+    },
+    {
+      "position": {
+        "x": -227.298308,
+        "y": 0.0,
+        "z": 632.374631
+      },
+      "radius": 6.09716,
+      "height": 20.84045,
+      "yaw": 117.18976,
+      "variant": 1,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 254.4956
+    },
+    {
+      "position": {
+        "x": -249.092798,
+        "y": 0.0,
+        "z": 631.677174
+      },
+      "radius": 4.89308,
+      "height": 22.96197,
+      "yaw": -173.72512,
+      "variant": 0,
+      "distant": false,
+      "row": 3,
+      "wallSetbackMetres": 254.50258
+    },
+    {
+      "position": {
+        "x": -52.544945,
+        "y": 0.0,
+        "z": 664.045917
+      },
+      "radius": 6.9957,
+      "height": 21.54942,
+      "yaw": -169.82019,
+      "variant": 1,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 286.37672
+    },
+    {
+      "position": {
+        "x": -79.920074,
+        "y": 0.0,
+        "z": 651.23074
+      },
+      "radius": 6.64599,
+      "height": 19.24088,
+      "yaw": -69.15948,
+      "variant": 2,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 273.62633
+    },
+    {
+      "position": {
+        "x": -102.816422,
+        "y": 0.0,
+        "z": 658.852826
+      },
+      "radius": 5.27282,
+      "height": 19.95384,
+      "yaw": -18.18497,
+      "variant": 3,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 280.83918
+    },
+    {
+      "position": {
+        "x": -122.270183,
+        "y": 0.0,
+        "z": 657.031282
+      },
+      "radius": 5.9112,
+      "height": 20.64891,
+      "yaw": -125.07574,
+      "variant": 3,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 278.88407
+    },
+    {
+      "position": {
+        "x": -144.497398,
+        "y": 0.0,
+        "z": 656.184908
+      },
+      "radius": 5.4804,
+      "height": 20.74342,
+      "yaw": -27.85517,
+      "variant": 2,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 277.85617
+    },
+    {
+      "position": {
+        "x": -166.673342,
+        "y": 0.0,
+        "z": 660.379677
+      },
+      "radius": 6.28821,
+      "height": 27.43471,
+      "yaw": 68.87038,
+      "variant": 3,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 281.74123
+    },
+    {
+      "position": {
+        "x": -183.333345,
+        "y": 0.0,
+        "z": 659.943591
+      },
+      "radius": 5.91958,
+      "height": 19.71711,
+      "yaw": -119.93712,
+      "variant": 1,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 281.15385
+    },
+    {
+      "position": {
+        "x": -206.121127,
+        "y": 0.0,
+        "z": 662.564923
+      },
+      "radius": 5.25767,
+      "height": 25.70145,
+      "yaw": 170.37172,
+      "variant": 1,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 283.66136
+    },
+    {
+      "position": {
+        "x": -232.847637,
+        "y": 0.0,
+        "z": 661.15632
+      },
+      "radius": 5.22787,
+      "height": 24.99996,
+      "yaw": -25.40651,
+      "variant": 3,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 282.67235
+    },
+    {
+      "position": {
+        "x": -249.014899,
+        "y": 0.0,
+        "z": 663.539675
+      },
+      "radius": 5.95179,
+      "height": 24.50846,
+      "yaw": 132.65301,
+      "variant": 0,
+      "distant": true,
+      "row": 4,
+      "wallSetbackMetres": 285.52479
+    },
+    {
+      "position": {
+        "x": -40.248773,
+        "y": 0.0,
+        "z": 685.679239
+      },
+      "radius": 4.7844,
+      "height": 19.27822,
+      "yaw": 77.73957,
+      "variant": 1,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 307.57961
+    },
+    {
+      "position": {
+        "x": -65.930767,
+        "y": 0.0,
+        "z": 689.888193
+      },
+      "radius": 5.45521,
+      "height": 20.01504,
+      "yaw": -129.4207,
+      "variant": 0,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 311.43207
+    },
+    {
+      "position": {
+        "x": -86.352073,
+        "y": 0.0,
+        "z": 695.96572
+      },
+      "radius": 7.19594,
+      "height": 27.32129,
+      "yaw": -9.06681,
+      "variant": 1,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 317.16216
+    },
+    {
+      "position": {
+        "x": -109.58946,
+        "y": 0.0,
+        "z": 684.283732
+      },
+      "radius": 5.84961,
+      "height": 18.15097,
+      "yaw": -71.10676,
+      "variant": 2,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 305.56008
+    },
+    {
+      "position": {
+        "x": -131.857107,
+        "y": 0.0,
+        "z": 684.879379
+      },
+      "radius": 5.34572,
+      "height": 23.327,
+      "yaw": -176.12779,
+      "variant": 2,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 305.93572
+    },
+    {
+      "position": {
+        "x": -149.981542,
+        "y": 0.0,
+        "z": 694.46813
+      },
+      "radius": 5.68931,
+      "height": 22.34987,
+      "yaw": 9.84651,
+      "variant": 3,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 315.11484
+    },
+    {
+      "position": {
+        "x": -167.323588,
+        "y": 0.0,
+        "z": 694.134667
+      },
+      "radius": 4.59749,
+      "height": 21.37707,
+      "yaw": 71.24641,
+      "variant": 1,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 314.63142
+    },
+    {
+      "position": {
+        "x": -193.958612,
+        "y": 0.0,
+        "z": 694.223909
+      },
+      "radius": 5.72337,
+      "height": 27.8003,
+      "yaw": 102.5395,
+      "variant": 0,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 314.50149
+    },
+    {
+      "position": {
+        "x": -211.092892,
+        "y": 0.0,
+        "z": 693.880273
+      },
+      "radius": 4.86197,
+      "height": 24.82499,
+      "yaw": -64.68004,
+      "variant": 3,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 314.20693
+    },
+    {
+      "position": {
+        "x": -226.715241,
+        "y": 0.0,
+        "z": 688.258498
+      },
+      "radius": 5.05728,
+      "height": 25.51383,
+      "yaw": 42.23093,
+      "variant": 2,
+      "distant": true,
+      "row": 5,
+      "wallSetbackMetres": 308.93411
+    },
+    {
+      "position": {
+        "x": -45.986558,
+        "y": 0.0,
+        "z": 723.40851
+      },
+      "radius": 5.41002,
+      "height": 22.53037,
+      "yaw": 133.95875,
+      "variant": 3,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 344.29211
+    },
+    {
+      "position": {
+        "x": -67.057856,
+        "y": 0.0,
+        "z": 727.9421
+      },
+      "radius": 6.90636,
+      "height": 17.38529,
+      "yaw": 162.81802,
+      "variant": 1,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 348.50671
+    },
+    {
+      "position": {
+        "x": -95.647815,
+        "y": 0.0,
+        "z": 721.730048
+      },
+      "radius": 5.87456,
+      "height": 18.91638,
+      "yaw": 160.36651,
+      "variant": 2,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 342.18321
+    },
+    {
+      "position": {
+        "x": -111.033035,
+        "y": 0.0,
+        "z": 726.565136
+      },
+      "radius": 6.79514,
+      "height": 19.1639,
+      "yaw": -27.32379,
+      "variant": 3,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 346.75212
+    },
+    {
+      "position": {
+        "x": -135.467237,
+        "y": 0.0,
+        "z": 730.203547
+      },
+      "radius": 5.44151,
+      "height": 22.03476,
+      "yaw": -65.23353,
+      "variant": 2,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 350.0735
+    },
+    {
+      "position": {
+        "x": -160.195367,
+        "y": 0.0,
+        "z": 721.069721
+      },
+      "radius": 6.46121,
+      "height": 21.47836,
+      "yaw": -148.61155,
+      "variant": 3,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 340.94561
+    },
+    {
+      "position": {
+        "x": -185.450046,
+        "y": 0.0,
+        "z": 720.726487
+      },
+      "radius": 5.71397,
+      "height": 23.83845,
+      "yaw": -63.15096,
+      "variant": 3,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 340.37309
+    },
+    {
+      "position": {
+        "x": -205.341333,
+        "y": 0.0,
+        "z": 728.650079
+      },
+      "radius": 6.15183,
+      "height": 22.56643,
+      "yaw": 83.19168,
+      "variant": 2,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 348.06431
+    },
+    {
+      "position": {
+        "x": -226.187118,
+        "y": 0.0,
+        "z": 721.259368
+      },
+      "radius": 5.82795,
+      "height": 23.38061,
+      "yaw": -175.42903,
+      "variant": 2,
+      "distant": true,
+      "row": 6,
+      "wallSetbackMetres": 341.07958
+    }
+  ]
+}

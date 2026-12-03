@@ -255,6 +255,7 @@ public sealed partial class TrackPreview
     }
 
     private float IowaResponseRoadOffset(IowaResponseUnit unit) =>
+        UsesKansasGisPrototype ? KansasRecoveryRoadOffset :
         definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId ? .016f : unit.Home.y;
 
     private IowaResponseTrip BuildIowaResponseRoute(IowaResponseUnit unit, IowaWreck incident)
@@ -266,21 +267,30 @@ public sealed partial class TrackPreview
         float accessDistance = 0f;
         Vector3 last = road[0];
 
-        // Pull away from the parking bay while the drive is still wide, then join its centerline.
-        for (int segment = 0; segment < road.Length - 1; segment++)
+        // Kansas supplies the complete driven bay path, including the bay-specific turn.
+        if (UsesKansasGisPrototype)
         {
-            Vector3 b = road[segment], c = road[segment + 1];
-            Vector3 a = segment > 0 ? road[segment - 1] : b * 2f - c;
-            Vector3 d = segment + 2 < road.Length ? road[segment + 2] : c * 2f - b;
-            int sampleCount = Mathf.CeilToInt(Vector3.Distance(b, c) / .6f);
-            for (int sample = 1; sample <= sampleCount; sample++)
+            for (int i = 1; i < road.Length; i++)
+                Add(road[i], Vector3.up);
+        }
+        else
+        {
+            // Pull away from the parking bay while the drive is still wide, then join its centerline.
+            for (int segment = 0; segment < road.Length - 1; segment++)
             {
-                float t = sample / (float)sampleCount;
-                Vector3 point = .5f * (2f * b + (c - a) * t + (2f * a - 5f * b + 4f * c - d) * (t * t) +
-                    (-a + 3f * b - 3f * c + d) * (t * t * t));
-                accessDistance += Vector3.Distance(last, point);
-                last = point;
-                Add(point + homeOffset * Mathf.SmoothStep(1f, 0f, accessDistance / 12f), Vector3.up);
+                Vector3 b = road[segment], c = road[segment + 1];
+                Vector3 a = segment > 0 ? road[segment - 1] : b * 2f - c;
+                Vector3 d = segment + 2 < road.Length ? road[segment + 2] : c * 2f - b;
+                int sampleCount = Mathf.CeilToInt(Vector3.Distance(b, c) / .6f);
+                for (int sample = 1; sample <= sampleCount; sample++)
+                {
+                    float t = sample / (float)sampleCount;
+                    Vector3 point = .5f * (2f * b + (c - a) * t + (2f * a - 5f * b + 4f * c - d) * (t * t) +
+                        (-a + 3f * b - 3f * c + d) * (t * t * t));
+                    accessDistance += Vector3.Distance(last, point);
+                    last = point;
+                    Add(point + homeOffset * Mathf.SmoothStep(1f, 0f, accessDistance / 12f), Vector3.up);
+                }
             }
         }
 
@@ -295,7 +305,7 @@ public sealed partial class TrackPreview
         float joinStation = station + apronJoin;
         float roadOffset = IowaResponseRoadOffset(unit);
         Vector3 join = TrackPoint(joinStation, ApronLane(joinStation), out var trackForward, out _);
-        if (definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId)
+        if (UsesKansasGisPrototype || definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId)
             join.y += roadOffset;
         Vector3 firstTangent = (start - road[road.Length - 2]).normalized * 6f;
         Vector3 lastTangent = trackForward * 13f;

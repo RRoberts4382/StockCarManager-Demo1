@@ -1,0 +1,2579 @@
+{
+  "trackId": 47,
+  "sourceBlend": "Kansas GIS Prototype - Detailed.blend",
+  "sourceCommit": "72069b9a8e86d4d2d54e3886999d2f74d5604582",
+  "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
+  "captureSha256": "d6d7c263125bca7931ac9380c2a0782ead2338daaef59932d2b5c7d7efdeb1e9",
+  "unityOriginInSourceMetres": [
+    -25.402267456054688,
+    77.61421966552734,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 1.0260677337646484,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Kansas GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Catch fence cable",
+      "captureIndex": 4,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Catch fence mesh",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Catch fence mesh",
+      "captureIndex": 3,
+      "capturedBaseTexture": "surface-texture-3.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.3400000035762787,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 7,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.001",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 8,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.002",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 9,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.003",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 10,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.004",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 11,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.005",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 12,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Grass",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Grass",
+      "captureIndex": 6,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Inside edge paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inside edge paint",
+      "captureIndex": 1,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Kansas choose cone orange paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Kansas choose cone orange paint",
+      "captureIndex": 17
+    },
+    {
+      "name": "Kansas choose cone outline paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Kansas choose cone outline paint",
+      "captureIndex": 16
+    },
+    {
+      "name": "Kansas restart green paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Kansas restart green paint",
+      "captureIndex": 15
+    },
+    {
+      "name": "Kansas seam and connector yellow paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9331068396568298,
+        0.5770624279975891,
+        0.02833668701350689,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Kansas seam and connector yellow paint",
+      "captureIndex": 14
+    },
+    {
+      "name": "Kansas white paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7677687406539917,
+        0.7599923014640808,
+        0.7105664610862732,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Kansas white paint",
+      "captureIndex": 13
+    },
+    {
+      "name": "Outside track wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Outside track wall",
+      "captureIndex": 2,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Racing surface",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Racing surface",
+      "captureIndex": 0,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Start finish checker 1",
+      "captureIndex": 5,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Kansas infield wall concrete",
+      "shader": "",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7400000095367432
+    },
+    {
+      "name": "Kansas windows reflective smoke glass",
+      "shader": "",
+      "color": [
+        0.10000000149011612,
+        0.20000000298023224,
+        0.25999999046325684,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23999999463558197
+    },
+    {
+      "name": "Kansas garage light alloy doors",
+      "shader": "",
+      "color": [
+        0.6899999976158142,
+        0.6899999976158142,
+        0.6399999856948853,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.15000000596046448,
+      "roughness": 0.4099999964237213
+    },
+    {
+      "name": "Kansas roof gray blue",
+      "shader": "",
+      "color": [
+        0.33000001311302185,
+        0.44999998807907104,
+        0.5400000214576721,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.23000000417232513,
+      "roughness": 0.5099999904632568
+    },
+    {
+      "name": "Kansas garage folding door ribs",
+      "shader": "",
+      "color": [
+        0.41999998688697815,
+        0.44999998807907104,
+        0.4399999976158142,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.5
+    },
+    {
+      "name": "Kansas garage beige cladding",
+      "shader": "",
+      "color": [
+        0.5699999928474426,
+        0.5899999737739563,
+        0.5600000023841858,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas suite composite cladding",
+      "shader": "",
+      "color": [
+        0.5,
+        0.5299999713897705,
+        0.5199999809265137,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas railing aluminum",
+      "shader": "",
+      "color": [
+        0.41999998688697815,
+        0.4699999988079071,
+        0.49000000953674316,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.44999998807907104,
+      "roughness": 0.3799999952316284
+    },
+    {
+      "name": "Kansas grandstand concrete",
+      "shader": "",
+      "color": [
+        0.46000000834465027,
+        0.46000000834465027,
+        0.4399999976158142,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas paving concrete",
+      "shader": "",
+      "color": [
+        0.47999998927116394,
+        0.44999998807907104,
+        0.38999998569488525,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas spectator blue",
+      "shader": "",
+      "color": [
+        0.12999999523162842,
+        0.23499999940395355,
+        0.38999998569488525,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas spectator cream",
+      "shader": "",
+      "color": [
+        0.5799999833106995,
+        0.6000000238418579,
+        0.6000000238418579,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas spectator green",
+      "shader": "",
+      "color": [
+        0.14000000059604645,
+        0.3400000035762787,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Kansas spectator lightblue",
+      "shader": "",
+      "color": [
+        0.3400000035762787,
+        0.47999998927116394,
+        0.6100000143051147,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Racing surface.001",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Kansas billboard galvanized frame",
+      "shader": "Standard",
+      "color": [
+        0.10499999672174454,
+        0.12999999523162842,
+        0.15000000596046448,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Kansas billboard background summit-volt",
+      "shader": "Standard",
+      "color": [
+        0.006512090563774109,
+        0.06480326503515244,
+        0.06301001459360123,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Kansas billboard foundations",
+      "shader": "Standard",
+      "color": [
+        0.36000001430511475,
+        0.36000001430511475,
+        0.3400000035762787,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Kansas sponsor mark-summit-volt",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-summit-volt"
+    },
+    {
+      "name": "Kansas sponsor wordmark-summit-volt",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-summit-volt"
+    },
+    {
+      "name": "Kansas billboard background crimson-kettle",
+      "shader": "Standard",
+      "color": [
+        0.46207699179649353,
+        0.01032982300966978,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Kansas sponsor mark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-crimson-kettle"
+    },
+    {
+      "name": "Kansas sponsor wordmark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-crimson-kettle"
+    },
+    {
+      "name": "Kansas billboard background alder-torque",
+      "shader": "Standard",
+      "color": [
+        0.002124688820913434,
+        0.17464740574359894,
+        0.05612849071621895,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Kansas sponsor mark-alder-torque",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-alder-torque"
+    },
+    {
+      "name": "Kansas sponsor wordmark-alder-torque",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-alder-torque"
+    },
+    {
+      "name": "Kansas billboard background blue-mesa-freight",
+      "shader": "Standard",
+      "color": [
+        0.01599629409611225,
+        0.052860647439956665,
+        0.3277781009674072,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Kansas sponsor mark-blue-mesa-freight",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-blue-mesa-freight"
+    },
+    {
+      "name": "Kansas sponsor wordmark-blue-mesa-freight",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-blue-mesa-freight"
+    },
+    {
+      "name": "Kansas emergency access asphalt",
+      "shader": "",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Kansas casino dark glass",
+      "shader": "",
+      "color": [
+        0.03099999949336052,
+        0.0689999982714653,
+        0.08299999684095383,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3199999928474426,
+      "roughness": 0.23000000417232513
+    },
+    {
+      "name": "Kansas casino brushed silver",
+      "shader": "",
+      "color": [
+        0.6299999952316284,
+        0.6700000166893005,
+        0.6800000071525574,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.44999998807907104,
+      "roughness": 0.41999998688697815
+    },
+    {
+      "name": "Kansas casino graphite reveals",
+      "shader": "",
+      "color": [
+        0.07900000363588333,
+        0.08699999749660492,
+        0.09300000220537186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.49000000953674316
+    },
+    {
+      "name": "Kansas casino warm concrete",
+      "shader": "",
+      "color": [
+        0.5799999833106995,
+        0.5199999809265137,
+        0.4000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7699999809265137
+    },
+    {
+      "name": "Kansas casino pale roofing",
+      "shader": "",
+      "color": [
+        0.6399999856948853,
+        0.6399999856948853,
+        0.5799999833106995,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721
+    },
+    {
+      "name": "Kansas casino ochre sandstone",
+      "shader": "",
+      "color": [
+        0.6200000047683716,
+        0.44999998807907104,
+        0.22499999403953552,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6899999976158142
+    },
+    {
+      "name": "Kansas casino rooftop equipment",
+      "shader": "",
+      "color": [
+        0.3199999928474426,
+        0.3499999940395355,
+        0.3499999940395355,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.23000000417232513,
+      "roughness": 0.6200000047683716
+    },
+    {
+      "name": "Kansas casino warm fascia",
+      "shader": "",
+      "color": [
+        0.7699999809265137,
+        0.5699999928474426,
+        0.2849999964237213,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6100000143051147
+    },
+    {
+      "name": "Kansas casino terrace metal",
+      "shader": "",
+      "color": [
+        0.6200000047683716,
+        0.49000000953674316,
+        0.3089999854564667,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4099999964237213
+    },
+    {
+      "name": "Kansas casino masonry trim",
+      "shader": "",
+      "color": [
+        0.36000001430511475,
+        0.25999999046325684,
+        0.1599999964237213,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "unitySourceHierarchy": [
+        "Racing surface"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 4800,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "unitySourceHierarchy": [
+        "Apron asphalt"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 4800,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Inside edge paint",
+      "unitySourceName": "Inside edge paint",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Inside edge paint"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas seam and connector yellow paint"
+      ],
+      "triangles": 33828,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "unitySourceHierarchy": [
+        "Start finish checker 0"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "unitySourceHierarchy": [
+        "Start finish checker 1"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "unitySourceHierarchy": [
+        "Pit speed-limit start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "unitySourceHierarchy": [
+        "Pit speed-limit end"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "unitySourceHierarchy": [
+        "White rectangular pit stall outlines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Outside track wall",
+      "unitySourceName": "Outside track wall",
+      "unitySourceHierarchy": [
+        "Outside track wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside track wall"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence mesh",
+      "unitySourceName": "Catch fence mesh",
+      "unitySourceHierarchy": [
+        "Catch fence mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 43200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.001",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.002",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.003",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.004",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence posts",
+      "unitySourceName": "Catch fence posts",
+      "unitySourceHierarchy": [
+        "Catch fence posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 26220,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.001",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.001"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.002",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.002"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.003",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.003"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.004",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.004"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.005",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.005"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas outside banking tie-in",
+      "unitySourceName": "Kansas outside banking tie-in",
+      "unitySourceHierarchy": [
+        "Kansas outside banking tie-in"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 28800,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "unitySourceHierarchy": [
+        "Pit road"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2050,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "unitySourceHierarchy": [
+        "Pit entrance"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 598,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "unitySourceHierarchy": [
+        "Pit exit"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 624,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas pit garage access road",
+      "unitySourceName": "Kansas pit garage access road",
+      "unitySourceHierarchy": [
+        "Kansas pit garage access road"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 182,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start and finish apron continuation",
+      "unitySourceName": "Start and finish apron continuation",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Start and finish apron continuation"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas white paint"
+      ],
+      "triangles": 6,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start and finish pit road continuation",
+      "unitySourceName": "Start and finish pit road continuation",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Start and finish pit road continuation"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas white paint"
+      ],
+      "triangles": 32,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Restart zone Start"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas restart green paint"
+      ],
+      "triangles": 116,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Restart zone End"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas restart green paint"
+      ],
+      "triangles": 116,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas racing lane dashes",
+      "unitySourceName": "Kansas racing lane dashes",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas racing lane dashes"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas white paint"
+      ],
+      "triangles": 9931,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas choose cone outline",
+      "unitySourceName": "Kansas choose cone outline",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas choose cone outline"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas choose cone outline paint"
+      ],
+      "triangles": 68,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas choose cone orange",
+      "unitySourceName": "Kansas choose cone orange",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas choose cone orange"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas choose cone orange paint"
+      ],
+      "triangles": 52,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas pit timing section lines",
+      "unitySourceName": "Kansas pit timing section lines",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas pit timing section lines"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas white paint"
+      ],
+      "triangles": 632,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas pit travel lane divider dashes",
+      "unitySourceName": "Kansas pit travel lane divider dashes",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas pit travel lane divider dashes"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas white paint"
+      ],
+      "triangles": 843,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas pit entry inner yellow stripe",
+      "unitySourceName": "Kansas pit entry inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas pit entry inner yellow stripe"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas seam and connector yellow paint"
+      ],
+      "triangles": 1276,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas pit exit inner yellow stripe",
+      "unitySourceName": "Kansas pit exit inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Kansas pavement-markings revision",
+        "Kansas pit exit inner yellow stripe"
+      ],
+      "category": "Kansas pavement-markings revision",
+      "castsShadow": false,
+      "materials": [
+        "Kansas seam and connector yellow paint"
+      ],
+      "triangles": 1735,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall Kansas - Backstretch east",
+      "unitySourceName": "Infield perimeter wall Kansas - Backstretch east",
+      "unitySourceHierarchy": [],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Kansas infield wall concrete"
+      ],
+      "triangles": 2884,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall Kansas - Backstretch west",
+      "unitySourceName": "Infield perimeter wall Kansas - Backstretch west",
+      "unitySourceHierarchy": [],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Kansas infield wall concrete"
+      ],
+      "triangles": 3140,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall Kansas - Pit exit and Turns 1 and 2",
+      "unitySourceName": "Infield perimeter wall Kansas - Pit exit and Turns 1 and 2",
+      "unitySourceHierarchy": [],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Kansas infield wall concrete"
+      ],
+      "triangles": 3450,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall Kansas - Turns 3-4 and pit entry",
+      "unitySourceName": "Infield perimeter wall Kansas - Turns 3-4 and pit entry",
+      "unitySourceHierarchy": [],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Kansas infield wall concrete"
+      ],
+      "triangles": 3378,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Ne garage glazing",
+      "unitySourceName": "Kansas Ne garage glazing",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas windows reflective smoke glass"
+      ],
+      "triangles": 624,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Ne garage roll-up doors",
+      "unitySourceName": "Kansas Ne garage roll-up doors",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage light alloy doors"
+      ],
+      "triangles": 504,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Ne garage roof",
+      "unitySourceName": "Kansas Ne garage roof",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas roof gray blue"
+      ],
+      "triangles": 20,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Ne garage trim and door seams",
+      "unitySourceName": "Kansas Ne garage trim and door seams",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage folding door ribs"
+      ],
+      "triangles": 2904,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Ne garage walls",
+      "unitySourceName": "Kansas Ne garage walls",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage beige cladding"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Nw garage glazing",
+      "unitySourceName": "Kansas Nw garage glazing",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas windows reflective smoke glass"
+      ],
+      "triangles": 624,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Nw garage roll-up doors",
+      "unitySourceName": "Kansas Nw garage roll-up doors",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage light alloy doors"
+      ],
+      "triangles": 504,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Nw garage roof",
+      "unitySourceName": "Kansas Nw garage roof",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas roof gray blue"
+      ],
+      "triangles": 20,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Nw garage trim and door seams",
+      "unitySourceName": "Kansas Nw garage trim and door seams",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage folding door ribs"
+      ],
+      "triangles": 2904,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Nw garage walls",
+      "unitySourceName": "Kansas Nw garage walls",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage beige cladding"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Se garage glazing",
+      "unitySourceName": "Kansas Se garage glazing",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas windows reflective smoke glass"
+      ],
+      "triangles": 624,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Se garage roll-up doors",
+      "unitySourceName": "Kansas Se garage roll-up doors",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage light alloy doors"
+      ],
+      "triangles": 504,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Se garage roof",
+      "unitySourceName": "Kansas Se garage roof",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas roof gray blue"
+      ],
+      "triangles": 20,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Se garage trim and door seams",
+      "unitySourceName": "Kansas Se garage trim and door seams",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage folding door ribs"
+      ],
+      "triangles": 2904,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Se garage walls",
+      "unitySourceName": "Kansas Se garage walls",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage beige cladding"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Sw garage glazing",
+      "unitySourceName": "Kansas Sw garage glazing",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas windows reflective smoke glass"
+      ],
+      "triangles": 624,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Sw garage roll-up doors",
+      "unitySourceName": "Kansas Sw garage roll-up doors",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage light alloy doors"
+      ],
+      "triangles": 504,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Sw garage roof",
+      "unitySourceName": "Kansas Sw garage roof",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas roof gray blue"
+      ],
+      "triangles": 20,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Sw garage trim and door seams",
+      "unitySourceName": "Kansas Sw garage trim and door seams",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage folding door ribs"
+      ],
+      "triangles": 2904,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Sw garage walls",
+      "unitySourceName": "Kansas Sw garage walls",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas garage beige cladding"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas central press and suite shell",
+      "unitySourceName": "Kansas central press and suite shell",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas suite composite cladding"
+      ],
+      "triangles": 876,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas central suite roof",
+      "unitySourceName": "Kansas central suite roof",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas roof gray blue"
+      ],
+      "triangles": 892,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas central suite sill bands",
+      "unitySourceName": "Kansas central suite sill bands",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas railing aluminum"
+      ],
+      "triangles": 1752,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas central suite track-facing glazing",
+      "unitySourceName": "Kansas central suite track-facing glazing",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas windows reflective smoke glass"
+      ],
+      "triangles": 1224,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas continuous concrete seating decks",
+      "unitySourceName": "Kansas continuous concrete seating decks",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas grandstand concrete"
+      ],
+      "triangles": 56760,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas garage hardstands and pit promenade",
+      "unitySourceName": "Kansas garage hardstands and pit promenade",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas paving concrete"
+      ],
+      "triangles": 284,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas grandstand back railings",
+      "unitySourceName": "Kansas grandstand back railings",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas railing aluminum"
+      ],
+      "triangles": 3328,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas grandstand rear structural pilasters",
+      "unitySourceName": "Kansas grandstand rear structural pilasters",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas grandstand concrete"
+      ],
+      "triangles": 384,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas grandstand seats blue",
+      "unitySourceName": "Kansas grandstand seats blue",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas spectator blue"
+      ],
+      "triangles": 30800,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas grandstand seats cream",
+      "unitySourceName": "Kansas grandstand seats cream",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas spectator cream"
+      ],
+      "triangles": 36960,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas grandstand seats green",
+      "unitySourceName": "Kansas grandstand seats green",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas spectator green"
+      ],
+      "triangles": 42240,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas grandstand seats lightblue",
+      "unitySourceName": "Kansas grandstand seats lightblue",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas spectator lightblue"
+      ],
+      "triangles": 30800,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas level grandstand foundation pad",
+      "unitySourceName": "Kansas level grandstand foundation pad",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas paving concrete"
+      ],
+      "triangles": 1120,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas north-haulers parking apron",
+      "unitySourceName": "Kansas north-haulers parking apron",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas public parking walk 1",
+      "unitySourceName": "Kansas public parking walk 1",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas paving concrete"
+      ],
+      "triangles": 13,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas public parking walk 2",
+      "unitySourceName": "Kansas public parking walk 2",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas paving concrete"
+      ],
+      "triangles": 7,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas service loop and garage junctions",
+      "unitySourceName": "Kansas service loop and garage junctions",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface.001"
+      ],
+      "triangles": 1823,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas south-haulers parking apron",
+      "unitySourceName": "Kansas south-haulers parking apron",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 3,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas stepped grandstand aisle entries",
+      "unitySourceName": "Kansas stepped grandstand aisle entries",
+      "unitySourceHierarchy": [],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Kansas grandstand concrete"
+      ],
+      "triangles": 2376,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas wall-to-grandstand concrete promenade",
+      "unitySourceName": "Kansas wall-to-grandstand concrete promenade",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas paving concrete"
+      ],
+      "triangles": 7840,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "West Parking North",
+      "unitySourceName": "West Parking North",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface.001"
+      ],
+      "triangles": 8,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "West Parking South",
+      "unitySourceName": "West Parking South",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface.001"
+      ],
+      "triangles": 3,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas emergency access Backstretch midpoint",
+      "unitySourceName": "Kansas emergency access Backstretch midpoint",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas emergency access asphalt"
+      ],
+      "triangles": 536,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas emergency access Turn 2 exit",
+      "unitySourceName": "Kansas emergency access Turn 2 exit",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas emergency access asphalt"
+      ],
+      "triangles": 524,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas emergency access Turn 3 entry",
+      "unitySourceName": "Kansas emergency access Turn 3 entry",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Kansas emergency access asphalt"
+      ],
+      "triangles": 492,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Turn 2 casino curved metalwork",
+      "unitySourceName": "Kansas Turn 2 casino curved metalwork",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas casino dark glass",
+        "Kansas casino brushed silver",
+        "Kansas casino graphite reveals"
+      ],
+      "triangles": 6976,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Turn 2 casino glass and entries",
+      "unitySourceName": "Kansas Turn 2 casino glass and entries",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas casino dark glass",
+        "Kansas casino graphite reveals",
+        "Kansas casino warm concrete"
+      ],
+      "triangles": 3972,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Turn 2 casino graded hill",
+      "unitySourceName": "Kansas Turn 2 casino graded hill",
+      "unitySourceHierarchy": [],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 20274,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Turn 2 casino roofs",
+      "unitySourceName": "Kansas Turn 2 casino roofs",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas casino pale roofing",
+        "Kansas casino ochre sandstone",
+        "Kansas casino rooftop equipment",
+        "Kansas casino brushed silver",
+        "Kansas casino warm fascia",
+        "Kansas casino graphite reveals"
+      ],
+      "triangles": 2052,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Turn 2 casino terrace",
+      "unitySourceName": "Kansas Turn 2 casino terrace",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas casino warm concrete",
+        "Kansas casino terrace metal",
+        "Kansas casino graphite reveals"
+      ],
+      "triangles": 3104,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas Turn 2 casino warm wings",
+      "unitySourceName": "Kansas Turn 2 casino warm wings",
+      "unitySourceHierarchy": [],
+      "category": "Venue structures",
+      "castsShadow": true,
+      "materials": [
+        "Kansas casino ochre sandstone",
+        "Kansas casino masonry trim",
+        "Kansas casino warm fascia",
+        "Kansas casino brushed silver",
+        "Kansas casino graphite reveals"
+      ],
+      "triangles": 2752,
+      "useAuthoredMaterialSlots": true
+    }
+  ],
+  "duplicateTrianglesRemoved": {},
+  "detailProps": {
+    "models": "Startup/KansasGisPrototypeBillboardModels",
+    "placements": "Startup/KansasGisPrototypeBillboardPlacements"
+  },
+  "woodland": "Startup/KansasGisPrototypeWoodland",
+  "spectators": "Startup/KansasGisPrototypeSpectators"
+}

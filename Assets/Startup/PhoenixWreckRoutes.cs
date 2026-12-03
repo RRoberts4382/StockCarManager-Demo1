@@ -15,7 +15,7 @@ public sealed partial class TrackPreview
 
     private float LimitAuthoredGateTravel(IowaResponseTrip trip, IowaResponseCall response, bool returningHome, float stopAt)
     {
-        if (definition.id == DaytonaTrackId)
+        if (UsesKansasGisPrototype || definition.id == DaytonaTrackId)
             return LimitDaytonaGateTravel(trip, response, returningHome, stopAt);
         if (phoenixResponseOutbound == null || (!returningHome &&
             (trip.AccessLength <= 0f || trip.Unit.ReturnRoad != null)))
@@ -38,7 +38,7 @@ public sealed partial class TrackPreview
 
     private void ReleaseAuthoredGate(IowaResponseTrip trip, bool returningHome)
     {
-        if (definition.id == DaytonaTrackId)
+        if (UsesKansasGisPrototype || definition.id == DaytonaTrackId)
         {
             ReleaseDaytonaGate(trip, returningHome);
             return;

@@ -257,15 +257,16 @@ public sealed partial class TrackPreview
         if (responseWarningMaterials == null)
             return;
 
+        bool synchronized = UsesRiversideVenue || UsesKansasGisPrototype;
         int bank = -1;
-        if (UsesRiversideVenue && TrackState == SessionTrackState.Pacing)
+        if (synchronized && TrackState == SessionTrackState.Pacing)
         {
             // Follow the visible pace lights through pullout and the one-to-go shutoff.
             bank = paceLights != null && paceLights.activeInHierarchy ? 2 : -1;
         }
         else if (TrackCautionLampsActive)
         {
-            if (UsesRiversideVenue)
+            if (synchronized)
             {
                 bank = stages?.CautionFlashPulse == true ? 2 : -1;
             }

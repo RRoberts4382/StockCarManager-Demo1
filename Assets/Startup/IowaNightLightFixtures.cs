@@ -24,7 +24,8 @@ public sealed partial class TrackPreview
 
     private void AddIowaNightLightFixtures(Action<Light, bool> configureLight,
         (Vector3 Foot, Vector3 Head, Vector3 Aim)[] floodlights = null,
-        (Vector3 Foot, Vector3 Aim)[] streetlights = null, float floodlightRange = 58f, float floodlightAngle = 108f)
+        (Vector3 Foot, Vector3 Aim)[] streetlights = null, float floodlightRange = 58f, float floodlightAngle = 108f,
+        float elevatedFootingRadius = .45f)
     {
         var mounts = new IowaPitWorkMesh();
         var lenses = new IowaPitWorkMesh();
@@ -36,7 +37,9 @@ public sealed partial class TrackPreview
             var (foot, head, aim) = floodlights == null ? IowaFloodlightSite(i) : floodlights[i];
             Quaternion facing = Quaternion.LookRotation(aim - head, Vector3.up);
 
-            mounts.Cylinder(foot, foot + Vector3.up * .26f, .45f, .38f, Part.Secondary, 8);
+            float footingRadius = foot.y > groundHeight + 10f ? elevatedFootingRadius : .45f;
+            mounts.Cylinder(foot, foot + Vector3.up * .26f, footingRadius,
+                Mathf.Min(.38f, footingRadius - .04f), Part.Secondary, 8);
             Vector3 mast = new(foot.x, head.y, foot.z);
             mounts.Cylinder(foot + Vector3.up * .19f, mast, .21f, .11f, Part.Metal, 9);
             mounts.Cylinder(mast - Vector3.up * .58f, head, .077f, .067f, Part.Metal, 8);

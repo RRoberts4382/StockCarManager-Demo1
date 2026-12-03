@@ -23,6 +23,7 @@ public sealed partial class TrackPreview
         {
             BristolTrackId or MichiganTrackId => true,
             CharlottePrototypeTrackId => Resources.Load<TextAsset>(CharlotteLightingResource) != null,
+            KansasGisPrototypeTrackId => Resources.Load<TextAsset>(KansasVenueSystemsResource) != null,
             IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or
                 RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or AceSpeedwayBakedTrackId =>
                 track.pitRoad?.enabled == true && track.pitRoad.points?.Length >= 2 &&
@@ -53,7 +54,7 @@ public sealed partial class TrackPreview
     {
         if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or
             MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or
-            AceSpeedwayBakedTrackId or CharlottePrototypeTrackId))
+            AceSpeedwayBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId))
         {
             AssignBristolLighting(transform);
             return;
@@ -68,6 +69,7 @@ public sealed partial class TrackPreview
                 DaytonaTrackId => DaytonaLightingZone(renderer),
                 AceSpeedwayBakedTrackId => AceLightingZone(renderer),
                 CharlottePrototypeTrackId => CharlotteLightingZone(renderer),
+                KansasGisPrototypeTrackId => KansasLightingZone(renderer),
                 _ => AuthoredVenueLightingZone(renderer)
             };
             renderer.renderingLayerMask = BristolLightingLayer | zone;

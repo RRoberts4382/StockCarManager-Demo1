@@ -16,6 +16,8 @@ public sealed partial class TrackPreview
     private MeshRenderer charlotteVideoFace;
     private int charlotteVideoShot = -1;
     private double nextCharlotteVideoFrame;
+    private int trackVideoWidth, trackVideoHeight;
+    private string trackVideoVenue;
 
     [Serializable]
     private sealed class CharlotteVideoLayout
@@ -33,22 +35,30 @@ public sealed partial class TrackPreview
     private void AddCharlottePrototypeVideoScreen()
     {
         var placement = Resources.Load<TextAsset>("Startup/CharlottePrototypeVideoScreen");
+        var site = placement == null ? null : JsonUtility.FromJson<CharlotteVideoLayout>(placement.text)?.screen;
+        AddTrackVideoScreen(site, "Charlotte", CharlotteVideoWidth, CharlotteVideoHeight);
+    }
+
+    private void AddTrackVideoScreen(CharlotteVideoSite site, string venue, int width, int height)
+    {
         var shader = Resources.Load<Shader>("Startup/TrackVideoScreen");
-        if (placement == null || shader == null)
+        if (site == null || shader == null)
         {
-            Debug.LogError("Charlotte GIS prototype video screen is missing its placement data or shader.", this);
+            Debug.LogError($"{venue} GIS prototype video screen is missing its placement data or shader.", this);
             return;
         }
 
-        var site = JsonUtility.FromJson<CharlotteVideoLayout>(placement.text)?.screen;
-        Vector3 outward = site == null ? Vector3.zero : Vector3.ProjectOnPlane(site.outward, Vector3.up);
-        if (site == null || site.width <= 0f || site.height <= 0f || outward.sqrMagnitude < .01f)
+        Vector3 outward = Vector3.ProjectOnPlane(site.outward, Vector3.up);
+        if (site.width <= 0f || site.height <= 0f || outward.sqrMagnitude < .01f)
         {
-            Debug.LogError("Charlotte GIS prototype video screen has invalid placement data.", this);
+            Debug.LogError($"{venue} GIS prototype video screen has invalid placement data.", this);
             return;
         }
 
-        var screen = CreateObject("Charlotte backstretch video board", transform).transform;
+        trackVideoVenue = venue;
+        trackVideoWidth = width;
+        trackVideoHeight = height;
+        var screen = CreateObject($"{venue} backstretch video board", transform).transform;
         Vector3 center = customLayout.ToTrackSpace(site.position);
         screen.SetLocalPositionAndRotation(center, Quaternion.LookRotation(-outward));
 
@@ -63,7 +73,7 @@ public sealed partial class TrackPreview
 
         var mesh = new Mesh
         {
-            name = "Charlotte backstretch display face",
+            name = $"{venue} backstretch display face",
             vertices = new[]
             {
                 new Vector3(-halfWidth, -halfHeight, 0f),
@@ -77,7 +87,7 @@ public sealed partial class TrackPreview
         };
         mesh.RecalculateBounds();
         roadMeshes.Add(mesh);
-        var material = new Material(shader) { name = "Charlotte live Leader camera picture" };
+        var material = new Material(shader) { name = $"{venue} live Leader camera picture" };
         materials.Add(material);
         var picture = CreateObject("Live Leader camera display", screen);
         picture.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -135,17 +145,17 @@ public sealed partial class TrackPreview
 
     private void CreateCharlotteVideoCamera()
     {
-        charlotteVideoTexture = new RenderTexture(CharlotteVideoWidth, CharlotteVideoHeight, 24)
+        charlotteVideoTexture = new RenderTexture(trackVideoWidth, trackVideoHeight, 24)
         {
-            name = "Charlotte Leader camera feed",
+            name = $"{trackVideoVenue} Leader camera feed",
             filterMode = FilterMode.Bilinear,
             wrapMode = TextureWrapMode.Clamp
         };
         charlotteVideoRequest = new UniversalRenderPipeline.SingleCameraRequest { destination = charlotteVideoTexture };
-        charlotteVideoCamera = CreateObject("Charlotte video board camera", transform).AddComponent<Camera>();
+        charlotteVideoCamera = CreateObject($"{trackVideoVenue} video board camera", transform).AddComponent<Camera>();
         charlotteVideoCamera.enabled = false;
         charlotteVideoCamera.targetTexture = charlotteVideoTexture;
-        charlotteVideoCamera.aspect = (float)CharlotteVideoWidth / CharlotteVideoHeight;
+        charlotteVideoCamera.aspect = (float)trackVideoWidth / trackVideoHeight;
         charlotteVideoCamera.cullingMask = RearViewMask;
         charlotteVideoCamera.nearClipPlane = .3f;
         charlotteVideoCamera.farClipPlane = Mathf.Max(600f, orbitOffset.magnitude * 2f);

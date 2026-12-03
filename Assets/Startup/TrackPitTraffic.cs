@@ -13,6 +13,7 @@ internal sealed partial class TrackPitTraffic
     private readonly float[] boundaries;
     private readonly float laneOffset;
     private readonly bool singleThroughLane;
+    private readonly bool useLateEntryBraking;
     private readonly bool recoverStoppedQueueOverlap;
     private readonly bool allowCompactStallDeparture;
     private readonly float singleFileApproachStart;
@@ -191,6 +192,9 @@ internal sealed partial class TrackPitTraffic
     internal float ExitMergeSetback;
     internal bool ExitConnectorBlendsLane { get; set; }
     internal const float PitApproachDeceleration = 6f;
+    internal const float LateEntryBraking = .9f * 9.80665f;
+    private const float EntryCorneringAcceleration = .75f * 9.80665f;
+    private (float Station, float DrySpeed)[] entryBends = System.Array.Empty<(float, float)>();
     internal const float PitEntryClearance = 5.5f;
 
     public float RoadStart { get; }
@@ -356,6 +360,7 @@ internal sealed partial class TrackPitTraffic
     {
         this.lapLength = lapLength;
         this.singleThroughLane = singleThroughLane;
+        useLateEntryBraking = road.useLateEntryBraking;
         this.recoverStoppedQueueOverlap = recoverStoppedQueueOverlap;
         this.allowCompactStallDeparture = allowCompactStallDeparture;
         this.entryDistance = entryDistance;
@@ -779,13 +784,63 @@ internal sealed partial class TrackPitTraffic
         return speed;
     }
 
-    internal static float ApproachLimit(float targetSpeed, float distance, float seconds)
+    internal static float ApproachLimit(float targetSpeed, float distance, float seconds,
+        float deceleration = PitApproachDeceleration)
     {
-        float allowance = PitApproachDeceleration * seconds;
-        return Mathf.Max(0f, Mathf.Sqrt(targetSpeed * targetSpeed + 2f * PitApproachDeceleration * Mathf.Max(0f, distance) + allowance * allowance) - allowance);
+        float allowance = deceleration * seconds;
+        return Mathf.Max(0f, Mathf.Sqrt(targetSpeed * targetSpeed + 2f * deceleration * Mathf.Max(0f, distance) +
+            allowance * allowance) - allowance);
     }
 
-    internal float PlannedSpeed(Car car, float freeSpeed, float stopAt, float seconds)
+    internal void ConfigureLateEntryBends(System.Func<float, Vector3> position)
+    {
+        const float sampleSpacing = 5f;
+        int intervals = Mathf.Max(2, Mathf.CeilToInt(RoadStart / sampleSpacing));
+        var bends = new System.Collections.Generic.List<(float, float)>(intervals - 1);
+        Vector3 previous = position(0f);
+        Vector3 point = position(1f / intervals);
+        for (int i = 1; i < intervals; i++)
+        {
+            Vector3 next = position((i + 1f) / intervals);
+            Vector3 incoming = point - previous;
+            Vector3 outgoing = next - point;
+            incoming.y = outgoing.y = 0f;
+            float chordProduct = incoming.magnitude * outgoing.magnitude * (incoming + outgoing).magnitude;
+            float doubleArea = 2f * Mathf.Abs(Vector3.Cross(incoming, outgoing).y);
+            if (chordProduct > .001f && doubleArea > .0001f)
+                bends.Add((RoadStart * i / intervals,
+                    Mathf.Sqrt(EntryCorneringAcceleration * chordProduct / doubleArea)));
+            previous = point;
+            point = next;
+        }
+        entryBends = bends.ToArray();
+        LateEntryHandoffSpeed = LimitForEntryBends(
+            ApproachLimit(speedLimit, RoadStart, 0f, LateEntryBraking), 0f, 0f, LateEntryBraking);
+    }
+
+    internal bool CanUseLateEntryBraking(Car car) => useLateEntryBraking && !car.InGarage &&
+        (car.InPit ? !car.FrontEntry && !car.BackExit && car.PitDistance < RoadStart
+            : float.IsFinite(car.NextEntry) && !UsesFrontEntry(car));
+
+    internal float LateEntryHandoffSpeed { get; private set; }
+
+    private float LimitForEntryBends(float speed, float approachStation, float seconds, float deceleration)
+    {
+        float gripSpeedFactor = Mathf.Sqrt(Mathf.Min(1f, deceleration / LateEntryBraking));
+        foreach (var bend in entryBends)
+        {
+            float remaining = bend.Station - approachStation;
+            if (remaining >= 0f)
+                speed = Mathf.Min(speed, ApproachLimit(bend.DrySpeed * gripSpeedFactor, remaining, seconds, deceleration));
+        }
+        return speed;
+    }
+
+    internal float PlannedSpeed(Car car, float freeSpeed, float stopAt, float seconds) =>
+        PlannedSpeedWithEntryBraking(car, freeSpeed, stopAt, seconds, 0f);
+
+    internal float PlannedSpeedWithEntryBraking(Car car, float freeSpeed, float stopAt, float seconds,
+        float lateEntryDeceleration)
     {
         float turnInSpeed = 0f;
         if (car.InPit && BayFor(car) is { } bay)
@@ -834,7 +889,12 @@ internal sealed partial class TrackPitTraffic
         if (HoldsPitSpeed(car))
             speed = Mathf.Min(speed, speedLimit);
         else if (!car.InPit || from < roadBegin)
-            speed = Mathf.Min(speed, ApproachLimit(speedLimit, beforeEntry + PhysicalDistance(from, roadBegin), seconds));
+        {
+            float deceleration = lateEntryDeceleration > 0f ? lateEntryDeceleration : PitApproachDeceleration;
+            speed = Mathf.Min(speed, ApproachLimit(speedLimit, beforeEntry + PhysicalDistance(from, roadBegin), seconds, deceleration));
+            if (lateEntryDeceleration > 0f)
+                speed = LimitForEntryBends(speed, from - beforeEntry, seconds, deceleration);
+        }
         if (!float.IsInfinity(stopAt))
         {
             float distance = beforeEntry + PhysicalDistance(from, stopAt);

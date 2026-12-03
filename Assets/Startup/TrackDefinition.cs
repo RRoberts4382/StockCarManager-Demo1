@@ -370,6 +370,8 @@ public sealed class TrackPitRoad
     public bool smoothConnectorEnds;
     // Use the surveyed plan inside Charlotte's shared apron connectors.
     public bool useAuthoredConnectorPlan;
+    // Plan the approach from the measured bend speeds and pit speed limit.
+    public bool useLateEntryBraking;
     public TrackPitPoint[] points = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] entrance = Array.Empty<TrackPitPoint>();
     public TrackPitPoint[] exit = Array.Empty<TrackPitPoint>();
@@ -447,6 +449,8 @@ internal sealed class TrackSettingsValues
 public sealed class TrackCatalog
 {
     private const int RetiredCharlotteTrackId = 6;
+    private const int LegacyKansasTrackId = 25;
+    private const int RetiredKansasTrackId = 32;
 
     public sealed class Entry
     {
@@ -473,7 +477,7 @@ public sealed class TrackCatalog
         RetiredCharlotteTrackId => 46, // Charlotte
         8 => 31,  // Texas
         20 => 40, // Talladega
-        25 => 32, // Kansas
+        LegacyKansasTrackId or RetiredKansasTrackId => 47, // Kansas
         41 => 42, // Indianapolis Raceway Park
         43 => 44, // Ace Speedway
         _ => id
@@ -548,6 +552,8 @@ public sealed class TrackCatalog
         // Upgrades can retain the old definition on disk along with the imported replacement.
         if (ids.Contains(CurrentTrackId(RetiredCharlotteTrackId)))
             tracks.RemoveAll(entry => entry.Definition.id == RetiredCharlotteTrackId);
+        if (ids.Contains(CurrentTrackId(RetiredKansasTrackId)))
+            tracks.RemoveAll(entry => entry.Definition.id is LegacyKansasTrackId or RetiredKansasTrackId);
 
         bool settingsLoaded = true;
         if (tracks.Count > 0)

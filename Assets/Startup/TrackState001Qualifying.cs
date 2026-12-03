@@ -54,7 +54,7 @@ internal sealed class TrackState001Qualifying
         bool activeOnTrack = !Car.InPit && State != SessionTrackState.Checkered;
         if (!activeOnTrack || State != SessionTrackState.TrackOpen || Car.ApronExitActive || Car.ApronEntryActive)
             preferredLineSpeedFactor = 1f;
-        bool useBrakingLimit = State != SessionTrackState.Checkered ||
+        bool useBrakingLimit = State != SessionTrackState.Checkered || traffic.CanUseLateEntryBraking(Car) ||
             traffic.EntryApproachStart.HasValue && traffic.EntryApproachStarted(Car, Car.TrackDistance);
         speed = timing.ConditionLimitedSpeed(0, speed, seconds,
             useBrakingLimit ? brakingLimit : 0f, activeOnTrack,
