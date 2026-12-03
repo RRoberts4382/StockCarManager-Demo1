@@ -24,6 +24,7 @@ public sealed partial class TrackPreview
     private readonly HashSet<string> missingCarLodResources = new();
     private readonly Dictionary<string, bool> rearViewCarResources = new();
     private readonly Plane[] rearViewFrustum = new Plane[6];
+    private readonly Plane[] videoFeedFrustum = new Plane[6];
     private ResourceRequest carLodRequest;
     private string requestedCarLodResource;
 
@@ -215,12 +216,17 @@ public sealed partial class TrackPreview
         return state.Resources[0];
     }
 
-    private void PresentRearViewCarLods()
+    private void PresentRearViewCarLods(Camera videoCamera)
     {
-        if (rearViewCamera == null || !rearViewCamera.enabled)
+        bool mirrorVisible = rearViewCamera != null && rearViewCamera.enabled;
+        bool videoVisible = videoCamera != null;
+        if (!mirrorVisible && !videoVisible)
             return;
 
-        GeometryUtility.CalculateFrustumPlanes(rearViewCamera, rearViewFrustum);
+        if (mirrorVisible)
+            GeometryUtility.CalculateFrustumPlanes(rearViewCamera, rearViewFrustum);
+        if (videoVisible)
+            GeometryUtility.CalculateFrustumPlanes(videoCamera, videoFeedFrustum);
         for (int i = 0; i < cars.Length; i++)
         {
             var state = carVisualLods[i];
@@ -230,7 +236,9 @@ public sealed partial class TrackPreview
             var car = cars[i];
             // A loose bound covers the full car as it rotates and rides over kerbs.
             var bounds = new Bounds(car.position + Vector3.up * .5f, Vector3.one * (RenderedCarLength + .5f));
-            bool visible = car.gameObject.activeInHierarchy && GeometryUtility.TestPlanesAABB(rearViewFrustum, bounds);
+            bool visible = car.gameObject.activeInHierarchy &&
+                ((mirrorVisible && GeometryUtility.TestPlanesAABB(rearViewFrustum, bounds)) ||
+                 (videoVisible && GeometryUtility.TestPlanesAABB(videoFeedFrustum, bounds)));
             if (visible)
                 state.LowestResource ??= ResolveLowestCarResource(state);
             bool shareMainVisual = state.Current.Resource == state.LowestResource;

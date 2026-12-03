@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "trackId": 46,
+  "raceDirection": "Counterclockwise in Test Practice overhead, Turn 1 on right",
+  "screen": {
+    "position": {
+      "x": -20.536990543026622,
+      "y": 39.75679395581382,
+      "z": 288.7400536842314
+    },
+    "outward": {
+      "x": 0.024084405867615188,
+      "y": 0.0,
+      "z": 0.9997099286263011
+    },
+    "width": 60.96,
+    "height": 23.4696,
+    "leftSupportBase": 19.727821562743888,
+    "rightSupportBase": 20.404808261070336
+  },
+  "sourceMetresPerTrackMetre": 0.9789352416992188,
+  "sourceOrigin": [
+    41.22174072265625,
+    45.14142608642578,
+    0.0
+  ],
+  "sourceBillboardPanelWidthM": 15.5,
+  "screenWidthInBillboards": 3.850057569934476,
+  "aspectRatio": "200:77",
+  "stationM": 1274.6721225857718,
+  "projectedStationRangeM": [
+    1243.799124427058,
+    1305.559038952739
+  ],
+  "firstRetainedRearBoard": "Charlotte billboard Backstretch-T3 05",
+  "nearestRetainedPanelGapM": 3.7649417037420596,
+  "minimumOuterWallClearanceM": 3.886420287840058,
+  "minimumCatchFenceClearanceM": 3.9158123782023058,
+  "lowestImageSightlineAboveFenceRequirementM": 0.4499999999999993,
+  "housingFootprintXY": [
+    [
+      9.68281791922894,
+      287.9728475977935
+    ],
+    [
+      -50.75868517117652,
+      289.4289676682206
+    ],
+    [
+      -50.72827074613036,
+      290.69142782020606
+    ],
+    [
+      9.713232344275104,
+      289.23530774977894
+    ]
+  ],
+  "exteriorPavementOrBuildingIntersection": [],
+  "nearestLightFixture": {
+    "figure": "floodlights",
+    "fixtureIndex": 26,
+    "part": "foot",
+    "clearanceM": 3.3237904233271434
+  },
+  "imageBottomZ": 28.021993955813816,
+  "imageTopZ": 51.49159395581381,
+  "leftSupport": {
+    "position": {
+      "x": -2.6181965569398415,
+      "y": 19.727821562743888,
+      "z": 289.1896623133343
+    },
+    "bakedGroundRangeZ": [
+      19.907821562743887,
+      19.985071756643062
+    ],
+    "centerGradeZ": 19.92649116204285,
+    "minimumEmbedmentM": 0.18,
+    "footprintXY": [
+      [
+        -1.8511900571861812,
+        288.51021103997994
+      ],
+      [
+        -3.4170321061604163,
+        288.54793435786667
+      ],
+      [
+        -3.385203056693502,
+        289.8691135866886
+      ],
+      [
+        -1.8193610077192666,
+        289.8313902688019
+      ]
+    ]
+  },
+  "rightSupport": {
+    "position": {
+      "x": -38.41334579649085,
+      "y": 20.404808261070336,
+      "z": 290.0520173602245
+    },
+    "bakedGroundRangeZ": [
+      20.584808261070336,
+      21.213027825447096
+    ],
+    "centerGradeZ": 20.893246866307695,
+    "minimumEmbedmentM": 0.18,
+    "footprintXY": [
+      [
+        -37.646339296737196,
+        289.37256608687017
+      ],
+      [
+        -39.21218134571143,
+        289.4102894047569
+      ],
+      [
+        -39.18035229624451,
+        290.73146863357886
+      ],
+      [
+        -37.614510247270275,
+        290.6937453156921
+      ]
+    ]
+  },
+  "priorPlacementSha256": "025c4b3508097dbe9877ea39f2b867f2f15a108ed506f459b67f61f24133de7a",
+  "widthFeet": 200,
+  "heightFeet": 77,
+  "horizontalCenterPreserved": true
+}

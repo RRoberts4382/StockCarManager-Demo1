@@ -736,7 +736,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private Transform followedCar;
     private Transform CameraSubject => followedCar != null ? followedCar : cars[0];
     internal int SelectedCarIndex => ViewAngle == CameraAngle.Leader
-        ? (SessionRun?.IsRace == true ? SessionRun.RaceLeaderIndex() : 0)
+        ? LeaderCameraCarIndex
         : followedCar == null ? 0 : Mathf.Max(0, System.Array.IndexOf(cars, followedCar));
     internal int FocusedCarIndex
     {
@@ -921,7 +921,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         sun.cullingMask = PreviewLightingMask;
         sun.intensity = 1.1f;
         if (UsesDetailedPavement(track.id) ||
-            track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or AceSpeedwayBakedTrackId)
+            track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or
+                AceSpeedwayBakedTrackId or CharlottePrototypeTrackId)
         {
             if (track.id != IndianapolisBakedTrackId)
             {
@@ -1141,6 +1142,13 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddIndianapolisVenueLighting();
         if (track.id == AceSpeedwayBakedTrackId && importedTrackGeometry)
             AddAceVenueDetails();
+        if (definition.id == CharlottePrototypeTrackId && importedTrackGeometry)
+        {
+            AddCharlottePrototypeLighting();
+            AddCharlottePrototypeSigns();
+            AddCharlottePrototypeVideoScreen();
+            AddCharlottePrototypeScoringPylon();
+        }
         AddBakedTrackSpectators();
         if (UsesWatkinsGlenGeometry)
         {
@@ -1699,22 +1707,20 @@ public sealed partial class TrackPreview : MonoBehaviour
             cameraTransform.localPosition = position;
             cameraTransform.localRotation = Quaternion.LookRotation(lookAt - position);
         }
-        else if (subject != null && ViewAngle is CameraAngle.TV or CameraAngle.Leader or CameraAngle.Spotter or CameraAngle.PitBox)
+        else if (subject != null && ViewAngle is CameraAngle.TV or CameraAngle.Leader)
         {
-            Vector3 position = ViewAngle switch
-            {
-                CameraAngle.TV => TvCameraPosition(SelectedCarIndex),
-                CameraAngle.Leader => TvCameraPosition(leaderIndex),
-                CameraAngle.Spotter => spotterPosition,
-                _ => playerPitBoxCameraPosition ?? (practiceStallPositions[0] + Vector3.up * 3.2f)
-            };
+            int index = ViewAngle == CameraAngle.TV ? SelectedCarIndex : leaderIndex;
+            float frameScale = ViewAngle == CameraAngle.TV ? tvFrameScale : 1f;
+            ApplyTvCameraPose(raceCamera, index, frameScale, ref activeTvCamera);
+        }
+        else if (subject != null && ViewAngle is CameraAngle.Spotter or CameraAngle.PitBox)
+        {
+            Vector3 position = ViewAngle == CameraAngle.Spotter ? spotterPosition :
+                playerPitBoxCameraPosition ?? (practiceStallPositions[0] + Vector3.up * 3.2f);
             Vector3 target = subject.localPosition + Vector3.up * 0.55f;
             cameraTransform.localPosition = position;
             cameraTransform.localRotation = Quaternion.LookRotation(target - position);
-            if (ViewAngle is CameraAngle.TV or CameraAngle.Leader)
-                raceCamera.fieldOfView = TvFieldOfView(Vector3.Distance(position, target),
-                    ViewAngle == CameraAngle.TV ? tvFrameScale : 1f);
-            else if (ViewAngle == CameraAngle.Spotter)
+            if (ViewAngle == CameraAngle.Spotter)
                 cameraTransform.localRotation *= spotterAimOffset;
         }
         else
@@ -1897,6 +1903,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             UpdateAceStallNumbers();
         }
         EnsureSoloTeamHauler();
+        if (definition.id == CharlottePrototypeTrackId && importedTrackGeometry)
+            AddCharlotteSupportHaulers(seriesId);
         if (definition.id == DaytonaTrackId || UsesTalladegaBakedVenue)
             PaintOvalGarageHaulers(simulation, seriesId);
         else
@@ -1904,8 +1912,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         ApplyOvalRvBannerNumbers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
-        if (definition.id == IndianapolisBakedTrackId)
-            ApplyIndianapolisPitWork(simulation);
+        if (definition.id is IndianapolisBakedTrackId or CharlottePrototypeTrackId)
+            ApplyBakedPitWork(simulation);
         if (!definition.omitPitWorkProps && simulation.Event != null && teamPitBoxes == null && practiceStallPositions != null)
             AddTeamPitBoxes(simulation);
         simulationModel = model;
@@ -2321,13 +2329,15 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentCarYawAndWiggle();
         PresentBodySuspension();
         PresentTrackBodyDamage();
-        PresentRearViewCarLods();
+        Camera videoCamera = PrepareCharlotteVideoFrame();
+        PresentRearViewCarLods(videoCamera);
         LimitDoverVisuals();
         PresentModelSteeringWheel();
         UpdateScoringPylon();
         RenderIowaFlagStand();
         UpdateIowaSafetyLights();
         UpdateResponseVehicleWarningLights();
+        RenderCharlotteVideoFrame(videoCamera);
         UpdateRaceCrowdAudio();
         UpdatePitAudio();
         UpdateContactAudio();
@@ -10148,6 +10158,7 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private void OnDestroy()
     {
+        ReleaseCharlotteVideoScreen();
         DestroyTireSlideAudio();
         if (raceCamera != null)
             raceCamera.targetTexture = null;

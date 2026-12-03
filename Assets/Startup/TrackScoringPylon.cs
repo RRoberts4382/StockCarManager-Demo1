@@ -42,6 +42,7 @@ public sealed partial class TrackPreview
     private TextMesh[,] pylonNumberLabels;
     private Vector2 pylonNumberCellSize;
     private Font tracksideNumberFont;
+    private bool pylonTimedLapsOnly;
     private int pylonLap = -1;
     private float nextPylonUpdate;
 
@@ -72,11 +73,14 @@ public sealed partial class TrackPreview
         BuildScoringPylon(position, -infield);
     }
 
-    private void BuildScoringPylon(Vector3 position, Vector3 towardTrack, float scale = 1f)
+    private void BuildScoringPylon(Vector3 position, Vector3 towardTrack, float scale = 1f,
+        int? positions = null, bool timedLapsOnly = false)
     {
         if (pylonDisplay != null)
             return;
 
+        int rows = positions ?? cars.Length;
+        pylonTimedLapsOnly = timedLapsOnly;
         var tower = CreateObject("Track scoring pylon", transform).transform;
         tower.SetLocalPositionAndRotation(position, Quaternion.LookRotation(towardTrack, Vector3.up));
         tower.localScale = Vector3.one * scale;
@@ -86,7 +90,7 @@ public sealed partial class TrackPreview
         var trim = MakeMaterial(new Color32(249, 174, 47, 255));
         const float baseHeight = 4.1f;
         const float bodyWidth = 3.42f;
-        float displayHeight = (cars.Length + 1) * .83f;
+        float displayHeight = (rows + 1) * .83f;
         float displayCenter = baseHeight + displayHeight * .5f;
         float crown = baseHeight + displayHeight;
         Box("Pylon footing", tower, Vector3.up * .12f, new Vector3(.94f, .24f, .94f), concrete);
@@ -97,10 +101,10 @@ public sealed partial class TrackPreview
         Box("Pylon crown trim", tower, Vector3.up * (crown + .15f), new Vector3(4.66f, .17f, 4.66f), trim);
         Box("Pylon top cap", tower, Vector3.up * (crown + 2.02f), new Vector3(4.75f, .13f, 4.75f), steel);
 
-        CreateScoringOrder(cars.Length);
+        CreateScoringOrder(rows);
         pylonLap = -1;
         nextPylonUpdate = 0f;
-        int height = (cars.Length + 1) * PylonRowHeight;
+        int height = (rows + 1) * PylonRowHeight;
         pylonPixels = new Color32[PylonDisplayWidth * height];
         pylonDisplay = new Texture2D(PylonDisplayWidth, height, TextureFormat.RGBA32, true)
         {
@@ -119,7 +123,7 @@ public sealed partial class TrackPreview
         tracksideNumberFont = font;
         if (font != null)
         {
-            pylonNumberLabels = new TextMesh[4, cars.Length];
+            pylonNumberLabels = new TextMesh[4, rows];
             pylonNumberCellSize = new Vector2((bodyWidth - .19f) * 24f / PylonDisplayWidth,
                 (displayHeight - .09f) * 14f / height);
         }
@@ -154,7 +158,7 @@ public sealed partial class TrackPreview
                 continue;
             float rightEdge = width * (1f - 2f * 112f / PylonDisplayWidth);
             Quaternion textRotation = rotation * Quaternion.Euler(0f, 180f, 0f);
-            for (int row = 0; row < cars.Length; row++)
+            for (int row = 0; row < rows; row++)
             {
                 float rowHeight = displayCenter + halfHeight * (1f - 2f * (row + 1.5f) * PylonRowHeight / height);
                 var cell = CreateObject("Pylon race number", tower);
@@ -248,6 +252,7 @@ public sealed partial class TrackPreview
         int row = 0;
         if (timing != null)
         {
+            bool onlyTimedLaps = pylonTimedLapsOnly && !timing.IsRace;
             var orderedCars = timing.IsRace
                 ? timing.RunningOrder().Select(standing => standing.Car)
                 : timing.FastestLaps();
@@ -255,6 +260,13 @@ public sealed partial class TrackPreview
             {
                 if (row >= pylonOrder.Length)
                     break;
+                if (onlyTimedLaps)
+                {
+                    // On a fixed-length lap, the fastest lap is also the best lap speed.
+                    float bestLap = car.FastestLap;
+                    if (!float.IsFinite(bestLap) || bestLap <= 0f)
+                        continue;
+                }
                 int carIndex = timing.IndexOfCar(car);
                 changed |= pylonOrder[row] != car.DisplayCarNumber || pylonCarIndices[row] != carIndex;
                 pylonOrder[row] = car.DisplayCarNumber;

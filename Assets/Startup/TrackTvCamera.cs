@@ -28,17 +28,27 @@ public sealed partial class TrackPreview
         }
     }
 
-    private Vector3 TvCameraPosition(int subjectIndex)
+    private int LeaderCameraCarIndex => SessionRun?.IsRace == true ? SessionRun.RaceLeaderIndex() : 0;
+
+    private void ApplyTvCameraPose(Camera camera, int subjectIndex, float frameScale, ref int activeShot)
+    {
+        Vector3 position = TvCameraPosition(subjectIndex, ref activeShot);
+        Vector3 target = cars[subjectIndex].localPosition + Vector3.up * .55f;
+        camera.transform.SetLocalPositionAndRotation(position, Quaternion.LookRotation(target - position));
+        camera.fieldOfView = TvFieldOfView(Vector3.Distance(position, target), frameScale);
+    }
+
+    private Vector3 TvCameraPosition(int subjectIndex, ref int activeShot)
     {
         float progress = Mathf.Repeat(TvSubjectStation(subjectIndex) - tvFirstStation, lapLength);
         // Track progress chooses the shot even where two parts of the course pass close together.
         // Hold a little beyond each midpoint so small position changes cannot bounce between shots.
-        if (activeTvCamera < 0 ||
-            Mathf.Abs(Mathf.Repeat(progress - activeTvCamera * tvCameraSpacing + lapLength * .5f, lapLength) -
+        if (activeShot < 0 ||
+            Mathf.Abs(Mathf.Repeat(progress - activeShot * tvCameraSpacing + lapLength * .5f, lapLength) -
                 lapLength * .5f) > tvCameraSpacing * .58f)
-            activeTvCamera = Mathf.FloorToInt(progress / tvCameraSpacing + .5f) % tvCameraPositions.Length;
+            activeShot = Mathf.FloorToInt(progress / tvCameraSpacing + .5f) % tvCameraPositions.Length;
 
-        return tvCameraPositions[activeTvCamera];
+        return tvCameraPositions[activeShot];
     }
 
     private float TvSubjectStation(int index)

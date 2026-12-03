@@ -9,7 +9,8 @@ public sealed partial class TrackPreview
 
     private Transform AddIowaFlagStandScenery(float setback = IowaFlagStandSetback,
         (Vector3 Position, Vector3 Outward)? authoredPlacement = null,
-        (float Left, float Right, float Ladder)? authoredFootings = null)
+        (float Left, float Right, float Ladder)? authoredFootings = null,
+        (float Posts, float Ladder)? authoredOffsets = null)
     {
         float station = definition.StartFinishFraction * lapLength;
         var edge = SampleOutsideEdge(station);
@@ -25,6 +26,7 @@ public sealed partial class TrackPreview
         const float front = 1.30f;
         const float rear = -1.10f;
         const float halfWidth = 1.67f;
+        float postZ = authoredOffsets?.Posts ?? .48f;
         // Match the concrete walkway at finish. Its outside edge continues 1.2m under the first row.
         float innerWalkway = Mathf.Max(groundHeight + .025f, edge.Position.y + .02f);
         float outerWalkway = groundHeight + .14f;
@@ -39,7 +41,6 @@ public sealed partial class TrackPreview
         for (int side = -1; side <= 1; side += 2)
         {
             float x = side * 1.31f;
-            float postZ = .48f;
             float foot = authoredFootings.HasValue
                 ? (side < 0 ? authoredFootings.Value.Left : authoredFootings.Value.Right) - placement.Position.y
                 : WalkwayHeight(postZ);
@@ -56,10 +57,10 @@ public sealed partial class TrackPreview
         }
 
         Rail(new Vector3(-halfWidth, railTop, front), new Vector3(halfWidth, railTop, front), .047f, Part.Metal);
-        Rail(new Vector3(-1.31f, deck - .25f, .48f), new Vector3(1.31f, deck - .25f, .48f), .046f, Part.DarkMetal);
+        Rail(new Vector3(-1.31f, deck - .25f, postZ), new Vector3(1.31f, deck - .25f, postZ), .046f, Part.DarkMetal);
         // The ladder is at the back. A gap in the rear guardrail lines up with its rungs.
         const float ladderCenter = .79f;
-        float ladderBack = UsesWatkinsGlenGeometry ? -1.14f : -1.38f;
+        float ladderBack = authoredOffsets?.Ladder ?? (UsesWatkinsGlenGeometry ? -1.14f : -1.38f);
         float ladderBase = authoredFootings.HasValue
             ? authoredFootings.Value.Ladder - placement.Position.y
             : WalkwayHeight(ladderBack);
@@ -177,7 +178,7 @@ public sealed partial class TrackPreview
             logo.AddComponent<MeshFilter>().sharedMesh = mesh;
             logo.AddComponent<MeshRenderer>().sharedMaterial = logoMaterial;
         }
-        else
+        else if (definition.id != CharlottePrototypeTrackId)
         {
             var emblem = new IowaPitWorkMesh();
             var badge = CreateObject(venue + " flag stand emblem", stand).transform;
@@ -200,6 +201,24 @@ public sealed partial class TrackPreview
         if (font == null)
             return;
 
+        if (definition.id == CharlottePrototypeTrackId)
+        {
+            var mark = CreateObject("Charlotte flag stand CMS monogram", stand);
+            mark.transform.SetLocalPositionAndRotation(new Vector3(-1.09f, deck + .4f, front + .028f),
+                Quaternion.Euler(0f, 180f, 0f));
+            var monogram = mark.AddComponent<TextMesh>();
+            monogram.font = font;
+            monogram.anchor = TextAnchor.MiddleCenter;
+            monogram.fontStyle = FontStyle.Bold;
+            monogram.fontSize = 90;
+            monogram.characterSize = 1f;
+            monogram.text = "CMS";
+            monogram.color = new Color32(224, 200, 120, 255);
+            var markRenderer = mark.GetComponent<MeshRenderer>();
+            markRenderer.sharedMaterial = GetCarDecalMaterial(font);
+            mark.transform.localScale = Vector3.one * (.78f / Mathf.Max(.01f, markRenderer.localBounds.size.x));
+        }
+
         var label = CreateObject(venue + " flag stand venue name", stand);
         label.transform.SetLocalPositionAndRotation(new Vector3(.41f, deck + .401f, front + .024f), Quaternion.Euler(0f, 180f, 0f));
         var text = label.AddComponent<TextMesh>();
@@ -209,7 +228,9 @@ public sealed partial class TrackPreview
         text.fontSize = 90;
         text.characterSize = 1f;
         text.color = new Color32(247, 247, 234, 255);
-        text.text = (definition.id == IndianapolisBakedTrackId || UsesTalladegaBakedVenue ? venue : definition.name).ToUpperInvariant();
+        string displayName = definition.id == CharlottePrototypeTrackId ? "Charlotte Motor Speedway" :
+            definition.id == IndianapolisBakedTrackId || UsesTalladegaBakedVenue ? venue : definition.name;
+        text.text = displayName.ToUpperInvariant();
         var renderer = label.GetComponent<MeshRenderer>();
         renderer.sharedMaterial = GetCarDecalMaterial(font);
         Vector3 dimensions = renderer.localBounds.size;

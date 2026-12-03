@@ -1,5 +1,5 @@
 {
-  "sourceBlend": "Charlotte GIS Prototype.blend",
+  "sourceBlend": "Charlotte GIS Prototype - Pavement markings.blend",
   "sourceCommit": "9eb6313dc3c9626bfe2cc4cd991e3700a54d4a2b",
   "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
   "captureSha256": "22a62efda27d0af26e17b1aeb813cf64dcd2830fa36842054f4c711bb8a2c195",
@@ -61,6 +61,46 @@
         "z": 0.0,
         "w": 0.0
       }
+    },
+    {
+      "name": "Charlotte choose cone orange paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "capturedSourceName": "Charlotte choose cone orange paint",
+      "captureIndex": 213
+    },
+    {
+      "name": "Charlotte choose cone outline paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "capturedSourceName": "Charlotte choose cone outline paint",
+      "captureIndex": 212
     },
     {
       "name": "Charlotte condo1984 concrete slabs and equipment",
@@ -3977,6 +4017,46 @@
       }
     },
     {
+      "name": "Charlotte pit marking white",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7484140992164612,
+        0.7388446927070618,
+        0.6738595366477966,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "capturedSourceName": "Charlotte pit marking white",
+      "captureIndex": 216
+    },
+    {
+      "name": "Charlotte pit marking yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9774019122123718,
+        0.5704815983772278,
+        0.0035010159481316805,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "capturedSourceName": "Charlotte pit marking yellow",
+      "captureIndex": 217
+    },
+    {
       "name": "Charlotte press coping and fascia",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
@@ -4661,6 +4741,26 @@
       }
     },
     {
+      "name": "Charlotte restart green",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "capturedSourceName": "Charlotte restart green",
+      "captureIndex": 215
+    },
+    {
       "name": "Charlotte roll-up doors",
       "shader": "Universal Render Pipeline/Lit",
       "color": [
@@ -5305,6 +5405,26 @@
         "z": 0.0,
         "w": 0.0
       }
+    },
+    {
+      "name": "Charlotte seam yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9386857151985168,
+        0.577580451965332,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "capturedSourceName": "Charlotte seam yellow",
+      "captureIndex": 214
     },
     {
       "name": "Charlotte service doors",
@@ -6559,6 +6679,5114 @@
         "z": 0.0,
         "w": 0.0
       }
+    },
+    {
+      "name": "Charlotte billboard galvanized frame",
+      "shader": "Standard",
+      "color": [
+        0.10000000149011612,
+        0.125,
+        0.15000000596046448,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte billboard paint crimson-kettle",
+      "shader": "Standard",
+      "color": [
+        0.46207699179649353,
+        0.01032982300966978,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte billboard foundations",
+      "shader": "Standard",
+      "color": [
+        0.3400000035762787,
+        0.3400000035762787,
+        0.3199999928474426,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-crimson-kettle"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-crimson-kettle"
+    },
+    {
+      "name": "Charlotte billboard paint nightjar-wireless",
+      "shader": "Standard",
+      "color": [
+        0.020288562402129173,
+        0.010960093699395657,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-nightjar-wireless",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-nightjar-wireless"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-nightjar-wireless",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-nightjar-wireless"
+    },
+    {
+      "name": "Charlotte billboard paint summit-volt",
+      "shader": "Standard",
+      "color": [
+        0.006512090563774109,
+        0.06480326503515244,
+        0.06301001459360123,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-summit-volt",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-summit-volt"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-summit-volt",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-summit-volt"
+    },
+    {
+      "name": "Charlotte billboard paint amber-arc",
+      "shader": "Standard",
+      "color": [
+        0.5457244515419006,
+        0.08650045841932297,
+        0.0036765073891729116,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-amber-arc",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-amber-arc"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-amber-arc",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-amber-arc"
+    },
+    {
+      "name": "Charlotte billboard paint tangerine-trail",
+      "shader": "Standard",
+      "color": [
+        0.8631572127342224,
+        0.16826939582824707,
+        0.013702083379030228,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-tangerine-trail",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-tangerine-trail"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-tangerine-trail",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-tangerine-trail"
+    },
+    {
+      "name": "Charlotte billboard paint blue-mesa-freight",
+      "shader": "Standard",
+      "color": [
+        0.01599629409611225,
+        0.052860647439956665,
+        0.3277781009674072,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-blue-mesa-freight",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-blue-mesa-freight"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-blue-mesa-freight",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-blue-mesa-freight"
+    },
+    {
+      "name": "Charlotte billboard paint iron-orchard",
+      "shader": "Standard",
+      "color": [
+        0.08865558356046677,
+        0.03189603239297867,
+        0.18116424977779388,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-iron-orchard",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-iron-orchard"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-iron-orchard",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-iron-orchard"
+    },
+    {
+      "name": "Charlotte billboard paint alder-torque",
+      "shader": "Standard",
+      "color": [
+        0.002124688820913434,
+        0.17464740574359894,
+        0.05612849071621895,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-alder-torque",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-alder-torque"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-alder-torque",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-alder-torque"
+    },
+    {
+      "name": "Charlotte billboard paint pine-peak-gear",
+      "shader": "Standard",
+      "color": [
+        0.109461709856987,
+        0.028426039963960648,
+        0.2917706370353699,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-pine-peak-gear",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-pine-peak-gear"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-pine-peak-gear",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-pine-peak-gear"
+    },
+    {
+      "name": "Charlotte billboard paint limecrest-energy",
+      "shader": "Standard",
+      "color": [
+        0.014443843625485897,
+        0.03071344457566738,
+        0.040915198624134064,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426
+    },
+    {
+      "name": "Charlotte sponsor mark-limecrest-energy",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-limecrest-energy"
+    },
+    {
+      "name": "Charlotte sponsor wordmark-limecrest-energy",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-limecrest-energy"
+    },
+    {
+      "name": "CLT parked coach 1",
+      "shader": "Standard",
+      "color": [
+        0.6800000071525574,
+        0.6200000047683716,
+        0.47999998927116394,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked smoked glass",
+      "shader": "Standard",
+      "color": [
+        0.039000000804662704,
+        0.06800000369548798,
+        0.08100000023841858,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.18000000715255737,
+      "roughness": 0.23000000417232513
+    },
+    {
+      "name": "CLT parked tires and charcoal trim",
+      "shader": "Standard",
+      "color": [
+        0.01899999938905239,
+        0.019999999552965164,
+        0.019999999552965164,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "CLT parked aluminum",
+      "shader": "Standard",
+      "color": [
+        0.3799999952316284,
+        0.41999998688697815,
+        0.4399999976158142,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3400000035762787,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "CLT parked headlamps",
+      "shader": "Standard",
+      "color": [
+        0.6299999952316284,
+        0.6600000262260437,
+        0.6200000047683716,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.10999999940395355,
+      "roughness": 0.36000001430511475
+    },
+    {
+      "name": "CLT parked red lamps and upholstery",
+      "shader": "Standard",
+      "color": [
+        0.28999999165534973,
+        0.027000000700354576,
+        0.01899999938905239,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "CLT parked coach accent 1",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.11999999731779099,
+        0.0689999982714653,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.03999999910593033,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "CLT parked spectator skin",
+      "shader": "Standard",
+      "color": [
+        0.5299999713897705,
+        0.2939999997615814,
+        0.1770000010728836,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "CLT parked spectator blue shirt",
+      "shader": "Standard",
+      "color": [
+        0.039000000804662704,
+        0.15299999713897705,
+        0.3100000023841858,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "CLT parked spectator red shirt",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.04899999871850014,
+        0.02199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "CLT parked spectator gray shirt",
+      "shader": "Standard",
+      "color": [
+        0.36000001430511475,
+        0.367000013589859,
+        0.3409999907016754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7599999904632568
+    },
+    {
+      "name": "CLT parked coach 2",
+      "shader": "Standard",
+      "color": [
+        0.7599999904632568,
+        0.7699999809265137,
+        0.7400000095367432,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked coach accent 2",
+      "shader": "Standard",
+      "color": [
+        0.052000001072883606,
+        0.14499999582767487,
+        0.2549999952316284,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.03999999910593033,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "CLT parked coach 3",
+      "shader": "Standard",
+      "color": [
+        0.6499999761581421,
+        0.5400000214576721,
+        0.41999998688697815,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked coach accent 3",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.06499999761581421,
+        0.02800000086426735,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.03999999910593033,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "CLT parked coach 4",
+      "shader": "Standard",
+      "color": [
+        0.6800000071525574,
+        0.7099999785423279,
+        0.75,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked coach accent 4",
+      "shader": "Standard",
+      "color": [
+        0.2199999988079071,
+        0.27000001072883606,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.03999999910593033,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "CLT parked paint 3",
+      "shader": "Standard",
+      "color": [
+        0.5799999833106995,
+        0.6000000238418579,
+        0.5799999833106995,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked paint 4",
+      "shader": "Standard",
+      "color": [
+        0.19599999487400055,
+        0.1850000023841858,
+        0.17000000178813934,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked paint 5",
+      "shader": "Standard",
+      "color": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.08699999749660492,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked paint 1",
+      "shader": "Standard",
+      "color": [
+        0.15000000596046448,
+        0.03999999910593033,
+        0.02500000037252903,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT parked paint 2",
+      "shader": "Standard",
+      "color": [
+        0.03500000014901161,
+        0.0949999988079071,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07000000029802322,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "CLT fan area marine blue",
+      "shader": "Standard",
+      "color": [
+        0.03500000014901161,
+        0.1599999964237213,
+        0.3100000023841858,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area ivory trim",
+      "shader": "Standard",
+      "color": [
+        0.7400000095367432,
+        0.7110000252723694,
+        0.6399999856948853,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area oxblood paint",
+      "shader": "Standard",
+      "color": [
+        0.2619999945163727,
+        0.039000000804662704,
+        0.024000000208616257,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area black rubber",
+      "shader": "Standard",
+      "color": [
+        0.028999999165534973,
+        0.03400000184774399,
+        0.03500000014901161,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area tubular aluminum",
+      "shader": "Standard",
+      "color": [
+        0.36000001430511475,
+        0.4000000059604645,
+        0.4099999964237213,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3100000023841858,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area deep blue trim",
+      "shader": "Standard",
+      "color": [
+        0.029999999329447746,
+        0.0860000029206276,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area olive canvas",
+      "shader": "Standard",
+      "color": [
+        0.11999999731779099,
+        0.18000000715255737,
+        0.07000000029802322,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area spectator skin",
+      "shader": "Standard",
+      "color": [
+        0.5699999928474426,
+        0.33000001311302185,
+        0.19699999690055847,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area blue shirt",
+      "shader": "Standard",
+      "color": [
+        0.05400000140070915,
+        0.16899999976158142,
+        0.30000001192092896,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area red shirt",
+      "shader": "Standard",
+      "color": [
+        0.3499999940395355,
+        0.04800000041723251,
+        0.03099999949336052,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area neutral shirt",
+      "shader": "Standard",
+      "color": [
+        0.4000000059604645,
+        0.4300000071525574,
+        0.4000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area galvanized canopy frame",
+      "shader": "Standard",
+      "color": [
+        0.23000000417232513,
+        0.2630000114440918,
+        0.27000001072883606,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.41999998688697815,
+      "roughness": 0.5699999928474426
+    },
+    {
+      "name": "CLT fan area ivory canopy fabric",
+      "shader": "Standard",
+      "color": [
+        0.8500000238418579,
+        0.8399999737739563,
+        0.7799999713897705,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-crackle-stack",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-crackle-stack"
+    },
+    {
+      "name": "IRP sponsor wordmark-crackle-stack",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-crackle-stack"
+    },
+    {
+      "name": "CLT fan area ivory barrel",
+      "shader": "Standard",
+      "color": [
+        0.8899999856948853,
+        0.8849999904632568,
+        0.8299999833106995,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area charcoal denim",
+      "shader": "Standard",
+      "color": [
+        0.04100000113248825,
+        0.052000001072883606,
+        0.06599999964237213,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "CLT fan area sponsor canvas 8-45-171",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-asphalt-ember",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-asphalt-ember"
+    },
+    {
+      "name": "IRP sponsor wordmark-asphalt-ember",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-asphalt-ember"
+    },
+    {
+      "name": "CLT fan area sponsor barrel 8-45-171",
+      "shader": "Standard",
+      "color": [
+        0.00802319310605526,
+        0.045186202973127365,
+        0.17144110798835754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-pixel-otter",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-pixel-otter"
+    },
+    {
+      "name": "IRP sponsor wordmark-pixel-otter",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-pixel-otter"
+    },
+    {
+      "name": "CLT fan area sponsor canvas 144-12-28",
+      "shader": "Standard",
+      "color": [
+        0.1441284716129303,
+        0.012286487966775894,
+        0.028426039963960648,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-sunspoke-wheels",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-sunspoke-wheels"
+    },
+    {
+      "name": "IRP sponsor wordmark-sunspoke-wheels",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-sunspoke-wheels"
+    },
+    {
+      "name": "IRP sponsor mark-drift-pike",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-drift-pike"
+    },
+    {
+      "name": "IRP sponsor wordmark-drift-pike",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-drift-pike"
+    },
+    {
+      "name": "CLT fan area sponsor canvas 462-10-32",
+      "shader": "Standard",
+      "color": [
+        0.46207699179649353,
+        0.01032982300966978,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-crimson-kettle"
+    },
+    {
+      "name": "IRP sponsor wordmark-crimson-kettle",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-crimson-kettle"
+    },
+    {
+      "name": "CLT fan area sponsor barrel 462-10-32",
+      "shader": "Standard",
+      "color": [
+        0.46207699179649353,
+        0.01032982300966978,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-atlas-tread",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-atlas-tread"
+    },
+    {
+      "name": "IRP sponsor wordmark-atlas-tread",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-atlas-tread"
+    },
+    {
+      "name": "IRP sponsor mark-octane-finch",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-octane-finch"
+    },
+    {
+      "name": "IRP sponsor wordmark-octane-finch",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-octane-finch"
+    },
+    {
+      "name": "CLT fan area sponsor canvas 6-31-84",
+      "shader": "Standard",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-sunwake-soda",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-sunwake-soda"
+    },
+    {
+      "name": "IRP sponsor wordmark-sunwake-soda",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-sunwake-soda"
+    },
+    {
+      "name": "CLT fan area sponsor canvas 7-68-40",
+      "shader": "Standard",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-copper-crumb",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-copper-crumb"
+    },
+    {
+      "name": "IRP sponsor wordmark-copper-crumb",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-copper-crumb"
+    },
+    {
+      "name": "CLT fan area sponsor barrel 7-68-40",
+      "shader": "Standard",
+      "color": [
+        0.007499032188206911,
+        0.06847816705703735,
+        0.039546236395835876,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-rivet-rodeo",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-rivet-rodeo"
+    },
+    {
+      "name": "IRP sponsor wordmark-rivet-rodeo",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-rivet-rodeo"
+    },
+    {
+      "name": "IRP sponsor mark-patch-rocket",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-patch-rocket"
+    },
+    {
+      "name": "IRP sponsor wordmark-patch-rocket",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-patch-rocket"
+    },
+    {
+      "name": "CLT fan area sponsor barrel 6-31-84",
+      "shader": "Standard",
+      "color": [
+        0.006048833020031452,
+        0.03071344457566738,
+        0.08437620848417282,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-towhorn",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-towhorn"
+    },
+    {
+      "name": "IRP sponsor wordmark-towhorn",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-towhorn"
+    },
+    {
+      "name": "CLT fan area sponsor canvas 48-13-102",
+      "shader": "Standard",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "IRP sponsor mark-gull-current",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-gull-current"
+    },
+    {
+      "name": "IRP sponsor wordmark-gull-current",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-gull-current"
+    },
+    {
+      "name": "IRP sponsor mark-cobalt-crown",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/mark-cobalt-crown"
+    },
+    {
+      "name": "IRP sponsor wordmark-cobalt-crown",
+      "shader": "",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "artworkResource": "SponsorBrands/wordmark-cobalt-crown"
+    },
+    {
+      "name": "CLT fan area sponsor barrel 48-13-102",
+      "shader": "Standard",
+      "color": [
+        0.04817182570695877,
+        0.012983032502233982,
+        0.10224173218011856,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7300000190734863
+    },
+    {
+      "name": "Charlotte pit primary 01",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 01",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit skin 1",
+      "shader": "Standard",
+      "color": [
+        0.5299999713897705,
+        0.3100000023841858,
+        0.23000000417232513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Charlotte pit dark trim",
+      "shader": "Standard",
+      "color": [
+        0.026000000536441803,
+        0.03200000151991844,
+        0.03500000014901161,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Charlotte pit work pale trim",
+      "shader": "Standard",
+      "color": [
+        0.5600000023841858,
+        0.550000011920929,
+        0.5099999904632568,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.699999988079071
+    },
+    {
+      "name": "Charlotte pit skin 3",
+      "shader": "Standard",
+      "color": [
+        0.23999999463558197,
+        0.10700000077486038,
+        0.05999999865889549,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Charlotte pit skin 2",
+      "shader": "Standard",
+      "color": [
+        0.3400000035762787,
+        0.1599999964237213,
+        0.08500000089406967,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Charlotte brushed pit metal",
+      "shader": "Standard",
+      "color": [
+        0.49000000953674316,
+        0.47999998927116394,
+        0.46000000834465027,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.75,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit tyre rubber",
+      "shader": "Standard",
+      "color": [
+        0.02500000037252903,
+        0.024000000208616257,
+        0.023000000044703484,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9100000262260437
+    },
+    {
+      "name": "Charlotte fuel can red",
+      "shader": "Standard",
+      "color": [
+        0.6700000166893005,
+        0.023000000044703484,
+        0.01899999938905239,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.44999998807907104
+    },
+    {
+      "name": "Charlotte fuel sticker blue",
+      "shader": "Standard",
+      "color": [
+        0.017999999225139618,
+        0.11500000208616257,
+        0.5199999809265137,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.46000000834465027
+    },
+    {
+      "name": "Charlotte fuel sticker yellow",
+      "shader": "Standard",
+      "color": [
+        0.9399999976158142,
+        0.6899999976158142,
+        0.012000000104308128,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.46000000834465027
+    },
+    {
+      "name": "Charlotte pit box body 01",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 01",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit box displays",
+      "shader": "Standard",
+      "color": [
+        0.02500000037252903,
+        0.03799999877810478,
+        0.03999999910593033,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.25999999046325684
+    },
+    {
+      "name": "Charlotte pit primary 02",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 02",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 02",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 02",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 03",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 03",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 03",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 03",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 04",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 04",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 04",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 04",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 05",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 05",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 05",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 05",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 06",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 06",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 06",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 06",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 07",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 07",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 07",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 07",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 08",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 08",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 08",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 08",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 09",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 09",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 09",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 09",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 10",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 10",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 10",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 10",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 11",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 11",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 11",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 11",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 12",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 12",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 12",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 12",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 13",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 13",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 13",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 13",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 14",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 14",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 14",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 14",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 15",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 15",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 15",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 15",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 16",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 16",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 16",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 16",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 17",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 17",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 17",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 17",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 18",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 18",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 18",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 18",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 19",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 19",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 19",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 19",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 20",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 20",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 20",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 20",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 21",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 21",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 21",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 21",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 22",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 22",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 22",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 22",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 23",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 23",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 23",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 23",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 24",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 24",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 24",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 24",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 25",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 25",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 25",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 25",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 26",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 26",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 26",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 26",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 27",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 27",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 27",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 27",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 28",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 28",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 28",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 28",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 29",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 29",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 29",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 29",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 30",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 30",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 30",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 30",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 31",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 31",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 31",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 31",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 32",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 32",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 32",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 32",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 33",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 33",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 33",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 33",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 34",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 34",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 34",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 34",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 35",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 35",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 35",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 35",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 36",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 36",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 36",
+      "shader": "Standard",
+      "color": [
+        0.27000001072883606,
+        0.1599999964237213,
+        0.07999999821186066,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 36",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 37",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 37",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 37",
+      "shader": "Standard",
+      "color": [
+        0.1599999964237213,
+        0.20999999344348907,
+        0.2800000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 37",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 38",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 38",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 38",
+      "shader": "Standard",
+      "color": [
+        0.25999999046325684,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 38",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 39",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 39",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 39",
+      "shader": "Standard",
+      "color": [
+        0.14000000059604645,
+        0.20999999344348907,
+        0.20000000298023224,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 39",
+      "shader": "Standard",
+      "color": [
+        0.2800000011920929,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Charlotte pit primary 40",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit accent 40",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Charlotte pit box body 40",
+      "shader": "Standard",
+      "color": [
+        0.1899999976158142,
+        0.15000000596046448,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.4000000059604645
+    },
+    {
+      "name": "Charlotte pit accent metal 40",
+      "shader": "Standard",
+      "color": [
+        0.25,
+        0.22499999403953552,
+        0.14000000059604645,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
     }
   ],
   "renderers": [
@@ -6599,9 +11827,135 @@
       "category": "Race markings",
       "castsShadow": false,
       "materials": [
-        "Inside edge paint"
+        "Charlotte seam yellow"
       ],
       "triangles": 9216,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "unitySourceHierarchy": [
+        "Start finish checker 0"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "unitySourceHierarchy": [
+        "Start finish checker 1"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Restart zone Start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte restart green"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start.001",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Restart zone Start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte restart green"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "unitySourceHierarchy": [
+        "Restart zone End"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte restart green"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Dashed lane markings",
+      "unitySourceName": "Dashed lane markings",
+      "unitySourceHierarchy": [
+        "Dashed lane markings"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "StockCarManager/Track Lane Paint"
+      ],
+      "triangles": 5328,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "unitySourceHierarchy": [
+        "Pit speed-limit start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "unitySourceHierarchy": [
+        "Pit speed-limit end"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "unitySourceHierarchy": [
+        "White rectangular pit stall outlines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 320,
       "useAuthoredMaterialSlots": true
     },
     {
@@ -9083,174 +14437,6 @@
       "useAuthoredMaterialSlots": true
     },
     {
-      "name": "Start finish checker 0",
-      "unitySourceName": "Start finish checker 0",
-      "unitySourceHierarchy": [
-        "Start finish checker 0"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 160,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Start finish checker 1",
-      "unitySourceName": "Start finish checker 1",
-      "unitySourceHierarchy": [
-        "Start finish checker 1"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Start finish checker 1"
-      ],
-      "triangles": 160,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Restart zone Start",
-      "unitySourceName": "Restart zone Start",
-      "unitySourceHierarchy": [
-        "Restart zone Start"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 2,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Restart zone Start.001",
-      "unitySourceName": "Restart zone Start",
-      "unitySourceHierarchy": [
-        "Restart zone Start"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 2,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Restart zone End",
-      "unitySourceName": "Restart zone End",
-      "unitySourceHierarchy": [
-        "Restart zone End"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 2,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Dashed lane markings",
-      "unitySourceName": "Dashed lane markings",
-      "unitySourceHierarchy": [
-        "Dashed lane markings"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "StockCarManager/Track Lane Paint"
-      ],
-      "triangles": 5328,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Pit road",
-      "unitySourceName": "Pit road",
-      "unitySourceHierarchy": [
-        "Pit road"
-      ],
-      "category": "Pit road",
-      "castsShadow": true,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 2053,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Pit entrance",
-      "unitySourceName": "Pit entrance",
-      "unitySourceHierarchy": [
-        "Pit entrance"
-      ],
-      "category": "Pit road",
-      "castsShadow": true,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 436,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Pit exit",
-      "unitySourceName": "Pit exit",
-      "unitySourceHierarchy": [
-        "Pit exit"
-      ],
-      "category": "Pit road",
-      "castsShadow": true,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 921,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Pit speed-limit start",
-      "unitySourceName": "Pit speed-limit start",
-      "unitySourceHierarchy": [
-        "Pit speed-limit start"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 16,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Pit speed-limit end",
-      "unitySourceName": "Pit speed-limit end",
-      "unitySourceHierarchy": [
-        "Pit speed-limit end"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 16,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "White rectangular pit stall outlines",
-      "unitySourceName": "White rectangular pit stall outlines",
-      "unitySourceHierarchy": [
-        "White rectangular pit stall outlines"
-      ],
-      "category": "Race markings",
-      "castsShadow": false,
-      "materials": [
-        "Inside edge paint"
-      ],
-      "triangles": 320,
-      "useAuthoredMaterialSlots": true
-    },
-    {
       "name": "Concrete pit wall",
       "unitySourceName": "Concrete pit wall",
       "unitySourceHierarchy": [
@@ -9262,275 +14448,6 @@
         "Concrete pit wall"
       ],
       "triangles": 772,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte infield concrete pad",
-      "unitySourceName": "Charlotte infield concrete pad",
-      "unitySourceHierarchy": [
-        "Charlotte infield concrete pad"
-      ],
-      "category": "Access and infield pavement",
-      "castsShadow": false,
-      "materials": [
-        "Charlotte paddock concrete"
-      ],
-      "triangles": 35970,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte grandstand walkway",
-      "unitySourceName": "Charlotte grandstand walkway",
-      "unitySourceHierarchy": [
-        "Charlotte grandstand walkway"
-      ],
-      "category": "Venue scenery",
-      "castsShadow": false,
-      "materials": [
-        "Charlotte walkway concrete"
-      ],
-      "triangles": 3058,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte grandstand foundation",
-      "unitySourceName": "Charlotte grandstand foundation",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte grandstand foundation"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte grandstand foundation concrete"
-      ],
-      "triangles": 9690,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte grandstand treads",
-      "unitySourceName": "Charlotte grandstand treads",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte grandstand treads"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte grandstand terrace concrete",
-        "Charlotte grandstand foundation concrete"
-      ],
-      "triangles": 210082,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte grandstand benches",
-      "unitySourceName": "Charlotte grandstand benches",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte grandstand benches"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte grandstand bench supports",
-        "Charlotte grandstand blue benches",
-        "Charlotte grandstand aluminum benches",
-        "Charlotte grandstand red benches"
-      ],
-      "triangles": 166528,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte grandstand aisle steps",
-      "unitySourceName": "Charlotte grandstand aisle steps",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte grandstand aisle steps"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte grandstand terrace concrete",
-        "Charlotte grandstand foundation concrete",
-        "Charlotte grandstand stair nosings"
-      ],
-      "triangles": 41788,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte grandstand rear access stairs",
-      "unitySourceName": "Charlotte grandstand rear access stairs",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte grandstand rear access stairs"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte grandstand terrace concrete",
-        "Charlotte grandstand foundation concrete",
-        "Charlotte grandstand bench supports"
-      ],
-      "triangles": 656,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte original condo seating terrace",
-      "unitySourceName": "Charlotte original condo seating terrace",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte original condo seating terrace"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte terrace concrete slabs and equipment",
-        "Charlotte terrace podium and storage wall",
-        "Charlotte terrace window mullions",
-        "Charlotte terrace window surrounds and railings"
-      ],
-      "triangles": 34282,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte continuous press box",
-      "unitySourceName": "Charlotte continuous press box",
-      "unitySourceHierarchy": [
-        "Charlotte Frontstretch Grandstands",
-        "Charlotte continuous press box"
-      ],
-      "category": "Grandstands",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte press facade panels",
-        "Charlotte press window mullions",
-        "Charlotte press window surrounds and railings",
-        "Charlotte press coping and fascia",
-        "Charlotte press glazing",
-        "Charlotte press flat roof"
-      ],
-      "triangles": 29698,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Smith Tower",
-      "unitySourceName": "Smith Tower",
-      "unitySourceHierarchy": [
-        "Charlotte spectator buildings",
-        "Smith Tower"
-      ],
-      "category": "Buildings",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte smith facade panels",
-        "Charlotte smith concrete slabs and equipment",
-        "Charlotte smith podium and storage wall",
-        "Charlotte smith service doors",
-        "Charlotte smith window mullions",
-        "Charlotte smith window surrounds and railings",
-        "Charlotte smith coping and fascia",
-        "Charlotte smith glazing",
-        "Charlotte smith flat roof"
-      ],
-      "triangles": 13456,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Ford Upper Terrace / Club Deck",
-      "unitySourceName": "Ford Upper Terrace / Club Deck",
-      "unitySourceHierarchy": [
-        "Charlotte spectator buildings",
-        "Ford Upper Terrace / Club Deck"
-      ],
-      "category": "Buildings",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte ford facade panels",
-        "Charlotte ford concrete slabs and equipment",
-        "Charlotte ford podium and storage wall",
-        "Charlotte ford service doors",
-        "Charlotte ford window mullions",
-        "Charlotte ford window surrounds and railings",
-        "Charlotte ford coping and fascia",
-        "Charlotte ford glazing",
-        "Charlotte ford flat roof"
-      ],
-      "triangles": 20422,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "First Turn Condominiums (1984)",
-      "unitySourceName": "First Turn Condominiums (1984)",
-      "unitySourceHierarchy": [
-        "Charlotte spectator buildings",
-        "First Turn Condominiums (1984)"
-      ],
-      "category": "Buildings",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte condo1984 facade panels",
-        "Charlotte condo1984 concrete slabs and equipment",
-        "Charlotte condo1984 podium and storage wall",
-        "Charlotte condo1984 service doors",
-        "Charlotte condo1984 window mullions",
-        "Charlotte condo1984 window surrounds and railings",
-        "Charlotte condo1984 coping and fascia",
-        "Charlotte condo1984 glazing",
-        "Charlotte condo1984 flat roof"
-      ],
-      "triangles": 12655,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "First Turn Towers (1991)",
-      "unitySourceName": "First Turn Towers (1991)",
-      "unitySourceHierarchy": [
-        "Charlotte spectator buildings",
-        "First Turn Towers (1991)"
-      ],
-      "category": "Buildings",
-      "castsShadow": true,
-      "materials": [
-        "Charlotte condo1991 facade panels",
-        "Charlotte condo1991 concrete slabs and equipment",
-        "Charlotte condo1991 podium and storage wall",
-        "Charlotte condo1991 service doors",
-        "Charlotte condo1991 window mullions",
-        "Charlotte condo1991 window surrounds and railings",
-        "Charlotte condo1991 coping and fascia",
-        "Charlotte condo1991 glazing",
-        "Charlotte condo1991 flat roof"
-      ],
-      "triangles": 11656,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte original condo walkway",
-      "unitySourceName": "Charlotte original condo walkway",
-      "unitySourceHierarchy": [
-        "Charlotte original condo walkway"
-      ],
-      "category": "Venue scenery",
-      "castsShadow": false,
-      "materials": [
-        "Charlotte original condo walkway concrete"
-      ],
-      "triangles": 262,
-      "useAuthoredMaterialSlots": true
-    },
-    {
-      "name": "Charlotte infield asphalt",
-      "unitySourceName": "Charlotte infield asphalt",
-      "unitySourceHierarchy": [
-        "Charlotte infield asphalt"
-      ],
-      "category": "Access and infield pavement",
-      "castsShadow": false,
-      "materials": [
-        "Racing surface"
-      ],
-      "triangles": 97892,
       "useAuthoredMaterialSlots": true
     },
     {
@@ -9783,6 +14700,317 @@
         "Infield perimeter wall Charlotte Turn 4 extension"
       ],
       "triangles": 1668,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road",
+      "unitySourceName": "Pit road",
+      "unitySourceHierarchy": [
+        "Pit road"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2053,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance",
+      "unitySourceName": "Pit entrance",
+      "unitySourceHierarchy": [
+        "Pit entrance"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 436,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit",
+      "unitySourceName": "Pit exit",
+      "unitySourceHierarchy": [
+        "Pit exit"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 921,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte infield concrete pad",
+      "unitySourceName": "Charlotte infield concrete pad",
+      "unitySourceHierarchy": [
+        "Charlotte infield concrete pad"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte paddock concrete"
+      ],
+      "triangles": 35970,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte infield asphalt",
+      "unitySourceName": "Charlotte infield asphalt",
+      "unitySourceHierarchy": [
+        "Charlotte infield asphalt"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 97892,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte grandstand walkway",
+      "unitySourceName": "Charlotte grandstand walkway",
+      "unitySourceHierarchy": [
+        "Charlotte grandstand walkway"
+      ],
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte walkway concrete"
+      ],
+      "triangles": 3058,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte original condo walkway",
+      "unitySourceName": "Charlotte original condo walkway",
+      "unitySourceHierarchy": [
+        "Charlotte original condo walkway"
+      ],
+      "category": "Venue scenery",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte original condo walkway concrete"
+      ],
+      "triangles": 262,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte grandstand foundation",
+      "unitySourceName": "Charlotte grandstand foundation",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte grandstand foundation"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte grandstand foundation concrete"
+      ],
+      "triangles": 9690,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte grandstand treads",
+      "unitySourceName": "Charlotte grandstand treads",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte grandstand treads"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte grandstand terrace concrete",
+        "Charlotte grandstand foundation concrete"
+      ],
+      "triangles": 210082,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte grandstand benches",
+      "unitySourceName": "Charlotte grandstand benches",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte grandstand benches"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte grandstand bench supports",
+        "Charlotte grandstand blue benches",
+        "Charlotte grandstand aluminum benches",
+        "Charlotte grandstand red benches"
+      ],
+      "triangles": 166528,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte grandstand aisle steps",
+      "unitySourceName": "Charlotte grandstand aisle steps",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte grandstand aisle steps"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte grandstand terrace concrete",
+        "Charlotte grandstand foundation concrete",
+        "Charlotte grandstand stair nosings"
+      ],
+      "triangles": 41788,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte grandstand rear access stairs",
+      "unitySourceName": "Charlotte grandstand rear access stairs",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte grandstand rear access stairs"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte grandstand terrace concrete",
+        "Charlotte grandstand foundation concrete",
+        "Charlotte grandstand bench supports"
+      ],
+      "triangles": 656,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte original condo seating terrace",
+      "unitySourceName": "Charlotte original condo seating terrace",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte original condo seating terrace"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte terrace concrete slabs and equipment",
+        "Charlotte terrace podium and storage wall",
+        "Charlotte terrace window mullions",
+        "Charlotte terrace window surrounds and railings"
+      ],
+      "triangles": 34282,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte continuous press box",
+      "unitySourceName": "Charlotte continuous press box",
+      "unitySourceHierarchy": [
+        "Charlotte Frontstretch Grandstands",
+        "Charlotte continuous press box"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte press facade panels",
+        "Charlotte press window mullions",
+        "Charlotte press window surrounds and railings",
+        "Charlotte press coping and fascia",
+        "Charlotte press glazing",
+        "Charlotte press flat roof"
+      ],
+      "triangles": 29698,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Smith Tower",
+      "unitySourceName": "Smith Tower",
+      "unitySourceHierarchy": [
+        "Charlotte spectator buildings",
+        "Smith Tower"
+      ],
+      "category": "Buildings",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte smith facade panels",
+        "Charlotte smith concrete slabs and equipment",
+        "Charlotte smith podium and storage wall",
+        "Charlotte smith service doors",
+        "Charlotte smith window mullions",
+        "Charlotte smith window surrounds and railings",
+        "Charlotte smith coping and fascia",
+        "Charlotte smith glazing",
+        "Charlotte smith flat roof"
+      ],
+      "triangles": 13456,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Ford Upper Terrace / Club Deck",
+      "unitySourceName": "Ford Upper Terrace / Club Deck",
+      "unitySourceHierarchy": [
+        "Charlotte spectator buildings",
+        "Ford Upper Terrace / Club Deck"
+      ],
+      "category": "Buildings",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte ford facade panels",
+        "Charlotte ford concrete slabs and equipment",
+        "Charlotte ford podium and storage wall",
+        "Charlotte ford service doors",
+        "Charlotte ford window mullions",
+        "Charlotte ford window surrounds and railings",
+        "Charlotte ford coping and fascia",
+        "Charlotte ford glazing",
+        "Charlotte ford flat roof"
+      ],
+      "triangles": 20422,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "First Turn Condominiums (1984)",
+      "unitySourceName": "First Turn Condominiums (1984)",
+      "unitySourceHierarchy": [
+        "Charlotte spectator buildings",
+        "First Turn Condominiums (1984)"
+      ],
+      "category": "Buildings",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte condo1984 facade panels",
+        "Charlotte condo1984 concrete slabs and equipment",
+        "Charlotte condo1984 podium and storage wall",
+        "Charlotte condo1984 service doors",
+        "Charlotte condo1984 window mullions",
+        "Charlotte condo1984 window surrounds and railings",
+        "Charlotte condo1984 coping and fascia",
+        "Charlotte condo1984 glazing",
+        "Charlotte condo1984 flat roof"
+      ],
+      "triangles": 12655,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "First Turn Towers (1991)",
+      "unitySourceName": "First Turn Towers (1991)",
+      "unitySourceHierarchy": [
+        "Charlotte spectator buildings",
+        "First Turn Towers (1991)"
+      ],
+      "category": "Buildings",
+      "castsShadow": true,
+      "materials": [
+        "Charlotte condo1991 facade panels",
+        "Charlotte condo1991 concrete slabs and equipment",
+        "Charlotte condo1991 podium and storage wall",
+        "Charlotte condo1991 service doors",
+        "Charlotte condo1991 window mullions",
+        "Charlotte condo1991 window surrounds and railings",
+        "Charlotte condo1991 coping and fascia",
+        "Charlotte condo1991 glazing",
+        "Charlotte condo1991 flat roof"
+      ],
+      "triangles": 11656,
       "useAuthoredMaterialSlots": true
     },
     {
@@ -10127,7 +15355,455 @@
       ],
       "triangles": 738209,
       "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start and finish apron continuation",
+      "unitySourceName": "Start and finish apron continuation",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Start and finish apron continuation"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 8,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start and finish pit road continuation",
+      "unitySourceName": "Start and finish pit road continuation",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Start and finish pit road continuation"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 32,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte choose cone outline",
+      "unitySourceName": "Charlotte choose cone outline",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Charlotte choose cone outline"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte choose cone outline paint"
+      ],
+      "triangles": 114,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte choose cone orange",
+      "unitySourceName": "Charlotte choose cone orange",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Charlotte choose cone orange"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte choose cone orange paint"
+      ],
+      "triangles": 86,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte pit timing section lines",
+      "unitySourceName": "Charlotte pit timing section lines",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Charlotte pit timing section lines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte pit marking white"
+      ],
+      "triangles": 418,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte pit travel lane divider dashes",
+      "unitySourceName": "Charlotte pit travel lane divider dashes",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Charlotte pit travel lane divider dashes"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte pit marking white"
+      ],
+      "triangles": 953,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte pit entrance yellow edge lines",
+      "unitySourceName": "Charlotte pit entrance yellow edge lines",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Charlotte pit entrance yellow edge lines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte pit marking yellow"
+      ],
+      "triangles": 561,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Charlotte pit exit yellow edge lines",
+      "unitySourceName": "Charlotte pit exit yellow edge lines",
+      "unitySourceHierarchy": [
+        "Race markings",
+        "Charlotte pit exit yellow edge lines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Charlotte pit marking yellow"
+      ],
+      "triangles": 1573,
+      "useAuthoredMaterialSlots": true
     }
   ],
-  "duplicateTrianglesRemoved": {}
+  "duplicateTrianglesRemoved": {},
+  "detailProps": {
+    "models": "Startup/CharlottePrototypeBillboardModels",
+    "placements": "Startup/CharlottePrototypeBillboardPlacements"
+  },
+  "pitWork": [
+    {
+      "index": 1,
+      "poleX": -240.17692087142095,
+      "poleY": 19.467559814453125,
+      "poleZ": -98.92379639733034,
+      "stallY": 19.52627227783203,
+      "heightOffset": 0.5602973580400831
+    },
+    {
+      "index": 2,
+      "poleX": -227.93391744909204,
+      "poleY": 19.411407470703125,
+      "poleZ": -99.5661363140492,
+      "stallY": 19.35941551208496,
+      "heightOffset": 0.8167662604829375
+    },
+    {
+      "index": 3,
+      "poleX": -216.8151284852065,
+      "poleY": 19.64739990234375,
+      "poleZ": -100.14949333280582,
+      "stallY": 19.368090133666993,
+      "heightOffset": 0.34039191077624453
+    },
+    {
+      "index": 4,
+      "poleX": -205.69633832376874,
+      "poleY": 19.675079345703125,
+      "poleZ": -100.73285041439306,
+      "stallY": 19.39391372680664,
+      "heightOffset": 0.5762179104126455
+    },
+    {
+      "index": 5,
+      "poleX": -194.57754816233103,
+      "poleY": 19.70770263671875,
+      "poleZ": -101.31620749598031,
+      "stallY": 19.42591522216797,
+      "heightOffset": 0.0412196774597654
+    },
+    {
+      "index": 6,
+      "poleX": -183.4587584000774,
+      "poleY": 19.502822875976562,
+      "poleZ": -101.899564556624,
+      "stallY": 19.46373603820801,
+      "heightOffset": 0.6577599370945858
+    },
+    {
+      "index": 7,
+      "poleX": -172.33995461847388,
+      "poleY": 19.556259155273438,
+      "poleZ": -102.48292235280519,
+      "stallY": 19.50702522277832,
+      "heightOffset": 0.0781706378443929
+    },
+    {
+      "index": 8,
+      "poleX": -161.22116365866808,
+      "poleY": 19.621719360351562,
+      "poleZ": -103.06627947627952,
+      "stallY": 19.555372695922852,
+      "heightOffset": 0.7792253946778612
+    },
+    {
+      "index": 9,
+      "poleX": -150.10237429559842,
+      "poleY": 19.743606567382812,
+      "poleZ": -103.64963651597968,
+      "stallY": 19.608402709960938,
+      "heightOffset": 0.7917911187067778
+    },
+    {
+      "index": 10,
+      "poleX": -138.98358453334475,
+      "poleY": 19.855789184570312,
+      "poleZ": -104.23299357662339,
+      "stallY": 19.66574905395508,
+      "heightOffset": 0.5106137524475621
+    },
+    {
+      "index": 11,
+      "poleX": -127.8647799533732,
+      "poleY": 19.871688842773438,
+      "poleZ": -104.81635141469165,
+      "stallY": 19.727037887573243,
+      "heightOffset": 0.7245692309762571
+    },
+    {
+      "index": 12,
+      "poleX": -116.74599740038647,
+      "poleY": 19.859970092773438,
+      "poleZ": -105.39970809709484,
+      "stallY": 19.7918953704834,
+      "heightOffset": 0.41051616267398555
+    },
+    {
+      "index": 13,
+      "poleX": -105.62720042886586,
+      "poleY": 19.875518798828125,
+      "poleZ": -105.98306553597907,
+      "stallY": 19.85995147705078,
+      "heightOffset": 0.7005821476446822
+    },
+    {
+      "index": 14,
+      "poleX": -94.50840305816122,
+      "poleY": 19.954055786132812,
+      "poleZ": -106.56642299580682,
+      "stallY": 19.93083236694336,
+      "heightOffset": 0.07958807798799204
+    },
+    {
+      "index": 15,
+      "poleX": -83.38961369509161,
+      "poleY": 20.028671264648438,
+      "poleZ": -107.14978003550698,
+      "stallY": 20.004171829223633,
+      "heightOffset": 0.6275199821446581
+    },
+    {
+      "index": 16,
+      "poleX": -72.27082353365388,
+      "poleY": 20.145950317382812,
+      "poleZ": -107.73313711709422,
+      "stallY": 20.079592208862305,
+      "heightOffset": 0.3643570557983264
+    },
+    {
+      "index": 17,
+      "poleX": -61.15202275790778,
+      "poleY": 20.216705322265625,
+      "poleZ": -108.31649475557046,
+      "stallY": 20.15672348022461,
+      "heightOffset": 0.5784837682480961
+    },
+    {
+      "index": 18,
+      "poleX": -50.033229191428624,
+      "poleY": 20.265029907226562,
+      "poleZ": -108.89985201580619,
+      "stallY": 20.23519561767578,
+      "heightOffset": 0.1644491184303946
+    },
+    {
+      "index": 19,
+      "poleX": -38.914446638441895,
+      "poleY": 20.336990356445312,
+      "poleZ": -109.48320869820938,
+      "stallY": 20.314636688232422,
+      "heightOffset": 0.16016058027985908
+    },
+    {
+      "index": 20,
+      "poleX": -27.795655373259535,
+      "poleY": 20.414886474609375,
+      "poleZ": -110.06656583770555,
+      "stallY": 20.394670944213868,
+      "heightOffset": 0.2387090268681844
+    },
+    {
+      "index": 21,
+      "poleX": -16.676852296216637,
+      "poleY": 20.499267578125,
+      "poleZ": -110.64992359692135,
+      "stallY": 20.474918823242188,
+      "heightOffset": 0.1378599413564069
+    },
+    {
+      "index": 22,
+      "poleX": -5.558066261844338,
+      "poleY": 20.57989501953125,
+      "poleZ": -111.2332804619785,
+      "stallY": 20.555016021728516,
+      "heightOffset": 0.26863942916955386
+    },
+    {
+      "index": 23,
+      "poleX": 5.560725326177946,
+      "poleY": 20.674407958984375,
+      "poleZ": -111.81663761841274,
+      "stallY": 20.634584884643555,
+      "heightOffset": 0.7586395664275937
+    },
+    {
+      "index": 24,
+      "poleX": 16.67952610192404,
+      "poleY": 20.735748291015625,
+      "poleZ": -112.39999525688899,
+      "stallY": 20.713257293701172,
+      "heightOffset": 0.33278588062685377
+    },
+    {
+      "index": 25,
+      "poleX": 27.79831586417771,
+      "poleY": 20.811859130859375,
+      "poleZ": -112.98335231753269,
+      "stallY": 20.790659408569336,
+      "heightOffset": 0.33371132912186174
+    },
+    {
+      "index": 26,
+      "poleX": 38.91710712936006,
+      "poleY": 20.885116577148438,
+      "poleZ": -113.56670945702886,
+      "stallY": 20.86641929626465,
+      "heightOffset": 0.2009469460194193
+    },
+    {
+      "index": 27,
+      "poleX": 50.035897290797784,
+      "poleY": 20.945083618164062,
+      "poleZ": -114.1500665386161,
+      "stallY": 20.940168838500977,
+      "heightOffset": 0.662202758314892
+    },
+    {
+      "index": 28,
+      "poleX": 61.154694262318394,
+      "poleY": 21.000473022460938,
+      "poleZ": -114.73342397750032,
+      "stallY": 21.011530380249024,
+      "heightOffset": 0.369884150453487
+    },
+    {
+      "index": 29,
+      "poleX": 72.27348782879754,
+      "poleY": 21.060928344726562,
+      "poleZ": -115.31678123773605,
+      "stallY": 21.080135803222657,
+      "heightOffset": 0.7364076657831606
+    },
+    {
+      "index": 30,
+      "poleX": 83.39227799023526,
+      "poleY": 21.124786376953125,
+      "poleZ": -115.9001383193233,
+      "stallY": 21.14560745239258,
+      "heightOffset": 0.6328717682596386
+    },
+    {
+      "index": 31,
+      "poleX": 94.51107576012397,
+      "poleY": 21.168380737304688,
+      "poleZ": -116.4834958000946,
+      "stallY": 21.207550506591797,
+      "heightOffset": 0.4628457613856958
+    },
+    {
+      "index": 32,
+      "poleX": 105.62986512319358,
+      "poleY": 21.233474731445312,
+      "poleZ": -117.06685283979476,
+      "stallY": 21.265614013671875,
+      "heightOffset": 0.7366761738485347
+    },
+    {
+      "index": 33,
+      "poleX": 116.74865408707913,
+      "poleY": 21.310775756835938,
+      "poleZ": -117.65020985855138,
+      "stallY": 21.319427947998047,
+      "heightOffset": 0.5430314785368062
+    },
+    {
+      "index": 34,
+      "poleX": 127.86745946541883,
+      "poleY": 21.35650634765625,
+      "poleZ": -118.23356773850674,
+      "stallY": 21.36861846923828,
+      "heightOffset": 0.8266343550527255
+    },
+    {
+      "index": 35,
+      "poleX": 138.98624962685656,
+      "poleY": 21.412704467773438,
+      "poleZ": -118.81692482009397,
+      "stallY": 21.412817459106446,
+      "heightOffset": 0.3441638862802612
+    },
+    {
+      "index": 36,
+      "poleX": 150.10503859074214,
+      "poleY": 21.46600341796875,
+      "poleZ": -119.40028183885059,
+      "stallY": 21.451649169921875,
+      "heightOffset": 0.08767359428453327
+    },
+    {
+      "index": 37,
+      "poleX": 161.2238279538117,
+      "poleY": 21.508575439453125,
+      "poleZ": -119.98363887855075,
+      "stallY": 21.484743576049805,
+      "heightOffset": 0.6596531472198546
+    },
+    {
+      "index": 38,
+      "poleX": 172.34263333215142,
+      "poleY": 21.562896728515625,
+      "poleZ": -120.56699675850611,
+      "stallY": 21.511726837158204,
+      "heightOffset": 0.18788431348297238
+    },
+    {
+      "index": 39,
+      "poleX": 183.46142349358914,
+      "poleY": 21.606124877929688,
+      "poleZ": -121.15035384009335,
+      "stallY": 21.53223274230957,
+      "heightOffset": 0.38863712640376935
+    },
+    {
+      "index": 40,
+      "poleX": 196.92643007728964,
+      "poleY": 21.578048706054688,
+      "poleZ": -121.85680722487464,
+      "stallY": 21.54588363647461,
+      "heightOffset": 0.6594240584205071
+    }
+  ],
+  "spectators": "Startup/CharlottePrototypeSpectators",
+  "woodland": "Startup/CharlottePrototypeWoodland"
 }

@@ -8,6 +8,7 @@ public sealed partial class TrackPreview
     private sealed class DaytonaDetailSite
     {
         public float x, y, z, heading;
+        public Vector3 up;
         public int campRow;
     }
 
@@ -306,13 +307,29 @@ public sealed partial class TrackPreview
         return Quaternion.LookRotation(forward, Vector3.Cross(forward, right));
     }
 
-    private void AddOvalSupportHaulers(DaytonaDetailSite[] sites, string venue)
+    private void AddCharlotteSupportHaulers(string seriesId)
+    {
+        const string venue = "Charlotte GIS prototype";
+        if (transform.Find(venue + " series and supplier transporters") != null)
+            return;
+        var data = Resources.Load<TextAsset>("Startup/CharlottePrototypeSupportHaulers");
+        if (data == null)
+            return;
+
+        var layout = JsonUtility.FromJson<DaytonaDetailLayout>(data.text);
+        AddOvalSupportHaulers(layout?.support, venue, seriesId);
+    }
+
+    private void AddOvalSupportHaulers(DaytonaDetailSite[] sites, string venue, string seriesId = null)
     {
         var model = Resources.Load<GameObject>("Startup/RaceHauler");
         if (model == null || sites == null)
             return;
         var parent = CreateObject(venue + " series and supplier transporters", transform).transform;
-        var seriesLogo = Resources.Load<Texture2D>("SeriesBranding/nascar-cup/logo");
+        if (string.IsNullOrWhiteSpace(seriesId))
+            seriesId = "nascar-cup";
+        var seriesLogo = Resources.Load<Texture2D>($"SeriesBranding/{seriesId}/logo")
+            ?? Resources.Load<Texture2D>("SeriesBranding/nascar-cup/logo");
         var wheelsBrand = SponsorBrandCatalog.Find("sunspoke-wheels");
         var fuelBrand = SponsorBrandCatalog.Find("cedar-crest-fuel");
         for (int index = 0; index < sites.Length; index++)
@@ -333,6 +350,13 @@ public sealed partial class TrackPreview
             Bounds tires = HaulerBounds(wheels, vehicle);
             float turn = HaulerBounds(tractor, vehicle).center.z > deck.center.z ? 0f : 180f;
             var q = Quaternion.Euler(0f, site.heading + turn, 0f);
+            if (site.up.y > .5f)
+            {
+                // Keep the saved plan heading while seating the tires on the baked crossfall.
+                var forward = q * Vector3.forward;
+                forward.y = -Vector3.Dot(forward, site.up) / site.up.y;
+                q = Quaternion.LookRotation(forward, site.up);
+            }
             var p = customLayout.ToTrackSpace(new Vector3(site.x, site.y, site.z));
             var offset = new Vector3(bounds.center.x, tires.min.y, bounds.center.z);
             vehicle.SetLocalPositionAndRotation(p - q * offset, q);
