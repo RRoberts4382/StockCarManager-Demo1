@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10f33fb9ee164363b162859f9208e26b, type: 3}
+  m_Name: TeamHaulerLibrary
+  m_EditorClassIdentifier: 
+  tractors:
+  - {fileID: 1032649507581646917, guid: 87fcde4dd7695464b810d827e189d1fe, type: 3}
+  - {fileID: 8509943111124694605, guid: e0e59884926e2b64f8a16da74cf38afb, type: 3}
+  - {fileID: 4095063717327609842, guid: e25ae207097c2f94fb9e92f9c26dac39, type: 3}

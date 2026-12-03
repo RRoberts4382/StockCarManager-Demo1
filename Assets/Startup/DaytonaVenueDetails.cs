@@ -10,6 +10,7 @@ public sealed partial class TrackPreview
         public float x, y, z, heading;
         public Vector3 up;
         public int campRow;
+        public bool liftRaised;
     }
 
     [Serializable]
@@ -55,6 +56,9 @@ public sealed partial class TrackPreview
         var random = new System.Random(seed);
         var rvSite = new IowaVehicleSite(transform);
         var vehicles = new Dictionary<Vector2Int, IowaRvMesh>();
+        bool closeRvDetail = UsesKansasGisPrototype;
+        // The two near-model pools independently remove ranges from their own far meshes.
+        var campers = closeRvDetail ? new Dictionary<Vector2Int, IowaRvMesh>() : vehicles;
         var camp = new Dictionary<Vector2Int, IowaRvMesh>();
         Color32[] colors =
         {
@@ -81,13 +85,16 @@ public sealed partial class TrackPreview
                 attachBanner = (site, rearPanel) =>
                     AddTrackFacingRvBanner(venue, site, rearPanel, rosterSeed);
             }
-            Batch(vehicles, p).AddRv(rvSite, p, LevelHeading(ground, p, q, 4f, 1f), 0f,
+            Batch(campers, p).AddRv(rvSite, p, LevelHeading(ground, p, q, 4f, 1f), 0f,
                 i % 3 != 0 || row > 1 ? null : (site, roof, length) => RoofDeck(site, roof, length, i),
-                attachBanner);
+                attachBanner, closeDetail: closeRvDetail);
         });
         ForEach(layout.carts, (p, q, i) => Batch(vehicles, p).AddGolfCart(p, q, random.Next(8)));
         foreach (var (tile, mesh) in vehicles)
             AddIowaVehicleMesh($"{venue} parked vehicles {tile.x}, {tile.y}", mesh, surfaces);
+        if (closeRvDetail)
+            foreach (var (tile, mesh) in campers)
+                AddIowaVehicleMesh($"{venue} parked RVs {tile.x}, {tile.y}", mesh, surfaces);
         AddDaytonaCartTraffic(layout.cartRoutes, surfaces, venue);
         if (definition.id == DaytonaTrackId)
             AddDaytonaResponseParking(layout.responseParking);
@@ -214,10 +221,10 @@ public sealed partial class TrackPreview
                 new Vector3(2.08f, .18f, 2.1f), surfaces[10]);
             platform.transform.localRotation = q;
             var standing = deck + q * new Vector3(.46f, .09f, -.15f);
-            QueueIowaStandingFan(standing, q * Vector3.back, seed + 230000 + i);
+            QueueIowaStandingFan(standing, q * Vector3.back, seed + 230000 + i, rooftop: closeRvDetail);
             Vector3 chair = deck + q * new Vector3(-.47f, .09f, -.12f);
             Batch(camp, deck).AddLawnChair(chair, q * Quaternion.Euler(0f, 180f, 0f), 4 + i % 4);
-            QueueIowaStandingFan(chair, q * Vector3.back, seed + 240000 + i, seatHeight: .44f);
+            QueueIowaStandingFan(chair, q * Vector3.back, seed + 240000 + i, seatHeight: .44f, rooftop: closeRvDetail);
 
             var pole = Box(venue + " RV team flag mast", transform, deck + q * new Vector3(.88f, .86f, .69f),
                 new Vector3(.035f, 1.55f, .035f), surfaces[10]);

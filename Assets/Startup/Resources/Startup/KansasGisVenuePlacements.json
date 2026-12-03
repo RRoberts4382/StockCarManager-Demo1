@@ -5,280 +5,320 @@
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -274.593,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -269.343,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -264.093,
       "y": 0.02,
-      "z": -38.0,
+      "z": -37.1,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": true
     },
     {
       "x": -258.843,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -253.593,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -248.343,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -243.093,
       "y": 0.02,
-      "z": -38.0,
+      "z": -37.1,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": true
     },
     {
       "x": -237.843,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -232.593,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -227.343,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -222.093,
       "y": 0.02,
-      "z": -38.0,
+      "z": -37.1,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": true
     },
     {
       "x": -216.843,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -211.593,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -206.343,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -201.093,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -195.843,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": -190.593,
       "y": 0.02,
       "z": -38.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 131.396,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 136.646,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 141.896,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 147.146,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": true
     },
     {
       "x": 152.396,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 157.646,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 162.896,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 168.146,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 173.396,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": true
     },
     {
       "x": 178.646,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 183.896,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 189.146,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 194.396,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 199.646,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 204.896,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 210.146,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": true
     },
     {
       "x": 215.396,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 220.646,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 225.896,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 231.146,
       "y": 0.02,
       "z": -22.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 131.396,
       "y": 0.02,
       "z": 21.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     },
     {
       "x": 136.646,
       "y": 0.02,
       "z": 21.0,
       "heading": 0,
-      "campRow": 0
+      "campRow": 0,
+      "liftRaised": false
     }
   ],
   "support": [

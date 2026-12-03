@@ -2567,6 +2567,54 @@
       ],
       "triangles": 2752,
       "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas north hauler apron extension asphalt",
+      "unitySourceName": "Kansas north hauler apron extension asphalt",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 6,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas north hauler travel lane asphalt",
+      "unitySourceName": "Kansas north hauler travel lane asphalt",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas south hauler apron extension asphalt",
+      "unitySourceName": "Kansas south hauler apron extension asphalt",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 19,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Kansas south hauler travel lane asphalt",
+      "unitySourceName": "Kansas south hauler travel lane asphalt",
+      "unitySourceHierarchy": [],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 81,
+      "useAuthoredMaterialSlots": true
     }
   ],
   "duplicateTrianglesRemoved": {},

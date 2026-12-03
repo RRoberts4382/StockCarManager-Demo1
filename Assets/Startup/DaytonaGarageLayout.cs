@@ -31,6 +31,7 @@ public sealed partial class TrackPreview
         public int doorIndex;
         public Vector2 center;
         public float headingDegrees;
+        public bool liftRaised;
     }
 
     private void AddDaytonaGarages(IndianapolisTerrainGrid terrain)

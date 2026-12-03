@@ -6,12 +6,14 @@ using UnityEngine.Rendering;
 public sealed partial class TrackPreview
 {
     private const float IowaFanAnimationInterval = 1f / 15f;
+    private const int IowaCloseFanBudget = 56;
     private List<IowaFanRequest> iowaFanRequests;
     private List<IowaFanBatch> iowaWalkingFans;
     private float iowaFanElapsed;
+    private int iowaCloseFanCount;
 
     private void QueueIowaStandingFan(Vector3 position, Vector3 facing, int seed, int teamIndex = -1,
-        float seatHeight = 0f)
+        float seatHeight = 0f, bool rooftop = false)
     {
         if ((soloTestSession && IsInfieldPosition(position)) ||
             (UsesWatkinsGlenGeometry && WatkinsBetweenPitExitAndTrack(position)))
@@ -20,7 +22,8 @@ public sealed partial class TrackPreview
         if (facing.sqrMagnitude < .001f)
             facing = Vector3.forward;
         iowaFanRequests ??= new List<IowaFanRequest>();
-        iowaFanRequests.Add(new IowaFanRequest(position, position, facing, seed, teamIndex, false, seatHeight: seatHeight));
+        iowaFanRequests.Add(new IowaFanRequest(position, position, facing, seed, teamIndex, false,
+            seatHeight: seatHeight, rooftop: rooftop));
     }
 
     private void QueueIowaWalkingFan(Vector3 start, Vector3 end, int seed, int teamIndex = -1,
@@ -51,25 +54,29 @@ public sealed partial class TrackPreview
 
     private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa", bool compactStanding = false)
     {
+        bool kansas = UsesKansasGisPrototype;
+        bool useCloseDetail = (definition.id == IowaTrackId || kansas) && importedTrackGeometry && !soloTestSession;
+        if (useCloseDetail && grandstandScenery != null &&
+            grandstandScenery.TryGetComponent<GrandstandAttendance>(out var attendance))
+            attendance.DetailedSpectatorCamera = raceCamera;
         if (iowaFanRequests == null || iowaFanRequests.Count == 0)
             return;
 
         const float tileSize = 55f;
         var palette = new IowaFanPalette();
         var tiles = new Dictionary<(int X, int Z, bool Walking), IowaFanBatch>();
+        var standingModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(false) : Array.Empty<GameObject>();
+        var seatedModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
+        // Keep Kansas's earlier grandstand batches from taking the infield's near-detail allowance.
+        int budget = kansas
+            ? crowdParent == null ? IowaCloseFanBudget : 16
+            : IowaCloseFanBudget - iowaCloseFanCount;
+        var closeFanIndices = SelectIowaCloseFans(standingModels.Length > 0, seatedModels.Length > 0, budget);
+        var closeFans = new List<(IowaFanRequest Fan, IowaFanBatch Original)>();
         int walkingTileCount = 0;
-        foreach (var fan in iowaFanRequests)
+        for (int index = 0; index < iowaFanRequests.Count; index++)
         {
-            Vector3 middle = (fan.Start + fan.End) * .5f;
-            var key = (Mathf.FloorToInt(middle.x / tileSize), Mathf.FloorToInt(middle.z / tileSize), fan.Walking);
-            if (!tiles.TryGetValue(key, out var batch))
-            {
-                batch = new IowaFanBatch(palette, fan.Walking, compactStanding && !fan.Walking);
-                tiles.Add(key, batch);
-                if (fan.Walking)
-                    walkingTileCount++;
-            }
-
+            var fan = iowaFanRequests[index];
             var random = new System.Random(fan.Seed);
             int team = fan.Team >= 0 ? fan.Team : random.NextDouble() < .57 ? random.Next(renderedCarPaint.Length) : -1;
             Color32 shirt, trim;
@@ -82,6 +89,24 @@ public sealed partial class TrackPreview
             {
                 shirt = IowaFanBatch.CasualShirts[random.Next(IowaFanBatch.CasualShirts.Length)];
                 trim = IowaFanBatch.CasualShirts[random.Next(IowaFanBatch.CasualShirts.Length)];
+            }
+
+            if (closeFanIndices.Contains(index))
+            {
+                var original = new IowaFanBatch(palette, false, compactStanding);
+                original.Add(fan, random, shirt, trim);
+                closeFans.Add((fan, original));
+                continue;
+            }
+
+            Vector3 middle = (fan.Start + fan.End) * .5f;
+            var key = (Mathf.FloorToInt(middle.x / tileSize), Mathf.FloorToInt(middle.z / tileSize), fan.Walking);
+            if (!tiles.TryGetValue(key, out var batch))
+            {
+                batch = new IowaFanBatch(palette, fan.Walking, compactStanding && !fan.Walking);
+                tiles.Add(key, batch);
+                if (fan.Walking)
+                    walkingTileCount++;
             }
             batch.Add(fan, random, shirt, trim);
         }
@@ -99,15 +124,7 @@ public sealed partial class TrackPreview
         foreach (var pair in tiles)
         {
             string group = pair.Key.Walking ? $"{venue} walking fans" : $"{venue} standing fans";
-            string name = $"{group} {pair.Key.X}, {pair.Key.Z}";
-            Mesh mesh = pair.Value.Build(name);
-            roadMeshes.Add(mesh);
-            var item = CreateObject(name, parent);
-            item.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = item.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = paint;
-            renderer.renderingLayerMask = BristolLightingLayer;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            AddFanMesh(pair.Value, $"{group} {pair.Key.X}, {pair.Key.Z}");
             if (pair.Key.Walking)
             {
                 iowaWalkingFans ??= new List<IowaFanBatch>();
@@ -116,6 +133,83 @@ public sealed partial class TrackPreview
                     (walkingTileIndex++ + .5f) / walkingTileCount;
                 iowaWalkingFans.Add(pair.Value);
             }
+        }
+
+        if (closeFans.Count > 0)
+        {
+            var detail = parent.gameObject.AddComponent<IowaSpectatorDetail>();
+            detail.Initialize(raceCamera);
+            foreach (var closeFan in closeFans)
+            {
+                IowaFanRequest fan = closeFan.Fan;
+                GameObject original = AddFanMesh(closeFan.Original, $"{(kansas ? "Kansas" : "Iowa")} original close spectator");
+                var models = fan.SeatHeight > 0f ? seatedModels : standingModels;
+                if (detail.TryAdd(models, unchecked((uint)fan.Seed), original, fan.Start, fan.Facing, fan.SeatHeight))
+                    iowaCloseFanCount++;
+            }
+            detail.UpdateForCamera();
+        }
+
+        GameObject AddFanMesh(IowaFanBatch batch, string name)
+        {
+            Mesh mesh = batch.Build(name);
+            roadMeshes.Add(mesh);
+            var item = CreateObject(name, parent);
+            item.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = item.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = paint;
+            renderer.renderingLayerMask = BristolLightingLayer;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            return item;
+        }
+    }
+
+    private HashSet<int> SelectIowaCloseFans(bool standingAvailable, bool seatedAvailable, int budget)
+    {
+        var selected = new HashSet<int>();
+        if (budget <= 0 || (!standingAvailable && !seatedAvailable))
+            return selected;
+
+        const float selectionCell = 35f;
+        const int maximumPerCell = 4;
+        var candidates = new List<(int Index, float Clearance)>();
+        for (int i = 0; i < iowaFanRequests.Count; i++)
+        {
+            var fan = iowaFanRequests[i];
+            if (fan.Walking || !(fan.SeatHeight > 0f ? seatedAvailable : standingAvailable))
+                continue;
+            float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, fan.Start);
+            Vector3 offset = fan.Start - TrackPoint(station, 0f, out _, out _);
+            offset.y = 0f;
+            candidates.Add((i, offset.sqrMagnitude));
+        }
+        candidates.Sort((a, b) => a.Clearance != b.Clearance
+            ? a.Clearance.CompareTo(b.Clearance) : a.Index.CompareTo(b.Index));
+
+        var cellCounts = new Dictionary<(int X, int Z), int>();
+        int rooftopBudget = Mathf.Min(16, budget);
+        foreach (var candidate in candidates)
+        {
+            if (selected.Count == rooftopBudget)
+                break;
+            if (iowaFanRequests[candidate.Index].Rooftop)
+                Select(candidate.Index);
+        }
+        foreach (var candidate in candidates)
+        {
+            if (selected.Count == budget)
+                break;
+            Select(candidate.Index);
+        }
+        return selected;
+
+        void Select(int index)
+        {
+            Vector3 point = iowaFanRequests[index].Start;
+            var cell = (Mathf.FloorToInt(point.x / selectionCell), Mathf.FloorToInt(point.z / selectionCell));
+            cellCounts.TryGetValue(cell, out int count);
+            if (count < maximumPerCell && selected.Add(index))
+                cellCounts[cell] = count + 1;
         }
     }
 
@@ -140,14 +234,15 @@ public sealed partial class TrackPreview
     {
         internal readonly Vector3 Start, End, Facing;
         internal readonly int Seed, Team;
-        internal readonly bool Walking;
+        internal readonly bool Walking, Rooftop;
         internal readonly float SeatHeight;
         internal readonly float[] GroundHeights;
 
         internal IowaFanRequest(Vector3 start, Vector3 end, Vector3 facing, int seed, int team, bool walking,
-            float[] groundHeights = null, float seatHeight = 0f)
+            float[] groundHeights = null, float seatHeight = 0f, bool rooftop = false)
         {
             SeatHeight = seatHeight;
+            Rooftop = rooftop;
             Start = start;
             End = end;
             Facing = facing;

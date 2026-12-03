@@ -1,8 +1,23 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public sealed partial class TrackPreview
 {
     private const string DoverVenueName = "Dover";
+
+    [Serializable]
+    private sealed class DoverHaulerLayout { public DoverHaulerBay[] bays; }
+
+    [Serializable]
+    private sealed class DoverHaulerBay
+    {
+        public int stall;
+        public float forwardShiftMeters;
+        public float leftShiftMeters;
+        public bool liftRaised;
+    }
     private const float DoverPitCorridorWidth = 47f * 0.3048f;
     private const float DoverPitRearWallDepth = 2.4f * 0.335f;
     // The baked face closely follows the sampled edge. Allow for the measured
@@ -176,8 +191,61 @@ public sealed partial class TrackPreview
             sites[i] = (site.Name, station / lapLength);
         }
 
-        AddVenueHaulers(DoverVenueName);
+        AddDoverTeamHaulers();
         AddAuthoredOvalVenue(DoverVenueName, sites, 36071);
+    }
+
+    private void AddDoverTeamHaulers()
+    {
+        const string stallPrefix = "Dover hauler stall ";
+        const string garagePrefix = "Dover hauler garage bay ";
+        const float seatAboveMarker = .02f;
+        var markers = GetComponentsInChildren<Transform>(true);
+        var stalls = markers.Where(item => item.name.StartsWith(stallPrefix, StringComparison.Ordinal))
+            .ToDictionary(item => item.name.Substring(stallPrefix.Length), StringComparer.Ordinal);
+        var garageBays = markers.Where(item => item.name.StartsWith(garagePrefix, StringComparison.Ordinal))
+            .ToDictionary(item => item.name.Substring(garagePrefix.Length), StringComparer.Ordinal);
+        var asset = Resources.Load<TextAsset>("Startup/DoverTeamHaulerLayout");
+        var layout = asset == null ? null : JsonUtility.FromJson<DoverHaulerLayout>(asset.text);
+        if (layout?.bays == null)
+        {
+            Debug.LogError("Dover's measured team-hauler layout is unavailable.");
+            return;
+        }
+
+        var group = CreateObject("Dover parked haulers", transform).transform;
+        var haulers = new List<Transform>(layout.bays.Length);
+        var guestPaint = new List<(Color32, Color32)>(layout.bays.Length);
+        var random = new System.Random(36);
+        // The fit data alternates folded and raised sites for roster assignment
+        // while retaining the first authored stall for solo testing.
+        foreach (var site in layout.bays)
+        {
+            string slot = site.stall.ToString("00");
+            if (!stalls.TryGetValue(slot, out var stall) || !garageBays.TryGetValue(slot, out var garage))
+            {
+                Debug.LogWarning($"Dover hauler bay {slot} is missing its baked alignment markers.");
+                continue;
+            }
+
+            var center = transform.InverseTransformPoint(stall.position);
+            var garagePoint = transform.InverseTransformPoint(garage.position);
+            var nose = Vector3.ProjectOnPlane(center - garagePoint, Vector3.up).normalized;
+            center += nose * site.forwardShiftMeters + Vector3.Cross(nose, Vector3.up) * site.leftShiftMeters;
+            center.y += seatAboveMarker;
+            var hauler = PlaceTeamHauler(group, site.stall - 1, center, Quaternion.LookRotation(nose), site.liftRaised);
+            if (hauler == null)
+                continue;
+            hauler.name = $"Dover team hauler {slot}";
+            haulers.Add(hauler);
+            guestPaint.Add((RandomHaulerPaint(random), RandomHaulerPaint(random)));
+            if (soloTestSession)
+                break;
+        }
+        foreach (var stall in stalls.Values)
+            HideAuthoredVenueMarker(stall);
+        venueHaulers = haulers.ToArray();
+        venueGuestHaulerPaint = guestPaint.ToArray();
     }
 
     private float DoverPacePitStation(Vector3 position)

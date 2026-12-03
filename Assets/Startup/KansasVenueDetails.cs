@@ -19,7 +19,7 @@ public sealed partial class TrackPreview
             return;
 
         kansasVenuePlacements = JsonUtility.FromJson<DaytonaDetailLayout>(asset.text);
-        if (kansasVenuePlacements?.teamHaulers is not { Length: 40 } haulers)
+        if (kansasVenuePlacements?.teamHaulers is not { Length: 40 })
             throw new InvalidOperationException("Kansas venue details require the forty fitted team bays.");
 
         kansasDetailPaving = new TalladegaPaving();
@@ -40,12 +40,6 @@ public sealed partial class TrackPreview
                 kansasDetailPaving.Add(filter.sharedMesh, transform.worldToLocalMatrix * filter.transform.localToWorldMatrix);
         }
 
-        var bays = Array.ConvertAll(haulers, site => new DaytonaGarageHauler
-        {
-            center = new Vector2(site.x, site.z),
-            headingDegrees = site.heading,
-        });
-        AddOvalGarageHaulers(bays, KansasVenueGrade, "Kansas");
         AddOvalOutdoorDetails(kansasVenuePlacements, KansasVenueGrade, "Kansas", 47047, rearRvBanners: true);
         AddKansasRecoveryStaging();
 

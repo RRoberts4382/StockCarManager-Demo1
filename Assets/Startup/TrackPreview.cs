@@ -684,6 +684,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal bool? PitRoadOpen => stages?.PitOpen;
     private Transform paceCar;
     private GameObject paceLights;
+    private ExorcistPaceCarVisual paceCarVisual;
     private bool raceReleased;
     internal bool AwaitingInitialRaceGreen => raceStart != null && !raceReleased;
 
@@ -965,8 +966,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         groundHeight = Mathf.Min(0f, customLayout?.MinimumElevation ?? 0f);
         bool talladegaPractice = track.id == TalladegaPracticeTrackId && customLayout != null;
         bool usesDaytonaLayout = track.id == DaytonaTrackId && customLayout != null;
-        if (usesDaytonaLayout || talladegaPractice)
-            daytonaGaragePlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
+        teamHaulerPlayerSponsor = SponsorBrandCatalog.Find(sponsorNames is { Length: > 0 } ? sponsorNames[0] : null);
         if (talladegaPractice)
             groundHeight = customLayout.MinimumElevation;
         if (customLayout != null && track.visualCoursePoints?.Length >= 2)
@@ -1197,6 +1197,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddRichmondVenue();
         if (track.id == NorthWilkesboroTrackId && importedTrackGeometry && pitRoute != null)
             AddNorthWilkesboroVenue();
+        AddFittedBakedTeamHaulers();
         // These baked venues supply their own venue details.
         bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue && !usesDaytonaLayout &&
             !UsesTalladegaBakedVenue && aceDetailLayout == null &&
@@ -1249,6 +1250,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         CarDetailIndex = index;
+        paceCarVisual?.SetDetail(index);
         ResetCarLodBudget();
         int maximum = EffectiveMaximumCarLod;
         for (int i = 0; i < cars.Length; i++)
@@ -1426,7 +1428,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
 
         position = MapPoint(paceCar.localPosition);
-        lightsOn = paceLights != null && paceLights.activeInHierarchy;
+        lightsOn = paceCarVisual?.LightsOn ?? (paceLights != null && paceLights.activeInHierarchy);
         return true;
     }
 
@@ -1916,12 +1918,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             UpdateAceStallNumbers();
         }
-        EnsureSoloTeamHauler();
+        if (definition.id != IowaTrackId)
+            EnsureSoloTeamHauler();
         if (definition.id == CharlottePrototypeTrackId && importedTrackGeometry)
             AddCharlotteSupportHaulers(seriesId);
-        if (definition.id == DaytonaTrackId || UsesTalladegaBakedVenue || UsesKansasPitWork)
-            PaintOvalGarageHaulers(simulation, seriesId);
-        else
+        if (!PaintTeamHaulersForSession(simulation, seriesId))
             PaintVenueHaulers(simulation);
         ApplyOvalRvBannerNumbers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
@@ -2037,6 +2038,9 @@ public sealed partial class TrackPreview : MonoBehaviour
         ovalGreenSeconds = 0f;
         if (paceCar != null)
             Destroy(paceCar.gameObject);
+        paceCar = null;
+        paceLights = null;
+        paceCarVisual = null;
         paceWheels = null;
         trackClosedSince = null;
         pausedAt = null;
@@ -2424,6 +2428,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         PresentSessionSkids();
         PositionCars();
         paceWheels?.Present();
+        paceCarVisual?.PresentWheels();
         if (ViewAngle != CameraAngle.Overhead && (ViewAngle != CameraAngle.Player || followedCar != null))
             ApplyCameraPose();
     }
@@ -2653,7 +2658,12 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         paceCar = CreateObject("Pace Car", transform).transform;
         paceWheels = null;
+        paceCarVisual = null;
+        paceLights = null;
         if (usePaceTruck && TryCreatePaceTruck())
+            return;
+        paceCarVisual = ExorcistPaceCarVisual.TryCreate(paceCar, PreviewLayer, CarDetailIndex, definition.name);
+        if (paceCarVisual != null)
             return;
         var body = MakeMaterial(new Color32(237, 239, 244, 255));
         var accent = MakeMaterial(new Color32(22, 69, 132, 255));
@@ -4584,7 +4594,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (!previewCollisionPose && raceStart != null)
         {
-            var pace = stages?.HasPaceCar == true ? stages.PacePosition() : raceStart.PacePosition();
+            bool stagePace = stages?.HasPaceCar == true;
+            var pace = stagePace ? stages.PacePosition() : raceStart.PacePosition();
             if (!PositionRichmondPaceBay(pace))
             {
                 if (pace.OnPitRoad)
@@ -4594,14 +4605,24 @@ public sealed partial class TrackPreview : MonoBehaviour
                 {
                     if (raceReleased)
                         PositionTrackCar(paceCar, pace.Distance,
-                            stages?.HasPaceCar == true ? PacePavedLane(pace.Distance, cautionPaceAvoidanceLane) : 0f);
+                            stagePace ? PacePavedLane(pace.Distance, cautionPaceAvoidanceLane) : 0f);
                     else
                         PositionFormationTrackCar(paceCar, pace.Distance, 0f);
                 }
             }
-            paceWheels?.Sample(paceCar, false);
-            paceLights.SetActive(!RichmondPaceIsParked &&
-                (stages?.HasPaceCar == true ? stages.LightsVisible : raceStart.LightsVisible));
+            if (paceCarVisual != null)
+            {
+                paceCarVisual.SampleWheels(paceCar);
+                bool enabled = stagePace ? stages.PaceLightsEnabled : raceStart.PaceLightsEnabled;
+                float elapsed = stagePace ? stages.PaceLightTime : raceStart.PaceLightTime;
+                paceCarVisual.SetLights(!RichmondPaceIsParked && enabled, elapsed);
+            }
+            else
+            {
+                paceWheels?.Sample(paceCar, false);
+                paceLights.SetActive(!RichmondPaceIsParked &&
+                    (stagePace ? stages.LightsVisible : raceStart.LightsVisible));
+            }
         }
         for (int i = 0; i < cars.Length; i++)
         {
@@ -7703,7 +7724,10 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (definition.id == LasVegasTrackId)
             ApplyLasVegasGrass(venue);
         if (definition.id == DoverTrackId)
+        {
             ApplyDoverTrackFinish(venue);
+            ReplaceDoverPortableToilets(venue);
+        }
         foreach (var child in venue.GetComponentsInChildren<Transform>(true))
             child.gameObject.layer = PreviewLayer;
         if (definition.id == MichiganTrackId)

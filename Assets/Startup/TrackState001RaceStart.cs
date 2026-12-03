@@ -45,7 +45,9 @@ internal sealed class TrackState001RaceStart
     public SessionTrackState State { get; private set; } = SessionTrackState.TrackClosed;
     public int SecondsUntilRelease { get; private set; } = (int)OpeningDelay;
     internal bool OneToGo => State == SessionTrackState.Pacing && paceLead >= lightsOffAt;
-    public bool LightsVisible => paceLead < lightsOffAt && flashTime % 0.5f < 0.25f;
+    internal bool PaceLightsEnabled => paceLead < lightsOffAt;
+    internal float PaceLightTime => flashTime;
+    public bool LightsVisible => PaceLightsEnabled && flashTime % 0.5f < 0.25f;
     internal bool PaceReturning => returningPaceCar != null;
     internal float PacePitEntry => peelOffAt;
     public float TimingStartLine { get; }

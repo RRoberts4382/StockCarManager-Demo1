@@ -32,6 +32,7 @@ public sealed partial class TrackPreview
         AddIowaInfieldGarage();
         AddIowaInfieldBuildings();
         AddIowaTrackVehicles();
+        AddIowaWoodland();
     }
 
     private void AddIowaPressBox()

@@ -148,8 +148,10 @@ internal sealed class TrackState001Stages
         waveAroundCount == 0 && paceDistance >= doubleFileAt;
     internal bool StageWhiteOverriddenByCaution { get; private set; }
     internal bool CautionFlashPulse => cautionTime % 0.5f < 0.25f;
-    public bool LightsVisible => (IsCaution || earlyStageEnd.HasValue) && !paceReturning &&
-        (!IsCaution || !paceMerged || paceDistance < doubleFileAt) && CautionFlashPulse;
+    internal bool PaceLightsEnabled => (IsCaution || earlyStageEnd.HasValue) && !paceReturning &&
+        (!IsCaution || !paceMerged || paceDistance < doubleFileAt);
+    internal float PaceLightTime => cautionTime;
+    public bool LightsVisible => PaceLightsEnabled && CautionFlashPulse;
     private bool RestartRowsReady => doubleFileBlend >= 1f && doubleFileSpacingBlend >= 1f;
     private bool CanPeelOff => doubleFile && RestartRowsReady && !restartHeld && waveAroundCount == 0;
 
