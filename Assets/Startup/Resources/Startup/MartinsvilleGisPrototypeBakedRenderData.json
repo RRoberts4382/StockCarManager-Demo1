@@ -1,6 +1,6 @@
 {
   "trackId": 48,
-  "sourceBlend": "Martinsville GIS Prototype - Halved stall gaps.blend",
+  "sourceBlend": "Martinsville GIS Prototype - Aligned end stalls.blend",
   "sourceCommit": "9c4c3077d469b66ee50f5bbfb541c180f9741d75",
   "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
   "captureSha256": "eb82f56ccfab2011dea95b13e91be955da8ba86b87df81f627180e6062a41094",
@@ -1500,7 +1500,7 @@
       "materials": [
         "Inside edge paint"
       ],
-      "triangles": 9570,
+      "triangles": 9579,
       "useAuthoredMaterialSlots": true
     },
     {
