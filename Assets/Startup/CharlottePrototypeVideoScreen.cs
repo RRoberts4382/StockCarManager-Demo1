@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -13,7 +14,8 @@ public sealed partial class TrackPreview
     private Camera charlotteVideoCamera;
     private RenderTexture charlotteVideoTexture;
     private UniversalRenderPipeline.SingleCameraRequest charlotteVideoRequest;
-    private MeshRenderer charlotteVideoFace;
+    private readonly List<MeshRenderer> trackVideoFaces = new();
+    private Material trackVideoPicture;
     private int charlotteVideoShot = -1;
     private double nextCharlotteVideoFrame;
     private int trackVideoWidth, trackVideoHeight;
@@ -30,6 +32,7 @@ public sealed partial class TrackPreview
     {
         public Vector3 position, outward;
         public float width, height, leftSupportBase, rightSupportBase;
+        public string name;
     }
 
     private void AddCharlottePrototypeVideoScreen()
@@ -58,7 +61,7 @@ public sealed partial class TrackPreview
         trackVideoVenue = venue;
         trackVideoWidth = width;
         trackVideoHeight = height;
-        var screen = CreateObject($"{venue} backstretch video board", transform).transform;
+        var screen = CreateObject(site.name ?? $"{venue} backstretch video board", transform).transform;
         Vector3 center = customLayout.ToTrackSpace(site.position);
         screen.SetLocalPositionAndRotation(center, Quaternion.LookRotation(-outward));
 
@@ -87,14 +90,18 @@ public sealed partial class TrackPreview
         };
         mesh.RecalculateBounds();
         roadMeshes.Add(mesh);
-        var material = new Material(shader) { name = $"{venue} live Leader camera picture" };
-        materials.Add(material);
+        if (trackVideoPicture == null)
+        {
+            trackVideoPicture = new Material(shader) { name = $"{venue} live Leader camera picture" };
+            materials.Add(trackVideoPicture);
+        }
         var picture = CreateObject("Live Leader camera display", screen);
         picture.AddComponent<MeshFilter>().sharedMesh = mesh;
-        charlotteVideoFace = picture.AddComponent<MeshRenderer>();
-        charlotteVideoFace.sharedMaterial = material;
-        charlotteVideoFace.shadowCastingMode = ShadowCastingMode.Off;
-        charlotteVideoFace.receiveShadows = false;
+        var face = picture.AddComponent<MeshRenderer>();
+        face.sharedMaterial = trackVideoPicture;
+        face.shadowCastingMode = ShadowCastingMode.Off;
+        face.receiveShadows = false;
+        trackVideoFaces.Add(face);
 
         void AddSupport(float x, float footingBase)
         {
@@ -112,23 +119,28 @@ public sealed partial class TrackPreview
 
     private Camera PrepareCharlotteVideoFrame()
     {
-        if (charlotteVideoFace == null || raceCamera == null || !raceCamera.enabled ||
+        if (trackVideoFaces.Count == 0 || raceCamera == null || !raceCamera.enabled ||
             Time.unscaledTimeAsDouble < nextCharlotteVideoFrame ||
             SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
             return null;
 
         nextCharlotteVideoFrame = Time.unscaledTimeAsDouble + CharlotteVideoFrameInterval;
-        var face = charlotteVideoFace.transform;
         var spectator = raceCamera.transform;
-        Vector3 towardSpectator = raceCamera.orthographic ? -spectator.forward : spectator.position - face.position;
-        if (Vector3.Dot(face.forward, towardSpectator) <= 0f)
-            return null;
         GeometryUtility.CalculateFrustumPlanes(raceCamera, charlotteVideoVisibilityFrustum);
-        if (!GeometryUtility.TestPlanesAABB(charlotteVideoVisibilityFrustum, charlotteVideoFace.bounds))
+        bool visible = false;
+        foreach (var face in trackVideoFaces)
+        {
+            if (!IsVisible(face))
+                continue;
+            visible = true;
+            break;
+        }
+        if (!visible)
             return null;
 
         int leader = LeaderCameraCarIndex;
-        if (cars[leader] == null || !cars[leader].gameObject.activeInHierarchy)
+        if (cars == null || (uint)leader >= (uint)cars.Length ||
+            cars[leader] == null || !cars[leader].gameObject.activeInHierarchy)
             return null;
         if (tvCameraPositions == null)
             ConfigureTracksideCameras();
@@ -141,6 +153,16 @@ public sealed partial class TrackPreview
         charlotteVideoCamera.backgroundColor = TrackSkyColor;
         ApplyTvCameraPose(charlotteVideoCamera, leader, 1f, ref charlotteVideoShot);
         return charlotteVideoCamera;
+
+        bool IsVisible(MeshRenderer renderer)
+        {
+            if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy)
+                return false;
+            var face = renderer.transform;
+            Vector3 towardSpectator = raceCamera.orthographic ? -spectator.forward : spectator.position - face.position;
+            return Vector3.Dot(face.forward, towardSpectator) > 0f &&
+                GeometryUtility.TestPlanesAABB(charlotteVideoVisibilityFrustum, renderer.bounds);
+        }
     }
 
     private void CreateCharlotteVideoCamera()
@@ -171,16 +193,17 @@ public sealed partial class TrackPreview
             return;
 
         // Keep the display out of its own shot, including while it still shows the previous frame.
-        bool previous = charlotteVideoFace.forceRenderingOff;
-        charlotteVideoFace.forceRenderingOff = true;
+        foreach (var face in trackVideoFaces)
+            face.forceRenderingOff = true;
         try
         {
             RenderPipeline.SubmitRenderRequest(camera, charlotteVideoRequest);
-            charlotteVideoFace.sharedMaterial.SetTexture(CharlotteVideoBaseMap, charlotteVideoTexture);
+            trackVideoPicture.SetTexture(CharlotteVideoBaseMap, charlotteVideoTexture);
         }
         finally
         {
-            charlotteVideoFace.forceRenderingOff = previous;
+            foreach (var face in trackVideoFaces)
+                face.forceRenderingOff = false;
             if (rearViewCamera == null || !rearViewCamera.enabled)
                 HideRearViewCarLods();
         }
