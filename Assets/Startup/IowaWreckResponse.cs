@@ -244,7 +244,7 @@ public sealed partial class TrackPreview
     private IowaResponseUnit IowaAmbulanceAtGate(int gate)
     {
         var local = iowaResponseUnits.Find(unit => unit.Ambulance && unit.GateIndex == gate);
-        return local ?? (UsesRiversideVenue ? iowaResponseUnits.Find(unit => unit.Ambulance) : null);
+        return local ?? ((UsesRiversideVenue || UsesRichmondGisRecovery) ? iowaResponseUnits.Find(unit => unit.Ambulance) : null);
     }
 
     private float IowaResponseCourseDistance(IowaResponseUnit unit, IowaWreck incident)
@@ -255,7 +255,7 @@ public sealed partial class TrackPreview
     }
 
     private float IowaResponseRoadOffset(IowaResponseUnit unit) =>
-        UsesKansasGisPrototype ? KansasRecoveryRoadOffset :
+        UsesRoutedPitRecovery ? KansasRecoveryRoadOffset :
         definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId ? .016f : unit.Home.y;
 
     private IowaResponseTrip BuildIowaResponseRoute(IowaResponseUnit unit, IowaWreck incident)
@@ -268,7 +268,7 @@ public sealed partial class TrackPreview
         Vector3 last = road[0];
 
         // Kansas supplies the complete driven bay path, including the bay-specific turn.
-        if (UsesKansasGisPrototype)
+        if (UsesRoutedPitRecovery)
         {
             for (int i = 1; i < road.Length; i++)
                 Add(road[i], Vector3.up);
@@ -305,7 +305,7 @@ public sealed partial class TrackPreview
         float joinStation = station + apronJoin;
         float roadOffset = IowaResponseRoadOffset(unit);
         Vector3 join = TrackPoint(joinStation, ApronLane(joinStation), out var trackForward, out _);
-        if (UsesKansasGisPrototype || definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId)
+        if (UsesRoutedPitRecovery || definition.id is NorthWilkesboroTrackId or DoverTrackId or DaytonaTrackId)
             join.y += roadOffset;
         Vector3 firstTangent = (start - road[road.Length - 2]).normalized * 6f;
         Vector3 lastTangent = trackForward * 13f;

@@ -43,13 +43,14 @@ public sealed partial class TrackPreview
     {
         float roadOffset = UsesKansasGisPrototype ? KansasRecoveryRoadOffset : .016f;
         const float rolloutMetres = 10f;
-        float apronTransition = UsesKansasGisPrototype ? KansasRecoveryPitTransition : 0f;
+        float apronTransition = UsesKansasGisPrototype ? KansasRecoveryPitTransition
+            : UsesRichmondGisRecovery ? RichmondRecoveryPitTransition : 0f;
         var pickup = response.Tow;
         var unit = pickup.Unit;
         int car = response.Incident.CarIndex;
         float stall = practiceStallDistances[car];
         // Begin the Kansas turn-in later to clear parked cars in the preceding stall.
-        float approachMetres = UsesKansasGisPrototype ? 14f : 24f;
+        float approachMetres = UsesRoutedPitRecovery ? 14f : 24f;
         float approach = Mathf.Max(0f, stall - approachMetres);
         float entry = pitTraffic.EntryDistance;
         float exit = pitTraffic.ExitDistance;
@@ -63,8 +64,8 @@ public sealed partial class TrackPreview
         AppendIowaTowCourse(loaded, pickup.CourseStation, entry - apronTransition, pickup.CourseLane, roadOffset,
             minimumRunUp: needsLaneChange ? 25f : 0f, ignoredWreck: car);
         response.LoadedYardAt = loaded.Length;
-        if (UsesKansasGisPrototype)
-            AppendKansasRecoveryPitTransition(loaded, entry, entering: true);
+        if (UsesRoutedPitRecovery)
+            AppendRecoveryPitTransition(loaded, entry, apronTransition, entering: true);
 
         int arrivalSteps = Mathf.CeilToInt(stall / .5f);
         for (int i = 0; i <= arrivalSteps; i++)
@@ -102,9 +103,9 @@ public sealed partial class TrackPreview
             empty.Add(LeavingStall(distance), Vector3.up);
         }
         response.EmptyCourseAt = empty.Length;
-        if (UsesKansasGisPrototype)
+        if (UsesRoutedPitRecovery)
         {
-            AppendKansasRecoveryPitTransition(empty, exit, entering: false);
+            AppendRecoveryPitTransition(empty, exit, apronTransition, entering: false);
             float apron = exit + apronTransition;
             response.EmptyHomeAt = AppendKansasResponseHome(empty, unit, apron, ApronLane(apron));
         }
@@ -139,7 +140,9 @@ public sealed partial class TrackPreview
         if (!returningHome && trip.AccessLength <= 0f)
             return stopAt;
 
-        float entry = returningHome ? Mathf.Max(0f, response.EmptyHomeAt - 12f) : 0f;
+        float homeAt = UsesRichmondGisRecovery && trip == response.AmbulanceReturn
+            ? response.AmbulanceHomeAt : response.EmptyHomeAt;
+        float entry = returningHome ? Mathf.Max(0f, homeAt - 12f) : 0f;
         float leave = AuthoredGateEnd(trip, returningHome);
         if (trip.Traveled >= leave)
             return stopAt;

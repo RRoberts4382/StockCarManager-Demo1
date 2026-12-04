@@ -16,8 +16,10 @@ public sealed partial class TrackPreview
         ("Front straight entrance", .900998f)
     };
 
-    private float LimitRichmondApronOffset(float distance, float offset)
+    private float LimitRichmondApronOffset(float distance, float offset, bool vehicleCenter = false)
     {
+        if (UsesRichmondGisPrototype)
+            return LimitRichmondGisDividerApron(distance, offset, vehicleCenter);
         if (definition.id != RichmondTrackId || !importedTrackGeometry)
             return offset;
 

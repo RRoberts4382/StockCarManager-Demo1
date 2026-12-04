@@ -257,7 +257,7 @@ public sealed partial class TrackPreview
         if (responseWarningMaterials == null)
             return;
 
-        bool synchronized = UsesRiversideVenue || UsesKansasGisPrototype;
+        bool synchronized = UsesRiversideVenue || UsesRoutedPitRecovery;
         int bank = -1;
         if (synchronized && TrackState == SessionTrackState.Pacing)
         {

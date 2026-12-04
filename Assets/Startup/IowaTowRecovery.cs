@@ -227,7 +227,7 @@ public sealed partial class TrackPreview
 
     private void BuildIowaTowDeliveryTrips(IowaResponseCall response)
     {
-        if (UsesKansasGisPrototype || definition.id == DaytonaTrackId)
+        if (UsesRoutedPitRecovery || definition.id == DaytonaTrackId)
         {
             BuildDaytonaTowDeliveryTrips(response);
             return;
@@ -298,6 +298,9 @@ public sealed partial class TrackPreview
         var unit = pickup.Unit;
         if (unit.ReturnRoad != null)
         {
+            if (UsesRichmondGisRecovery)
+                return AppendKansasResponseHome(route, unit, start, lane);
+
             const float lead = 12f;
             float arrivalStation = phoenixApronArrival - lead;
             AppendIowaTowCourse(route, start, arrivalStation, lane, IowaResponseRoadOffset(unit));

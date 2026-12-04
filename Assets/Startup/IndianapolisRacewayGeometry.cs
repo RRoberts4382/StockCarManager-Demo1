@@ -34,7 +34,7 @@ public sealed partial class TrackPreview
     private void AddBankedOvalDrivingGeometry(Material pavement, Material markings)
     {
         bool indianapolisTrim = UsesIndianapolisProceduralGeometry;
-        bool paintInsideEdge = indianapolisTrim || UsesGradedOvalPrototype || UsesKansasGisPrototype;
+        bool paintInsideEdge = indianapolisTrim || UsesGradedOvalPrototype || UsesLevelApronOval;
         int rows = customLayout.Samples;
         float inside = customLayout.InsideSign;
         var wallEdge = new Vector3[rows];
@@ -61,7 +61,10 @@ public sealed partial class TrackPreview
         }
 
         AddIndianapolisStrip("Racing surface", pavement, raceInside, raceOutside, true);
-        AddIndianapolisStrip("Apron asphalt", pavement, apronInside, raceInside, true);
+        if (UsesRichmondGisPrototype)
+            AddRichmondGisApron(pavement, apronInside, raceInside);
+        else
+            AddIndianapolisStrip("Apron asphalt", pavement, apronInside, raceInside, true);
         if (paintInsideEdge)
         {
             string name = indianapolisTrim ? "IRP interior oval boundary paint" : "Inside edge paint";
@@ -69,13 +72,13 @@ public sealed partial class TrackPreview
             AddIndianapolisStrip(name, paint, stripeInside, stripeOutside, true, castShadows: false);
         }
         Material concrete = MakeMaterial(new Color32(222, 223, 218, 255));
-        if (UsesKansasGisPrototype)
+        if (UsesLevelApronOval)
             AddBankedOutsideWall(curvedFence: true, concrete: concrete);
         else if (UsesAceSpeedwayLayout && GetAceSpeedwayLayout().outerWallOpenings is { Length: > 0 })
             AddAceSpeedwayOutsideWall(concrete);
         else
             AddIndianapolisWall("Outside track wall", concrete, wallEdge, outward, .40f, -.09f, .87f, true);
-        if (paintInsideEdge && !UsesKansasGisPrototype)
+        if (paintInsideEdge && !UsesLevelApronOval)
             AddIndianapolisCatchFence(wallEdge, outward, indianapolisTrim ? "IRP catch fence" : "Catch fence");
         AddBankedOvalRaceMarkers(markings);
     }
@@ -124,7 +127,7 @@ public sealed partial class TrackPreview
             AddRoadMesh($"Start finish checker {shade}", material, vertices.ToArray(), triangles.ToArray(), castShadows: false);
         }
 
-        if (!UsesKansasGisPrototype && definition.raceMarkers?.hasRestartZone == true)
+        if (!UsesLevelApronOval && definition.raceMarkers?.hasRestartZone == true)
         {
             float restartStart = definition.raceMarkers.restartZoneStart * lapLength;
             if (UsesGradedOvalPrototype)

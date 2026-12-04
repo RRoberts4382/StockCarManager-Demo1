@@ -115,7 +115,7 @@ public sealed partial class TrackPreview
         return turn;
     }
 
-    private void AppendKansasRecoveryPitTransition(IowaTowPolyline route, float attachment, bool entering)
+    private void AppendRecoveryPitTransition(IowaTowPolyline route, float attachment, float transition, bool entering)
     {
         float pitDistance = entering ? 0f : pitTraffic.RouteLength;
         Vector3 endOfPit = SamplePacePitPoint(pitDistance, 0f);
@@ -127,11 +127,11 @@ public sealed partial class TrackPreview
             Vector3.up * KansasRecoveryRoadOffset);
 
         const int steps = 84;
-        float start = entering ? attachment - KansasRecoveryPitTransition : attachment;
+        float start = entering ? attachment - transition : attachment;
         for (int i = 1; i <= steps; i++)
         {
             float progress = i / (float)steps;
-            float station = start + KansasRecoveryPitTransition * progress;
+            float station = start + transition * progress;
             float blend = Mathf.SmoothStep(0f, 1f, entering ? progress : 1f - progress);
             Vector2 widths = RoadWidths(station);
             float connectorLane = inside * (widths.x * .5f + apronFraction * widths.y);

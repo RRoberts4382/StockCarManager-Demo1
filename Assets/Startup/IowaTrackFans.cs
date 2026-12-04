@@ -55,8 +55,9 @@ public sealed partial class TrackPreview
     private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa", bool compactStanding = false)
     {
         bool kansas = UsesKansasGisPrototype;
+        bool fittedGisCrowd = kansas || UsesRichmondGisPrototype;
         bool lasVegas = definition.id == LasVegasTrackId;
-        bool useCloseDetail = (definition.id == IowaTrackId || kansas || lasVegas) &&
+        bool useCloseDetail = (definition.id == IowaTrackId || fittedGisCrowd || lasVegas) &&
             importedTrackGeometry && !soloTestSession;
         if (useCloseDetail && grandstandScenery != null &&
             grandstandScenery.TryGetComponent<GrandstandAttendance>(out var attendance))
@@ -70,7 +71,7 @@ public sealed partial class TrackPreview
         var standingModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(false) : Array.Empty<GameObject>();
         var seatedModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
         // Keep Kansas's earlier grandstand batches from taking the infield's near-detail allowance.
-        int budget = lasVegas ? (venue == "Iowa" ? IowaCloseFanBudget : 16) : kansas
+        int budget = lasVegas ? (venue == "Iowa" ? IowaCloseFanBudget : 16) : fittedGisCrowd
             ? crowdParent == null ? IowaCloseFanBudget : 16
             : IowaCloseFanBudget - iowaCloseFanCount;
         var closeFanIndices = SelectIowaCloseFans(standingModels.Length > 0, seatedModels.Length > 0, budget);
@@ -144,7 +145,7 @@ public sealed partial class TrackPreview
             foreach (var closeFan in closeFans)
             {
                 IowaFanRequest fan = closeFan.Fan;
-                GameObject original = AddFanMesh(closeFan.Original, $"{(kansas ? "Kansas" : "Iowa")} original close spectator");
+                GameObject original = AddFanMesh(closeFan.Original, $"{(UsesRichmondGisPrototype ? "Richmond" : kansas ? "Kansas" : "Iowa")} original close spectator");
                 var models = fan.SeatHeight > 0f ? seatedModels : standingModels;
                 if (detail.TryAdd(models, unchecked((uint)fan.Seed), original, fan.Start, fan.Facing, fan.SeatHeight))
                     iowaCloseFanCount++;
