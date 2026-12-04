@@ -44,7 +44,8 @@ public sealed partial class TrackPreview
         float roadOffset = UsesKansasGisPrototype ? KansasRecoveryRoadOffset : .016f;
         const float rolloutMetres = 10f;
         float apronTransition = UsesKansasGisPrototype ? KansasRecoveryPitTransition
-            : UsesRichmondGisRecovery ? RichmondRecoveryPitTransition : 0f;
+            : UsesRichmondGisRecovery ? RichmondRecoveryPitTransition
+            : UsesMichiganGisRecovery ? MichiganRecoveryPitTransition : 0f;
         var pickup = response.Tow;
         var unit = pickup.Unit;
         int car = response.Incident.CarIndex;
@@ -107,7 +108,9 @@ public sealed partial class TrackPreview
         {
             AppendRecoveryPitTransition(empty, exit, apronTransition, entering: false);
             float apron = exit + apronTransition;
-            response.EmptyHomeAt = AppendKansasResponseHome(empty, unit, apron, ApronLane(apron));
+            response.EmptyHomeAt = UsesMichiganGisRecovery
+                ? AppendMichiganResponseHome(empty, unit, apron, ApronLane(apron))
+                : AppendKansasResponseHome(empty, unit, apron, ApronLane(apron));
         }
         else
             response.EmptyHomeAt = AppendDaytonaResponseHome(empty, unit, exit, ApronLane(exit));
@@ -140,7 +143,7 @@ public sealed partial class TrackPreview
         if (!returningHome && trip.AccessLength <= 0f)
             return stopAt;
 
-        float homeAt = UsesRichmondGisRecovery && trip == response.AmbulanceReturn
+        float homeAt = (UsesRichmondGisRecovery || UsesMichiganGisRecovery) && trip == response.AmbulanceReturn
             ? response.AmbulanceHomeAt : response.EmptyHomeAt;
         float entry = returningHome ? Mathf.Max(0f, homeAt - 12f) : 0f;
         float leave = AuthoredGateEnd(trip, returningHome);

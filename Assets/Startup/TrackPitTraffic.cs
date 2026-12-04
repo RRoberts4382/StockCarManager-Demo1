@@ -214,6 +214,7 @@ internal sealed partial class TrackPitTraffic
         car.PitDistance >= PitRoadStart(car) && car.PitDistance < RoadEnd;
 
     internal float ThroughLaneAt(float distance) => TravelLaneAt(distance, false);
+    internal float? PitTravelLaneDivider => hasPassingLane ? (throughLane + secondThroughLane) * .5f : null;
 
     private float TravelLaneAt(float distance, bool secondLane)
     {

@@ -7,7 +7,7 @@ public sealed partial class TrackPreview
     private const float RichmondRecoveryPitTransition = 32f;
 
     private bool UsesRichmondGisRecovery => UsesRichmondGisPrototype && richmondGisBakedPitData != null;
-    private bool UsesRoutedPitRecovery => UsesKansasGisPrototype || UsesRichmondGisRecovery;
+    private bool UsesRoutedPitRecovery => UsesKansasGisPrototype || UsesRichmondGisRecovery || UsesMichiganGisRecovery;
 
     private void AddRichmondGisRecovery()
     {

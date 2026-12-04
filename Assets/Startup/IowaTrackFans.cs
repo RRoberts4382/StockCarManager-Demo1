@@ -56,7 +56,9 @@ public sealed partial class TrackPreview
         (Color32 Shirt, Color32 Trim, float Height)? uniform = null)
     {
         bool kansas = UsesKansasGisPrototype;
-        bool fittedGisCrowd = kansas || UsesRichmondGisPrototype;
+        bool fittedGisCrowd = kansas || UsesRichmondGisPrototype ||
+            UsesMichiganGisPrototype && (venue.StartsWith("Michigan pit promenade", StringComparison.Ordinal) ||
+                venue.StartsWith("Michigan grandstand end", StringComparison.Ordinal));
         bool lasVegas = definition.id == LasVegasTrackId;
         bool martinsville = UsesMartinsvilleGisPrototype;
         bool useCloseDetail = uniform == null && (definition.id == IowaTrackId || fittedGisCrowd || lasVegas || martinsville) &&

@@ -327,12 +327,13 @@ public sealed partial class TrackPreview
         AddOvalSupportHaulers(layout?.support, venue, seriesId);
     }
 
-    private void AddOvalSupportHaulers(DaytonaDetailSite[] sites, string venue, string seriesId = null)
+    private void AddOvalSupportHaulers(DaytonaDetailSite[] sites, string venue, string seriesId = null,
+        string[] supplierBrands = null, Transform installedParent = null)
     {
         var model = Resources.Load<GameObject>("Startup/RaceHauler");
         if (model == null || sites == null)
             return;
-        var parent = CreateObject(venue + " series and supplier transporters", transform).transform;
+        var parent = installedParent ?? CreateObject(venue + " series and supplier transporters", transform).transform;
         if (string.IsNullOrWhiteSpace(seriesId))
             seriesId = "nascar-cup";
         var seriesLogo = Resources.Load<Texture2D>($"SeriesBranding/{seriesId}/logo")
@@ -370,7 +371,8 @@ public sealed partial class TrackPreview
             foreach (var child in vehicle.GetComponentsInChildren<Transform>(true))
                 child.gameObject.layer = PreviewLayer;
             vehicle.name = index == 0 ? venue + " series transporter" : $"{venue} support transporter {index}";
-            var brand = index == 0 ? null : index % 2 == 1 ? wheelsBrand : fuelBrand;
+            var brand = index == 0 ? null : supplierBrands != null && index <= supplierBrands.Length
+                ? SponsorBrandCatalog.Find(supplierBrands[index - 1]) : index % 2 == 1 ? wheelsBrand : fuelBrand;
             Color32 color = brand?.Primary ?? new Color32(31, 37, 46, 255);
             Color32 accent = brand?.Secondary ?? new Color32(193, 41, 44, 255);
             PaintHauler(vehicle, (accent, color), color, new MaterialPropertyBlock());

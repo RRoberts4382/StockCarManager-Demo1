@@ -345,7 +345,7 @@ internal sealed class IowaPitWorkMesh
         return index;
     }
 
-    private void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Part part)
+    internal void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Part part)
     {
         Vector3 normal = Vector3.Cross(b - a, c - a).normalized;
         Quad(Vertex(a, normal, part), Vertex(b, normal, part),

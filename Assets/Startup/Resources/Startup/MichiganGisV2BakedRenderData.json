@@ -1,0 +1,1166 @@
+{
+  "trackId": 50,
+  "sourceBlend": "Michigan GIS V2.blend",
+  "sourceCommit": "e10828f58200b3fc16bc31b05d3b5c3cd77dcee9",
+  "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
+  "captureSha256": "1d017d5b2049e2d6acb110fb05b5c52fa1635eca5b347db0760e01c700e08a87",
+  "unityOriginInSourceMetres": [
+    -1.2129058837890625,
+    10.114349365234375,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 1.0106557607650757,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Michigan GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Catch fence cable",
+      "captureIndex": 4,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Catch fence mesh",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Catch fence mesh",
+      "captureIndex": 3,
+      "capturedBaseTexture": "surface-texture-3.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.3400000035762787,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 7,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.001",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 8,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall.002",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 9,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Infield perimeter wall Michigan",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Infield perimeter wall Michigan",
+      "captureIndex": 12,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Inside edge paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inside edge paint",
+      "captureIndex": 1,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Michigan International Speedway (GIS V2 Practice) turf",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Michigan International Speedway (GIS V2 Practice) turf",
+      "captureIndex": 6,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Michigan backstretch concrete pad",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.5457245707511902,
+        0.5209956765174866,
+        0.4620770514011383,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Michigan backstretch concrete pad",
+      "captureIndex": 11,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Michigan infield catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Michigan infield catch fence cable",
+      "captureIndex": 13,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "North garage footprint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.23074007034301758,
+        0.2501583695411682,
+        0.2581828534603119,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "North garage footprint",
+      "captureIndex": 10,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Outside track wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Outside track wall",
+      "captureIndex": 2,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Racing surface",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Racing surface",
+      "captureIndex": 0,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Start finish checker 1",
+      "captureIndex": 5,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "unitySourceHierarchy": [
+        "Racing surface"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 7680,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "unitySourceHierarchy": [
+        "Apron asphalt"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 7680,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Inside edge paint",
+      "unitySourceName": "Inside edge paint",
+      "unitySourceHierarchy": [
+        "Inside edge paint"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 7680,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Outside track wall",
+      "unitySourceName": "Outside track wall",
+      "unitySourceHierarchy": [
+        "Outside track wall"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Outside track wall"
+      ],
+      "triangles": 30720,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence mesh",
+      "unitySourceName": "Catch fence mesh",
+      "unitySourceHierarchy": [
+        "Catch fence mesh"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 43200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.001",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.002",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.003",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.004",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence posts",
+      "unitySourceName": "Catch fence posts",
+      "unitySourceHierarchy": [
+        "Catch fence posts"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 34960,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "unitySourceHierarchy": [
+        "Start finish checker 0"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "unitySourceHierarchy": [
+        "Start finish checker 1"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Restart zone Start"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "unitySourceHierarchy": [
+        "Restart zone End"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Outside banking tie-in",
+      "unitySourceName": "Outside banking tie-in",
+      "unitySourceHierarchy": [
+        "Outside banking tie-in"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Michigan International Speedway (GIS V2 Practice) turf"
+      ],
+      "triangles": 46080,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "unitySourceHierarchy": [
+        "Pit road"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2048,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "unitySourceHierarchy": [
+        "Pit entrance"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 1863,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance apron runout",
+      "unitySourceName": "Pit entrance apron runout",
+      "unitySourceHierarchy": [
+        "Pit entrance apron runout"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 530,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "unitySourceHierarchy": [
+        "Pit exit"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 1731,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit apron runout",
+      "unitySourceName": "Pit exit apron runout",
+      "unitySourceHierarchy": [
+        "Pit exit apron runout"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 530,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "unitySourceHierarchy": [
+        "Pit speed-limit start"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "unitySourceHierarchy": [
+        "Pit speed-limit end"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "unitySourceHierarchy": [
+        "White rectangular pit stall outlines"
+      ],
+      "category": "Markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.001",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.001"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall.002",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall.002"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield asphalt 1",
+      "unitySourceName": "Michigan infield asphalt 1",
+      "unitySourceHierarchy": [
+        "Michigan infield asphalt 1"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 4488,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "North garage footprint",
+      "unitySourceName": "North garage footprint",
+      "unitySourceHierarchy": [
+        "North garage footprint"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "North garage footprint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Center garage footprint",
+      "unitySourceName": "Center garage footprint",
+      "unitySourceHierarchy": [
+        "Center garage footprint"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "North garage footprint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "South garage footprint",
+      "unitySourceName": "South garage footprint",
+      "unitySourceHierarchy": [
+        "South garage footprint"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "North garage footprint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit building footprint",
+      "unitySourceName": "Pit building footprint",
+      "unitySourceHierarchy": [
+        "Pit building footprint"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "North garage footprint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield service building footprint",
+      "unitySourceName": "Infield service building footprint",
+      "unitySourceHierarchy": [
+        "Infield service building footprint"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "North garage footprint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "North service building footprint",
+      "unitySourceName": "North service building footprint",
+      "unitySourceHierarchy": [
+        "North service building footprint"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "North garage footprint"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan backstretch concrete pad",
+      "unitySourceName": "Michigan backstretch concrete pad",
+      "unitySourceHierarchy": [
+        "Michigan backstretch concrete pad"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Michigan backstretch concrete pad"
+      ],
+      "triangles": 1320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall Michigan",
+      "unitySourceName": "Infield perimeter wall Michigan",
+      "unitySourceHierarchy": [
+        "Infield perimeter wall Michigan"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall Michigan"
+      ],
+      "triangles": 10196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence mesh",
+      "unitySourceName": "Michigan infield catch fence mesh",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence mesh"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 22932,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence cable",
+      "unitySourceName": "Michigan infield catch fence cable",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Michigan infield catch fence cable"
+      ],
+      "triangles": 10196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence cable.001",
+      "unitySourceName": "Michigan infield catch fence cable",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Michigan infield catch fence cable"
+      ],
+      "triangles": 10196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence cable.002",
+      "unitySourceName": "Michigan infield catch fence cable",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Michigan infield catch fence cable"
+      ],
+      "triangles": 10196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence cable.003",
+      "unitySourceName": "Michigan infield catch fence cable",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Michigan infield catch fence cable"
+      ],
+      "triangles": 10196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence cable.004",
+      "unitySourceName": "Michigan infield catch fence cable",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence cable"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": false,
+      "materials": [
+        "Michigan infield catch fence cable"
+      ],
+      "triangles": 10196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Michigan infield catch fence posts",
+      "unitySourceName": "Michigan infield catch fence posts",
+      "unitySourceHierarchy": [
+        "Michigan infield catch fence posts"
+      ],
+      "category": "Walls and fences",
+      "castsShadow": true,
+      "materials": [
+        "Michigan infield catch fence cable"
+      ],
+      "triangles": 26448,
+      "useAuthoredMaterialSlots": true
+    }
+  ],
+  "duplicateTrianglesRemoved": {}
+}

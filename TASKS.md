@@ -134,6 +134,7 @@
 - Las Vegas Motor Speedway
 - Martinsville Speedway
 - Richmond Raceway
+- Michigan International Speedway
 
 ## Convert procedural racing surfaces to imported geometry
 

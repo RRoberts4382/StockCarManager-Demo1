@@ -134,13 +134,14 @@ internal sealed class TrackState001Practice
 // A normal pit stop is not a hazard; a disabled car anywhere on pit road is.
 internal struct PracticeStoppedCar
 {
+    internal const float StopSpeed = .44704f;
     private float stoppedSeconds;
     private bool announced;
     internal bool IsHazard, RequestYellow, Remove;
-    internal void Update(bool active, bool inPit, bool retired, float speed, float seconds)
+    internal void Update(bool active, bool inPit, bool retired, bool waitingInQueue, float speed, float seconds)
     {
         RequestYellow = false;
-        if (!active || !retired && (inPit || speed > .44704f))
+        if (!active || !retired && (inPit || speed > StopSpeed || waitingInQueue))
         {
             this = default;
             return;

@@ -139,6 +139,16 @@ public sealed partial class TrackPreview
             return null;
 
         int leader = LeaderCameraCarIndex;
+        if (UsesMichiganGisPrototype && TimingRun is { IsRace: false } timing)
+        {
+            foreach (var entry in timing.FastestLaps())
+            {
+                if (!float.IsFinite(entry.FastestLap) || entry.FastestLap <= 0f)
+                    continue;
+                leader = timing.IndexOfCar(entry);
+                break;
+            }
+        }
         if (cars == null || (uint)leader >= (uint)cars.Length ||
             cars[leader] == null || !cars[leader].gameObject.activeInHierarchy)
             return null;
@@ -192,6 +202,11 @@ public sealed partial class TrackPreview
         if (camera == null)
             return;
 
+        var line = UsesMichiganGisPrototype ? preferredLineRenderer : null;
+        bool previousLineHidden = line != null && line.forceRenderingOff;
+        if (line != null)
+            line.forceRenderingOff = true;
+
         // Keep the display out of its own shot, including while it still shows the previous frame.
         foreach (var face in trackVideoFaces)
             face.forceRenderingOff = true;
@@ -204,6 +219,8 @@ public sealed partial class TrackPreview
         {
             foreach (var face in trackVideoFaces)
                 face.forceRenderingOff = false;
+            if (line != null)
+                line.forceRenderingOff = previousLineHidden;
             if (rearViewCamera == null || !rearViewCamera.enabled)
                 HideRearViewCarLods();
         }

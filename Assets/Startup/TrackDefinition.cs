@@ -450,6 +450,7 @@ public sealed class TrackCatalog
 {
     private const int RetiredRichmondTrackId = 5;
     private const int RetiredCharlotteTrackId = 6;
+    private const int RetiredMichiganTrackId = 11;
     private const int LegacyKansasTrackId = 25;
     private const int RetiredKansasTrackId = 32;
     private const int LegacyMartinsvilleTrackId = 2;
@@ -479,6 +480,7 @@ public sealed class TrackCatalog
         RetiredRichmondTrackId => 49, // Richmond
         RetiredCharlotteTrackId => 46, // Charlotte
         8 => 31,  // Texas
+        RetiredMichiganTrackId => TrackPreview.MichiganGisPrototypeTrackId,
         20 => 40, // Talladega
         LegacyKansasTrackId or RetiredKansasTrackId => 47, // Kansas
         LegacyMartinsvilleTrackId or RetiredMartinsvilleTrackId => 48, // Martinsville
@@ -558,6 +560,8 @@ public sealed class TrackCatalog
             tracks.RemoveAll(entry => entry.Definition.id == RetiredRichmondTrackId);
         if (ids.Contains(CurrentTrackId(RetiredCharlotteTrackId)))
             tracks.RemoveAll(entry => entry.Definition.id == RetiredCharlotteTrackId);
+        if (ids.Contains(CurrentTrackId(RetiredMichiganTrackId)))
+            tracks.RemoveAll(entry => entry.Definition.id == RetiredMichiganTrackId);
         if (ids.Contains(CurrentTrackId(RetiredKansasTrackId)))
             tracks.RemoveAll(entry => entry.Definition.id is LegacyKansasTrackId or RetiredKansasTrackId);
         if (ids.Contains(CurrentTrackId(RetiredMartinsvilleTrackId)))

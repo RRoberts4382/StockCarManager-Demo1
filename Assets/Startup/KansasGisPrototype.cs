@@ -4,11 +4,13 @@ using UnityEngine;
 public sealed partial class TrackPreview
 {
     private const int KansasGisPrototypeTrackId = 47;
+    internal const int MichiganGisPrototypeTrackId = 50;
     private const float LevelOvalGroundElevation = 0f;
     private const float KansasGisGroundElevation = LevelOvalGroundElevation;
 
     private bool UsesKansasGisPrototype => definition?.id == KansasGisPrototypeTrackId;
-    private bool UsesLevelApronOval => UsesKansasGisPrototype || UsesRichmondGisPrototype;
+    private bool UsesMichiganGisPrototype => definition?.id == MichiganGisPrototypeTrackId;
+    private bool UsesLevelApronOval => UsesKansasGisPrototype || UsesRichmondGisPrototype || UsesMichiganGisPrototype;
 
     private static float LevelOvalApronHeight(float raceEdgeHeight, float inwardOffset, float apronWidth) =>
         Mathf.Lerp(raceEdgeHeight, LevelOvalGroundElevation, inwardOffset / apronWidth);
@@ -45,7 +47,7 @@ public sealed partial class TrackPreview
         return Vector3.Slerp(Vector3.up, apronUp, weight);
     }
 
-    private void AddLevelOvalBankShoulder(Material grass)
+    private void AddLevelOvalBankShoulder(Material grass, System.Func<float, float, float> adjustReach = null)
     {
         const int sections = 6;
         const int columns = sections + 1;
@@ -59,6 +61,8 @@ public sealed partial class TrackPreview
             float rise = Mathf.Abs(edge.y - LevelOvalGroundElevation);
             // Join the banked outside wall to the level exterior over a short local slope.
             float reach = Mathf.Max(2f, rise * 3f);
+            if (adjustReach != null)
+                reach = adjustReach(station, reach);
             for (int column = 0; column < columns; column++)
             {
                 float t = column / (float)sections;
