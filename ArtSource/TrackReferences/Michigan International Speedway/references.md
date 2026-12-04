@@ -26,3 +26,12 @@ The final Unity release suite passed. Evidence is in `TrackVerification/runs/ver
 - The native spline, editable scene, and reimported FBX passed the final layout preflight across 55,332 mesh and clearance samples. The measured pit handoffs had no gap. The second tangent difference was 0.02 degrees.
 - Unity measured no backstretch datum deviation or lateral reversal in 006's preferred path. A clear-running car tracked the sampled line at racing speed. The driven practice check completed a pit entry at 59.70 seconds, stop at 69.52 seconds, and exit at 123.27 seconds. The imported venue check found 30 seating sections, 96,380 seating positions, 40 live haulers, and 78 switchable venue lights.
 - Evidence in the track-builder workspace is under `TrackVerification/runs/layout-k0vi06a1` and `TrackVerification/runs/verification-bmsgcfcg`. The historic Michigan frontstretch fixture represents the earlier layout and remains available for comparison. The recreated route differs from that fixture and awaits approval before replacement.
+
+## GIS V2 Practice pit departure
+
+- For track ID 50, begin looking for an opening at the Turn 2 exit, 4,356 feet from the layout datum. Keep cars on the apron when traffic occupies the crossing. Allow cars to take the first usable gap even when traffic is alongside farther up the track.
+- The merge traverses about 361 feet along the backstretch and eases into the lowest racing lane. Predict clearance over the part of the maneuver where the cars can overlap, including cars changing lanes and preceding pit departures.
+- The game scripts compiled offline and the routing checks passed for a clear lane, adjacent traffic, a closing car, a restart from a stop, and successive pit departures. The registered Unity practice pit check also measures the merge window and trajectory. The revised profile still needs its in-game run.
+## Official game layout
+
+Michigan GIS V2 is the official race and practice layout (track 50). Career saves that reference track 11 resolve to track 50. The retired build is retained in Git history and the venue research archive.

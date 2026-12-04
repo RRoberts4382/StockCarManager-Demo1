@@ -23,7 +23,7 @@ public sealed partial class TrackPreview
         if (!(track?.layoutPoints?.Length > 0)) return false;
         return track.id switch
         {
-            BristolTrackId or MichiganTrackId => true,
+            BristolTrackId => true,
             CharlottePrototypeTrackId => Resources.Load<TextAsset>(CharlotteLightingResource) != null,
             KansasGisPrototypeTrackId => Resources.Load<TextAsset>(KansasVenueSystemsResource) != null,
             RichmondGisPrototypeTrackId => Resources.Load<TextAsset>(RichmondGisVenueSignalsResource) != null,
@@ -59,7 +59,7 @@ public sealed partial class TrackPreview
     private void AssignTrackLightingLayers()
     {
         if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or
-            MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or
+            LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or
             AceSpeedwayBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId or
             RichmondGisPrototypeTrackId or MartinsvilleGisPrototypeTrackId))
         {

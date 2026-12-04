@@ -15,7 +15,7 @@ public sealed partial class TrackPreview
         DoverTrackId => DoverVenueName,
         TalladegaPracticeTrackId => "Talladega Superspeedway",
         RiversideModelledTrackId => "Riverside",
-        MichiganTrackId => "Michigan",
+        MichiganGisPrototypeTrackId => "Michigan International Speedway",
         RichmondTrackId => "Richmond",
         RichmondGisPrototypeTrackId => "Richmond Raceway",
         NorthWilkesboroTrackId => "North Wilkesboro",

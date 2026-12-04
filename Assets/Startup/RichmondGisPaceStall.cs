@@ -17,16 +17,30 @@ public sealed partial class TrackPreview
     private void ConfigureRichmondGisPaceStall()
     {
         richmondGisPaceStall = null;
-        if (!UsesRichmondGisPrototype || !importedTrackGeometry || pitTraffic == null)
+        if (!(UsesRichmondGisPrototype || UsesMichiganGisPrototype) || !importedTrackGeometry || pitTraffic == null)
             return;
 
         pitTraffic.PaceBayParkingDistance = null;
-        var asset = Resources.Load<TextAsset>(RichmondGisPaceStallResource);
-        var layout = asset == null ? null : JsonUtility.FromJson<RichmondGisPaceStallLayout>(asset.text);
+        RichmondGisPaceStallLayout layout;
+        if (UsesMichiganGisPrototype)
+        {
+            float bay = pitTraffic.RoadStart + 11f;
+            layout = new RichmondGisPaceStallLayout
+            {
+                position = customLayout.ToSourceSpace(SamplePacePitPoint(bay, pitWallSide * 4.25f)),
+                approachLength = 10f,
+                departureLength = 11f
+            };
+        }
+        else
+        {
+            var asset = Resources.Load<TextAsset>(RichmondGisPaceStallResource);
+            layout = asset == null ? null : JsonUtility.FromJson<RichmondGisPaceStallLayout>(asset.text);
+        }
         if (layout == null || !float.IsFinite(layout.position.sqrMagnitude) ||
             !(layout.approachLength > 0f && layout.departureLength > 0f))
         {
-            Debug.LogWarning("Richmond's fitted pace-car stall is missing or invalid.", this);
+            Debug.LogWarning($"{definition.name}: fitted pace-car stall is missing or invalid.", this);
             return;
         }
 
@@ -42,7 +56,7 @@ public sealed partial class TrackPreview
             parkingDistance + layout.departureLength > pitTraffic.RoadEnd ||
             !(lane * pitWallSide > 0f && Mathf.Abs(lane) < definition.pitRoad.widthMeters * .5f))
         {
-            Debug.LogWarning("Richmond's pace-car stall and travel path need to fit inside straight pit road.", this);
+            Debug.LogWarning($"{definition.name}: pace-car stall and travel path need to fit inside straight pit road.", this);
             return;
         }
 

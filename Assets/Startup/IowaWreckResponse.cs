@@ -416,7 +416,7 @@ public sealed partial class TrackPreview
         Vector3 current = trip.Unit.Vehicle.localPosition;
 
         bool blocked = IowaOtherResponderAhead(trip.Unit, response, current, position) ||
-            trip.Traveled > trip.AccessLength && IowaResponderMustYield(current, position) ||
+            (UsesMichiganGisRecovery || trip.Traveled > trip.AccessLength) && IowaResponderMustYield(current, position) ||
             returningHome && IowaStoppedWreckBlocksReturn(current, position, orient);
         if (trailingSpacing > 0f && !blocked)
         {

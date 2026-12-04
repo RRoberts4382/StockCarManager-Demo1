@@ -111,7 +111,7 @@ public sealed partial class TrackPreview
         }
     }
 
-    private void AddBankedOvalRaceMarkers(Material markings)
+    private void AddBankedOvalRaceMarkers(Material markings, bool includeRestart = true)
     {
         float finish = definition.StartFinishFraction * lapLength;
         for (int shade = 0; shade < 2; shade++)
@@ -127,7 +127,7 @@ public sealed partial class TrackPreview
             AddRoadMesh($"Start finish checker {shade}", material, vertices.ToArray(), triangles.ToArray(), castShadows: false);
         }
 
-        if (!UsesLevelApronOval && definition.raceMarkers?.hasRestartZone == true)
+        if (includeRestart && (!UsesLevelApronOval || UsesMichiganGisPrototype) && definition.raceMarkers?.hasRestartZone == true)
         {
             float restartStart = definition.raceMarkers.restartZoneStart * lapLength;
             if (UsesGradedOvalPrototype)

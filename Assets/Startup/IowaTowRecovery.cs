@@ -298,6 +298,8 @@ public sealed partial class TrackPreview
         var unit = pickup.Unit;
         if (unit.ReturnRoad != null)
         {
+            if (UsesMichiganGisRecovery)
+                return AppendMichiganResponseHome(route, unit, start, lane);
             if (UsesRichmondGisRecovery)
                 return AppendKansasResponseHome(route, unit, start, lane);
 

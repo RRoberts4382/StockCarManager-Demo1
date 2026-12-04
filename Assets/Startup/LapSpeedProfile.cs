@@ -17,6 +17,9 @@ internal sealed class LapSpeedProfile
     {
         restrictorPlate = track.restrictorPlate;
         bool surveyedRichmondFrontstretch = track.id == TrackPreview.RichmondGisPrototypeTrackId;
+        bool surveyedMichigan = track.id == TrackPreview.MichiganGisPrototypeTrackId &&
+            track.majorStyle == "Oval" && !restrictorPlate && track.layoutPoints?.Length >= 3 &&
+            track.qualifyingReferenceMph > 0f;
         bool smoothBankedEntry = calibrateBankedShortOvals && UsesBankedShortOvalEntry(track);
         length = track.lengthMiles * TrackDefinition.MetersPerMile;
         int count = Mathf.Clamp(Mathf.CeilToInt(length / 5f), 128, 4096);
@@ -102,11 +105,12 @@ internal sealed class LapSpeedProfile
         }
         factors = new float[count];
         bool roadCourse = track.majorStyle == "Road";
-        if (!restrictorPlate && (roadCourse || track.lengthMiles < 1f))
+        if (!restrictorPlate && (roadCourse || track.lengthMiles < 1f || surveyedMichigan))
         {
             // Normal entry uses a gentler planned rate; emergency traffic braking
             // still uses MaximumBraking and retains the original physical limit.
-            brakingLimit = smoothBankedEntry ? 0.9f * 9.80665f : MaximumBraking(track);
+            brakingLimit = surveyedMichigan ? .55f * 9.80665f :
+                smoothBankedEntry ? .9f * 9.80665f : MaximumBraking(track);
             brakingZones = new bool[count];
         }
         if (restrictorPlate)
@@ -250,6 +254,9 @@ internal sealed class LapSpeedProfile
                 factors[i] = Mathf.Min(normalization,
                     factors[i] * Mathf.Lerp(1f, track.cornerSpeedCalibration, turnWeights[i]));
 
+        if (surveyedMichigan)
+            ApplyMichiganTurnPace(corners, normalization, track.qualifyingReferenceMph, spacing);
+
         if (roadCourse && track.qualifyingReferenceMph > 0f)
             ApplyRoadSpeedTargets(track.roadSpeedTargets, track.qualifyingReferenceMph, spacing);
 
@@ -280,6 +287,61 @@ internal sealed class LapSpeedProfile
                     }
                 }
                 start = end;
+            }
+        }
+    }
+
+    private void ApplyMichiganTurnPace(float[] corners, float straightPace, float referenceMph, float spacing)
+    {
+        // The two sustained turns end before the frontstretch sweep and backstretch tangent.
+        // Use the fitted apex and unwind stations to set entry braking and power independently.
+        float reference = referenceMph * TrackDefinition.MetersPerMile / 3600f;
+        for (int i = 0; i < factors.Length; i++)
+        {
+            factors[i] = straightPace;
+            powerZones[i] = true;
+            brakingZones[i] = false;
+            cornerExit[i] = 1f;
+        }
+        SetTurn(.085f, .238f, .259f, .365f);
+        SetTurn(.548f, .742f, .7778f, .855f);
+
+        void SetTurn(float approach, float settle, float release, float unwind)
+        {
+            int first = Mathf.CeilToInt(approach * factors.Length);
+            int middle = Mathf.CeilToInt(settle * factors.Length);
+            int power = Mathf.CeilToInt(release * factors.Length);
+            int end = Mathf.CeilToInt(unwind * factors.Length);
+            float turnPace = .91f;
+            for (int i = first; i < end; i++)
+                turnPace = Mathf.Min(turnPace, corners[i]);
+            turnPace *= straightPace;
+            float settledSpeed = turnPace * reference;
+            // Fuel, grip and brake setup can reduce the available deceleration.
+            float plannedDeceleration = brakingLimit * .70f;
+
+            for (int i = first; i < middle; i++)
+            {
+                float room = (middle - i) * spacing;
+                float limit = Mathf.Sqrt(settledSpeed * settledSpeed + 2f * plannedDeceleration * room) / reference;
+                factors[i] = Mathf.Min(straightPace, limit);
+                brakingZones[i] = limit < straightPace;
+                powerZones[i] = !brakingZones[i];
+                cornerExit[i] = 1f - Mathf.SmoothStep(0f, 1f, (i - first) / (float)(middle - first));
+            }
+            for (int i = middle; i < power; i++)
+            {
+                factors[i] = turnPace;
+                powerZones[i] = false;
+                // Ease out of the sustained corner load on the run to the throttle point.
+                cornerExit[i] = Mathf.SmoothStep(0f, .50f, (i - middle) / (float)(power - middle));
+            }
+            // Restore the straight speed ceiling at throttle release. The drive
+            // model limits acceleration while the remaining corner load unwinds.
+            for (int i = power; i < end; i++)
+            {
+                float progress = (i - power + 1f) / (end - power);
+                cornerExit[i] = Mathf.Lerp(.50f, 1f, progress);
             }
         }
     }

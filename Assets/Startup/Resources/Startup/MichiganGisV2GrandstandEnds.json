@@ -1,0 +1,10 @@
+{
+  "sites": [
+    { "distanceFeet": -90, "depthFeet": 40, "model": "Canopy Square", "concession": false },
+    { "distanceFeet": -61, "depthFeet": 57, "model": "Canopy Tent", "concession": true },
+    { "distanceFeet": -33, "depthFeet": 32, "model": "Canopy Tall", "concession": false },
+    { "distanceFeet": -14, "depthFeet": 61, "model": "Canopy Tent", "concession": false },
+    { "distanceFeet": 21, "depthFeet": 47, "model": "Canopy Tent", "concession": true },
+    { "distanceFeet": 63, "depthFeet": 68, "model": "Canopy Square", "concession": false }
+  ]
+}
