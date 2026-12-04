@@ -8622,7 +8622,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             box.transform.localPosition = center;
             var facing = Quaternion.LookRotation(-outward, Vector3.up);
             // Preserve the imported FBX orientation for the upright pit stands.
-            box.transform.localRotation = facing * model.transform.localRotation;
+            // The Vegas box opening and displays face the negative placement axis.
+            // Rotate the box without turning its crew, equipment or stall signage.
+            var boxFacing = definition.id == LasVegasTrackId
+                ? Quaternion.LookRotation(outward, Vector3.up) : facing;
+            box.transform.localRotation = boxFacing * model.transform.localRotation;
             var renderers = box.GetComponentsInChildren<Renderer>();
             var worldOutward = transform.TransformDirection(outward);
             var stallCenter = transform.TransformPoint(center);
