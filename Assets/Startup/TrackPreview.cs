@@ -8636,6 +8636,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         var workPaint = count > 0 ? IowaPitWorkMaterial(count) : null;
         var workConcrete = workStations != null ? IowaPitWorkConcrete() : null;
         bool talladegaWork = UsesTalladegaBakedVenue;
+        bool faceImportedBoxTowardStall = UsesKansasPitWork || talladegaWork ||
+            definition.id is LasVegasTrackId or DaytonaTrackId or DoverTrackId or IowaTrackId;
         bool usesVariedPitSignHeights = definition.id == DaytonaTrackId || talladegaWork;
         var signHeights = usesVariedPitSignHeights ? new System.Random(talladegaWork ? 4007 : 3007) : null;
         var teamPaintCounts = talladegaWork ? new Dictionary<string, int>(System.StringComparer.OrdinalIgnoreCase) : null;
@@ -8654,7 +8656,11 @@ public sealed partial class TrackPreview : MonoBehaviour
             box.transform.localPosition = center;
             var facing = Quaternion.LookRotation(-outward, Vector3.up);
             // Preserve the imported FBX orientation for the upright pit stands.
-            box.transform.localRotation = facing * model.transform.localRotation;
+            // The imported box opening and displays face the negative placement axis.
+            // Rotate the box without turning its crew, equipment or stall signage.
+            var boxFacing = faceImportedBoxTowardStall
+                ? Quaternion.LookRotation(outward, Vector3.up) : facing;
+            box.transform.localRotation = boxFacing * model.transform.localRotation;
             var renderers = box.GetComponentsInChildren<Renderer>();
             var worldOutward = transform.TransformDirection(outward);
             var stallCenter = transform.TransformPoint(center);
