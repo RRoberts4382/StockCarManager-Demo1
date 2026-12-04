@@ -3324,16 +3324,26 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (practice != null)
         {
-            bool hazard = false;
             for (int i = 0; i < cars.Length; i++)
             {
                 var car = trafficCars[i];
+                bool active = cars[i].gameObject.activeSelf && !car.InGarage;
+                bool retired = SessionRun.Retired(i);
+                float speed = SessionRun.CurrentSpeed(i);
+                bool waitingInQueue = active && !car.InPit && speed <= PracticeStoppedCar.StopSpeed &&
+                    !retired && !crashes[i].Active && !SessionRun.HasTerminalFailure(i) && IsWaitingInPracticeQueue(i, car);
+                practiceStoppedCars[i].Update(active, car.InPit, retired, waitingInQueue, speed, seconds);
+            }
+
+            // Evaluate the queue before parking any hazards, so the result is independent of car order.
+            bool hazard = false;
+            for (int i = 0; i < cars.Length; i++)
+            {
                 ref var stopped = ref practiceStoppedCars[i];
-                stopped.Update(cars[i].gameObject.activeSelf && !car.InGarage,
-                    car.InPit, SessionRun.Retired(i), SessionRun.CurrentSpeed(i), seconds);
                 if (stopped.RequestYellow) RequestPracticeCaution(CautionReasonForCar(i));
                 if (stopped.Remove)
                 {
+                    var car = trafficCars[i];
                     SessionRun.Retire(i);
                     car.Retired = true;
                     car.InGarage = true;
@@ -3390,6 +3400,41 @@ public sealed partial class TrackPreview : MonoBehaviour
                 incidentParticipants: incidentParticipants, wreckCall: wreckCall);
         }
         return ClearStalledPitTraffic(seconds);
+    }
+
+    private bool IsWaitingInPracticeQueue(int index, TrackPitTraffic.Car car)
+    {
+        // The car at the front may be stopped by the route planner while waiting for a merge gap.
+        const float holdTolerance = .3048f;
+        if (car.ApronExitActive && !car.ApronMergeGranted && UsesPrototypePitConnectors &&
+            car.TrackDistance >= PrototypeApronYieldStation(car) - holdTolerance)
+            return true;
+        if (pitTraffic.QueuesAtEntry(car) && car.TrackDistance >= car.NextEntry - holdTolerance)
+            return true;
+
+        // Cover the low-speed gaps left by the traffic planner and caution order.
+        const float maximumGap = 5.25f;
+        const float maximumLeaderSpeed = 1.35f;
+        int orderLeader = practice.State == SessionTrackState.Caution ? practiceCarAhead[index] : -1;
+        double station = car.PreciseTrackDistance;
+        for (int other = 0; other < cars.Length; other++)
+        {
+            if (other == index)
+                continue;
+            var leader = trafficCars[other];
+            if (leader.InPit || leader.InGarage || !cars[other].gameObject.activeSelf ||
+                SessionRun.CurrentSpeed(other) > maximumLeaderSpeed)
+                continue;
+            double gap = (leader.PreciseTrackDistance - station) % lapLength;
+            if (gap < 0d)
+                gap += lapLength;
+            if (gap > maximumGap || gap == 0d && other > index)
+                continue;
+            float lateralClearance = VehicleCollision001.TrackContactWidth(raceCarHalfWidths, index, other) + .4f;
+            if (other == orderLeader || Mathf.Abs(drivingLanes[index] - drivingLanes[other]) < lateralClearance)
+                return true;
+        }
+        return false;
     }
 
     private bool PlayerWasInWreck(int index)
@@ -5056,14 +5101,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             {
                 speed = Mathf.Min(speed, PrototypeApronSpeedLimit);
                 if (!car.ApronMergeGranted)
-                {
-                    // Leave room for the crossing even if the car has to wait on the apron.
-                    float reserve = UsesMartinsvilleGisPrototype ? MartinsvilleApronMergeMeters + 2f : 100f;
-                    float yieldStation = car.ApronMergeEnd - reserve;
-                    if (!UsesMartinsvilleGisPrototype)
-                        yieldStation = Mathf.Max(car.ApronMergeStart, yieldStation);
-                    speed = Mathf.Min(speed, TrackPitTraffic.ApproachLimit(0f, yieldStation - car.TrackDistance, seconds));
-                }
+                    speed = Mathf.Min(speed, TrackPitTraffic.ApproachLimit(0f,
+                        PrototypeApronYieldStation(car) - car.TrackDistance, seconds));
                 return LimitPrototypeApronFollowingSpeed(index, car, speed, seconds);
             }
         }
@@ -5083,6 +5122,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         PrepareApronExit(car);
         return car.ApronExitActive ? Mathf.Min(speed, pitTraffic.SpeedLimit) : speed;
     }
+
+    // Leave enough room to cross the apron after waiting for a safe gap.
+    private float PrototypeApronYieldStation(TrackPitTraffic.Car car) => UsesMartinsvilleGisPrototype
+        ? car.ApronMergeEnd - (MartinsvilleApronMergeMeters + 2f)
+        : Mathf.Max(car.ApronMergeStart, car.ApronMergeEnd - 100f);
 
     private float LimitPrototypeApronFollowingSpeed(int index, TrackPitTraffic.Car car, float speed, float seconds)
     {
