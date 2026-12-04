@@ -57,9 +57,10 @@ public sealed partial class TrackPreview
     {
         bool kansas = UsesKansasGisPrototype;
         bool lasVegas = definition.id == LasVegasTrackId;
-        bool useCloseDetail = uniform == null && (definition.id == IowaTrackId || kansas || lasVegas) &&
+        bool martinsville = UsesMartinsvilleGisPrototype;
+        bool useCloseDetail = uniform == null && (definition.id == IowaTrackId || kansas || lasVegas || martinsville) &&
             importedTrackGeometry && !soloTestSession;
-        if (useCloseDetail && grandstandScenery != null &&
+        if (useCloseDetail && !martinsville && grandstandScenery != null &&
             grandstandScenery.TryGetComponent<GrandstandAttendance>(out var attendance))
             attendance.DetailedSpectatorCamera = raceCamera;
         if (iowaFanRequests == null || iowaFanRequests.Count == 0)
@@ -69,7 +70,9 @@ public sealed partial class TrackPreview
         var palette = new IowaFanPalette();
         var tiles = new Dictionary<(int X, int Z, bool Walking), IowaFanBatch>();
         var standingModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(false) : Array.Empty<GameObject>();
-        var seatedModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
+        if (martinsville && standingModels.Length > 0)
+            standingModels = Array.FindAll(standingModels, MartinsvilleGisStandingModelFits);
+        var seatedModels = useCloseDetail && !martinsville ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
         // Keep Kansas's earlier grandstand batches from taking the infield's near-detail allowance.
         int budget = lasVegas ? (venue == "Iowa" ? IowaCloseFanBudget : 16) : kansas
             ? crowdParent == null ? IowaCloseFanBudget : 16
@@ -150,7 +153,8 @@ public sealed partial class TrackPreview
             foreach (var closeFan in closeFans)
             {
                 IowaFanRequest fan = closeFan.Fan;
-                GameObject original = AddFanMesh(closeFan.Original, $"{(kansas ? "Kansas" : "Iowa")} original close spectator");
+                GameObject original = AddFanMesh(closeFan.Original,
+                    $"{(kansas ? "Kansas" : martinsville ? "Martinsville" : "Iowa")} original close spectator");
                 var models = fan.SeatHeight > 0f ? seatedModels : standingModels;
                 if (detail.TryAdd(models, unchecked((uint)fan.Seed), original, fan.Start, fan.Facing, fan.SeatHeight))
                     iowaCloseFanCount++;

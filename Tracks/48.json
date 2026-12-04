@@ -1,6 +1,6 @@
 {
   "id": 48,
-  "name": "Martinsville Speedway (GIS v2 Prototype)",
+  "name": "Martinsville Speedway",
   "location": {
     "city": "Martinsville",
     "state": "VA"
@@ -15695,6 +15695,5 @@
       }
     ]
   },
-  "practicePrototype": true,
   "omitPitWorkProps": true
 }

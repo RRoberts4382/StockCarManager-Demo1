@@ -52,7 +52,6 @@ public sealed partial class TrackPreview : MonoBehaviour
     internal const int DaytonaTrackId = 30;
     internal const int TexasTrackId = 31;
     internal const int KansasTrackId = 32;
-    internal const int MartinsvilleTrackId = 33;
     internal const int GatewayTrackId = 34;
     internal const int CotaTrackId = 21;
     internal const int CoronadoTrackId = 38;
@@ -991,7 +990,6 @@ public sealed partial class TrackPreview : MonoBehaviour
             LasVegasTrackId => AddImportedTrackGeometry("LasVegasSpeedway"),
             DoverTrackId => AddImportedTrackGeometry("DoverInternationalSpeedway"),
             RiversideModelledTrackId => AddImportedTrackGeometry("RiversideOvalModel"),
-            MartinsvilleTrackId => AddImportedTrackGeometry("MartinsvilleSpeedway"),
             CotaTrackId => AddImportedTrackGeometry("CircuitOfTheAmericas"),
             CoronadoTrackId => AddImportedTrackGeometry("NavalBaseCoronado"),
             SouthernNationalTrackId => AddImportedTrackGeometry("SouthernNationalMotorsportsPark"),
@@ -1213,7 +1211,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         AddFittedBakedTeamHaulers();
         // These baked venues supply their own venue details.
         bool useSharedVenueDetails = !track.practicePrototype && !UsesDoverVenue && !usesDaytonaLayout &&
-            !UsesTalladegaBakedVenue && aceDetailLayout == null &&
+            !UsesTalladegaBakedVenue && !UsesMartinsvilleGisPrototype && aceDetailLayout == null &&
             !(importedTrackGeometry && track.id is IndianapolisBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId);
         if (pitRoute != null && useSharedVenueDetails && !UsesRiversideVenue)
         {
@@ -1940,7 +1938,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         ApplyOvalRvBannerNumbers(simulation);
         if (definition.pitRoad?.Frontstretch != null)
             AssignIndependentPracticeStalls(simulation.Cars);
-        if (definition.id is IndianapolisBakedTrackId or CharlottePrototypeTrackId)
+        if (definition.id is IndianapolisBakedTrackId or CharlottePrototypeTrackId or MartinsvilleGisPrototypeTrackId)
             ApplyBakedPitWork(simulation);
         if ((!definition.omitPitWorkProps || UsesKansasPitWork) && simulation.Event != null &&
             teamPitBoxes == null && practiceStallPositions != null)
@@ -3621,7 +3619,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             pitStart[i] = backExitParticipants[i] ? traffic.ConnectorDistance : traffic?.PitDistance ?? 0f;
             pitLaneStart[i] = traffic?.PitLane ?? 0f;
             pitYawStart[i] = traffic?.PitYaw ?? 0f;
-            if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId)
+            if (definition.id is BristolTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId)
             {
                 pitWorldStart[i] = cars[i].localPosition;
                 Vector3 forward = cars[i].localRotation * Vector3.forward;
@@ -4046,7 +4044,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             pitYawEnd[i] = traffic?.PitYaw ?? 0f;
         }
 
-        if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId)
+        if (definition.id is BristolTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId)
         {
             PositionCars(previewCollisionPose: true);
             for (int i = 0; i < cars.Length; i++)
@@ -4758,7 +4756,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     // Talladega bakes the connector meshes but uses the same paths for cars and the track map.
     private bool UsesSharedPitConnectorSurface => (!importedTrackGeometry || UsesTalladegaBakedVenue) &&
         definition.majorStyle == "Oval" &&
-        definition.id is not (BristolTrackId or MartinsvilleTrackId) && !UsesAuthoredApronHandoffs && !UsesEarlyLowLanePitApproach;
+        definition.id != BristolTrackId && !UsesAuthoredApronHandoffs && !UsesEarlyLowLanePitApproach;
 
     private bool? continuousApron;
     private bool ApronExitAvailable(float distance)
@@ -5344,7 +5342,6 @@ public sealed partial class TrackPreview : MonoBehaviour
             RichmondTrackId or PhoenixTrackId => .225f,
             IowaTrackId => .16f,
             NorthWilkesboroTrackId => .13f,
-            MartinsvilleTrackId => .10f,
             _ => .12f
         };
         return halfWidth + stripeCenter;
@@ -6879,16 +6876,6 @@ public sealed partial class TrackPreview : MonoBehaviour
             float pitProgress = spline == pitRoute[0] ? fraction : 1f - fraction;
             lane *= Mathf.SmoothStep(0f, 1f, pitProgress);
         }
-        // Martinsville's authored path wraps both ends of the paperclip. Keep
-        // those curves and taper the through-lane offset as the exit narrows
-        // over its final fifth to meet the center of the backstretch apron.
-        if (definition.id == MartinsvilleTrackId)
-        {
-            if (spline == pitRoute[2])
-                lane *= Mathf.SmoothStep(0f, 1f, (1f - fraction) / .2f);
-            return PitPosition(spline, fraction, startHeight, endHeight) +
-                Vector3.Cross(Vector3.up, PitTangent(spline, fraction, startHeight, endHeight)).normalized * lane;
-        }
         if ((spline == pitRoute[0] || spline == bristolFrontEntry || spline == pitRoute[2] || spline == bristolBackExit) &&
             ApronExitAvailable(spline == bristolBackExit ? bristolBackExitTrackDistance : pitTraffic.ExitDistance))
             return ApronConnectorPoint(spline, fraction, lane, startHeight, endHeight);
@@ -7703,12 +7690,12 @@ public sealed partial class TrackPreview : MonoBehaviour
     private static bool UsesDetailedPavement(int trackId) =>
         trackId == DarlingtonTrackId || trackId == BristolTrackId || trackId == OrangeCountyTrackId || trackId == SouthBostonTrackId ||
         trackId == DaytonaTrackId || trackId == TexasTrackId || trackId == KansasTrackId || trackId == CotaTrackId ||
-        trackId == MartinsvilleTrackId || trackId == GatewayTrackId || trackId == IowaTrackId ||
+        trackId == GatewayTrackId || trackId == IowaTrackId ||
         trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
     private static bool UsesBottomLanePitMerge(int trackId) =>
         trackId == BristolTrackId || trackId == DarlingtonTrackId || trackId == DaytonaTrackId || trackId == TexasTrackId ||
-        trackId == KansasTrackId || trackId == CotaTrackId || trackId == CoronadoTrackId || trackId == MartinsvilleTrackId ||
+        trackId == KansasTrackId || trackId == CotaTrackId || trackId == CoronadoTrackId ||
         trackId == GatewayTrackId || trackId == IowaTrackId || trackId == PhoenixTrackId || trackId == RichmondTrackId || trackId == NorthWilkesboroTrackId;
 
     private bool AddImportedTrackGeometry(string resourceName)
@@ -7731,20 +7718,17 @@ public sealed partial class TrackPreview : MonoBehaviour
         float axisTolerance = definition.id is IowaTrackId or PhoenixTrackId or RichmondTrackId ? 1f : 10f;
         float horizontal = Mathf.Abs(finish.x) > axisTolerance && stripeCenter.x * finish.x < 0f ? -scale : scale;
         float depth = stripeCenter.z * finish.z < 0f ? -scale : scale;
-        // These finish stripes sit on the nearly symmetric models. Use the
-        // authored restart start to resolve their horizontal orientation.
-        if ((definition.id is MartinsvilleTrackId or KansasTrackId) && definition.raceMarkers?.hasRestartZone == true)
+        // Use the authored Kansas restart start to resolve horizontal orientation.
+        if (definition.id == KansasTrackId && definition.raceMarkers?.hasRestartZone == true)
         {
-            bool kansas = definition.id == KansasTrackId;
             var renderers = venue.GetComponentsInChildren<MeshRenderer>();
-            string markerName = kansas ? "Restart zone Start" : "Restart zone endpoint";
-            var restart = System.Array.Find(renderers, renderer => renderer.name == markerName);
-            if (kansas && restart == null)
+            var restart = System.Array.Find(renderers, renderer => renderer.name == "Restart zone Start");
+            if (restart == null)
                 restart = System.Array.Find(renderers, renderer => renderer.name == "Restart zone boundary stripe");
             if (restart != null)
             {
                 float station = definition.raceMarkers.restartZoneStart * lapLength;
-                float lane = kansas ? -customLayout.InsideSign * (RoadWidths(station).x * .5f - 1.35f) : 0f;
+                float lane = -customLayout.InsideSign * (RoadWidths(station).x * .5f - 1.35f);
                 var expected = customLayout.ToSourceSpace(TrackPoint(station, lane, out _, out _));
                 var actual = transform.InverseTransformPoint(restart.bounds.center);
                 horizontal = expected.x * actual.x < 0f ? -scale : scale;
@@ -7823,13 +7807,6 @@ public sealed partial class TrackPreview : MonoBehaviour
             AddIowaScenery();
             return;
         }
-        if (trackId == MartinsvilleTrackId && customLayout != null)
-        {
-            grandstandScenery = TrackGrandstandScenery.AddMartinsville(transform, PreviewLayer, lapLength, groundHeight,
-                SampleOutsideEdge, MakeMaterial, roadMeshes);
-            return;
-        }
-
         if (trackId == OrangeCountyTrackId || trackId == SouthBostonTrackId || trackId == TexasTrackId)
         {
             var sceneryName = trackId switch
@@ -7959,13 +7936,6 @@ public sealed partial class TrackPreview : MonoBehaviour
                     bool concrete = source.name.StartsWith("Infield buildings \u2022 concrete", System.StringComparison.Ordinal) ||
                         source.name.StartsWith("Iowa wall concrete", System.StringComparison.Ordinal) ||
                         source.name == "Iowa walkway concrete";
-                    if (definition.id == MartinsvilleTrackId)
-                    {
-                        asphalt |= source.name.StartsWith("Racing asphalt", System.StringComparison.Ordinal) ||
-                            source.name.StartsWith("Apron asphalt", System.StringComparison.Ordinal);
-                        concrete |= source.name.StartsWith("Racing concrete", System.StringComparison.Ordinal) ||
-                            source.name.StartsWith("Pit concrete", System.StringComparison.Ordinal);
-                    }
                     if (definition.id == RichmondTrackId)
                     {
                         asphalt |= source.name is "Richmond circuit asphalt" or "Paddock asphalt";
@@ -8830,7 +8800,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             pitTraffic.ExitMergeSetback = WatkinsExitHoldSetback;
             pitTraffic.ExitGapClear = isQualifying ? null : WatkinsExitGapClear;
         }
-        else if (definition.id is BristolTrackId or MartinsvilleTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or SouthernNationalTrackId ||
+        else if (definition.id is BristolTrackId or IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or SouthernNationalTrackId ||
             UsesIndianapolisLayout || UsesAceSpeedwayLayout || definition.id == MichiganTrackId && importedTrackGeometry)
         {
             pitTraffic.ExitGapClear = isQualifying || ApronExitAvailable(pitTraffic.ExitDistance) ? null : PitExitGapClear;
