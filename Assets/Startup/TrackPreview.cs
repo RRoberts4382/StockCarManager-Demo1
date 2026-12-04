@@ -74,7 +74,8 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private TrackDefinition definition;
     private bool UsesGradedOvalPrototype => definition?.id == CharlottePrototypeTrackId;
-    private bool UsesPrototypePitConnectors => (UsesGradedOvalPrototype || UsesKansasGisPrototype) &&
+    private bool UsesLevelGisOvalApron => UsesKansasGisPrototype || UsesMartinsvilleGisPrototype;
+    private bool UsesPrototypePitConnectors => (UsesGradedOvalPrototype || UsesLevelGisOvalApron) &&
         definition.pitRoad?.useAuthoredConnectorPlan == true;
     private TrackLayout customLayout;
     private Vector3 orbitOffset;
@@ -886,7 +887,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (track.layoutPoints?.Length > 0)
             customLayout = new TrackLayout(track.layoutPoints, lapLength, track.widthMeters,
                 track.bankingTransitions, track.smoothLayoutBanking, linearApronWidth: track.id == LasVegasTrackId,
-                smoothRoadWidth: UsesGradedOvalPrototype || UsesKansasGisPrototype ||
+                smoothRoadWidth: UsesGradedOvalPrototype || UsesLevelGisOvalApron ||
                     (track.id is AceSpeedwayTrackId or AceSpeedwayBakedTrackId) ||
                     track.id == CharlotteTrackId && track.pitRoad?.useAuthoredConnectorPlan == true);
         PrepareOvalYawTurns(track);
@@ -924,6 +925,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         if (UsesDetailedPavement(track.id) ||
             track.id is MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or
                 AceSpeedwayBakedTrackId or CharlottePrototypeTrackId ||
+            track.id == MartinsvilleGisPrototypeTrackId && Resources.Load<TextAsset>(MartinsvilleGisVenueLightingResource) != null ||
             track.id == KansasGisPrototypeTrackId && Resources.Load<TextAsset>(KansasVenueSystemsResource) != null)
         {
             if (track.id != IndianapolisBakedTrackId)
@@ -975,7 +977,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             DrawWatkinsTerrain(grass);
         if (UsesKansasGisPrototype)
             groundHeight = KansasGisGroundElevation;
-        float grassBase = UsesKansasGisPrototype ? groundHeight :
+        float grassBase = UsesMartinsvilleGisPrototype ? MartinsvilleGisGrassElevation :
+            UsesKansasGisPrototype ? groundHeight :
             watkinsTerrain != null ? watkinsTerrainBase - .005f : groundHeight - .05f;
         grassGround = Box("Grass", transform, new Vector3(0f, grassBase - 0.4f, 0f),
             new Vector3(groundSpan, 0.8f, groundSpan), grass).transform;
@@ -998,11 +1001,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             AceSpeedwayBakedTrackId => AddAceSpeedwayBakedVenue(grass),
             CharlottePrototypeTrackId => AddCharlottePrototypeBakedVenue(grass),
             KansasGisPrototypeTrackId => AddKansasGisBakedVenue(grass),
+            MartinsvilleGisPrototypeTrackId => AddMartinsvilleGisBakedVenue(grass),
             DaytonaTrackId => AddDaytonaBakedVenue(grass, road),
             TalladegaPracticeTrackId => AddTalladegaBakedVenue(grass, road),
             _ => false
         });
-        bool usesBankedOvalGeometry = UsesGradedOvalPrototype || UsesKansasGisPrototype ||
+        bool usesBankedOvalGeometry = UsesGradedOvalPrototype || UsesLevelGisOvalApron ||
             UsesIndianapolisProceduralGeometry || UsesAceSpeedwayLayout;
         if ((!importedTrackGeometry || track.id == KansasTrackId) && !talladegaPractice && !usesDaytonaLayout && !usesBankedOvalGeometry)
             Ring("Outer embankment", roadHalfWidth, roadHalfWidth + 3f, 0f, grass, outerEdgeAtGround: true);
@@ -1017,9 +1021,14 @@ public sealed partial class TrackPreview : MonoBehaviour
         float finishDistance = track.StartFinishFraction * lapLength;
         if (usesBankedOvalGeometry && !importedTrackGeometry)
         {
-            AddBankedOvalDrivingGeometry(racingSurface, curb);
-            if (UsesKansasGisPrototype)
-                AddKansasGisBankShoulder(grass);
+            if (UsesMartinsvilleGisPrototype)
+                AddMartinsvilleGisDrivingGeometry(racingSurface, curb, grass);
+            else
+            {
+                AddBankedOvalDrivingGeometry(racingSurface, curb);
+                if (UsesKansasGisPrototype)
+                    AddKansasGisBankShoulder(grass);
+            }
         }
         else if (!importedTrackGeometry)
         {
@@ -1065,7 +1074,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (System.Array.Exists(track.layoutPoints, point => point.apronWidthMeters > 0f))
                 Ring("Flat apron", 0f, 0f, 0f, road, apron: true);
         }
-        if (!(importedTrackGeometry && (UsesGradedOvalPrototype || UsesKansasGisPrototype)))
+        if (!(importedTrackGeometry && (UsesGradedOvalPrototype || UsesKansasGisPrototype || UsesMartinsvilleGisPrototype)))
             AddDashedLaneMarkings(finishDistance, curb);
         if (track.pitRoad?.enabled == true && customLayout != null)
             DrawPitRoad(track.pitRoad, road, curb);
@@ -1097,7 +1106,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                     AddAceSpeedwayInfieldBarriers(terrain);
                     AddAceSpeedwayInfieldBuildings(terrain);
                 });
-        else if (!UsesKansasGisPrototype && !UsesTalladegaBakedVenue &&
+        else if (!UsesLevelGisOvalApron && !UsesTalladegaBakedVenue &&
             track.id is not (IndianapolisBakedTrackId or AceSpeedwayBakedTrackId))
             AddTrackScenery(track.id);
         AddSpecialtyGarageSite();
@@ -1161,6 +1170,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         if (UsesKansasGisPrototype && importedTrackGeometry)
             AddKansasGisVenueSystems();
+        if (UsesMartinsvilleGisPrototype)
+            AddMartinsvilleGisVenueScenery();
         AddBakedTrackSpectators();
         if (UsesWatkinsGlenGeometry)
         {
@@ -4752,6 +4763,8 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (customLayout == null || pitRoadOutside || UsesEarlyLowLanePitApproach)
             return false;
+        if (UsesMartinsvilleGisPrototype)
+            return RoadWidths(distance).y >= 2.2f;
         if (!continuousApron.HasValue)
         {
             continuousApron = true;
@@ -4772,6 +4785,8 @@ public sealed partial class TrackPreview : MonoBehaviour
 
     private float PitApronLane(float distance, float handoff, bool exiting = true)
     {
+        if (UsesMartinsvilleGisPrototype && exiting)
+            return MartinsvilleApronHoldLane(distance, handoff);
         if (UsesKansasGisPrototype && UsesPrototypePitConnectors && exiting && distance >= handoff)
         {
             const float holdTransitionMeters = 500f;
@@ -4970,7 +4985,14 @@ public sealed partial class TrackPreview : MonoBehaviour
         car.ApronMergeGranted = false;
         car.PreferredLineRejoinWeight = null;
         float mergeSearchStart = definition.id == PhoenixTrackId ? car.LastExit + PhoenixPitApronTransition : car.LastExit;
+        if (UsesMartinsvilleGisPrototype)
+            mergeSearchStart += MartinsvilleApronHoldMeters;
         FindApronStraight(car, mergeSearchStart);
+        if (UsesMartinsvilleGisPrototype)
+        {
+            float entryAhead = Mathf.Repeat(pitTraffic.EntryDistance - car.LastExit, lapLength);
+            car.ApronMergeEnd = Mathf.Min(car.ApronMergeEnd, car.LastExit + entryAhead - 8f);
+        }
     }
 
     private const float PrototypeApronSpeed = 120f * TrackDefinition.MetersPerMile / 3600f;
@@ -4982,7 +5004,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (pitTraffic?.HoldsPitSpeed(car) == true)
                 return Mathf.Min(speed, pitTraffic.SpeedLimit);
             if (UsesPrototypePitConnectors && car.PitDistance >= pitTraffic.RoadEnd)
-                return LimitPrototypeApronFollowingSpeed(index, car, Mathf.Min(speed, PrototypeApronSpeed), seconds);
+                return LimitPrototypeApronFollowingSpeed(index, car, Mathf.Min(speed, PrototypeApronSpeedLimit), seconds);
             return speed;
         }
 
@@ -4991,11 +5013,14 @@ public sealed partial class TrackPreview : MonoBehaviour
             PrepareApronExit(car);
             if (car.ApronExitActive)
             {
-                speed = Mathf.Min(speed, PrototypeApronSpeed);
+                speed = Mathf.Min(speed, PrototypeApronSpeedLimit);
                 if (!car.ApronMergeGranted)
                 {
                     // Leave room for the crossing even if the car has to wait on the apron.
-                    float yieldStation = Mathf.Max(car.ApronMergeStart, car.ApronMergeEnd - 100f);
+                    float reserve = UsesMartinsvilleGisPrototype ? MartinsvilleApronMergeMeters + 2f : 100f;
+                    float yieldStation = car.ApronMergeEnd - reserve;
+                    if (!UsesMartinsvilleGisPrototype)
+                        yieldStation = Mathf.Max(car.ApronMergeStart, yieldStation);
                     speed = Mathf.Min(speed, TrackPitTraffic.ApproachLimit(0f, yieldStation - car.TrackDistance, seconds));
                 }
                 return LimitPrototypeApronFollowingSpeed(index, car, speed, seconds);
@@ -5060,7 +5085,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private void AdvanceApronExitLane(int index, TrackPitTraffic.Car car, float distance,
         float startLane, float targetLane, float seconds)
     {
-        if (UsesIndianapolisLayout || UsesAceSpeedwayLayout)
+        if (UsesIndianapolisLayout || UsesAceSpeedwayLayout || UsesMartinsvilleGisPrototype)
         {
             drivingLanes[index] = targetLane;
             if (car.ApronMergeGranted && distance >= car.ApronMergeEnd)
@@ -5175,6 +5200,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (UsesIndianapolisLayout) return IndianapolisApronExitTarget(i, distance, car);
         if (UsesAceSpeedwayLayout) return AceApronExitTarget(i, distance, car);
+        if (UsesMartinsvilleGisPrototype) return MartinsvilleApronExitTarget(i, distance, car);
         float departureLane = PitApronLane(distance, car.LastExit);
         if (!car.ApronMergeGranted)
         {
@@ -5201,6 +5227,17 @@ public sealed partial class TrackPreview : MonoBehaviour
     {
         if (drivingLanesReady && traffic?.InPit == false && SessionRun?.HasTerminalFailure(i) == true)
             return drivingLanes[i];
+
+        if (UsesMartinsvilleGisPrototype)
+        {
+            PrepareApronExit(traffic);
+            if (traffic?.ApronExitActive == true)
+            {
+                // Finish the gap-checked rejoin before following a new pit call.
+                traffic.ApronEntryActive = false;
+                return ApronExitTarget(i, distance, traffic);
+            }
+        }
 
         if (traffic != null)
         {
@@ -6590,7 +6627,7 @@ public sealed partial class TrackPreview : MonoBehaviour
                 car.localPosition = IndependentPitStallApproachHeight(car.localPosition, traffic, lane);
         }
         if (SupportsIowaVenueLighting)
-            ApplyIowaVehicleLighting(car, segment == 1 ? IowaPitLightingLayer :
+            ApplyIowaVehicleLighting(car, segment == 1 ? IowaPitVehicleLighting :
                 IowaConnectorVehicleLighting(car.localPosition, segment == 0 ? pitTraffic.EntryDistance : pitTraffic.ExitDistance));
         if (traffic?.InPit == true && traffic.StallPhase != TrackPitTraffic.BayPhase.None)
             car.localRotation *= Quaternion.Euler(0f, traffic.PitYaw, 0f);
@@ -6817,7 +6854,12 @@ public sealed partial class TrackPreview : MonoBehaviour
             return AcePitExitPosition(spline, fraction, lane, startHeight, endHeight);
         // The cached mesh grid already includes the fan at either apron handoff.
         if (UsesPrototypePitConnectors && prototypePitRibbons.TryGetValue(spline, out var prototypeRibbon))
+        {
+            if (UsesMartinsvilleGisPrototype && TrySampleMartinsvillePitDrivingPosition(
+                    spline, fraction, lane, prototypeRibbon, out var smoothPosition))
+                return smoothPosition;
             return SamplePitRibbon(prototypeRibbon, fraction, lane);
+        }
         if (UsesAuthoredApronHandoffs || UsesAuthoredLowLanePitRoute)
         {
             // Preserve the authored paths and reach their attachment lanes at both handoffs.
@@ -6913,7 +6955,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         {
             Vector3 edge = TrackPoint(distance, side * widths.x * .5f, out forward, out _);
             float offset = lane - side * widths.x * .5f;
-            if (UsesKansasGisPrototype)
+            if (UsesLevelGisOvalApron)
                 return KansasGisApronPoint(edge, forward, offset, side, widths.y, out up);
             up = Vector3.up;
             return edge + Vector3.Cross(Vector3.up, forward).normalized * offset;
@@ -6980,7 +7022,16 @@ public sealed partial class TrackPreview : MonoBehaviour
         }
         Vector3 crossSlope = Quaternion.AngleAxis(bank, forward) * outward;
         up = Vector3.Cross(forward, crossSlope);
-        return center + crossSlope * lane + Vector3.up * (RoadWidths(distance).x * 0.5f * Mathf.Abs(crossSlope.y));
+        float pivotWidth = widths.x;
+        if (UsesMartinsvilleGisPrototype)
+        {
+            // Move only the inside edge in plan and retain the crossfall.
+            float widthChange = MartinsvilleRaceWidthOffset(distance);
+            lane += side * widthChange * .5f;
+            pivotWidth -= widthChange;
+            center.y += MartinsvilleRaceVerticalOffset(distance);
+        }
+        return center + crossSlope * lane + Vector3.up * (pivotWidth * .5f * Mathf.Abs(crossSlope.y));
     }
 
     private Vector2 RoadWidths(float distance)
@@ -6991,6 +7042,11 @@ public sealed partial class TrackPreview : MonoBehaviour
         Vector2 widths = customLayout.Widths(station);
         if (UsesIndianapolisLayout)
             widths.x = IndianapolisRacingWidth(station, widths.x);
+        else if (UsesMartinsvilleGisPrototype)
+        {
+            widths.x += MartinsvilleRaceWidthOffset(station);
+            widths.y = MartinsvilleApronWidth(station, widths.y);
+        }
         return widths;
     }
 
@@ -8226,7 +8282,8 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             pitTraffic = new TrackPitTraffic(lapLength, entryDistance, exitDistance,
                 pitLengths[0], pitLengths[1], pitLengths[2], pit,
-                singleThroughLane: definition.id == GatewayTrackId || UsesIndianapolisLayout || pit.perpendicularStalls?.enabled == true,
+                singleThroughLane: definition.id == GatewayTrackId || UsesIndianapolisLayout ||
+                    UsesMartinsvilleGisPrototype || pit.perpendicularStalls?.enabled == true,
                 recoverStoppedQueueOverlap: definition.majorStyle == "Oval" &&
                     definition.id is not (BristolTrackId or RichmondTrackId or NorthWilkesboroTrackId),
                 allowCompactStallDeparture: definition.id == BowmanGrayTrackId)
@@ -8358,6 +8415,7 @@ public sealed partial class TrackPreview : MonoBehaviour
         else if (pitTraffic != null && (definition.id is CharlotteTrackId or TexasTrackId))
             AddInfieldGarageSite(spline, pit.widthMeters, roadStart, roadEnd);
         else if (definition.id != BristolTrackId && !importedTrackGeometry && !UsesWatkinsGlenGeometry &&
+            !UsesMartinsvilleGisPrototype &&
             (pitTraffic == null || !TryAddLargeTrackGarage(spline, pit.widthMeters, roadStart, roadEnd)))
             DrawPitWall(spline, pit.widthMeters, roadStart, roadEnd);
     }
@@ -8981,14 +9039,16 @@ public sealed partial class TrackPreview : MonoBehaviour
         var vertices = new Vector3[(segments + 1) * stride];
         var clearance = new float[vertices.Length];
         var triangles = new List<int>(segments * strips * 6);
-        Vector3 exitSeamCorrection = Vector3.zero;
-        bool joinKansasApron = UsesKansasGisPrototype && authoredApronConnector && mapExitStation.HasValue;
-        if (joinKansasApron)
+        Vector3 apronSeamCorrection = Vector3.zero;
+        bool alignApronExit = UsesLevelGisOvalApron && authoredApronConnector && mapExitStation.HasValue;
+        bool alignApronEntry = UsesMartinsvilleGisPrototype && authoredApronConnector && mapEntryStation.HasValue;
+        if (alignApronExit || alignApronEntry)
         {
-            float station = mapExitStation.Value;
-            float lane = PitAttachmentLane(spline.Sample(1f), station);
-            exitSeamCorrection = TrackPoint(station, lane, out _, out _) - PitPosition(spline, 1f, startHeight, endHeight);
-            exitSeamCorrection.y = 0f;
+            float station = alignApronExit ? mapExitStation.Value : mapEntryStation.Value;
+            float endpoint = alignApronExit ? 1f : 0f;
+            float lane = PitAttachmentLane(spline.Sample(endpoint), station);
+            apronSeamCorrection = TrackPoint(station, lane, out _, out _) - PitPosition(spline, endpoint, startHeight, endHeight);
+            apronSeamCorrection.y = 0f;
         }
         for (int i = 0; i <= segments; i++)
         {
@@ -8996,13 +9056,13 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (authoredApronConnector)
             {
                 Vector3 connectorCenter = PitPosition(spline, fraction, startHeight, endHeight);
-                if (joinKansasApron)
+                if (alignApronExit || alignApronEntry)
                 {
-                    // Bring the last ribbon row onto the actual driving cross-section.
-                    // The endpoint projection can leave a small gap along its tangent.
+                    // Attach the ribbon to the actual sampled apron cross-section.
                     const float seamBlendFraction = .15f;
-                    float t = Mathf.InverseLerp(1f - seamBlendFraction, 1f, fraction);
-                    connectorCenter += exitSeamCorrection * (t * t * t * (10f + t * (-15f + 6f * t)));
+                    float approach = alignApronExit ? fraction : 1f - fraction;
+                    float t = Mathf.InverseLerp(1f - seamBlendFraction, 1f, approach);
+                    connectorCenter += apronSeamCorrection * (t * t * t * (10f + t * (-15f + 6f * t)));
                 }
                 Vector3 connectorTangent = PitTangent(spline, fraction, startHeight, endHeight);
                 if (startTangent.HasValue && i < 2)
@@ -9090,7 +9150,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (gradePrototypeRibbon)
             {
                 var (clippedVertices, clippedTriangles) = ClipPitRibbonToInfield(vertices, triangles, clearance,
-                    UsesKansasGisPrototype ? KansasGisGroundElevation : (float?)null);
+                    UsesLevelGisOvalApron ? KansasGisGroundElevation : (float?)null);
                 AddRoadMesh(objectName, material, clippedVertices, clippedTriangles);
             }
             else
@@ -9149,9 +9209,9 @@ public sealed partial class TrackPreview : MonoBehaviour
             Vector3 edge = TrackPoint(station, inside * (widths.x * .5f + widths.y), out var forward, out _);
             Vector3 inward = Vector3.Cross(Vector3.up, forward).normalized * inside;
             clearance[i] = Vector3.Dot(vertex - edge, inward);
-            if (UsesKansasGisPrototype)
+            if (UsesLevelGisOvalApron)
             {
-                if (clearance[i] <= 0f)
+                if (clearance[i] <= 0f && widths.y > 0f)
                 {
                     float raceEdge = TrackPoint(station, inside * widths.x * .5f, out _, out _).y;
                     vertex.y = KansasGisApronHeight(raceEdge, clearance[i] + widths.y, widths.y);

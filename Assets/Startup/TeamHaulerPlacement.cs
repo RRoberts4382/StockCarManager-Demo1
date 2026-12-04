@@ -99,6 +99,7 @@ public sealed partial class TrackPreview
             .OrderByDescending(item => item.Entry.playerEntry)
             .Where(item => string.IsNullOrWhiteSpace(item.Entry.teamName) || teamNames.Add(item.Entry.teamName.Trim()))
             .Take(venueHaulers.Length).ToArray();
+        int teamsPerLoadedLift = UsesMartinsvilleGisPrototype ? 1 : 5;
         int raisedTeamSlots = 0;
         int loaded = 0;
         for (int slot = 0; slot < venueHaulers.Length; slot++)
@@ -111,7 +112,7 @@ public sealed partial class TrackPreview
             var guest = venueGuestHaulerPaint != null && slot < venueGuestHaulerPaint.Length
                 ? venueGuestHaulerPaint[slot] : TeamLivery(slot + 1);
             var colors = entry?.teamPaint ?? entry?.car?.Paint ?? guest;
-            bool loadLift = entry?.car != null && hauler.LiftRaised && raisedTeamSlots++ % 5 == 0;
+            bool loadLift = entry?.car != null && hauler.LiftRaised && raisedTeamSlots++ % teamsPerLoadedLift == 0;
             SetTeamHaulerAppearance(root, entry, sponsor, colors, slot % 3, loadLift);
             if (hauler.LiftCar != null)
                 loaded++;

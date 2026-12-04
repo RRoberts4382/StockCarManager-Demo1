@@ -1,0 +1,1675 @@
+{
+  "trackId": 48,
+  "sourceBlend": "Martinsville GIS Prototype - Halved stall gaps.blend",
+  "sourceCommit": "9c4c3077d469b66ee50f5bbfb541c180f9741d75",
+  "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
+  "captureSha256": "eb82f56ccfab2011dea95b13e91be955da8ba86b87df81f627180e6062a41094",
+  "unityOriginInSourceMetres": [
+    -1.3805923461914062,
+    6.217096328735352,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 0.9594089984893799,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Martinsville GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Backstretch infield wall catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Backstretch infield wall catch fence cable",
+      "captureIndex": 9,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Daytona catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Daytona catch fence cable",
+      "captureIndex": 8,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Daytona catch fence mesh",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Daytona catch fence mesh",
+      "captureIndex": 7,
+      "capturedBaseTexture": "surface-texture-7.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.3400000035762787,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "capturedTextureFilter": "Trilinear"
+    },
+    {
+      "name": "Grass",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Grass",
+      "captureIndex": 2,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Inside edge paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inside edge paint",
+      "captureIndex": 4,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Martinsville building siding",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.5400000214576721,
+        0.5600000023841858,
+        0.550000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.76,
+      "capturedSourceName": "Martinsville building siding",
+      "captureIndex": 17
+    },
+    {
+      "name": "Martinsville choose cone orange paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville choose cone orange paint",
+      "captureIndex": 14
+    },
+    {
+      "name": "Martinsville choose cone outline paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville choose cone outline paint",
+      "captureIndex": 13
+    },
+    {
+      "name": "Martinsville garage accent",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.37123769521713257,
+        0.020288562402129173,
+        0.03433980792760849,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.57,
+      "capturedSourceName": "Martinsville garage accent",
+      "captureIndex": 29
+    },
+    {
+      "name": "Martinsville garage door",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.03688944876194,
+        0.07227185368537903,
+        0.11697066575288773,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.59,
+      "capturedSourceName": "Martinsville garage door",
+      "captureIndex": 33
+    },
+    {
+      "name": "Martinsville garage fascia",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.02518685907125473,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.52,
+      "capturedSourceName": "Martinsville garage fascia",
+      "captureIndex": 27
+    },
+    {
+      "name": "Martinsville garage glass",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.02518685907125473,
+        0.05612849071621895,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "capturedSourceName": "Martinsville garage glass",
+      "captureIndex": 32
+    },
+    {
+      "name": "Martinsville garage joint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.12477181851863861,
+        0.14995978772640228,
+        0.16826939582824707,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "capturedSourceName": "Martinsville garage joint",
+      "captureIndex": 31
+    },
+    {
+      "name": "Martinsville garage letters",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9130986332893372,
+        0.8713670969009399,
+        0.7083757519721985,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville garage letters",
+      "captureIndex": 35
+    },
+    {
+      "name": "Martinsville garage pinstripe",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.68668532371521,
+        0.7011018991470337,
+        0.6795424818992615,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "capturedSourceName": "Martinsville garage pinstripe",
+      "captureIndex": 28
+    },
+    {
+      "name": "Martinsville garage plinth",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.05612849071621895,
+        0.07227185368537903,
+        0.09084171056747437,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "capturedSourceName": "Martinsville garage plinth",
+      "captureIndex": 30
+    },
+    {
+      "name": "Martinsville garage seam",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.18116424977779388,
+        0.20863686501979828,
+        0.23839756846427917,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.66,
+      "capturedSourceName": "Martinsville garage seam",
+      "captureIndex": 34
+    },
+    {
+      "name": "Martinsville garage siding",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4910208582878113,
+        0.5028864741325378,
+        0.533276379108429,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.76,
+      "capturedSourceName": "Martinsville garage siding",
+      "captureIndex": 25
+    },
+    {
+      "name": "Martinsville garage sponsor roof paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.78,
+      "capturedSourceName": "Martinsville garage sponsor roof paint",
+      "captureIndex": 36,
+      "capturedBaseTexture": "MartinsvilleGarageRoofAds.png",
+      "capturedAssetPath": "Assets/Startup/Resources/Startup/MartinsvilleGarageRoofAds.png",
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "name": "Martinsville garage standing seam roof",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.19120168685913086,
+        0.22696587443351746,
+        0.26635560393333435,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.62,
+      "capturedSourceName": "Martinsville garage standing seam roof",
+      "captureIndex": 26
+    },
+    {
+      "name": "Martinsville infield window glazing",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.10000000149011612,
+        0.15000000596046448,
+        0.17499999701976776,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.3,
+      "capturedSourceName": "Martinsville infield window glazing",
+      "captureIndex": 22
+    },
+    {
+      "name": "Martinsville racing asphalt",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "capturedSourceName": "Martinsville racing asphalt",
+      "captureIndex": 0,
+      "capturedBaseTexture": "surface-texture-0.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "capturedTextureFilter": "Bilinear"
+    },
+    {
+      "name": "Martinsville racing concrete",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3185468316078186,
+        0.304987370967865,
+        0.2704978585243225,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "capturedSourceName": "Martinsville racing concrete",
+      "captureIndex": 1,
+      "capturedBaseTexture": "surface-texture-1.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "capturedTextureFilter": "Bilinear"
+    },
+    {
+      "name": "Martinsville restart green paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville restart green paint",
+      "captureIndex": 12
+    },
+    {
+      "name": "Martinsville roll-up door seams",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1899999976158142,
+        0.20999999344348907,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "capturedSourceName": "Martinsville roll-up door seams",
+      "captureIndex": 21
+    },
+    {
+      "name": "Martinsville roll-up doors",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.25999999046325684,
+        0.2849999964237213,
+        0.28999999165534973,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.14000000059604645,
+      "roughness": 0.48,
+      "capturedSourceName": "Martinsville roll-up doors",
+      "captureIndex": 20
+    },
+    {
+      "name": "Martinsville sand barrel black lids",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.013702083379030228,
+        0.015208514407277107,
+        0.014443843625485897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.83,
+      "capturedSourceName": "Martinsville sand barrel black lids",
+      "captureIndex": 24
+    },
+    {
+      "name": "Martinsville sand barrel yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.8713670969009399,
+        0.533276379108429,
+        0.014443843625485897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.83,
+      "capturedSourceName": "Martinsville sand barrel yellow",
+      "captureIndex": 23
+    },
+    {
+      "name": "Martinsville seam and connector yellow paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9331068396568298,
+        0.5770624279975891,
+        0.02833668701350689,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville seam and connector yellow paint",
+      "captureIndex": 16
+    },
+    {
+      "name": "Martinsville service building roof",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.17000000178813934,
+        0.1850000023841858,
+        0.1940000057220459,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "capturedSourceName": "Martinsville service building roof",
+      "captureIndex": 19
+    },
+    {
+      "name": "Martinsville white paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7677687406539917,
+        0.7599923014640808,
+        0.7105664610862732,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville white paint",
+      "captureIndex": 15
+    },
+    {
+      "name": "Outside SAFER wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.6104956269264221,
+        0.590618908405304,
+        0.5271152257919312,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Outside SAFER wall",
+      "captureIndex": 6,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Start finish checker 1",
+      "captureIndex": 5,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "StockCarManager/Track Lane Paint",
+      "shader": "StockCarManager/Track Lane Paint",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "StockCarManager/Track Lane Paint",
+      "captureIndex": 11,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 8.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Turns 1 and 2 yellow curb",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7991028428077698,
+        0.4735315442085266,
+        0.016807368025183678,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Turns 1 and 2 yellow curb",
+      "captureIndex": 3,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "unitySourceHierarchy": [
+        "Racing surface"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt",
+        "Martinsville racing concrete"
+      ],
+      "triangles": 10110,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "unitySourceHierarchy": [
+        "Apron asphalt"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 1147,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 1 and 2 grass strip",
+      "unitySourceName": "Turns 1 and 2 grass strip",
+      "unitySourceHierarchy": [
+        "Turns 1 and 2 grass strip"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 864,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 1 and 2 yellow curb",
+      "unitySourceName": "Turns 1 and 2 yellow curb",
+      "unitySourceHierarchy": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "triangles": 3436,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 3 and 4 yellow pavement",
+      "unitySourceName": "Turns 3 and 4 yellow pavement",
+      "unitySourceHierarchy": [
+        "Turns 3 and 4 yellow pavement"
+      ],
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "triangles": 896,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 3 and 4 yellow curb",
+      "unitySourceName": "Turns 3 and 4 yellow curb",
+      "unitySourceHierarchy": [
+        "Turns 3 and 4 yellow curb"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "triangles": 3468,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Inside edge paint",
+      "unitySourceName": "Inside edge paint",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Inside edge paint"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville white paint"
+      ],
+      "triangles": 1755,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "unitySourceHierarchy": [
+        "Start finish checker 0"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "unitySourceHierarchy": [
+        "Start finish checker 1"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Restart zone Start"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville restart green paint"
+      ],
+      "triangles": 14,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Restart zone End"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville restart green paint"
+      ],
+      "triangles": 14,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Outside SAFER wall",
+      "unitySourceName": "Outside SAFER wall",
+      "unitySourceHierarchy": [
+        "Outside SAFER wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence mesh",
+      "unitySourceName": "Daytona catch fence mesh",
+      "unitySourceHierarchy": [
+        "Daytona catch fence mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 36288,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.001",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.002",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.003",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.004",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence posts",
+      "unitySourceName": "Daytona catch fence posts",
+      "unitySourceHierarchy": [
+        "Daytona catch fence posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 9196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville outside banking tie-in",
+      "unitySourceName": "Martinsville outside banking tie-in",
+      "unitySourceHierarchy": [
+        "Martinsville outside banking tie-in"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 24192,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville infield asphalt",
+      "unitySourceName": "Martinsville infield asphalt",
+      "unitySourceHierarchy": [
+        "Martinsville infield asphalt"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 130,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit wall and stall asphalt",
+      "unitySourceName": "Pit wall and stall asphalt",
+      "unitySourceHierarchy": [
+        "Pit wall and stall asphalt"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 3713,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall",
+      "unitySourceName": "Backstretch infield wall",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence mesh",
+      "unitySourceName": "Backstretch infield wall catch fence mesh",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 18,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.001",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.002",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.003",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.004",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence posts",
+      "unitySourceName": "Backstretch infield wall catch fence posts",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 152,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road apron divider",
+      "unitySourceName": "Pit road apron divider",
+      "unitySourceHierarchy": [
+        "Pit road apron divider"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 7316,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Stall-side infield wall",
+      "unitySourceName": "Stall-side infield wall",
+      "unitySourceHierarchy": [
+        "Stall-side infield wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 7196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville Turn 3 sand barrels",
+      "unitySourceName": "Martinsville Turn 3 sand barrels",
+      "unitySourceHierarchy": [
+        "Martinsville Turn 3 sand barrels"
+      ],
+      "category": "Safety fixtures",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville sand barrel yellow",
+        "Martinsville sand barrel black lids"
+      ],
+      "triangles": 512,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Dashed lane markings",
+      "unitySourceName": "Dashed lane markings",
+      "unitySourceHierarchy": [
+        "Dashed lane markings"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "StockCarManager/Track Lane Paint"
+      ],
+      "triangles": 2529,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "unitySourceHierarchy": [
+        "Pit road"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 2048,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "unitySourceHierarchy": [
+        "Pit entrance"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 856,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "unitySourceHierarchy": [
+        "Pit exit"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 794,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "unitySourceHierarchy": [
+        "Pit speed-limit start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "unitySourceHierarchy": [
+        "Pit speed-limit end"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "unitySourceHierarchy": [
+        "White rectangular pit stall outlines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 9570,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start and finish pit road continuation",
+      "unitySourceName": "Start and finish pit road continuation",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Start and finish pit road continuation"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 32,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville choose cone outline",
+      "unitySourceName": "Martinsville choose cone outline",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville choose cone outline"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville choose cone outline paint"
+      ],
+      "triangles": 138,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville choose cone orange",
+      "unitySourceName": "Martinsville choose cone orange",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville choose cone orange"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville choose cone orange paint"
+      ],
+      "triangles": 116,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville pit timing section lines",
+      "unitySourceName": "Martinsville pit timing section lines",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville pit timing section lines"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville white paint"
+      ],
+      "triangles": 4938,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville backstretch yellow seam",
+      "unitySourceName": "Martinsville backstretch yellow seam",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville backstretch yellow seam"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville seam and connector yellow paint"
+      ],
+      "triangles": 2628,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville pit exit inner yellow stripe",
+      "unitySourceName": "Martinsville pit exit inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville pit exit inner yellow stripe"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville seam and connector yellow paint"
+      ],
+      "triangles": 431,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville pit entry inner yellow stripe",
+      "unitySourceName": "Martinsville pit entry inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville pit entry inner yellow stripe"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville seam and connector yellow paint"
+      ],
+      "triangles": 600,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch garage",
+      "unitySourceName": "Backstretch garage",
+      "unitySourceHierarchy": [
+        "Martinsville infield buildings",
+        "Backstretch garage"
+      ],
+      "category": "Martinsville infield buildings",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville garage siding",
+        "Martinsville garage standing seam roof",
+        "Martinsville roll-up doors",
+        "Martinsville roll-up door seams",
+        "Martinsville garage fascia",
+        "Martinsville garage pinstripe",
+        "Martinsville garage glass",
+        "Martinsville garage accent",
+        "Martinsville garage letters",
+        "Martinsville garage seam",
+        "Martinsville garage plinth",
+        "Martinsville garage joint",
+        "Martinsville garage door",
+        "Martinsville garage sponsor roof paint"
+      ],
+      "triangles": 19898,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield media center",
+      "unitySourceName": "Infield media center",
+      "unitySourceHierarchy": [
+        "Martinsville infield buildings",
+        "Infield media center"
+      ],
+      "category": "Martinsville infield buildings",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville building siding",
+        "Martinsville service building roof",
+        "Martinsville infield window glazing"
+      ],
+      "triangles": 64,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turn 1\u20132 service building",
+      "unitySourceName": "Turn 1\u20132 service building",
+      "unitySourceHierarchy": [
+        "Martinsville infield buildings",
+        "Turn 1\u20132 service building"
+      ],
+      "category": "Martinsville infield buildings",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville building siding",
+        "Martinsville service building roof",
+        "Martinsville infield window glazing"
+      ],
+      "triangles": 38,
+      "useAuthoredMaterialSlots": true
+    }
+  ],
+  "duplicateTrianglesRemoved": {}
+}
