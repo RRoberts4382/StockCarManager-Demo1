@@ -50,6 +50,7 @@ internal sealed class TrackState001RaceStart
     public bool LightsVisible => PaceLightsEnabled && flashTime % 0.5f < 0.25f;
     internal bool PaceReturning => returningPaceCar != null;
     internal float PacePitEntry => peelOffAt;
+    internal Func<float, bool, float> PaceBaySpeedLimit { get; set; }
     public float TimingStartLine { get; }
     public float FormationProgress => progress;
     internal float GreenDistance => greenAt;
@@ -122,6 +123,8 @@ internal sealed class TrackState001RaceStart
                 float correction = (PaceGapAllowance - leadGap) * .9f;
                 paceTarget = Mathf.Min(paceTarget, Mathf.Max(packUpSpeed, formationRows[0].Speed + correction));
             }
+            if (PaceBaySpeedLimit != null)
+                paceTarget = Mathf.Min(paceTarget, PaceBaySpeedLimit(progress, false));
             float aheadPreviousStation = progress;
             progress += RolloutTravel(progress, rolloutSeconds, seconds, paceTarget, ref paceSpeed);
             paceLead = ToTrackDistance(progress);
@@ -160,7 +163,10 @@ internal sealed class TrackState001RaceStart
         if (returningPaceCar != null)
         {
             float previousReturnSpeed = pitReturnSpeed;
-            pitReturnSpeed = Mathf.MoveTowards(pitReturnSpeed, Mathf.Min(PaceSpeed, pit.SpeedLimit),
+            float returnTarget = Mathf.Min(PaceSpeed, pit.SpeedLimit);
+            if (PaceBaySpeedLimit != null)
+                returnTarget = Mathf.Min(returnTarget, PaceBaySpeedLimit(returningPaceCar.PitDistance, true));
+            pitReturnSpeed = Mathf.MoveTowards(pitReturnSpeed, returnTarget,
                 RolloutAcceleration * seconds);
             pit.Advance(returningPaceCar, seconds, (previousReturnSpeed + pitReturnSpeed) * .5f, parkingDistance);
         }
