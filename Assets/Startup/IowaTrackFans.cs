@@ -52,11 +52,12 @@ public sealed partial class TrackPreview
         iowaFanRequests.Add(new IowaFanRequest(start, end, facing, seed, teamIndex, true, groundHeights));
     }
 
-    private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa", bool compactStanding = false)
+    private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa", bool compactStanding = false,
+        (Color32 Shirt, Color32 Trim, float Height)? uniform = null)
     {
         bool kansas = UsesKansasGisPrototype;
         bool lasVegas = definition.id == LasVegasTrackId;
-        bool useCloseDetail = (definition.id == IowaTrackId || kansas || lasVegas) &&
+        bool useCloseDetail = uniform == null && (definition.id == IowaTrackId || kansas || lasVegas) &&
             importedTrackGeometry && !soloTestSession;
         if (useCloseDetail && grandstandScenery != null &&
             grandstandScenery.TryGetComponent<GrandstandAttendance>(out var attendance))
@@ -82,7 +83,12 @@ public sealed partial class TrackPreview
             var random = new System.Random(fan.Seed);
             int team = fan.Team >= 0 ? fan.Team : random.NextDouble() < .57 ? random.Next(renderedCarPaint.Length) : -1;
             Color32 shirt, trim;
-            if (team >= 0 && team < renderedCarPaint.Length && renderedCarPaint[team].RoofAndSides.a > 0)
+            if (uniform is { } colors)
+            {
+                shirt = colors.Shirt;
+                trim = colors.Trim;
+            }
+            else if (team >= 0 && team < renderedCarPaint.Length && renderedCarPaint[team].RoofAndSides.a > 0)
             {
                 shirt = renderedCarPaint[team].RoofAndSides;
                 trim = renderedCarPaint[team].HoodAndTrunk;
@@ -110,7 +116,7 @@ public sealed partial class TrackPreview
                 if (fan.Walking)
                     walkingTileCount++;
             }
-            batch.Add(fan, random, shirt, trim);
+            batch.Add(fan, random, shirt, trim, uniform?.Height ?? 0f);
         }
         iowaFanRequests.Clear();
 
@@ -347,14 +353,18 @@ public sealed partial class TrackPreview
             this.compact = compact;
         }
 
-        internal void Add(IowaFanRequest fan, System.Random random, Color32 shirt, Color32 trim)
+        internal void Add(IowaFanRequest fan, System.Random random, Color32 shirt, Color32 trim, float uniformHeight = 0f)
         {
             float age = (float)random.NextDouble();
+            bool uniformedAdult = uniformHeight > 0f;
+            if (uniformedAdult)
+                age = .50f;
             bool child = age < .13f;
             bool teen = age >= .13f && age < .28f;
             bool older = age >= .80f;
-            float h = child ? Range(.88f, 1.28f) : teen ? Range(1.30f, 1.69f) : older ? Range(1.48f, 1.82f) : Range(1.54f, 1.95f);
-            float frame = Range(.84f, 1.22f);
+            float h = uniformedAdult ? uniformHeight :
+                child ? Range(.88f, 1.28f) : teen ? Range(1.30f, 1.69f) : older ? Range(1.48f, 1.82f) : Range(1.54f, 1.95f);
+            float frame = uniformedAdult ? .84f : Range(.84f, 1.22f);
             float shoulders = h * .112f * frame;
             float hip = h * (child ? .045f : .049f) * frame;
             float shoulderY = h * (older ? .738f : .755f);
@@ -371,16 +381,16 @@ public sealed partial class TrackPreview
             int shoes = palette.Add(random.Next(3) == 0 ? new Color32(205, 199, 187, 255) : new Color32(43, 44, 47, 255));
             int leather = palette.Add(Hair[older && random.Next(5) != 0 ? random.Next(5, 7) : random.Next(5)]);
             int visor = palette.Add(new Color32(43, 51, 56, 255));
-            bool shorts = random.NextDouble() < (older ? .15 : .36);
-            bool hat = random.NextDouble() < .39;
-            int pose = walking || seated ? 0 : random.Next(5);
+            bool shorts = !uniformedAdult && random.NextDouble() < (older ? .15 : .36);
+            bool hat = !uniformedAdult && random.NextDouble() < .39;
+            int pose = walking || seated || uniformedAdult ? 0 : random.Next(5);
             int start = vertices.Count;
 
             Pipe(new Vector3(0f, hipY * .94f, 0f), new Vector3(0f, hipY * 1.10f, 0f),
                 h * .091f * frame, h * .089f * frame, trousers, Bone.Body, .66f);
             Pipe(new Vector3(0f, hipY * 1.01f, 0f), new Vector3(0f, shoulderY + h * .021f, 0f),
                 h * .087f * frame, shoulders * 1.02f, jersey, Bone.Body, .64f);
-            if (random.NextDouble() < .62)
+            if (uniformedAdult || random.NextDouble() < .62)
                 Box(new Vector3(0f, shoulderY - h * .056f, shoulders * .624f),
                     new Vector3(shoulders * 1.57f, h * .023f, h * .013f), seam, Bone.Body);
 
