@@ -915,6 +915,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         raceCamera.orthographic = true;
         raceCamera.orthographicSize = StartingViewSize;
         raceCamera.farClipPlane = Mathf.Max(600f, orbitOffset.magnitude * 2f);
+        if (track.id == LasVegasTrackId)
+            raceCamera.farClipPlane = Mathf.Max(5200f, raceCamera.farClipPlane);
 
         var sun = CreateObject("Track Light", transform).AddComponent<Light>();
         sun.type = LightType.Directional;

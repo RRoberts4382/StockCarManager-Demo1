@@ -43,6 +43,11 @@ public sealed partial class TrackPreview
 
     private void AddOutsideBillboards()
     {
+        if (definition.id == LasVegasTrackId && lasVegasFixtures?.billboards is { Length: > 0 } vegasBoards)
+        {
+            AddLasVegasBillboards(vegasBoards);
+            return;
+        }
         if (definition.id == IowaTrackId)
         {
             if (importedTrackGeometry) AddIowaBillboards();
