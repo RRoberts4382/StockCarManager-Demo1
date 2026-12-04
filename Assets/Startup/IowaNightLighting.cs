@@ -14,6 +14,8 @@ public sealed partial class TrackPreview
         new Dictionary<Transform, (Renderer[], uint)>();
 
     internal bool SupportsIowaVenueLighting => iowaVenueLights.Count > 0;
+    private uint IowaPitVehicleLighting =>
+        UsesMartinsvilleGisPrototype ? MartinsvillePitLightingLayers : IowaPitLightingLayer;
 
     // The startup picker needs to know which venues install racing floodlights before creating a preview.
     internal static bool CanRunNightTest(TrackDefinition track)
@@ -25,6 +27,7 @@ public sealed partial class TrackPreview
             CharlottePrototypeTrackId => Resources.Load<TextAsset>(CharlotteLightingResource) != null,
             KansasGisPrototypeTrackId => Resources.Load<TextAsset>(KansasVenueSystemsResource) != null,
             RichmondGisPrototypeTrackId => Resources.Load<TextAsset>(RichmondGisVenueSignalsResource) != null,
+            MartinsvilleGisPrototypeTrackId => Resources.Load<TextAsset>(MartinsvilleGisVenueLightingResource) != null,
             IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or
                 RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or AceSpeedwayBakedTrackId =>
                 track.pitRoad?.enabled == true && track.pitRoad.points?.Length >= 2 &&
@@ -47,6 +50,8 @@ public sealed partial class TrackPreview
         SetIowaPitStallLighting(night);
         SetIowaNightFixtureLenses(night);
         SetAuthoredVenueLampLenses(night);
+        if (UsesMartinsvilleGisPrototype)
+            SetMartinsvilleVenueLightLenses(night);
         foreach (var lamp in iowaVenueLights)
             lamp.enabled = night;
     }
@@ -55,7 +60,8 @@ public sealed partial class TrackPreview
     {
         if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or
             MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or
-            AceSpeedwayBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId or RichmondGisPrototypeTrackId))
+            AceSpeedwayBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId or
+            RichmondGisPrototypeTrackId or MartinsvilleGisPrototypeTrackId))
         {
             AssignBristolLighting(transform);
             return;
@@ -72,6 +78,7 @@ public sealed partial class TrackPreview
                 CharlottePrototypeTrackId => CharlotteLightingZone(renderer),
                 KansasGisPrototypeTrackId => KansasLightingZone(renderer),
                 RichmondGisPrototypeTrackId => RichmondGisLightingZone(renderer),
+                MartinsvilleGisPrototypeTrackId => MartinsvilleLightingZone(renderer),
                 _ => AuthoredVenueLightingZone(renderer)
             };
             renderer.renderingLayerMask = BristolLightingLayer | zone;
@@ -120,6 +127,9 @@ public sealed partial class TrackPreview
 
     private uint IowaConnectorVehicleLighting(Vector3 position, float attachment)
     {
+        if (UsesMartinsvilleGisPrototype)
+            return IowaPitVehicleLighting;
+
         Vector3 center = TrackPoint(attachment, 0f, out var heading, out _);
         float station = attachment + Vector3.Dot(position - center, heading);
         float inside = customLayout.InsideSign;

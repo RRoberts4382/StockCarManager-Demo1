@@ -41,6 +41,10 @@ public sealed partial class TrackPreview
                 heightAt = RichmondGisGroundHeight;
                 venue = "Richmond";
                 break;
+            case MartinsvilleGisPrototypeTrackId:
+                sites = LoadFittedBakedTeamHaulerSites("Startup/MartinsvilleGisTeamHaulers");
+                venue = "Martinsville";
+                break;
             case KansasGisPrototypeTrackId:
                 if (kansasVenuePlacements?.teamHaulers is not { Length: > 0 } kansasSites)
                     return;
@@ -63,7 +67,9 @@ public sealed partial class TrackPreview
             return;
 
         var group = CreateObject(venue + " team haulers", transform).transform;
-        int count = soloTestSession ? 1 : sites.Length;
+        bool martinsville = definition.id == MartinsvilleGisPrototypeTrackId;
+        int count = soloTestSession && !martinsville ? 1 : sites.Length;
+        int guestLiveryStart = martinsville ? 27 : 1;
         var raised = new Queue<(Transform Root, int Bay)>();
         var folded = new Queue<(Transform Root, int Bay)>();
         for (int slot = 0; slot < count; slot++)
@@ -83,14 +89,15 @@ public sealed partial class TrackPreview
 
         venueHaulers = new Transform[raised.Count + folded.Count];
         venueGuestHaulerPaint = new (Color32, Color32)[venueHaulers.Length];
-        bool preferRaised = sites[0].liftRaised;
+        // Give Martinsville's lead team a raised lift, including one-car practice.
+        bool preferRaised = martinsville || sites[0].liftRaised;
         for (int index = 0; index < venueHaulers.Length; index++)
         {
             // Share the early roster assignments between both lift poses.
             var queue = raised.Count > 0 && (preferRaised || folded.Count == 0) ? raised : folded;
             var (root, bay) = queue.Dequeue();
             venueHaulers[index] = root;
-            venueGuestHaulerPaint[index] = TeamLivery(bay + 1);
+            venueGuestHaulerPaint[index] = TeamLivery(bay + guestLiveryStart);
             preferRaised = !preferRaised;
         }
     }

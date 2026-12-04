@@ -912,6 +912,7 @@ public sealed partial class StartupMenu : MonoBehaviour
         var definition = track.Definition;
         bool testRace = kind == RaceSessionKind.Race;
         bool usesStallCapacity = definition.practicePrototype ||
+            definition.id == TrackPreview.RichmondGisPrototypeTrackId ||
             definition.pitRoad?.perpendicularStalls?.enabled == true;
         int fieldSize = usesStallCapacity ? definition.SessionFieldSize(TrackPreview.CarCount) : TrackPreview.CarCount;
         var entries = fromSchedule ? TrackPreview.CreateSoloTimingEntries(car, career)

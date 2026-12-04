@@ -13,6 +13,8 @@ public sealed partial class TrackPreview
         public BakedFanArea[] fanAreas;
         public BakedStandingSpectator[] raceGrandstandStanding, raceFanAreaStanding;
         public BakedStandingSpectator[] infieldWallStanding, raceInfieldWallStanding;
+        public BakedStandingSpectator[] martinsvilleFanAreaStanding;
+        public BakedVenueStaff[] martinsvilleStaff;
     }
 
     [Serializable]
@@ -46,6 +48,14 @@ public sealed partial class TrackPreview
         public Vector3 start, end;
         public int seed;
         public float[] groundHeights;
+    }
+
+    [Serializable]
+    private sealed class BakedVenueStaff
+    {
+        public Vector3 position, facing;
+        public int seed;
+        public string role;
     }
 
     private BakedSpectators bakedSpectators;
@@ -101,6 +111,9 @@ public sealed partial class TrackPreview
             QueueBakedFans(bakedSpectators.infieldWallStanding, null);
             BuildIowaFans(bakedInfieldWallScenery, "Infield wall");
         }
+
+        if (UsesMartinsvilleGisPrototype)
+            AddMartinsvilleGisVenueStaff(bakedSpectators);
     }
 
     private void SetBakedSpectatorAttendance(RaceSessionKind session)

@@ -19,9 +19,6 @@ public sealed partial class TrackPreview
             case KansasTrackId:
                 AddKansasGarageSite();
                 break;
-            case MartinsvilleTrackId:
-                AddMartinsvilleGarageSite();
-                break;
             case BristolTrackId:
                 AddBristolGarageSite();
                 break;
@@ -51,31 +48,6 @@ public sealed partial class TrackPreview
                 (OnGrade(side * 211.0f, -94.6f), OnGrade(side * 222.4f, -89.4f)),
                 (OnGrade(side * 190.0f, -90.9f), OnGrade(side * 193.6f, -80.8f)),
                 (OnGrade(side * 65f, -89.5f), OnGrade(side * 65f, -78.9f)));
-        }
-    }
-
-    private void AddMartinsvilleGarageSite()
-    {
-        const float elevation = 0.027f;
-        Material asphalt = SpecialtyGarageAsphalt();
-        AddSpecialtyGarage("Martinsville", new Vector3(0f, elevation, 0f), Quaternion.identity, 1f, 3);
-        AddSpecialtyGarageRoad("Martinsville garage motor court", asphalt,
-            (OnGrade(-65f, -22f), OnGrade(-65f, 29f)),
-            (OnGrade(65f, -22f), OnGrade(65f, 29f)));
-        AddApproach(-1f, "Martinsville garage entry road");
-        AddApproach(1f, "Martinsville garage exit road");
-
-        Vector3 OnGrade(float x, float z) => new Vector3(x, elevation, z);
-
-        void AddApproach(float side, string name)
-        {
-            // Use the spaces past the end caps of the imported infield pit wall.
-            AddSpecialtyGarageRoad(name, asphalt,
-                (new Vector3(side * 133.9f, 0.009f, 30.8f), new Vector3(side * 141.5f, 0.009f, 25.6f)),
-                (OnGrade(side * 130.7f, 29.0f), OnGrade(side * 136.5f, 21.0f)),
-                (OnGrade(side * 122.1f, 27.0f), OnGrade(side * 124.1f, 17.5f)),
-                (OnGrade(side * 112.0f, 25.3f), OnGrade(side * 112.8f, 15.7f)),
-                (OnGrade(side * 65f, 24.5f), OnGrade(side * 65f, 14.5f)));
         }
     }
 

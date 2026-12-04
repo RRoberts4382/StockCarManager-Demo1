@@ -1,6 +1,6 @@
 {
   "id": 49,
-  "name": "Richmond Raceway (GIS Prototype)",
+  "name": "Richmond Raceway",
   "location": {
     "city": "Richmond",
     "state": "VA"
@@ -20,7 +20,11 @@
   },
   "pitStalls": 38,
   "raceLaps": 400,
-  "practicePrototype": true,
+  "raceStageLaps": [
+    70,
+    160,
+    170
+  ],
   "omitPitWorkProps": true,
   "dashedLaneMarkings": 0,
   "smoothLayoutBanking": true,

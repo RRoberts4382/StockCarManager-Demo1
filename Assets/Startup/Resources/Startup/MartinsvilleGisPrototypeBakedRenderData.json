@@ -1,0 +1,4988 @@
+{
+  "trackId": 48,
+  "sourceBlend": "Martinsville GIS Prototype - Aligned end stalls.blend",
+  "sourceCommit": "9c4c3077d469b66ee50f5bbfb541c180f9741d75",
+  "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
+  "captureSha256": "eb82f56ccfab2011dea95b13e91be955da8ba86b87df81f627180e6062a41094",
+  "unityOriginInSourceMetres": [
+    -1.3805923461914062,
+    6.217096328735352,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 0.9594089984893799,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Martinsville GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Backstretch infield wall catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Backstretch infield wall catch fence cable",
+      "captureIndex": 9,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Daytona catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Daytona catch fence cable",
+      "captureIndex": 8,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Daytona catch fence mesh",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Daytona catch fence mesh",
+      "captureIndex": 7,
+      "capturedBaseTexture": "surface-texture-7.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.3400000035762787,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "capturedTextureFilter": "Trilinear"
+    },
+    {
+      "name": "Grass",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Grass",
+      "captureIndex": 2,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Inside edge paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inside edge paint",
+      "captureIndex": 4,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Martinsville building siding",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.5400000214576721,
+        0.5600000023841858,
+        0.550000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.76,
+      "capturedSourceName": "Martinsville building siding",
+      "captureIndex": 17
+    },
+    {
+      "name": "Martinsville choose cone orange paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        0.13563333451747894,
+        0.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville choose cone orange paint",
+      "captureIndex": 14
+    },
+    {
+      "name": "Martinsville choose cone outline paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.005605391692370176,
+        0.005605391692370176,
+        0.005605391692370176,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville choose cone outline paint",
+      "captureIndex": 13
+    },
+    {
+      "name": "Martinsville garage accent",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.37123769521713257,
+        0.020288562402129173,
+        0.03433980792760849,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.57,
+      "capturedSourceName": "Martinsville garage accent",
+      "captureIndex": 29
+    },
+    {
+      "name": "Martinsville garage door",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.03688944876194,
+        0.07227185368537903,
+        0.11697066575288773,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.59,
+      "capturedSourceName": "Martinsville garage door",
+      "captureIndex": 33
+    },
+    {
+      "name": "Martinsville garage fascia",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.02518685907125473,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.52,
+      "capturedSourceName": "Martinsville garage fascia",
+      "captureIndex": 27
+    },
+    {
+      "name": "Martinsville garage glass",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.02518685907125473,
+        0.05612849071621895,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "capturedSourceName": "Martinsville garage glass",
+      "captureIndex": 32
+    },
+    {
+      "name": "Martinsville garage joint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.12477181851863861,
+        0.14995978772640228,
+        0.16826939582824707,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "capturedSourceName": "Martinsville garage joint",
+      "captureIndex": 31
+    },
+    {
+      "name": "Martinsville garage letters",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9130986332893372,
+        0.8713670969009399,
+        0.7083757519721985,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville garage letters",
+      "captureIndex": 35
+    },
+    {
+      "name": "Martinsville garage pinstripe",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.68668532371521,
+        0.7011018991470337,
+        0.6795424818992615,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "capturedSourceName": "Martinsville garage pinstripe",
+      "captureIndex": 28
+    },
+    {
+      "name": "Martinsville garage plinth",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.05612849071621895,
+        0.07227185368537903,
+        0.09084171056747437,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "capturedSourceName": "Martinsville garage plinth",
+      "captureIndex": 30
+    },
+    {
+      "name": "Martinsville garage seam",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.18116424977779388,
+        0.20863686501979828,
+        0.23839756846427917,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.66,
+      "capturedSourceName": "Martinsville garage seam",
+      "captureIndex": 34
+    },
+    {
+      "name": "Martinsville garage siding",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4910208582878113,
+        0.5028864741325378,
+        0.533276379108429,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.76,
+      "capturedSourceName": "Martinsville garage siding",
+      "captureIndex": 25
+    },
+    {
+      "name": "Martinsville garage sponsor roof paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.78,
+      "capturedSourceName": "Martinsville garage sponsor roof paint",
+      "captureIndex": 36,
+      "capturedBaseTexture": "MartinsvilleGarageRoofAds.png",
+      "capturedAssetPath": "Assets/Startup/Resources/Startup/MartinsvilleGarageRoofAds.png",
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "name": "Martinsville garage standing seam roof",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.19120168685913086,
+        0.22696587443351746,
+        0.26635560393333435,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.62,
+      "capturedSourceName": "Martinsville garage standing seam roof",
+      "captureIndex": 26
+    },
+    {
+      "name": "Martinsville infield window glazing",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.10000000149011612,
+        0.15000000596046448,
+        0.17499999701976776,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.07999999821186066,
+      "roughness": 0.3,
+      "capturedSourceName": "Martinsville infield window glazing",
+      "captureIndex": 22
+    },
+    {
+      "name": "Martinsville racing asphalt",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "capturedSourceName": "Martinsville racing asphalt",
+      "captureIndex": 0,
+      "capturedBaseTexture": "surface-texture-0.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "capturedTextureFilter": "Bilinear"
+    },
+    {
+      "name": "Martinsville racing concrete",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3185468316078186,
+        0.304987370967865,
+        0.2704978585243225,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8799999952316284,
+      "capturedSourceName": "Martinsville racing concrete",
+      "captureIndex": 1,
+      "capturedBaseTexture": "surface-texture-1.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      },
+      "capturedTextureFilter": "Bilinear"
+    },
+    {
+      "name": "Martinsville restart green paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721217676997185,
+        0.7011018991470337,
+        0.0666259378194809,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville restart green paint",
+      "captureIndex": 12
+    },
+    {
+      "name": "Martinsville roll-up door seams",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1899999976158142,
+        0.20999999344348907,
+        0.2199999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "capturedSourceName": "Martinsville roll-up door seams",
+      "captureIndex": 21
+    },
+    {
+      "name": "Martinsville roll-up doors",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.25999999046325684,
+        0.2849999964237213,
+        0.28999999165534973,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.14000000059604645,
+      "roughness": 0.48,
+      "capturedSourceName": "Martinsville roll-up doors",
+      "captureIndex": 20
+    },
+    {
+      "name": "Martinsville sand barrel black lids",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.013702083379030228,
+        0.015208514407277107,
+        0.014443843625485897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.83,
+      "capturedSourceName": "Martinsville sand barrel black lids",
+      "captureIndex": 24
+    },
+    {
+      "name": "Martinsville sand barrel yellow",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.8713670969009399,
+        0.533276379108429,
+        0.014443843625485897,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.83,
+      "capturedSourceName": "Martinsville sand barrel yellow",
+      "captureIndex": 23
+    },
+    {
+      "name": "Martinsville seam and connector yellow paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9331068396568298,
+        0.5770624279975891,
+        0.02833668701350689,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville seam and connector yellow paint",
+      "captureIndex": 16
+    },
+    {
+      "name": "Martinsville service building roof",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.17000000178813934,
+        0.1850000023841858,
+        0.1940000057220459,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "capturedSourceName": "Martinsville service building roof",
+      "captureIndex": 19
+    },
+    {
+      "name": "Martinsville white paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7677687406539917,
+        0.7599923014640808,
+        0.7105664610862732,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "capturedSourceName": "Martinsville white paint",
+      "captureIndex": 15
+    },
+    {
+      "name": "Outside SAFER wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.6104956269264221,
+        0.590618908405304,
+        0.5271152257919312,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Outside SAFER wall",
+      "captureIndex": 6,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Start finish checker 1",
+      "captureIndex": 5,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "StockCarManager/Track Lane Paint",
+      "shader": "StockCarManager/Track Lane Paint",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "StockCarManager/Track Lane Paint",
+      "captureIndex": 11,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 8.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Turns 1 and 2 yellow curb",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7991028428077698,
+        0.4735315442085266,
+        0.016807368025183678,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Turns 1 and 2 yellow curb",
+      "captureIndex": 3,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Martinsville pit box body 01",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 01",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit shared Pit Box Rubber",
+      "color": [
+        0.02199999988079071,
+        0.020999999716877937,
+        0.019999999552965164,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Martinsville pit shared Pit Box Displays",
+      "color": [
+        0.02500000037252903,
+        0.03799999877810478,
+        0.03999999910593033,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.25999999046325684
+    },
+    {
+      "name": "Martinsville pit shared Pit Box Metal",
+      "color": [
+        0.49000000953674316,
+        0.5,
+        0.5099999904632568,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.75,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Rubber",
+      "color": [
+        0.02199999988079071,
+        0.020999999716877937,
+        0.019999999552965164,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8399999737739563
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Brushed Metal",
+      "color": [
+        0.4300000071525574,
+        0.44999998807907104,
+        0.47999998927116394,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.7599999904632568,
+      "roughness": 0.3799999952316284
+    },
+    {
+      "name": "Martinsville pit primary 01",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Light Trim",
+      "color": [
+        0.6499999761581421,
+        0.6600000262260437,
+        0.6299999952316284,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Dark Metal",
+      "color": [
+        0.05900000035762787,
+        0.07100000232458115,
+        0.07800000160932541,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3700000047683716,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Fuel Can Red",
+      "color": [
+        0.5899999737739563,
+        0.02800000086426735,
+        0.017999999225139618,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Fuel Sticker Blue",
+      "color": [
+        0.017999999225139618,
+        0.09600000083446503,
+        0.46000000834465027,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Fuel Sticker Yellow",
+      "color": [
+        0.9200000166893005,
+        0.7300000190734863,
+        0.017999999225139618,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "Martinsville pit accent 01",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit shared Pit Work Skin",
+      "color": [
+        0.46000000834465027,
+        0.2709999978542328,
+        0.16699999570846558,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "name": "Martinsville pit box body 02",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 02",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 02",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 02",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 03",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 03",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 03",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 03",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 04",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 04",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 04",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 04",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 05",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 05",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 05",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 05",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 06",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 06",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 06",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 06",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 07",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 07",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 07",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 07",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 08",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 08",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 08",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 08",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 09",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 09",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 09",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 09",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 10",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 10",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 10",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 10",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 11",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 11",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 11",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 11",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 12",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 12",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 12",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 12",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 13",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 13",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 13",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 13",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 14",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 14",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 14",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 14",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 15",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 15",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 15",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 15",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 16",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 16",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 16",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 16",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 17",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 17",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 17",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 17",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 18",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 18",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 18",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 18",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 19",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 19",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 19",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 19",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 20",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 20",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 20",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 20",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 21",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 21",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 21",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 21",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 22",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 22",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 22",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 22",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 23",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 23",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 23",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 23",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 24",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 24",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 24",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 24",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 25",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 25",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 25",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 25",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 26",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 26",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 26",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 26",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 27",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 27",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 27",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 27",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 28",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 28",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 28",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 28",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 29",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 29",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 29",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 29",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 30",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 30",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 30",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 30",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 31",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 31",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 31",
+      "color": [
+        0.28314873576164246,
+        0.028426039963960648,
+        0.052860647439956665,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 31",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 32",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 32",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 32",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 32",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 33",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 33",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 33",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 33",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 34",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 34",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 34",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 34",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 35",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 35",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 35",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 35",
+      "color": [
+        0.14126329123973846,
+        0.7230551242828369,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 36",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 36",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 36",
+      "color": [
+        0.019382361322641373,
+        0.10461648553609848,
+        0.06480326503515244,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 36",
+      "color": [
+        0.7304607629776001,
+        0.7605245113372803,
+        0.8549926280975342,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 37",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 37",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 37",
+      "color": [
+        0.011612244881689548,
+        0.016807375475764275,
+        0.03560131415724754,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 37",
+      "color": [
+        1.0,
+        0.28314873576164246,
+        0.03189603239297867,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 38",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 38",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 38",
+      "color": [
+        0.8713670969009399,
+        0.9046611785888672,
+        0.9559733271598816,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 38",
+      "color": [
+        0.045186202973127365,
+        0.37123769521713257,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 39",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 39",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 39",
+      "color": [
+        0.10702310502529144,
+        0.023153366521000862,
+        0.28314873576164246,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 39",
+      "color": [
+        0.8879231214523315,
+        0.7230551242828369,
+        0.11953842639923096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit box body 40",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.3700000047683716
+    },
+    {
+      "name": "Martinsville pit accent metal 40",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3799999952316284,
+      "roughness": 0.3499999940395355
+    },
+    {
+      "name": "Martinsville pit primary 40",
+      "color": [
+        0.013702083379030228,
+        0.01599629409611225,
+        0.021219009533524513,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    },
+    {
+      "name": "Martinsville pit accent 40",
+      "color": [
+        0.8713670969009399,
+        0.08650045841932297,
+        0.09530746936798096,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.550000011920929
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "unitySourceHierarchy": [
+        "Racing surface"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt",
+        "Martinsville racing concrete"
+      ],
+      "triangles": 10110,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "unitySourceHierarchy": [
+        "Apron asphalt"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 1147,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 1 and 2 grass strip",
+      "unitySourceName": "Turns 1 and 2 grass strip",
+      "unitySourceHierarchy": [
+        "Turns 1 and 2 grass strip"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 864,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 1 and 2 yellow curb",
+      "unitySourceName": "Turns 1 and 2 yellow curb",
+      "unitySourceHierarchy": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "triangles": 3436,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 3 and 4 yellow pavement",
+      "unitySourceName": "Turns 3 and 4 yellow pavement",
+      "unitySourceHierarchy": [
+        "Turns 3 and 4 yellow pavement"
+      ],
+      "category": "Race markings",
+      "castsShadow": true,
+      "materials": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "triangles": 896,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turns 3 and 4 yellow curb",
+      "unitySourceName": "Turns 3 and 4 yellow curb",
+      "unitySourceHierarchy": [
+        "Turns 3 and 4 yellow curb"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Turns 1 and 2 yellow curb"
+      ],
+      "triangles": 3468,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Inside edge paint",
+      "unitySourceName": "Inside edge paint",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Inside edge paint"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville white paint"
+      ],
+      "triangles": 1755,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "unitySourceHierarchy": [
+        "Start finish checker 0"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "unitySourceHierarchy": [
+        "Start finish checker 1"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Restart zone Start"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville restart green paint"
+      ],
+      "triangles": 14,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Restart zone End"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville restart green paint"
+      ],
+      "triangles": 14,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Outside SAFER wall",
+      "unitySourceName": "Outside SAFER wall",
+      "unitySourceHierarchy": [
+        "Outside SAFER wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence mesh",
+      "unitySourceName": "Daytona catch fence mesh",
+      "unitySourceHierarchy": [
+        "Daytona catch fence mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 36288,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.001",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.002",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.003",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence cable.004",
+      "unitySourceName": "Daytona catch fence cable",
+      "unitySourceHierarchy": [
+        "Daytona catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 16128,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Daytona catch fence posts",
+      "unitySourceName": "Daytona catch fence posts",
+      "unitySourceHierarchy": [
+        "Daytona catch fence posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Daytona catch fence cable"
+      ],
+      "triangles": 9196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville outside banking tie-in",
+      "unitySourceName": "Martinsville outside banking tie-in",
+      "unitySourceHierarchy": [
+        "Martinsville outside banking tie-in"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 24192,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville infield asphalt",
+      "unitySourceName": "Martinsville infield asphalt",
+      "unitySourceHierarchy": [
+        "Martinsville infield asphalt"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 130,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit wall and stall asphalt",
+      "unitySourceName": "Pit wall and stall asphalt",
+      "unitySourceHierarchy": [
+        "Pit wall and stall asphalt"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 3713,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall",
+      "unitySourceName": "Backstretch infield wall",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence mesh",
+      "unitySourceName": "Backstretch infield wall catch fence mesh",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Daytona catch fence mesh"
+      ],
+      "triangles": 18,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.001",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.002",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.003",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence cable.004",
+      "unitySourceName": "Backstretch infield wall catch fence cable",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 12,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch infield wall catch fence posts",
+      "unitySourceName": "Backstretch infield wall catch fence posts",
+      "unitySourceHierarchy": [
+        "Backstretch infield wall catch fence posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Backstretch infield wall catch fence cable"
+      ],
+      "triangles": 152,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road apron divider",
+      "unitySourceName": "Pit road apron divider",
+      "unitySourceHierarchy": [
+        "Pit road apron divider"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 7316,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Stall-side infield wall",
+      "unitySourceName": "Stall-side infield wall",
+      "unitySourceHierarchy": [
+        "Stall-side infield wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside SAFER wall"
+      ],
+      "triangles": 7196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville Turn 3 sand barrels",
+      "unitySourceName": "Martinsville Turn 3 sand barrels",
+      "unitySourceHierarchy": [
+        "Martinsville Turn 3 sand barrels"
+      ],
+      "category": "Safety fixtures",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville sand barrel yellow",
+        "Martinsville sand barrel black lids"
+      ],
+      "triangles": 512,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Dashed lane markings",
+      "unitySourceName": "Dashed lane markings",
+      "unitySourceHierarchy": [
+        "Dashed lane markings"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "StockCarManager/Track Lane Paint"
+      ],
+      "triangles": 2529,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "unitySourceHierarchy": [
+        "Pit road"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 2048,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "unitySourceHierarchy": [
+        "Pit entrance"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 856,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "unitySourceHierarchy": [
+        "Pit exit"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville racing asphalt"
+      ],
+      "triangles": 794,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "unitySourceHierarchy": [
+        "Pit speed-limit start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "unitySourceHierarchy": [
+        "Pit speed-limit end"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "unitySourceHierarchy": [
+        "White rectangular pit stall outlines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 9579,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start and finish pit road continuation",
+      "unitySourceName": "Start and finish pit road continuation",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Start and finish pit road continuation"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 32,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville choose cone outline",
+      "unitySourceName": "Martinsville choose cone outline",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville choose cone outline"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville choose cone outline paint"
+      ],
+      "triangles": 138,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville choose cone orange",
+      "unitySourceName": "Martinsville choose cone orange",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville choose cone orange"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville choose cone orange paint"
+      ],
+      "triangles": 116,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville pit timing section lines",
+      "unitySourceName": "Martinsville pit timing section lines",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville pit timing section lines"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville white paint"
+      ],
+      "triangles": 4938,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville backstretch yellow seam",
+      "unitySourceName": "Martinsville backstretch yellow seam",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville backstretch yellow seam"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville seam and connector yellow paint"
+      ],
+      "triangles": 2628,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville pit exit inner yellow stripe",
+      "unitySourceName": "Martinsville pit exit inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville pit exit inner yellow stripe"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville seam and connector yellow paint"
+      ],
+      "triangles": 431,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Martinsville pit entry inner yellow stripe",
+      "unitySourceName": "Martinsville pit entry inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Martinsville pavement markings",
+        "Martinsville pit entry inner yellow stripe"
+      ],
+      "category": "Martinsville pavement markings",
+      "castsShadow": false,
+      "materials": [
+        "Martinsville seam and connector yellow paint"
+      ],
+      "triangles": 600,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Backstretch garage",
+      "unitySourceName": "Backstretch garage",
+      "unitySourceHierarchy": [
+        "Martinsville infield buildings",
+        "Backstretch garage"
+      ],
+      "category": "Martinsville infield buildings",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville garage siding",
+        "Martinsville garage standing seam roof",
+        "Martinsville roll-up doors",
+        "Martinsville roll-up door seams",
+        "Martinsville garage fascia",
+        "Martinsville garage pinstripe",
+        "Martinsville garage glass",
+        "Martinsville garage accent",
+        "Martinsville garage letters",
+        "Martinsville garage seam",
+        "Martinsville garage plinth",
+        "Martinsville garage joint",
+        "Martinsville garage door",
+        "Martinsville garage sponsor roof paint"
+      ],
+      "triangles": 19898,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield media center",
+      "unitySourceName": "Infield media center",
+      "unitySourceHierarchy": [
+        "Martinsville infield buildings",
+        "Infield media center"
+      ],
+      "category": "Martinsville infield buildings",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville building siding",
+        "Martinsville service building roof",
+        "Martinsville infield window glazing"
+      ],
+      "triangles": 64,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Turn 1\u20132 service building",
+      "unitySourceName": "Turn 1\u20132 service building",
+      "unitySourceHierarchy": [
+        "Martinsville infield buildings",
+        "Turn 1\u20132 service building"
+      ],
+      "category": "Martinsville infield buildings",
+      "castsShadow": true,
+      "materials": [
+        "Martinsville building siding",
+        "Martinsville service building roof",
+        "Martinsville infield window glazing"
+      ],
+      "triangles": 38,
+      "useAuthoredMaterialSlots": true
+    }
+  ],
+  "duplicateTrianglesRemoved": {},
+  "detailProps": {
+    "models": "Startup/MartinsvillePitWorkModels",
+    "placements": "Startup/MartinsvillePitWorkPlacements"
+  },
+  "pitWork": [
+    {
+      "index": 1,
+      "poleX": -143.5330602711082,
+      "poleY": -0.0079999,
+      "poleZ": 9.728957066563273,
+      "stallY": 0.0360019,
+      "heightOffset": 0.26200642398797763,
+      "forwardX": -0.2617931980441116,
+      "forwardZ": -0.9651239927894428
+    },
+    {
+      "index": 2,
+      "poleX": -143.68940103950442,
+      "poleY": -0.0079999,
+      "poleZ": 6.2369608842858195,
+      "stallY": 0.034840300000000005,
+      "heightOffset": 0.054797603634521186,
+      "forwardX": 0.030830400931551063,
+      "forwardZ": -0.9995246302009769
+    },
+    {
+      "index": 3,
+      "poleX": -143.03603610139965,
+      "poleY": -0.0079999,
+      "poleZ": -0.9385228804353147,
+      "stallY": 0.035219200000000006,
+      "heightOffset": 0.8095389605635586,
+      "forwardX": 0.3014517139302573,
+      "forwardZ": -0.9534814440609268
+    },
+    {
+      "index": 4,
+      "poleX": -140.92645180944282,
+      "poleY": -0.0079999,
+      "poleZ": -7.528391527984084,
+      "stallY": 0.0371461,
+      "heightOffset": 0.5051810174643032,
+      "forwardX": 0.5637313888682219,
+      "forwardZ": -0.8259581836901344
+    },
+    {
+      "index": 5,
+      "poleX": -134.12747578827467,
+      "poleY": -0.0079999,
+      "poleZ": -16.50066301324998,
+      "stallY": 0.037609000000000004,
+      "heightOffset": 0.29062273543795947,
+      "forwardX": 0.6940301939484559,
+      "forwardZ": -0.7199458937224859
+    },
+    {
+      "index": 6,
+      "poleX": -127.98619967729151,
+      "poleY": -0.0079999,
+      "poleZ": -21.080532891103797,
+      "stallY": 0.038105799999999995,
+      "heightOffset": 0.05583619363685635,
+      "forwardX": 0.8262397001545977,
+      "forwardZ": -0.5633187001054025
+    },
+    {
+      "index": 7,
+      "poleX": -121.46689116937817,
+      "poleY": -0.0079999,
+      "poleZ": -23.448632036011453,
+      "stallY": 0.0386373,
+      "heightOffset": 0.5190984122552051,
+      "forwardX": 0.9487143434787967,
+      "forwardZ": -0.31613461448818886
+    },
+    {
+      "index": 8,
+      "poleX": -113.98519900969544,
+      "poleY": -0.0080004,
+      "poleZ": -24.46220458231148,
+      "stallY": 0.0391971,
+      "heightOffset": 0.11190086040906165,
+      "forwardX": 0.9959593768377848,
+      "forwardZ": -0.08980489791148069
+    },
+    {
+      "index": 9,
+      "poleX": -101.96239155654182,
+      "poleY": -0.0079999,
+      "poleZ": -24.69494667118941,
+      "stallY": 0.040301199999999995,
+      "heightOffset": 0.4543826762073205,
+      "forwardX": 0.9999977633851627,
+      "forwardZ": 0.0021149999225594488
+    },
+    {
+      "index": 10,
+      "poleX": -93.579909506521,
+      "poleY": -0.0079994,
+      "poleZ": -24.739896452682064,
+      "stallY": 0.040878399999999995,
+      "heightOffset": 0.8079658906972451,
+      "forwardX": 0.9999852574425834,
+      "forwardZ": -0.005429999768909831
+    },
+    {
+      "index": 11,
+      "poleX": -85.21864213317058,
+      "poleY": -0.0080004,
+      "poleZ": -24.777297961491545,
+      "stallY": 0.041473499999999996,
+      "heightOffset": 0.039903151569966454,
+      "forwardX": 0.99998501535959,
+      "forwardZ": -0.0054744000840858
+    },
+    {
+      "index": 12,
+      "poleX": -76.85452456157684,
+      "poleY": -0.0079999,
+      "poleZ": -24.81294309440192,
+      "stallY": 0.0420847,
+      "heightOffset": 0.18703821902133297,
+      "forwardX": 0.9999850323251717,
+      "forwardZ": -0.005471300176863364
+    },
+    {
+      "index": 13,
+      "poleX": -68.48705020856812,
+      "poleY": -0.0079999,
+      "poleZ": -24.852639795986203,
+      "stallY": 0.042710899999999996,
+      "heightOffset": 0.19382846846382396,
+      "forwardX": 0.9999850498279513,
+      "forwardZ": -0.0054681002724683075
+    },
+    {
+      "index": 14,
+      "poleX": -60.116294573024376,
+      "poleY": -0.0079999,
+      "poleZ": -24.902516993272528,
+      "stallY": 0.04335,
+      "heightOffset": 0.5899604560653051,
+      "forwardX": 0.9999850585784898,
+      "forwardZ": -0.005466499773565941
+    },
+    {
+      "index": 15,
+      "poleX": -51.744982063356964,
+      "poleY": -0.0079999,
+      "poleZ": -24.967680823181418,
+      "stallY": 0.044,
+      "heightOffset": 0.10598241446565146,
+      "forwardX": 0.9999850503777381,
+      "forwardZ": -0.005467999728661429
+    },
+    {
+      "index": 16,
+      "poleX": -43.37736133012221,
+      "poleY": -0.0079999,
+      "poleZ": -25.046308943020037,
+      "stallY": 0.0446593,
+      "heightOffset": 0.5745199247493474,
+      "forwardX": 0.9999850503777381,
+      "forwardZ": -0.005467999728661429
+    },
+    {
+      "index": 17,
+      "poleX": -35.01363214557323,
+      "poleY": -0.0079999,
+      "poleZ": -25.13247450503586,
+      "stallY": 0.0453263,
+      "heightOffset": 0.6813259948167453,
+      "forwardX": 0.9999850416247983,
+      "forwardZ": -0.005469600227674411
+    },
+    {
+      "index": 18,
+      "poleX": -26.653323481190537,
+      "poleY": -0.0079994,
+      "poleZ": -25.22006616804806,
+      "stallY": 0.04599869999999999,
+      "heightOffset": 0.130788007068788,
+      "forwardX": 0.9999850503777381,
+      "forwardZ": -0.005467999728661429
+    },
+    {
+      "index": 19,
+      "poleX": -18.296464609210837,
+      "poleY": -0.0079999,
+      "poleZ": -25.303223113056987,
+      "stallY": 0.0466752,
+      "heightOffset": 0.34282483439103834,
+      "forwardX": 0.9999850596717533,
+      "forwardZ": -0.005466299779550421
+    },
+    {
+      "index": 20,
+      "poleX": -9.942204794155298,
+      "poleY": -0.0079994,
+      "poleZ": -25.375676026366087,
+      "stallY": 0.04735399999999999,
+      "heightOffset": 0.7820257774960281,
+      "forwardX": 0.9999850421717451,
+      "forwardZ": -0.00546950023066182
+    },
+    {
+      "index": 21,
+      "poleX": 6.764696103411044,
+      "poleY": -0.0079999,
+      "poleZ": -25.46922136622159,
+      "stallY": 0.0487108,
+      "heightOffset": 0.47366103224230904,
+      "forwardX": 0.9999850591251266,
+      "forwardZ": -0.005466399776558262
+    },
+    {
+      "index": 22,
+      "poleX": 15.12464654899995,
+      "poleY": -0.0079999,
+      "poleZ": -25.494875399237635,
+      "stallY": 0.04938529999999999,
+      "heightOffset": 0.8254268827044566,
+      "forwardX": 0.9999850591251266,
+      "forwardZ": -0.005466399776558262
+    },
+    {
+      "index": 23,
+      "poleX": 23.48898584746008,
+      "poleY": -0.0079999,
+      "poleZ": -25.516771391388016,
+      "stallY": 0.0500549,
+      "heightOffset": 0.2323394737571889,
+      "forwardX": 0.9999850591251266,
+      "forwardZ": -0.005466399776558262
+    },
+    {
+      "index": 24,
+      "poleX": 31.857791058798906,
+      "poleY": -0.0080004,
+      "poleZ": -25.54278599634128,
+      "stallY": 0.05071779999999999,
+      "heightOffset": 0.4130423975370976,
+      "forwardX": 0.9999850421717451,
+      "forwardZ": -0.00546950023066182
+    },
+    {
+      "index": 25,
+      "poleX": 40.2311147587654,
+      "poleY": -0.0079999,
+      "poleZ": -25.58083615344031,
+      "stallY": 0.0513719,
+      "heightOffset": 0.12460673048061713,
+      "forwardX": 0.999985060764977,
+      "forwardZ": -0.005466099785534245
+    },
+    {
+      "index": 26,
+      "poleX": 48.607760955512134,
+      "poleY": -0.0079999,
+      "poleZ": -25.639446283841384,
+      "stallY": 0.05201589999999999,
+      "heightOffset": 0.12739567686747988,
+      "forwardX": 0.999985060764977,
+      "forwardZ": -0.005466099785534245
+    },
+    {
+      "index": 27,
+      "poleX": 56.98429723064922,
+      "poleY": -0.0079999,
+      "poleZ": -25.725603849667998,
+      "stallY": 0.052648,
+      "heightOffset": 0.2401705079563227,
+      "forwardX": 0.9999850421717451,
+      "forwardZ": -0.00546950023066182
+    },
+    {
+      "index": 28,
+      "poleX": 65.3512600408586,
+      "poleY": -0.0079999,
+      "poleZ": -25.833790438818873,
+      "stallY": 0.0532657,
+      "heightOffset": 0.7310721340696313,
+      "forwardX": 0.9999850492811444,
+      "forwardZ": -0.0054682002694831965
+    },
+    {
+      "index": 29,
+      "poleX": 73.70892262086511,
+      "poleY": -0.0079999,
+      "poleZ": -25.948362521678956,
+      "stallY": 0.053867899999999996,
+      "heightOffset": 0.36139707209001387,
+      "forwardX": 0.9999850410778414,
+      "forwardZ": -0.0054697002246868395
+    },
+    {
+      "index": 30,
+      "poleX": 82.05936288403106,
+      "poleY": -0.0079999,
+      "poleZ": -26.053232634674103,
+      "stallY": 0.05445309999999999,
+      "heightOffset": 0.3262110602413448,
+      "forwardX": 0.9999850755195806,
+      "forwardZ": -0.005463399866251684
+    },
+    {
+      "index": 31,
+      "poleX": 90.40253040458337,
+      "poleY": -0.0079999,
+      "poleZ": -26.13357306348964,
+      "stallY": 0.05501829999999999,
+      "heightOffset": 0.2026563578111344,
+      "forwardX": 0.9999832401241283,
+      "forwardZ": -0.005789600232306556
+    },
+    {
+      "index": 32,
+      "poleX": 107.84742736895605,
+      "poleY": -0.0080004,
+      "poleZ": -26.117826495799513,
+      "stallY": 0.056140999999999996,
+      "heightOffset": 0.013715766831544877,
+      "forwardX": 0.9992772028785929,
+      "forwardZ": 0.038014100109506274
+    },
+    {
+      "index": 33,
+      "poleX": 115.94123357487479,
+      "poleY": -0.0079994,
+      "poleZ": -25.153379791001566,
+      "stallY": 0.05671409999999999,
+      "heightOffset": 0.557485035205981,
+      "forwardX": 0.976711361079904,
+      "forwardZ": 0.21455749145029074
+    },
+    {
+      "index": 34,
+      "poleX": 123.02688899161126,
+      "poleY": -0.0079994,
+      "poleZ": -22.62176747873058,
+      "stallY": 0.05574459999999999,
+      "heightOffset": 0.32167558272356117,
+      "forwardX": 0.8767685953521576,
+      "forwardZ": 0.4809124974506323
+    },
+    {
+      "index": 35,
+      "poleX": 129.64482265682918,
+      "poleY": -0.0080004,
+      "poleZ": -18.343949256721018,
+      "stallY": 0.0562371,
+      "heightOffset": 0.4126675340771371,
+      "forwardX": 0.7949786359581882,
+      "forwardZ": 0.6066374274392063
+    },
+    {
+      "index": 36,
+      "poleX": 136.66957608631114,
+      "poleY": -0.0079999,
+      "poleZ": -9.997484932929359,
+      "stallY": 0.05668809999999999,
+      "heightOffset": 0.5002444198013439,
+      "forwardX": 0.6277874868078968,
+      "forwardZ": 0.7783847836432987
+    },
+    {
+      "index": 37,
+      "poleX": 139.96452687082095,
+      "poleY": -0.0079994,
+      "poleZ": -3.0434012653873124,
+      "stallY": 0.057097499999999995,
+      "heightOffset": 0.12067719324093171,
+      "forwardX": 0.3513809844577588,
+      "forwardZ": 0.9362325585886747
+    },
+    {
+      "index": 38,
+      "poleX": 141.4555957510026,
+      "poleY": -0.0079994,
+      "poleZ": 3.9349638811601237,
+      "stallY": 0.05747179999999999,
+      "heightOffset": 0.8303685057256959,
+      "forwardX": 0.09150959946788081,
+      "forwardZ": 0.9958041942094981
+    },
+    {
+      "index": 39,
+      "poleX": 140.9216070988658,
+      "poleY": -0.0079999,
+      "poleZ": 10.876430214805529,
+      "stallY": 0.0577844,
+      "heightOffset": 0.8193379467282539,
+      "forwardX": -0.20197359333709727,
+      "forwardZ": 0.9793909676908914
+    },
+    {
+      "index": 40,
+      "poleX": 140.03380190820423,
+      "poleY": -0.0079999,
+      "poleZ": 14.08116344711552,
+      "stallY": 0.0595465,
+      "heightOffset": 0.1123365210967067,
+      "forwardX": -0.49384069671046543,
+      "forwardZ": 0.8695523942078028
+    }
+  ]
+}
