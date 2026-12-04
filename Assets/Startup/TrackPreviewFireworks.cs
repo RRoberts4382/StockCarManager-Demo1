@@ -177,7 +177,8 @@ public sealed partial class TrackPreview
     private FireworkSite[] FindFireworkSites(float first, float last, float lapOffset, OutsideBillboardObstacles obstacles)
     {
         var sites = new List<FireworkSite>(FireworkSiteCount);
-        if ((aceDetailLayout?.lighting?.fireworks ?? indianapolisLighting?.fireworks ?? charlotteLighting?.fireworks) is { Length: > 0 } launchSites)
+        if ((aceDetailLayout?.lighting?.fireworks ?? indianapolisLighting?.fireworks ?? charlotteLighting?.fireworks ??
+            lasVegasFixtures?.fireworks) is { Length: > 0 } launchSites)
         {
             foreach (var launch in launchSites)
                 AddAuthoredSite(customLayout.ToTrackSpace(launch));

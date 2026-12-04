@@ -1,0 +1,882 @@
+{
+  "screens": [
+    {
+      "name": "Las Vegas Turn 4 side pit road video board",
+      "position": {
+        "x": -43,
+        "y": 4.532,
+        "z": -162
+      },
+      "outward": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "width": 12.8,
+      "height": 7.2,
+      "leftSupportBase": 0.01200103759765625,
+      "rightSupportBase": 0.012004852294921875
+    },
+    {
+      "name": "Las Vegas Turn 1 side pit road video board",
+      "position": {
+        "x": 43,
+        "y": 4.532,
+        "z": -162
+      },
+      "outward": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "width": 12.8,
+      "height": 7.2,
+      "leftSupportBase": 0.01200103759765625,
+      "rightSupportBase": 0.011997222900390625
+    },
+    {
+      "name": "Las Vegas central infield video board",
+      "position": {
+        "x": 2,
+        "y": 3.61,
+        "z": 57
+      },
+      "outward": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "width": 9.6,
+      "height": 5.3999999999999995,
+      "leftSupportBase": -0.009998321533203125,
+      "rightSupportBase": -0.009998321533203125
+    }
+  ],
+  "billboards": [
+    {
+      "position": {
+        "x": 462.7121,
+        "y": 5.1371,
+        "z": 116.4692
+      },
+      "outward": {
+        "x": 0.9577,
+        "y": 0,
+        "z": 0.2879
+      },
+      "panelBottom": 7.5871,
+      "trackFraction": 0.2818
+    },
+    {
+      "position": {
+        "x": 456.1595,
+        "y": 5.137,
+        "z": 135.3304
+      },
+      "outward": {
+        "x": 0.9299,
+        "y": 0,
+        "z": 0.3679
+      },
+      "panelBottom": 7.587,
+      "trackFraction": 0.2898
+    },
+    {
+      "position": {
+        "x": 448.0345,
+        "y": 5.1371,
+        "z": 153.5695
+      },
+      "outward": {
+        "x": 0.8954,
+        "y": 0,
+        "z": 0.4452
+      },
+      "panelBottom": 7.5871,
+      "trackFraction": 0.2977
+    },
+    {
+      "position": {
+        "x": 438.3959,
+        "y": 5.137,
+        "z": 171.056
+      },
+      "outward": {
+        "x": 0.8545,
+        "y": 0,
+        "z": 0.5194
+      },
+      "panelBottom": 7.587,
+      "trackFraction": 0.3057
+    },
+    {
+      "position": {
+        "x": 427.3123,
+        "y": 5.137,
+        "z": 187.6642
+      },
+      "outward": {
+        "x": 0.8075,
+        "y": 0,
+        "z": 0.5898
+      },
+      "panelBottom": 7.587,
+      "trackFraction": 0.3136
+    },
+    {
+      "position": {
+        "x": 414.8634,
+        "y": 5.137,
+        "z": 203.2753
+      },
+      "outward": {
+        "x": 0.7548,
+        "y": 0,
+        "z": 0.656
+      },
+      "panelBottom": 7.587,
+      "trackFraction": 0.3216
+    },
+    {
+      "position": {
+        "x": 401.1467,
+        "y": 5.0651,
+        "z": 217.7951
+      },
+      "outward": {
+        "x": 0.6983,
+        "y": 0,
+        "z": 0.7158
+      },
+      "panelBottom": 7.5151,
+      "trackFraction": 0.3295
+    },
+    {
+      "position": {
+        "x": 386.2868,
+        "y": 4.7309,
+        "z": 231.1571
+      },
+      "outward": {
+        "x": 0.6378,
+        "y": 0,
+        "z": 0.7702
+      },
+      "panelBottom": 7.1809,
+      "trackFraction": 0.3375
+    },
+    {
+      "position": {
+        "x": 370.3789,
+        "y": 4.1268,
+        "z": 243.2648
+      },
+      "outward": {
+        "x": 0.5721,
+        "y": 0,
+        "z": 0.8202
+      },
+      "panelBottom": 6.5768,
+      "trackFraction": 0.3454
+    },
+    {
+      "position": {
+        "x": 353.5032,
+        "y": 3.4049,
+        "z": 253.9947
+      },
+      "outward": {
+        "x": 0.4998,
+        "y": 0,
+        "z": 0.8662
+      },
+      "panelBottom": 5.8549,
+      "trackFraction": 0.3534
+    },
+    {
+      "position": {
+        "x": 335.764,
+        "y": 2.7731,
+        "z": 263.2298
+      },
+      "outward": {
+        "x": 0.4227,
+        "y": 0,
+        "z": 0.9063
+      },
+      "panelBottom": 5.2231,
+      "trackFraction": 0.3613
+    },
+    {
+      "position": {
+        "x": 317.2847,
+        "y": 2.3966,
+        "z": 270.8815
+      },
+      "outward": {
+        "x": 0.3418,
+        "y": 0,
+        "z": 0.9398
+      },
+      "panelBottom": 4.8466,
+      "trackFraction": 0.3693
+    },
+    {
+      "position": {
+        "x": 298.204,
+        "y": 2.2962,
+        "z": 276.8988
+      },
+      "outward": {
+        "x": 0.2595,
+        "y": 0,
+        "z": 0.9658
+      },
+      "panelBottom": 4.7462,
+      "trackFraction": 0.3772
+    },
+    {
+      "position": {
+        "x": 278.6693,
+        "y": 2.2954,
+        "z": 281.2674
+      },
+      "outward": {
+        "x": 0.1767,
+        "y": 0,
+        "z": 0.9843
+      },
+      "panelBottom": 4.7454,
+      "trackFraction": 0.3852
+    },
+    {
+      "position": {
+        "x": 258.8344,
+        "y": 2.2954,
+        "z": 283.9677
+      },
+      "outward": {
+        "x": 0.0928,
+        "y": 0,
+        "z": 0.9957
+      },
+      "panelBottom": 4.7454,
+      "trackFraction": 0.3931
+    },
+    {
+      "position": {
+        "x": 219.5622,
+        "y": 2.2957,
+        "z": 285.0421
+      },
+      "outward": {
+        "x": -0.0002,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.409
+    },
+    {
+      "position": {
+        "x": 200.3681,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.417
+    },
+    {
+      "position": {
+        "x": 181.1712,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.425
+    },
+    {
+      "position": {
+        "x": 161.9742,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4329
+    },
+    {
+      "position": {
+        "x": 142.7773,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4409
+    },
+    {
+      "position": {
+        "x": 123.5803,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4488
+    },
+    {
+      "position": {
+        "x": 104.3834,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4568
+    },
+    {
+      "position": {
+        "x": 85.1864,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4647
+    },
+    {
+      "position": {
+        "x": 65.9895,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4727
+    },
+    {
+      "position": {
+        "x": 46.7926,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4806
+    },
+    {
+      "position": {
+        "x": 27.5956,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4886
+    },
+    {
+      "position": {
+        "x": 8.3987,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.4965
+    },
+    {
+      "position": {
+        "x": -10.7983,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5045
+    },
+    {
+      "position": {
+        "x": -29.9952,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5124
+    },
+    {
+      "position": {
+        "x": -49.1922,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5204
+    },
+    {
+      "position": {
+        "x": -68.3891,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5283
+    },
+    {
+      "position": {
+        "x": -87.5861,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5363
+    },
+    {
+      "position": {
+        "x": -106.783,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5442
+    },
+    {
+      "position": {
+        "x": -125.98,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5522
+    },
+    {
+      "position": {
+        "x": -145.1769,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5601
+    },
+    {
+      "position": {
+        "x": -164.3739,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5681
+    },
+    {
+      "position": {
+        "x": -183.5708,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.576
+    },
+    {
+      "position": {
+        "x": -202.7677,
+        "y": 2.2957,
+        "z": 285.0416
+      },
+      "outward": {
+        "x": 0.0,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.584
+    },
+    {
+      "position": {
+        "x": -221.9629,
+        "y": 2.2957,
+        "z": 285.0428
+      },
+      "outward": {
+        "x": 0.0001,
+        "y": 0,
+        "z": 1.0
+      },
+      "panelBottom": 4.7457,
+      "trackFraction": 0.5919
+    }
+  ],
+  "fanAreas": {
+    "canopies": [
+      {
+        "x": -78,
+        "y": 0.001,
+        "z": -139,
+        "heading": 180
+      },
+      {
+        "x": 78,
+        "y": 0.001,
+        "z": -139,
+        "heading": 180
+      },
+      {
+        "x": -19,
+        "y": -0.01,
+        "z": 53,
+        "heading": 180
+      },
+      {
+        "x": 40,
+        "y": -0.01,
+        "z": 53,
+        "heading": 180
+      },
+      {
+        "x": -125,
+        "y": -0.01,
+        "z": -386,
+        "heading": 0
+      },
+      {
+        "x": 0,
+        "y": -0.01,
+        "z": -395,
+        "heading": 0
+      },
+      {
+        "x": 125,
+        "y": -0.01,
+        "z": -386,
+        "heading": 0
+      }
+    ],
+    "concessions": [
+      {
+        "x": -77,
+        "y": 0.001,
+        "z": -153,
+        "heading": 0
+      },
+      {
+        "x": 71,
+        "y": 0.001,
+        "z": -151,
+        "heading": 0
+      },
+      {
+        "x": -105,
+        "y": -0.01,
+        "z": -389,
+        "heading": 180
+      },
+      {
+        "x": 105,
+        "y": -0.01,
+        "z": -389,
+        "heading": 180
+      },
+      {
+        "x": 29,
+        "y": -0.01,
+        "z": 122,
+        "heading": 0
+      }
+    ],
+    "toilets": [
+      {
+        "x": -69,
+        "y": 0.001,
+        "z": -136,
+        "heading": 0
+      },
+      {
+        "x": -64,
+        "y": 0.012,
+        "z": -136,
+        "heading": 0
+      },
+      {
+        "x": 69,
+        "y": 0.001,
+        "z": -136,
+        "heading": 0
+      },
+      {
+        "x": 64,
+        "y": 0.012,
+        "z": -136,
+        "heading": 0
+      },
+      {
+        "x": -111,
+        "y": -0.01,
+        "z": -401,
+        "heading": 180
+      },
+      {
+        "x": -106,
+        "y": -0.01,
+        "z": -401,
+        "heading": 180
+      },
+      {
+        "x": 110,
+        "y": -0.01,
+        "z": -401,
+        "heading": 180
+      },
+      {
+        "x": 115,
+        "y": -0.01,
+        "z": -401,
+        "heading": 180
+      },
+      {
+        "x": -10,
+        "y": -0.01,
+        "z": 164,
+        "heading": 180
+      },
+      {
+        "x": -13,
+        "y": -0.01,
+        "z": 158,
+        "heading": 180
+      },
+      {
+        "x": 128,
+        "y": -0.01,
+        "z": 340,
+        "heading": 0
+      },
+      {
+        "x": 133,
+        "y": -0.01,
+        "z": 340,
+        "heading": 0
+      }
+    ],
+    "tents": [
+      {
+        "x": -135,
+        "y": -0.01,
+        "z": 333,
+        "heading": 0
+      },
+      {
+        "x": -78,
+        "y": -0.01,
+        "z": 339,
+        "heading": 0
+      },
+      {
+        "x": 8,
+        "y": -0.01,
+        "z": 338,
+        "heading": 0
+      },
+      {
+        "x": 48,
+        "y": -0.01,
+        "z": 339,
+        "heading": 0
+      }
+    ]
+  },
+  "wayfinding": [
+    {
+      "position": {
+        "x": -66,
+        "y": 0.001,
+        "z": -145
+      },
+      "heading": 0,
+      "label": "DIGITAL CENTER"
+    },
+    {
+      "position": {
+        "x": 65,
+        "y": 0.012,
+        "z": -131
+      },
+      "heading": 180,
+      "label": "NEON GARAGE"
+    },
+    {
+      "position": {
+        "x": -103,
+        "y": -0.01,
+        "z": -396
+      },
+      "heading": 180,
+      "label": "CONCESSIONS"
+    },
+    {
+      "position": {
+        "x": 108,
+        "y": -0.01,
+        "z": -396
+      },
+      "heading": 180,
+      "label": "FAN ZONE"
+    },
+    {
+      "position": {
+        "x": 104,
+        "y": -0.01,
+        "z": 176
+      },
+      "heading": 180,
+      "label": "RV CAMPING"
+    }
+  ],
+  "fanLamps": [
+    {
+      "x": -84,
+      "y": 0.001,
+      "z": -146
+    },
+    {
+      "x": 81,
+      "y": 0.001,
+      "z": -148
+    },
+    {
+      "x": -112,
+      "y": -0.01,
+      "z": -389
+    },
+    {
+      "x": 112,
+      "y": -0.01,
+      "z": -389
+    },
+    {
+      "x": 33,
+      "y": -0.01,
+      "z": 141
+    }
+  ],
+  "fireworks": [
+    {
+      "x": 144,
+      "y": 0.06,
+      "z": 363
+    },
+    {
+      "x": 70,
+      "y": 0.06,
+      "z": 363
+    },
+    {
+      "x": -5,
+      "y": 0.06,
+      "z": 363
+    },
+    {
+      "x": -80,
+      "y": 0.06,
+      "z": 363
+    },
+    {
+      "x": -155,
+      "y": 0.06,
+      "z": 363
+    }
+  ]
+}
