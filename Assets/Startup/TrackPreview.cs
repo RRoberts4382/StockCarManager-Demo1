@@ -4786,7 +4786,7 @@ public sealed partial class TrackPreview : MonoBehaviour
     private float PitApronLane(float distance, float handoff, bool exiting = true)
     {
         if (UsesMartinsvilleGisPrototype && exiting)
-            return MartinsvilleApronHoldLane(distance, handoff);
+            return pitExitTrackLane;
         if (UsesKansasGisPrototype && UsesPrototypePitConnectors && exiting && distance >= handoff)
         {
             const float holdTransitionMeters = 500f;
@@ -5091,7 +5091,7 @@ public sealed partial class TrackPreview : MonoBehaviour
             if (car.ApronMergeGranted && distance >= car.ApronMergeEnd)
             {
                 car.ApronExitActive = false;
-                if (UsesAceSpeedwayLayout)
+                if (UsesAceSpeedwayLayout || UsesMartinsvilleGisPrototype)
                     car.PreferredLineRejoinWeight = 0f;
             }
             return;
@@ -5320,6 +5320,10 @@ public sealed partial class TrackPreview : MonoBehaviour
             }
             lane = Mathf.Lerp(mergeLane, lane, Mathf.SmoothStep(0f, 1f, Mathf.Max(0f, toMerge - 5f) / (mergeLength - 5f)));
         }
+        if (UsesMartinsvilleGisPrototype && traffic is { ApronMergeGranted: true, FlatTireLaneBlend: 0f } &&
+            stages?.ReducedFuelBurn != true && distance >= traffic.ApronMergeEnd &&
+            distance < traffic.ApronMergeEnd + MartinsvillePreferredLineRejoinMeters)
+            lane = MartinsvillePreferredLineRejoinLane(distance, traffic, lane);
         if (stages?.PaceWaveByActive == true)
         {
             float outside = -(customLayout?.InsideSign ?? -1f);

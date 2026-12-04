@@ -5,6 +5,7 @@ public sealed partial class TrackPreview
 {
     private const float MartinsvilleApronHoldMeters = 11f;
     private const float MartinsvilleApronMergeMeters = 42f;
+    private const float MartinsvillePreferredLineRejoinMeters = 130f;
     private const float MartinsvilleApronSpeed = 40f * TrackDefinition.MetersPerMile / 3600f;
 
     private MartinsvillePitPath martinsvillePitPath;
@@ -230,19 +231,10 @@ public sealed partial class TrackPreview
         }
     }
 
-    private float MartinsvilleApronHoldLane(float distance, float handoff)
-    {
-        const float apronInset = 1.9f;
-        const float settleMeters = 18f;
-        float inside = customLayout.InsideSign;
-        float initialInset = pitExitTrackLane * inside - RoadWidths(handoff).x * .5f;
-        float settle = QuinticPitBlend((distance - handoff) / settleMeters);
-        return inside * (RoadWidths(distance).x * .5f + Mathf.Lerp(initialInset, apronInset, settle));
-    }
-
     private float MartinsvilleApronExitTarget(int index, float distance, TrackPitTraffic.Car car)
     {
-        float departure = MartinsvilleApronHoldLane(distance, car.LastExit);
+        // Hold the handoff lane while waiting for a gap in the lowest racing lane.
+        float departure = pitExitTrackLane;
         if (!car.ApronMergeGranted)
         {
             float end = distance + MartinsvilleApronMergeMeters;
@@ -259,6 +251,14 @@ public sealed partial class TrackPreview
 
         float blend = QuinticPitBlend((distance - car.ApronMergeStart) / MartinsvilleApronMergeMeters);
         return Mathf.Lerp(departure, LowestLane(distance), blend);
+    }
+
+    private float MartinsvillePreferredLineRejoinLane(float distance, TrackPitTraffic.Car car, float lane)
+    {
+        // Fade the traffic controller's target from the receiving lane. The
+        // usual traffic and swept checks still decide how far the car may move.
+        float t = (distance - car.ApronMergeEnd) / MartinsvillePreferredLineRejoinMeters;
+        return Mathf.Lerp(LowestLane(distance), lane, QuinticPitBlend(t));
     }
 
     private static float QuinticPitBlend(float progress)
