@@ -55,7 +55,9 @@ public sealed partial class TrackPreview
     private void BuildIowaFans(Transform crowdParent = null, string venue = "Iowa", bool compactStanding = false)
     {
         bool kansas = UsesKansasGisPrototype;
-        bool useCloseDetail = (definition.id == IowaTrackId || kansas) && importedTrackGeometry && !soloTestSession;
+        bool lasVegas = definition.id == LasVegasTrackId;
+        bool useCloseDetail = (definition.id == IowaTrackId || kansas || lasVegas) &&
+            importedTrackGeometry && !soloTestSession;
         if (useCloseDetail && grandstandScenery != null &&
             grandstandScenery.TryGetComponent<GrandstandAttendance>(out var attendance))
             attendance.DetailedSpectatorCamera = raceCamera;
@@ -68,7 +70,7 @@ public sealed partial class TrackPreview
         var standingModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(false) : Array.Empty<GameObject>();
         var seatedModels = useCloseDetail ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
         // Keep Kansas's earlier grandstand batches from taking the infield's near-detail allowance.
-        int budget = kansas
+        int budget = lasVegas ? (venue == "Iowa" ? IowaCloseFanBudget : 16) : kansas
             ? crowdParent == null ? IowaCloseFanBudget : 16
             : IowaCloseFanBudget - iowaCloseFanCount;
         var closeFanIndices = SelectIowaCloseFans(standingModels.Length > 0, seatedModels.Length > 0, budget);

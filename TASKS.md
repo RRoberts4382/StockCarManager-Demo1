@@ -131,6 +131,7 @@
 - Iowa Speedway
 - Charlotte Motor Speedway
 - Kansas Speedway
+- Las Vegas Motor Speedway
 
 ## Convert procedural racing surfaces to imported geometry
 

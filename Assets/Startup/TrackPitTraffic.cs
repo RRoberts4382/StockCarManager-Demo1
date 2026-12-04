@@ -16,6 +16,7 @@ internal sealed partial class TrackPitTraffic
     private readonly bool useLateEntryBraking;
     private readonly bool recoverStoppedQueueOverlap;
     private readonly bool allowCompactStallDeparture;
+    private readonly bool considerMergingTrafficForStallDeparture;
     private readonly float singleFileApproachStart;
     private readonly float singleFileHoldDistance;
     private const float LaneSpacing = 2.6f;
@@ -356,13 +357,15 @@ internal sealed partial class TrackPitTraffic
 
     public TrackPitTraffic(float lapLength, float entryDistance, float exitDistance,
         float entryLength, float roadLength, float exitLength, TrackPitRoad road, bool singleThroughLane = false,
-        bool recoverStoppedQueueOverlap = false, bool allowCompactStallDeparture = false)
+        bool recoverStoppedQueueOverlap = false, bool allowCompactStallDeparture = false,
+        bool considerMergingTrafficForStallDeparture = false)
     {
         this.lapLength = lapLength;
         this.singleThroughLane = singleThroughLane;
         useLateEntryBraking = road.useLateEntryBraking;
         this.recoverStoppedQueueOverlap = recoverStoppedQueueOverlap;
         this.allowCompactStallDeparture = allowCompactStallDeparture;
+        this.considerMergingTrafficForStallDeparture = considerMergingTrafficForStallDeparture;
         this.entryDistance = entryDistance;
         bypassDistance = Mathf.Repeat(exitDistance - entryDistance, lapLength);
         speedLimit = road.speedLimitMph * MphToMetersPerSecond;
@@ -1053,11 +1056,18 @@ internal sealed partial class TrackPitTraffic
                     Mathf.Max(other.ManeuverFrom, other.ManeuverTo) >= low)
                     return BlockDeparture(car, other, "Reserved maneuver corridor");
             }
-            if (other.PitLane < low || other.PitLane > high) continue;
             float gap = other.PitDistance - car.PitDistance;
-            float approachSpeed = Mathf.Max(speedLimit, SpeedAtStepStart(other));
-            if (gap >= -approachSpeed * horizon - 4f && gap <= length + 4f)
+            float approachRange = Mathf.Max(speedLimit, SpeedAtStepStart(other)) * horizon;
+            if (gap < -approachRange - 4f || gap > length + 4f) continue;
+            if (other.PitLane >= low && other.PitLane <= high)
                 return BlockDeparture(car, other, "Approaching pit traffic");
+
+            // The second travel lane feeds the primary lane near pit exit.
+            // Reserve that lane for through traffic that will reach the merge during the turn.
+            if (considerMergingTrafficForStallDeparture && hasPassingLane && other.SecondTravelLane &&
+                throughLane >= low && throughLane <= high && !CanUseBackExit(other, float.PositiveInfinity) &&
+                Mathf.Min(car.PitDistance + length + 4f, other.PitDistance + approachRange) >= singleFileApproachStart)
+                return BlockDeparture(car, other, "Merging pit traffic");
         }
         return true;
     }

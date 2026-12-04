@@ -916,6 +916,8 @@ public sealed partial class TrackPreview : MonoBehaviour
         raceCamera.orthographic = true;
         raceCamera.orthographicSize = StartingViewSize;
         raceCamera.farClipPlane = Mathf.Max(600f, orbitOffset.magnitude * 2f);
+        if (track.id == LasVegasTrackId)
+            raceCamera.farClipPlane = Mathf.Max(5200f, raceCamera.farClipPlane);
 
         var sun = CreateObject("Track Light", transform).AddComponent<Light>();
         sun.type = LightType.Directional;
@@ -8290,7 +8292,8 @@ public sealed partial class TrackPreview : MonoBehaviour
                     UsesMartinsvilleGisPrototype || pit.perpendicularStalls?.enabled == true,
                 recoverStoppedQueueOverlap: definition.majorStyle == "Oval" &&
                     definition.id is not (BristolTrackId or RichmondTrackId or NorthWilkesboroTrackId),
-                allowCompactStallDeparture: definition.id == BowmanGrayTrackId)
+                allowCompactStallDeparture: definition.id == BowmanGrayTrackId,
+                considerMergingTrafficForStallDeparture: UsesKansasGisPrototype)
             {
                 ExitConnectorBlendsLane = UsesAceSpeedwayLayout
             };
