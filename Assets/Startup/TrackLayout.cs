@@ -8,6 +8,7 @@ public sealed class TrackLayout
     private readonly float[] banks;
     private readonly double[] bankRates;
     private readonly double[] roadWidthRates;
+    private readonly double[] apronWidthRates;
     private readonly float[] distances;
     private readonly float scale;
     private readonly Vector3 sourceCenter;
@@ -43,7 +44,7 @@ public sealed class TrackLayout
     }
 
     public TrackLayout(TrackLayoutPoint[] layout, float lapLength, float defaultWidth,
-        TrackBankingTransition[] bankingTransitions, bool smoothLayoutBanking, bool linearApronWidth, bool smoothRoadWidth)
+        TrackBankingTransition[] bankingTransitions, bool smoothLayoutBanking, bool linearApronWidth, bool smoothRoadWidth, bool smoothApronWidth = false)
     {
         controls = layout;
         this.defaultWidth = defaultWidth;
@@ -88,6 +89,8 @@ public sealed class TrackLayout
             bankRates = LayoutRates(index => controls[index].banking);
         if (smoothRoadWidth)
             roadWidthRates = LayoutRates(EffectiveRoadWidth);
+        if (smoothApronWidth)
+            apronWidthRates = LayoutRates(index => controls[index].apronWidthMeters);
 
         double area = 0;
         for (int i = 0; i < points.Length; i++)
@@ -135,9 +138,11 @@ public sealed class TrackLayout
         // successive surveyed controls instead of stopping at each knot.
         float width = roadWidthRates == null ? Mathf.SmoothStep(fromWidth, toWidth, blend) :
             SampleLayoutValue(index, t, fromWidth, toWidth, roadWidthRates);
-        return new Vector2(width,
-            linearApronWidth ? Mathf.Lerp(a.apronWidthMeters, b.apronWidthMeters, blend) :
-                Mathf.SmoothStep(a.apronWidthMeters, b.apronWidthMeters, blend));
+        float apron = linearApronWidth ? Mathf.Lerp(a.apronWidthMeters, b.apronWidthMeters, blend) :
+            Mathf.SmoothStep(a.apronWidthMeters, b.apronWidthMeters, blend);
+        if (apronWidthRates != null)
+            apron = SampleLayoutValue(index, t, a.apronWidthMeters, b.apronWidthMeters, apronWidthRates);
+        return new Vector2(width, apron);
     }
 
     private float EffectiveRoadWidth(int index) => controls[index].widthMeters > 0f ? controls[index].widthMeters : defaultWidth;

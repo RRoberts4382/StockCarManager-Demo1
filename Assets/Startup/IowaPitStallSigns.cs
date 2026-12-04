@@ -13,7 +13,8 @@ public sealed partial class TrackPreview
 
     private void AddIowaPitStallSign(Transform parent, string number, Vector3 stall, Vector3 center,
         Vector3 travel, Vector3 infield, Color primary, Color accent, CarPaintStyle? paint,
-        Vector3? poleAnchor = null, Color32? numberOutline = null, float heightOffset = 0f)
+        Vector3? poleAnchor = null, Color32? numberOutline = null, float heightOffset = 0f,
+        Color32? numberFillOverride = null)
     {
         Vector3 forward = Vector3.ProjectOnPlane(travel, Vector3.up).normalized;
         Vector3 right = Vector3.Cross(Vector3.up, forward);
@@ -34,7 +35,8 @@ public sealed partial class TrackPreview
         }
 
         Color32 outline = numberOutline ?? (Color32)CarNumberFonts.ContrastColor(primary);
-        Color numberFill = ((Color32)primary).Equals(outline) ? CarNumberFonts.ContrastColor(outline) : primary;
+        Color requestedFill = numberFillOverride.HasValue ? (Color)numberFillOverride.Value : primary;
+        Color numberFill = ((Color32)requestedFill).Equals(outline) ? CarNumberFonts.ContrastColor(outline) : requestedFill;
         bool useText = paint.HasValue;
         float widthUnits = IowaPitMarkerSpacing * (number.Length - 1);
         foreach (char character in number)

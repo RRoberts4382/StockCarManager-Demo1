@@ -131,6 +131,8 @@ public sealed partial class TrackPreview
         var point = box.localPosition;
         if (talladega)
             point.y = TalladegaDetailGrade(point);
+        else if (UsesRichmondPitWork)
+            point.y = RichmondPitWorkGrade;
         else if (!compact)
             point.y = .02f;
         work.transform.SetLocalPositionAndRotation(point, facing);

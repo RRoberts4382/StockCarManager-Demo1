@@ -26,6 +26,7 @@ public sealed partial class TrackPreview
             BristolTrackId or MichiganTrackId => true,
             CharlottePrototypeTrackId => Resources.Load<TextAsset>(CharlotteLightingResource) != null,
             KansasGisPrototypeTrackId => Resources.Load<TextAsset>(KansasVenueSystemsResource) != null,
+            RichmondGisPrototypeTrackId => Resources.Load<TextAsset>(RichmondGisVenueSignalsResource) != null,
             MartinsvilleGisPrototypeTrackId => Resources.Load<TextAsset>(MartinsvilleGisVenueLightingResource) != null,
             IowaTrackId or LasVegasTrackId or NorthWilkesboroTrackId or PhoenixTrackId or RichmondTrackId or
                 RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or AceSpeedwayBakedTrackId =>
@@ -59,7 +60,8 @@ public sealed partial class TrackPreview
     {
         if (definition.id is not (IowaTrackId or PhoenixTrackId or RichmondTrackId or NorthWilkesboroTrackId or
             MichiganTrackId or LasVegasTrackId or RiversideModelledTrackId or IndianapolisBakedTrackId or DaytonaTrackId or
-            AceSpeedwayBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId or MartinsvilleGisPrototypeTrackId))
+            AceSpeedwayBakedTrackId or CharlottePrototypeTrackId or KansasGisPrototypeTrackId or
+            RichmondGisPrototypeTrackId or MartinsvilleGisPrototypeTrackId))
         {
             AssignBristolLighting(transform);
             return;
@@ -75,6 +77,7 @@ public sealed partial class TrackPreview
                 AceSpeedwayBakedTrackId => AceLightingZone(renderer),
                 CharlottePrototypeTrackId => CharlotteLightingZone(renderer),
                 KansasGisPrototypeTrackId => KansasLightingZone(renderer),
+                RichmondGisPrototypeTrackId => RichmondGisLightingZone(renderer),
                 MartinsvilleGisPrototypeTrackId => MartinsvilleLightingZone(renderer),
                 _ => AuthoredVenueLightingZone(renderer)
             };

@@ -133,6 +133,7 @@
 - Kansas Speedway
 - Las Vegas Motor Speedway
 - Martinsville Speedway
+- Richmond Raceway
 
 ## Convert procedural racing surfaces to imported geometry
 

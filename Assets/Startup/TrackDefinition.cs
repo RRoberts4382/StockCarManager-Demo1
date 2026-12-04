@@ -448,6 +448,7 @@ internal sealed class TrackSettingsValues
 
 public sealed class TrackCatalog
 {
+    private const int RetiredRichmondTrackId = 5;
     private const int RetiredCharlotteTrackId = 6;
     private const int LegacyKansasTrackId = 25;
     private const int RetiredKansasTrackId = 32;
@@ -475,6 +476,7 @@ public sealed class TrackCatalog
     internal static int CurrentTrackId(int id) => id switch
     {
         3 or 45 => 30, // Daytona
+        RetiredRichmondTrackId => 49, // Richmond
         RetiredCharlotteTrackId => 46, // Charlotte
         8 => 31,  // Texas
         20 => 40, // Talladega
@@ -552,6 +554,8 @@ public sealed class TrackCatalog
         }
 
         // Upgrades can retain the old definition on disk along with the imported replacement.
+        if (ids.Contains(CurrentTrackId(RetiredRichmondTrackId)))
+            tracks.RemoveAll(entry => entry.Definition.id == RetiredRichmondTrackId);
         if (ids.Contains(CurrentTrackId(RetiredCharlotteTrackId)))
             tracks.RemoveAll(entry => entry.Definition.id == RetiredCharlotteTrackId);
         if (ids.Contains(CurrentTrackId(RetiredKansasTrackId)))

@@ -1,0 +1,2953 @@
+{
+  "trackId": 49,
+  "sourceBlend": "Richmond GIS Prototype Pace Stall.blend",
+  "sourceCommit": "8a0f5bb2313165ebc3851fa1fac3119196365d68",
+  "sourceAxes": "X source X, Y source Z, Z elevation, in source metres",
+  "captureSha256": "03bab93e6d15b37c62dab67012b4eb061a227603eb317f97159ab7c8ac9abd67",
+  "unityOriginInSourceMetres": [
+    10.691047668457031,
+    5.587860107421875,
+    0.0
+  ],
+  "sourceMetresPerUnityTrackMetre": 0.9751968383789062,
+  "fbxAxes": "-Z forward, Y up",
+  "orientationMarker": {
+    "name": "Richmond GIS import orientation",
+    "sourcePosition": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "fbxRightHandedPositionMetres": [
+      1.0,
+      3.0,
+      -2.0
+    ]
+  },
+  "finishes": [
+    {
+      "name": "Catch fence cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Catch fence cable",
+      "captureIndex": 4,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Catch fence mesh",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.2501583695411682,
+        0.2874408960342407,
+        0.3185468316078186,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7799999713897705,
+      "capturedSourceName": "Catch fence mesh",
+      "captureIndex": 3,
+      "capturedBaseTexture": "surface-texture-3.png",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.3400000035762787,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Concrete pit wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Concrete pit wall",
+      "captureIndex": 12,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Grass",
+      "shader": "StockCarManager/Las Vegas Grass",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Grass",
+      "captureIndex": 6,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Infield perimeter wall 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Infield perimeter wall 1",
+      "captureIndex": 17,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Inside edge paint",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7083759307861328,
+        0.7230552434921265,
+        0.6583748459815979,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Inside edge paint",
+      "captureIndex": 1,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Outside track wall",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.7304608821868896,
+        0.7379105687141418,
+        0.7011020183563232,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Outside track wall",
+      "captureIndex": 2,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Pit road apron divider",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Pit road apron divider",
+      "captureIndex": 13,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Racing surface",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.034339796751737595,
+        0.04091518744826317,
+        0.05286063998937607,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Racing surface",
+      "captureIndex": 0,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond FanGrounds west building",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.17788836359977722,
+        0.07421356439590454,
+        0.061246056109666824,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond FanGrounds west building",
+      "captureIndex": 26,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 black barrel lids",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721213020384312,
+        0.010329818353056908,
+        0.010960088111460209,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 black barrel lids",
+      "captureIndex": 20,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 party deck concrete walkway",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4620770514011383,
+        0.4396572411060333,
+        0.37123778462409973,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 party deck concrete walkway",
+      "captureIndex": 7,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 party deck grandstand seating",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3864295184612274,
+        0.4178851544857025,
+        0.4341537058353424,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 party deck grandstand seating",
+      "captureIndex": 9,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 party deck level foundation",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.36625269055366516,
+        0.3564002513885498,
+        0.31398868560791016,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 party deck level foundation",
+      "captureIndex": 8,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 pit divider black barrel lids",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.009721213020384312,
+        0.010329818353056908,
+        0.010960088111460209,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 pit divider black barrel lids",
+      "captureIndex": 16,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 pit divider extension",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.4396572411060333,
+        0.4178851544857025,
+        0.36625269055366516,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 pit divider extension",
+      "captureIndex": 14,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 pit divider yellow sand barrels",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9130986928939819,
+        0.5711249113082886,
+        0.010329818353056908,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 pit divider yellow sand barrels",
+      "captureIndex": 15,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond Turn 4 yellow sand barrels",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.9130986928939819,
+        0.5711249113082886,
+        0.010329818353056908,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond Turn 4 yellow sand barrels",
+      "captureIndex": 19,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond frontstretch press box roof",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.20863685011863708,
+        0.2345505952835083,
+        0.24228119850158691,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond frontstretch press box roof",
+      "captureIndex": 11,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond frontstretch press box wall and glazing",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.03560130298137665,
+        0.07036009430885315,
+        0.08865559101104736,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond frontstretch press box wall and glazing",
+      "captureIndex": 10,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond garage and FanGrounds hardstand",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3419143855571747,
+        0.32314324378967285,
+        0.2746773064136505,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond garage and FanGrounds hardstand",
+      "captureIndex": 21,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond garage and Victory Lane complex",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.3515326976776123,
+        0.3185468316078186,
+        0.2581828534603119,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond garage and Victory Lane complex",
+      "captureIndex": 22,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond garage and Victory Lane complex.001",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.6172066330909729,
+        0.6444797515869141,
+        0.630757212638855,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond garage and Victory Lane complex",
+      "captureIndex": 23,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond garage and Victory Lane complex.002",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.02732088230550289,
+        0.05126945301890373,
+        0.07421356439590454,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond garage and Victory Lane complex",
+      "captureIndex": 24,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond garage and Victory Lane complex.003",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.0802198126912117,
+        0.09530746191740036,
+        0.10702309757471085,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond garage and Victory Lane complex",
+      "captureIndex": 25,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond infield catch fence 1 cable",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.1144353598356247,
+        0.1384316086769104,
+        0.15896083414554596,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Richmond infield catch fence 1 cable",
+      "captureIndex": 18,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Start finish checker 1",
+      "shader": "Universal Render Pipeline/Lit",
+      "color": [
+        0.016807368025183678,
+        0.01764194667339325,
+        0.018500210717320442,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "capturedSourceName": "Start finish checker 1",
+      "captureIndex": 5,
+      "capturedBaseTexture": "",
+      "capturedAssetPath": "",
+      "capturedAlphaCutoff": 0.0,
+      "markingAaSamples": 1.0,
+      "capturedTextureScale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "capturedTextureOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "distanceFilterScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0,
+        "w": 0.0
+      }
+    },
+    {
+      "name": "Richmond choose cone orange",
+      "shader": "",
+      "color": [
+        0.949999988079071,
+        0.25,
+        0.017999999225139618,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8100000023841858
+    },
+    {
+      "name": "Richmond choose cone outline",
+      "shader": "",
+      "color": [
+        0.017999999225139618,
+        0.019999999552965164,
+        0.024000000208616257,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8100000023841858
+    },
+    {
+      "name": "Richmond connector marking yellow",
+      "shader": "",
+      "color": [
+        0.9200000166893005,
+        0.6200000047683716,
+        0.04500000178813934,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8100000023841858
+    },
+    {
+      "name": "Richmond pit work brushed concrete",
+      "shader": "",
+      "color": [
+        0.28999999165534973,
+        0.27000001072883606,
+        0.23999999463558197,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8899999856948853
+    },
+    {
+      "name": "Richmond restart marking green",
+      "shader": "",
+      "color": [
+        0.04500000178813934,
+        0.4300000071525574,
+        0.12999999523162842,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8100000023841858
+    },
+    {
+      "name": "Richmond road marking white",
+      "shader": "",
+      "color": [
+        0.7599999904632568,
+        0.75,
+        0.699999988079071,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721
+    },
+    {
+      "name": "Richmond recovery asphalt",
+      "shader": "",
+      "color": [
+        0.08699999749660492,
+        0.0949999988079071,
+        0.10300000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9399999976158142
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Racing surface",
+      "unitySourceName": "Racing surface",
+      "unitySourceHierarchy": [
+        "Racing surface"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 5760,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Apron asphalt",
+      "unitySourceName": "Apron asphalt",
+      "unitySourceHierarchy": [
+        "Apron asphalt"
+      ],
+      "category": "Driving surface",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 92160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Inside edge paint",
+      "unitySourceName": "Inside edge paint",
+      "unitySourceHierarchy": [
+        "Inside edge paint"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond connector marking yellow"
+      ],
+      "triangles": 5760,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Outside track wall",
+      "unitySourceName": "Outside track wall",
+      "unitySourceHierarchy": [
+        "Outside track wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Outside track wall"
+      ],
+      "triangles": 23040,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence mesh",
+      "unitySourceName": "Catch fence mesh",
+      "unitySourceHierarchy": [
+        "Catch fence mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 43200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.001",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.002",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.003",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence cable.004",
+      "unitySourceName": "Catch fence cable",
+      "unitySourceHierarchy": [
+        "Catch fence cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 19200,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Catch fence posts",
+      "unitySourceName": "Catch fence posts",
+      "unitySourceHierarchy": [
+        "Catch fence posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Catch fence cable"
+      ],
+      "triangles": 13148,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 0",
+      "unitySourceName": "Start finish checker 0",
+      "unitySourceHierarchy": [
+        "Start finish checker 0"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Start finish checker 1",
+      "unitySourceName": "Start finish checker 1",
+      "unitySourceHierarchy": [
+        "Start finish checker 1"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Start finish checker 1"
+      ],
+      "triangles": 160,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond graded exterior",
+      "unitySourceName": "Richmond graded exterior",
+      "unitySourceHierarchy": [
+        "Richmond graded exterior"
+      ],
+      "category": "Terrain",
+      "castsShadow": true,
+      "materials": [
+        "Grass"
+      ],
+      "triangles": 161728,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 party deck concrete walkway",
+      "unitySourceName": "Richmond Turn 4 party deck concrete walkway",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 party deck concrete walkway"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck concrete walkway"
+      ],
+      "triangles": 2142,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 party deck level foundation",
+      "unitySourceName": "Richmond Turn 4 party deck level foundation",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 238,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 party deck grandstand seating",
+      "unitySourceName": "Richmond Turn 4 party deck grandstand seating",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 party deck grandstand seating"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck grandstand seating"
+      ],
+      "triangles": 2856,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 party deck grandstand structure",
+      "unitySourceName": "Richmond Turn 4 party deck grandstand structure",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 party deck grandstand structure"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 3142,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Capital and Commonwealth concrete walkway",
+      "unitySourceName": "Richmond Capital and Commonwealth concrete walkway",
+      "unitySourceHierarchy": [
+        "Richmond Capital and Commonwealth concrete walkway"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck concrete walkway"
+      ],
+      "triangles": 13590,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Capital and Commonwealth level foundation",
+      "unitySourceName": "Richmond Capital and Commonwealth level foundation",
+      "unitySourceHierarchy": [
+        "Richmond Capital and Commonwealth level foundation"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 1510,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Capital and Commonwealth grandstand seating",
+      "unitySourceName": "Richmond Capital and Commonwealth grandstand seating",
+      "unitySourceHierarchy": [
+        "Richmond Capital and Commonwealth grandstand seating"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck grandstand seating"
+      ],
+      "triangles": 36240,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Capital and Commonwealth grandstand structure",
+      "unitySourceName": "Richmond Capital and Commonwealth grandstand structure",
+      "unitySourceHierarchy": [
+        "Richmond Capital and Commonwealth grandstand structure"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 37846,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond frontstretch press box wall and glazing",
+      "unitySourceName": "Richmond frontstretch press box wall and glazing",
+      "unitySourceHierarchy": [
+        "Richmond frontstretch press box wall and glazing"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond frontstretch press box wall and glazing"
+      ],
+      "triangles": 2244,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond frontstretch press box roof",
+      "unitySourceName": "Richmond frontstretch press box roof",
+      "unitySourceHierarchy": [
+        "Richmond frontstretch press box roof"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond frontstretch press box roof"
+      ],
+      "triangles": 2244,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond frontstretch press box fascia",
+      "unitySourceName": "Richmond frontstretch press box fascia",
+      "unitySourceHierarchy": [
+        "Richmond frontstretch press box fascia"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond frontstretch press box roof"
+      ],
+      "triangles": 2244,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Commonwealth suites wall and glazing",
+      "unitySourceName": "Richmond Commonwealth suites wall and glazing",
+      "unitySourceHierarchy": [
+        "Richmond Commonwealth suites wall and glazing"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond frontstretch press box wall and glazing"
+      ],
+      "triangles": 1100,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Commonwealth suites roof",
+      "unitySourceName": "Richmond Commonwealth suites roof",
+      "unitySourceHierarchy": [
+        "Richmond Commonwealth suites roof"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond frontstretch press box roof"
+      ],
+      "triangles": 1100,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Commonwealth suites fascia",
+      "unitySourceName": "Richmond Commonwealth suites fascia",
+      "unitySourceHierarchy": [
+        "Richmond Commonwealth suites fascia"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond frontstretch press box roof"
+      ],
+      "triangles": 1100,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Veranda and Dogwood concrete walkway",
+      "unitySourceName": "Richmond Veranda and Dogwood concrete walkway",
+      "unitySourceHierarchy": [
+        "Richmond Veranda and Dogwood concrete walkway"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck concrete walkway"
+      ],
+      "triangles": 9918,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Veranda and Dogwood level foundation",
+      "unitySourceName": "Richmond Veranda and Dogwood level foundation",
+      "unitySourceHierarchy": [
+        "Richmond Veranda and Dogwood level foundation"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 1102,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Veranda and Dogwood grandstand seating",
+      "unitySourceName": "Richmond Veranda and Dogwood grandstand seating",
+      "unitySourceHierarchy": [
+        "Richmond Veranda and Dogwood grandstand seating"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck grandstand seating"
+      ],
+      "triangles": 27550,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Veranda and Dogwood grandstand structure",
+      "unitySourceName": "Richmond Veranda and Dogwood grandstand structure",
+      "unitySourceHierarchy": [
+        "Richmond Veranda and Dogwood grandstand structure"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 28752,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Dogwood access walkway",
+      "unitySourceName": "Richmond Dogwood access walkway",
+      "unitySourceHierarchy": [
+        "Richmond Dogwood access walkway"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck concrete walkway"
+      ],
+      "triangles": 900,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Dogwood backstretch end concrete walkway",
+      "unitySourceName": "Richmond Dogwood backstretch end concrete walkway",
+      "unitySourceHierarchy": [
+        "Richmond Dogwood backstretch end concrete walkway"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck concrete walkway"
+      ],
+      "triangles": 2358,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Dogwood backstretch end level foundation",
+      "unitySourceName": "Richmond Dogwood backstretch end level foundation",
+      "unitySourceHierarchy": [
+        "Richmond Dogwood backstretch end level foundation"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 262,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Dogwood backstretch end grandstand seating",
+      "unitySourceName": "Richmond Dogwood backstretch end grandstand seating",
+      "unitySourceHierarchy": [
+        "Richmond Dogwood backstretch end grandstand seating"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck grandstand seating"
+      ],
+      "triangles": 6550,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Dogwood backstretch end grandstand structure",
+      "unitySourceName": "Richmond Dogwood backstretch end grandstand structure",
+      "unitySourceHierarchy": [
+        "Richmond Dogwood backstretch end grandstand structure"
+      ],
+      "category": "Grandstands",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 party deck level foundation"
+      ],
+      "triangles": 6912,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road asphalt",
+      "unitySourceName": "Pit road",
+      "unitySourceHierarchy": [
+        "Pit road"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2048,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit entrance asphalt",
+      "unitySourceName": "Pit entrance",
+      "unitySourceHierarchy": [
+        "Pit entrance"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 1687,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit entry apron blend",
+      "unitySourceName": "Richmond pit entry apron blend",
+      "unitySourceHierarchy": [
+        "Richmond pit entry apron blend"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 169,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit exit asphalt",
+      "unitySourceName": "Pit exit",
+      "unitySourceHierarchy": [
+        "Pit exit"
+      ],
+      "category": "Pit road",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 654,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit start",
+      "unitySourceName": "Pit speed-limit start",
+      "unitySourceHierarchy": [
+        "Pit speed-limit start"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit speed-limit end",
+      "unitySourceName": "Pit speed-limit end",
+      "unitySourceHierarchy": [
+        "Pit speed-limit end"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 16,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "White rectangular pit stall outlines",
+      "unitySourceName": "White rectangular pit stall outlines",
+      "unitySourceHierarchy": [
+        "White rectangular pit stall outlines"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 304,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Concrete pit wall",
+      "unitySourceName": "Concrete pit wall",
+      "unitySourceHierarchy": [
+        "Concrete pit wall"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Concrete pit wall"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Pit road apron divider",
+      "unitySourceName": "Pit road apron divider",
+      "unitySourceHierarchy": [
+        "Pit road apron divider"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Pit road apron divider"
+      ],
+      "triangles": 772,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 pit divider extension",
+      "unitySourceName": "Richmond Turn 4 pit divider extension",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 pit divider extension"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 pit divider extension"
+      ],
+      "triangles": 2540,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 pit divider yellow sand barrels",
+      "unitySourceName": "Richmond Turn 4 pit divider yellow sand barrels",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 pit divider yellow sand barrels"
+      ],
+      "category": "Safety fixtures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 pit divider yellow sand barrels"
+      ],
+      "triangles": 320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 pit divider black barrel lids",
+      "unitySourceName": "Richmond Turn 4 pit divider black barrel lids",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 pit divider black barrel lids"
+      ],
+      "category": "Safety fixtures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 pit divider black barrel lids"
+      ],
+      "triangles": 320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield asphalt Turn 3 emergency access",
+      "unitySourceName": "Richmond infield asphalt Turn 3 emergency access",
+      "unitySourceHierarchy": [
+        "Richmond infield asphalt Turn 3 emergency access"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 84,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield asphalt Turn 2 emergency access",
+      "unitySourceName": "Richmond infield asphalt Turn 2 emergency access",
+      "unitySourceHierarchy": [
+        "Richmond infield asphalt Turn 2 emergency access"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 52,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield asphalt Garage service lane",
+      "unitySourceName": "Richmond infield asphalt Garage service lane",
+      "unitySourceHierarchy": [
+        "Richmond infield asphalt Garage service lane"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 380,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield asphalt Pit work area access",
+      "unitySourceName": "Richmond infield asphalt Pit work area access",
+      "unitySourceHierarchy": [
+        "Richmond infield asphalt Pit work area access"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 472,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond apron wall tie 1",
+      "unitySourceName": "Richmond apron wall tie 1",
+      "unitySourceHierarchy": [
+        "Richmond apron wall tie 1"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 471,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall 1",
+      "unitySourceName": "Infield perimeter wall 1",
+      "unitySourceHierarchy": [
+        "Infield perimeter wall 1"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 2156,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 mesh",
+      "unitySourceName": "Richmond infield catch fence 1 mesh",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 4842,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 cable",
+      "unitySourceName": "Richmond infield catch fence 1 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 2156,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 cable.001",
+      "unitySourceName": "Richmond infield catch fence 1 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 2156,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 cable.002",
+      "unitySourceName": "Richmond infield catch fence 1 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 2156,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 cable.003",
+      "unitySourceName": "Richmond infield catch fence 1 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 2156,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 cable.004",
+      "unitySourceName": "Richmond infield catch fence 1 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 2156,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 1 posts",
+      "unitySourceName": "Richmond infield catch fence 1 posts",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 1 posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 2888,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond apron wall tie 2",
+      "unitySourceName": "Richmond apron wall tie 2",
+      "unitySourceHierarchy": [
+        "Richmond apron wall tie 2"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 220,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall 2",
+      "unitySourceName": "Infield perimeter wall 2",
+      "unitySourceHierarchy": [
+        "Infield perimeter wall 2"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 980,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 mesh",
+      "unitySourceName": "Richmond infield catch fence 2 mesh",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 2196,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 cable",
+      "unitySourceName": "Richmond infield catch fence 2 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 980,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 cable.001",
+      "unitySourceName": "Richmond infield catch fence 2 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 980,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 cable.002",
+      "unitySourceName": "Richmond infield catch fence 2 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 980,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 cable.003",
+      "unitySourceName": "Richmond infield catch fence 2 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 980,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 cable.004",
+      "unitySourceName": "Richmond infield catch fence 2 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 980,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 2 posts",
+      "unitySourceName": "Richmond infield catch fence 2 posts",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 2 posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1900,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond apron wall tie 3",
+      "unitySourceName": "Richmond apron wall tie 3",
+      "unitySourceHierarchy": [
+        "Richmond apron wall tie 3"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 93,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall 3",
+      "unitySourceName": "Infield perimeter wall 3",
+      "unitySourceHierarchy": [
+        "Infield perimeter wall 3"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 844,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 mesh",
+      "unitySourceName": "Richmond infield catch fence 3 mesh",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 1890,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 cable",
+      "unitySourceName": "Richmond infield catch fence 3 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 844,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 cable.001",
+      "unitySourceName": "Richmond infield catch fence 3 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 844,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 cable.002",
+      "unitySourceName": "Richmond infield catch fence 3 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 844,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 cable.003",
+      "unitySourceName": "Richmond infield catch fence 3 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 844,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 cable.004",
+      "unitySourceName": "Richmond infield catch fence 3 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 844,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 3 posts",
+      "unitySourceName": "Richmond infield catch fence 3 posts",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 3 posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1596,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond apron wall tie 4",
+      "unitySourceName": "Richmond apron wall tie 4",
+      "unitySourceHierarchy": [
+        "Richmond apron wall tie 4"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": true,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 472,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Infield perimeter wall 4",
+      "unitySourceName": "Infield perimeter wall 4",
+      "unitySourceHierarchy": [
+        "Infield perimeter wall 4"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Infield perimeter wall 1"
+      ],
+      "triangles": 1948,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 yellow sand barrels",
+      "unitySourceName": "Richmond Turn 4 yellow sand barrels",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 yellow sand barrels"
+      ],
+      "category": "Safety fixtures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 yellow sand barrels"
+      ],
+      "triangles": 320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 4 black barrel lids",
+      "unitySourceName": "Richmond Turn 4 black barrel lids",
+      "unitySourceHierarchy": [
+        "Richmond Turn 4 black barrel lids"
+      ],
+      "category": "Safety fixtures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond Turn 4 black barrel lids"
+      ],
+      "triangles": 320,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 mesh",
+      "unitySourceName": "Richmond infield catch fence 4 mesh",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 mesh"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Catch fence mesh"
+      ],
+      "triangles": 4374,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 cable",
+      "unitySourceName": "Richmond infield catch fence 4 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1948,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 cable.001",
+      "unitySourceName": "Richmond infield catch fence 4 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1948,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 cable.002",
+      "unitySourceName": "Richmond infield catch fence 4 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1948,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 cable.003",
+      "unitySourceName": "Richmond infield catch fence 4 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1948,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 cable.004",
+      "unitySourceName": "Richmond infield catch fence 4 cable",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 cable"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": false,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1948,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield catch fence 4 posts",
+      "unitySourceName": "Richmond infield catch fence 4 posts",
+      "unitySourceHierarchy": [
+        "Richmond infield catch fence 4 posts"
+      ],
+      "category": "Walls and fencing",
+      "castsShadow": true,
+      "materials": [
+        "Richmond infield catch fence 1 cable"
+      ],
+      "triangles": 1748,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond garage and FanGrounds hardstand",
+      "unitySourceName": "Richmond garage and FanGrounds hardstand",
+      "unitySourceHierarchy": [
+        "Richmond garage and FanGrounds hardstand"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Richmond garage and FanGrounds hardstand"
+      ],
+      "triangles": 17,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond team parking hardstand",
+      "unitySourceName": "Richmond team parking hardstand",
+      "unitySourceHierarchy": [
+        "Richmond team parking hardstand"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 9,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond utility hardstand",
+      "unitySourceName": "Richmond utility hardstand",
+      "unitySourceHierarchy": [
+        "Richmond utility hardstand"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Racing surface"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond garage and Victory Lane complex",
+      "unitySourceName": "Richmond garage and Victory Lane complex",
+      "unitySourceHierarchy": [
+        "Richmond garage and Victory Lane complex"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond garage and Victory Lane complex.001",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 660,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Media Center",
+      "unitySourceName": "Richmond Media Center",
+      "unitySourceHierarchy": [
+        "Richmond Media Center"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond garage and Victory Lane complex.001",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 238,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond FanGrounds west building",
+      "unitySourceName": "Richmond FanGrounds west building",
+      "unitySourceHierarchy": [
+        "Richmond FanGrounds west building"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond FanGrounds west building",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 62,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond FanGrounds central building",
+      "unitySourceName": "Richmond FanGrounds central building",
+      "unitySourceHierarchy": [
+        "Richmond FanGrounds central building"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond FanGrounds west building",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 58,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond FanGrounds east building",
+      "unitySourceName": "Richmond FanGrounds east building",
+      "unitySourceHierarchy": [
+        "Richmond FanGrounds east building"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond FanGrounds west building",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 58,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond FanGrounds corner building",
+      "unitySourceName": "Richmond FanGrounds corner building",
+      "unitySourceHierarchy": [
+        "Richmond FanGrounds corner building"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond FanGrounds west building",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 96,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield pavilion",
+      "unitySourceName": "Richmond infield pavilion",
+      "unitySourceHierarchy": [
+        "Richmond infield pavilion"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond FanGrounds west building",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 92,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond infield utility building",
+      "unitySourceName": "Richmond infield utility building",
+      "unitySourceHierarchy": [
+        "Richmond infield utility building"
+      ],
+      "category": "Structures",
+      "castsShadow": true,
+      "materials": [
+        "Richmond garage and Victory Lane complex",
+        "Richmond garage and Victory Lane complex.001",
+        "Richmond garage and FanGrounds hardstand",
+        "Richmond garage and Victory Lane complex.002",
+        "Richmond garage and Victory Lane complex.003"
+      ],
+      "triangles": 104,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond racing lane dashes row 1",
+      "unitySourceName": "Richmond racing lane dashes row 1",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 2592,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond racing lane dashes row 2",
+      "unitySourceName": "Richmond racing lane dashes row 2",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 2592,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond racing lane dashes row 3",
+      "unitySourceName": "Richmond racing lane dashes row 3",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 2592,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone Start",
+      "unitySourceName": "Restart zone Start",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond restart marking green"
+      ],
+      "triangles": 112,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Restart zone End",
+      "unitySourceName": "Restart zone End",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond restart marking green"
+      ],
+      "triangles": 112,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond choose cone V outline",
+      "unitySourceName": "Richmond choose cone V outline",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond choose cone outline"
+      ],
+      "triangles": 4,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond choose cone orange V",
+      "unitySourceName": "Richmond choose cone orange V",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond choose cone orange"
+      ],
+      "triangles": 4,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond choose cone block outline",
+      "unitySourceName": "Richmond choose cone block outline",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond choose cone outline"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond choose cone orange block",
+      "unitySourceName": "Richmond choose cone orange block",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond choose cone orange"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit entrance inner yellow stripe",
+      "unitySourceName": "Richmond pit entrance inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond connector marking yellow"
+      ],
+      "triangles": 722,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit exit inner yellow stripe",
+      "unitySourceName": "Richmond pit exit inner yellow stripe",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond connector marking yellow"
+      ],
+      "triangles": 670,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond start finish apron asphalt stripe",
+      "unitySourceName": "Richmond start finish apron asphalt stripe",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 90,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond start finish pit road stripe",
+      "unitySourceName": "Richmond start finish pit road stripe",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 276,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit timing stripe 1",
+      "unitySourceName": "Richmond pit timing stripe 1",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 86,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit timing stripe 2",
+      "unitySourceName": "Richmond pit timing stripe 2",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 86,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit timing stripe 3",
+      "unitySourceName": "Richmond pit timing stripe 3",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 86,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit timing stripe 4",
+      "unitySourceName": "Richmond pit timing stripe 4",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 86,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit travel lane dashes",
+      "unitySourceName": "Richmond pit travel lane dashes",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Richmond road marking white"
+      ],
+      "triangles": 450,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pit work strip and walkway",
+      "unitySourceName": "Richmond pit work strip and walkway",
+      "unitySourceHierarchy": [
+        "Richmond fixed pit details"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Richmond pit work brushed concrete"
+      ],
+      "triangles": 2,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 3 paved response staging",
+      "unitySourceName": "Richmond Turn 3 paved response staging",
+      "unitySourceHierarchy": [
+        "Richmond recovery staging"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Richmond recovery asphalt"
+      ],
+      "triangles": 7,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond Turn 2 paved response staging",
+      "unitySourceName": "Richmond Turn 2 paved response staging",
+      "unitySourceHierarchy": [
+        "Richmond recovery staging"
+      ],
+      "category": "Access and infield pavement",
+      "castsShadow": false,
+      "materials": [
+        "Richmond recovery asphalt"
+      ],
+      "triangles": 9,
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Richmond pace car stall outline and lettering",
+      "unitySourceName": "Richmond pace car stall outline and lettering",
+      "unitySourceHierarchy": [
+        "Race markings"
+      ],
+      "category": "Race markings",
+      "castsShadow": false,
+      "materials": [
+        "Inside edge paint"
+      ],
+      "triangles": 139,
+      "useAuthoredMaterialSlots": true
+    }
+  ],
+  "duplicateTrianglesRemoved": {},
+  "woodland": "Startup/RichmondGisPrototypeWoodland"
+}

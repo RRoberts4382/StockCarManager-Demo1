@@ -56,7 +56,7 @@ public sealed partial class TrackPreview
         var random = new System.Random(seed);
         var rvSite = new IowaVehicleSite(transform);
         var vehicles = new Dictionary<Vector2Int, IowaRvMesh>();
-        bool closeRvDetail = UsesKansasGisPrototype || definition.id == LasVegasTrackId;
+        bool closeRvDetail = UsesKansasGisPrototype || UsesRichmondGisPrototype || definition.id == LasVegasTrackId;
         // The two near-model pools independently remove ranges from their own far meshes.
         var campers = closeRvDetail ? new Dictionary<Vector2Int, IowaRvMesh>() : vehicles;
         var camp = new Dictionary<Vector2Int, IowaRvMesh>();

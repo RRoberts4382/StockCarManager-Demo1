@@ -56,9 +56,10 @@ public sealed partial class TrackPreview
         (Color32 Shirt, Color32 Trim, float Height)? uniform = null)
     {
         bool kansas = UsesKansasGisPrototype;
+        bool fittedGisCrowd = kansas || UsesRichmondGisPrototype;
         bool lasVegas = definition.id == LasVegasTrackId;
         bool martinsville = UsesMartinsvilleGisPrototype;
-        bool useCloseDetail = uniform == null && (definition.id == IowaTrackId || kansas || lasVegas || martinsville) &&
+        bool useCloseDetail = uniform == null && (definition.id == IowaTrackId || fittedGisCrowd || lasVegas || martinsville) &&
             importedTrackGeometry && !soloTestSession;
         if (useCloseDetail && !martinsville && grandstandScenery != null &&
             grandstandScenery.TryGetComponent<GrandstandAttendance>(out var attendance))
@@ -74,7 +75,7 @@ public sealed partial class TrackPreview
             standingModels = Array.FindAll(standingModels, MartinsvilleGisStandingModelFits);
         var seatedModels = useCloseDetail && !martinsville ? IowaSpectatorDetail.LoadModels(true) : Array.Empty<GameObject>();
         // Keep Kansas's earlier grandstand batches from taking the infield's near-detail allowance.
-        int budget = lasVegas ? (venue == "Iowa" ? IowaCloseFanBudget : 16) : kansas
+        int budget = lasVegas ? (venue == "Iowa" ? IowaCloseFanBudget : 16) : fittedGisCrowd
             ? crowdParent == null ? IowaCloseFanBudget : 16
             : IowaCloseFanBudget - iowaCloseFanCount;
         var closeFanIndices = SelectIowaCloseFans(standingModels.Length > 0, seatedModels.Length > 0, budget);
@@ -153,8 +154,8 @@ public sealed partial class TrackPreview
             foreach (var closeFan in closeFans)
             {
                 IowaFanRequest fan = closeFan.Fan;
-                GameObject original = AddFanMesh(closeFan.Original,
-                    $"{(kansas ? "Kansas" : martinsville ? "Martinsville" : "Iowa")} original close spectator");
+                string closeFanVenue = UsesRichmondGisPrototype ? "Richmond" : kansas ? "Kansas" : martinsville ? "Martinsville" : "Iowa";
+                GameObject original = AddFanMesh(closeFan.Original, $"{closeFanVenue} original close spectator");
                 var models = fan.SeatHeight > 0f ? seatedModels : standingModels;
                 if (detail.TryAdd(models, unchecked((uint)fan.Seed), original, fan.Start, fan.Facing, fan.SeatHeight))
                     iowaCloseFanCount++;

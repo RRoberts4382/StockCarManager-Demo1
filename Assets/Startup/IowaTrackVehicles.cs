@@ -647,7 +647,7 @@ public sealed partial class TrackPreview
             if (parkedCarDetail == null)
             {
                 parkedCarDetail = CreateObject("Close parked vehicles", transform).AddComponent<TrackParkedCarDetail>();
-                parkedCarDetail.Initialize(raceCamera, UsesKansasGisPrototype ? 470481 : null);
+                parkedCarDetail.Initialize(raceCamera, UsesKansasGisPrototype ? 470481 : UsesRichmondGisPrototype ? 49049 : null);
             }
             geometry.RegisterParkedCars(parkedCarDetail, renderer, mesh);
         }

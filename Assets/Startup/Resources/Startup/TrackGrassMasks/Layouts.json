@@ -1,15 +1,6 @@
 {
   "entries": [
     {
-      "id": 5,
-      "minX": -304.0,
-      "minZ": -296.0,
-      "sizeX": 584.0,
-      "sizeZ": 512.0,
-      "signX": 1,
-      "signZ": 1
-    },
-    {
       "id": 9,
       "minX": -376.0,
       "minZ": -272.0,

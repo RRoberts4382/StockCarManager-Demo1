@@ -16,6 +16,7 @@ internal sealed class LapSpeedProfile
     public LapSpeedProfile(TrackDefinition track, bool calibrateBankedShortOvals = false)
     {
         restrictorPlate = track.restrictorPlate;
+        bool surveyedRichmondFrontstretch = track.id == TrackPreview.RichmondGisPrototypeTrackId;
         bool smoothBankedEntry = calibrateBankedShortOvals && UsesBankedShortOvalEntry(track);
         length = track.lengthMiles * TrackDefinition.MetersPerMile;
         int count = Mathf.Clamp(Mathf.CeilToInt(length / 5f), 128, 4096);
@@ -32,9 +33,17 @@ internal sealed class LapSpeedProfile
             }
 
             var (start, end) = VehicleBehavior004.FrontstretchRange(track, length, Heading);
+            // Richmond's surveyed D-shaped sweep crosses start/finish. Its heading
+            // keeps turning left, but the sustained end turns lie outside this span.
+            if (surveyedRichmondFrontstretch)
+                (start, end) = (.905f, .194f);
             frontstretchStart = start * length;
             frontstretchLength = Mathf.Repeat(end - start, 1f) * length;
         }
+
+        bool OnRichmondFrontstretch(float distance) => surveyedRichmondFrontstretch &&
+            Mathf.Repeat(distance - frontstretchStart, length) < frontstretchLength;
+
         var corners = new float[count];
         var directions = new int[count];
         var headingChanges = new float[count];
@@ -68,7 +77,7 @@ internal sealed class LapSpeedProfile
             banking[i] = Mathf.Abs(bank);
             headingChanges[i] = Mathf.Abs(curvature) * spacing;
             float severity = Mathf.InverseLerp(0.035f, 0.75f, Mathf.Abs(curvature));
-            if (severity > 0f)
+            if (severity > 0f && !OnRichmondFrontstretch(distance))
                 directions[i] = curvature < 0f ? -1 : 1;
             corners[i] = restrictorPlate
                 ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.015f, 0.075f, Mathf.Abs(curvature)))
@@ -120,6 +129,8 @@ internal sealed class LapSpeedProfile
             return;
         }
 
+        int richmondTurnsThreeFourStart = -1;
+        int richmondTurnsThreeFourEnd = -1;
         int boundary = 0;
         while (boundary < count && directions[boundary] == directions[(boundary + count - 1) % count])
             boundary++;
@@ -170,18 +181,29 @@ internal sealed class LapSpeedProfile
                     }
                 }
 
+                if (direction != 0 && OnRichmondFrontstretch(end * spacing))
+                {
+                    richmondTurnsThreeFourStart = start;
+                    richmondTurnsThreeFourEnd = end;
+                }
+
+                const float richmondTurnOneApproachMeters = 36f;
+                float straightBrakingShare = direction == 0 && OnRichmondFrontstretch(start * spacing)
+                    ? Mathf.Min(.2f, richmondTurnOneApproachMeters / ((end - start) * spacing))
+                    : .2f;
+                float straightBrakeStart = 1f - straightBrakingShare;
                 for (int i = start; i < end; i++)
                 {
                     float progress = (i - start) / (float)(end - start);
-                    powerZones[i % count] = direction == 0 ? progress < .8f : progress >= 2f/3f;
+                    powerZones[i % count] = direction == 0 ? progress < straightBrakeStart : progress >= 2f/3f;
                     if (brakingZones != null)
-                        brakingZones[i % count] = direction == 0 ? progress >= 0.8f : progress < 1f / 3f;
+                        brakingZones[i % count] = direction == 0 ? progress >= straightBrakeStart : progress < 1f / 3f;
 
                     if (direction == 0)
                     {
-                        factors[i % count] = progress < 0.8f
+                        factors[i % count] = progress < straightBrakeStart
                             ? 1f // Acceleration is limited by the vehicle, not an artificial straightaway ramp.
-                            : Mathf.SmoothStep(1f, 0.92f, (progress - 0.8f) / 0.2f);
+                            : Mathf.SmoothStep(1f, 0.92f, (progress - straightBrakeStart) / straightBrakingShare);
                     }
                     else
                     {
@@ -204,6 +226,21 @@ internal sealed class LapSpeedProfile
         float normalization = reciprocalSum / count;
         for (int i = 0; i < count; i++)
             factors[i] *= normalization;
+
+        if (richmondTurnsThreeFourStart >= 0)
+        {
+            // The tight, lightly banked Turn 3 entrance should not set the pace for the
+            // whole sustained turn. After normalization, keep the other lap targets intact.
+            const float richmondTurnsThreeFourPace = .76f;
+            int turnSamples = richmondTurnsThreeFourEnd - richmondTurnsThreeFourStart;
+            int powerRelease = richmondTurnsThreeFourStart + Mathf.CeilToInt(2f / 3f * turnSamples);
+            for (int i = richmondTurnsThreeFourStart; i < powerRelease; i++)
+            {
+                float entryProgress = (i - richmondTurnsThreeFourStart) * 3f / turnSamples;
+                float target = Mathf.SmoothStep(.92f, richmondTurnsThreeFourPace, entryProgress) * normalization;
+                factors[i % count] = Mathf.Max(factors[i % count], target);
+            }
+        }
 
         // Adjust corner demand only, after lap normalization. Do not raise
         // straightaway targets or cancel setup/tire/weather penalties. The

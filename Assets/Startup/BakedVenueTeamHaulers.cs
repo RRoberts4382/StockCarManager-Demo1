@@ -36,6 +36,11 @@ public sealed partial class TrackPreview
                 sites = LoadFittedBakedTeamHaulerSites("Startup/CharlottePrototypeTeamHaulers");
                 venue = "Charlotte";
                 break;
+            case RichmondGisPrototypeTrackId:
+                sites = LoadFittedBakedTeamHaulerSites("Startup/RichmondGisTeamHaulers");
+                heightAt = RichmondGisGroundHeight;
+                venue = "Richmond";
+                break;
             case MartinsvilleGisPrototypeTrackId:
                 sites = LoadFittedBakedTeamHaulerSites("Startup/MartinsvilleGisTeamHaulers");
                 venue = "Martinsville";

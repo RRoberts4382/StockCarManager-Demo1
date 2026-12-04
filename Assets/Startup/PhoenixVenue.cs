@@ -17,6 +17,7 @@ public sealed partial class TrackPreview
         RiversideModelledTrackId => "Riverside",
         MichiganTrackId => "Michigan",
         RichmondTrackId => "Richmond",
+        RichmondGisPrototypeTrackId => "Richmond Raceway",
         NorthWilkesboroTrackId => "North Wilkesboro",
         _ => "Iowa"
     };
