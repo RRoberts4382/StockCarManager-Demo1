@@ -239,8 +239,20 @@ public sealed partial class TrackPreview
         car.localPosition = hauler.LiftCarPoint - new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) * scale;
         SetTeamHaulerPreviewLayer(car);
         var lod = car.gameObject.AddComponent<LODGroup>();
-        lod.SetLODs(new[] { new LOD(.029f, renderers) });
-        lod.RecalculateBounds();
+        if (UsesMartinsvilleGisPrototype)
+        {
+            // Keep the low-detail car visible for the full range of its lift platform.
+            var trailerLod = hauler.Trailer.GetComponent<LODGroup>();
+            lod.SetLODs(new[] { new LOD(TrailerLodSizes[^1], renderers) });
+            lod.localReferencePoint = car.InverseTransformPoint(
+                hauler.Trailer.TransformPoint(trailerLod.localReferencePoint));
+            lod.size = trailerLod.size / scale;
+        }
+        else
+        {
+            lod.SetLODs(new[] { new LOD(.029f, renderers) });
+            lod.RecalculateBounds();
+        }
         hauler.LiftCar = car;
         hauler.LiftCarModel = lowest;
 

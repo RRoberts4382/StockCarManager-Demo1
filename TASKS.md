@@ -132,6 +132,7 @@
 - Charlotte Motor Speedway
 - Kansas Speedway
 - Las Vegas Motor Speedway
+- Martinsville Speedway
 
 ## Convert procedural racing surfaces to imported geometry
 

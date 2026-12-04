@@ -1,0 +1,6674 @@
+{
+  "trackId": 48,
+  "verifiedFbxSha256": "d8d8c4909f12e5dc6a96b4ab1ad029dc17b841f47f2d0032e3b71afc2966c367",
+  "landmarks": [
+    {
+      "name": "P6 end-12 - Base",
+      "source": {
+        "x": 237.045,
+        "y": 0.0,
+        "z": -4.357
+      }
+    },
+    {
+      "name": "P6 end-12 - Head 2.3",
+      "source": {
+        "x": 236.873715,
+        "y": 30.408656,
+        "z": -4.316115
+      }
+    },
+    {
+      "name": "P6 end-34 - Base",
+      "source": {
+        "x": -232.882,
+        "y": 0.0,
+        "z": 5.985
+      }
+    },
+    {
+      "name": "P6 front-corner-12 - Base",
+      "source": {
+        "x": 175.752,
+        "y": 0.0,
+        "z": -98.4
+      }
+    },
+    {
+      "name": "P6 back-corner-12 - Base",
+      "source": {
+        "x": 182.123,
+        "y": 0.0,
+        "z": 104.558
+      }
+    },
+    {
+      "name": "P6 front-corner-34 - Base",
+      "source": {
+        "x": -167.903,
+        "y": 0.0,
+        "z": -64.502
+      }
+    },
+    {
+      "name": "P6 back-corner-34 - Base",
+      "source": {
+        "x": -190.507,
+        "y": 0.0,
+        "z": 92.523
+      }
+    },
+    {
+      "name": "P6 front-01 - Base",
+      "source": {
+        "x": 89.517,
+        "y": 0.0,
+        "z": -124.325
+      }
+    },
+    {
+      "name": "P6 front-02 - Base",
+      "source": {
+        "x": 33.905,
+        "y": 31.678,
+        "z": -123.925
+      }
+    },
+    {
+      "name": "P6 front-02 - Head 2.3",
+      "source": {
+        "x": 33.958133,
+        "y": 38.735633,
+        "z": -123.763205
+      }
+    },
+    {
+      "name": "P6 front-03 - Base",
+      "source": {
+        "x": -34.498,
+        "y": 0.0,
+        "z": -122.185
+      }
+    },
+    {
+      "name": "P6 front-04 - Base",
+      "source": {
+        "x": -90.653,
+        "y": 0.0,
+        "z": -109.468
+      }
+    },
+    {
+      "name": "P6 back-01 - Base",
+      "source": {
+        "x": 89.78,
+        "y": 0.0,
+        "z": 87.69
+      }
+    },
+    {
+      "name": "P6 back-02 - Base",
+      "source": {
+        "x": 34.72,
+        "y": 0.0,
+        "z": 85.282
+      }
+    },
+    {
+      "name": "P6 back-03 - Base",
+      "source": {
+        "x": -34.798,
+        "y": 0.0,
+        "z": 84.803
+      }
+    },
+    {
+      "name": "P6 back-04 - Base",
+      "source": {
+        "x": -90.412,
+        "y": 0.0,
+        "z": 84.085
+      }
+    },
+    {
+      "name": "P6 infield-01 - Base",
+      "source": {
+        "x": 120.815,
+        "y": 0.0,
+        "z": -0.115
+      }
+    },
+    {
+      "name": "P6 infield-02 - Base",
+      "source": {
+        "x": 39.067,
+        "y": 0.0,
+        "z": 2.415
+      }
+    },
+    {
+      "name": "P6 infield-03 - Base",
+      "source": {
+        "x": -65.485,
+        "y": 0.0,
+        "z": 4.778
+      }
+    },
+    {
+      "name": "P6 infield-04 - Base",
+      "source": {
+        "x": -118.875,
+        "y": 0.0,
+        "z": 5.137
+      }
+    }
+  ],
+  "finishes": [
+    {
+      "name": "Grandstand aluminum",
+      "color": [
+        0.6399999856948853,
+        0.6700000166893005,
+        0.6899999976158142,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.41999998688697815
+    },
+    {
+      "name": "Grandstand blue seating",
+      "color": [
+        0.15000000596046448,
+        0.2800000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "roughness": 0.6800000071525574,
+      "metallic": 0.029999999329447746
+    },
+    {
+      "name": "Grandstand footing concrete",
+      "color": [
+        0.38999998569488525,
+        0.36000001430511475,
+        0.3199999928474426,
+        1.0
+      ],
+      "roughness": 0.9200000166893005,
+      "metallic": 0.0
+    },
+    {
+      "name": "Grandstand graded verge",
+      "color": [
+        0.20999999344348907,
+        0.25999999046325684,
+        0.15000000596046448,
+        1.0
+      ],
+      "roughness": 0.9399999976158142,
+      "metallic": 0.0
+    },
+    {
+      "name": "Grandstand pavement",
+      "color": [
+        0.46000000834465027,
+        0.4300000071525574,
+        0.3799999952316284,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0
+    },
+    {
+      "name": "Grandstand steel",
+      "color": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3499999940395355,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.3499999940395355
+    },
+    {
+      "name": "Grandstand stepped concrete",
+      "color": [
+        0.5699999928474426,
+        0.550000011920929,
+        0.5199999809265137,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0
+    },
+    {
+      "name": "Grandstand suite glass",
+      "color": [
+        0.07199999690055847,
+        0.12300000339746475,
+        0.15800000727176666,
+        1.0
+      ],
+      "roughness": 0.25999999046325684,
+      "metallic": 0.07999999821186066
+    },
+    {
+      "name": "Grandstand suite panel",
+      "color": [
+        0.6399999856948853,
+        0.6499999761581421,
+        0.6399999856948853,
+        1.0
+      ],
+      "roughness": 0.5600000023841858,
+      "metallic": 0.20000000298023224
+    },
+    {
+      "name": "Grandstand suite roof",
+      "color": [
+        0.49000000953674316,
+        0.5,
+        0.47999998927116394,
+        1.0
+      ],
+      "roughness": 0.6899999976158142,
+      "metallic": 0.15000000596046448
+    },
+    {
+      "name": "P6 graphite projector housing",
+      "color": [
+        0.04800000041723251,
+        0.05400000140070915,
+        0.057999998331069946,
+        1.0
+      ],
+      "roughness": 0.5400000214576721,
+      "metallic": 0.3799999952316284
+    },
+    {
+      "name": "P6 lens face",
+      "color": [
+        0.12999999523162842,
+        0.15000000596046448,
+        0.17000000178813934,
+        1.0
+      ],
+      "roughness": 0.2199999988079071,
+      "metallic": 0.3199999928474426
+    },
+    {
+      "name": "P6 mast galvanized steel",
+      "color": [
+        0.41999998688697815,
+        0.44999998807907104,
+        0.4699999988079071,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.5799999833106995
+    },
+    {
+      "name": "P6 optical reflectors",
+      "color": [
+        0.7300000190734863,
+        0.7699999809265137,
+        0.7799999713897705,
+        1.0
+      ],
+      "roughness": 0.2199999988079071,
+      "metallic": 0.3799999952316284
+    },
+    {
+      "name": "P6 pedestal concrete",
+      "color": [
+        0.3100000023841858,
+        0.3100000023841858,
+        0.28999999165534973,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0
+    }
+  ],
+  "renderers": [
+    {
+      "name": "Grandstand suites - Frontstretch suites",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand suite panel",
+        "Grandstand suite glass",
+        "Grandstand suite roof",
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - West Grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum",
+        "Grandstand blue seating"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Petty and Blue Ridge",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Turn 1 grandstand",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand suites - Old Dominion Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand suite panel",
+        "Grandstand suite glass",
+        "Grandstand suite roof",
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Clay Earles Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Bill France Tower",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Backstretch west bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand pad - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand footing concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand walkway - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand pavement"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand rear grade - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand graded verge"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand tiers - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand benches - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand aluminum"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand stepped aisles - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand stepped concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "Grandstand support framing - Backstretch east bleachers",
+      "category": "Grandstands",
+      "materials": [
+        "Grandstand steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-12 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 end-34 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-12 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-12 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-corner-34 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-corner-34 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-01 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-02 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-03 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 front-04 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-01 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-02 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-03 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 back-04 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-01 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-02 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-03 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Base",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 pedestal concrete"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Mast",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Fixture base plate",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Fixture upright",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Crossarm 1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Crossarm 2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Crossarm 3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Saddle 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 mast galvanized steel"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 1.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 1.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 1.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 1.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 1.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 2.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 2.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 2.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 2.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 2.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 3.1",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 3.2",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 3.3",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 3.4",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    },
+    {
+      "name": "P6 infield-04 - Head 3.5",
+      "category": "P6 fixtures",
+      "materials": [
+        "P6 graphite projector housing",
+        "P6 lens face",
+        "P6 optical reflectors"
+      ],
+      "useAuthoredMaterialSlots": true
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "trackId": 48,
+  "detailProps": {
+    "models": "Startup/MartinsvilleGisFanFixtureModels",
+    "placements": "Startup/MartinsvilleGisFanFixturePlacements"
+  },
+  "finishes": [
+    {
+      "name": "Shared galvanized canopy tubing",
+      "color": [
+        0.30000001192092896,
+        0.33000001311302185,
+        0.3400000035762787,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.47999998927116394,
+      "roughness": 0.4699999988079071
+    },
+    {
+      "name": "Cinder Orchard ivory canvas",
+      "color": [
+        0.8399999737739563,
+        0.8199999928474426,
+        0.7799999713897705,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6899999976158142
+    },
+    {
+      "name": "Cinder Orchard canopy graphic",
+      "color": [
+        0.550000011920929,
+        0.550000011920929,
+        0.550000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574,
+      "artworkResource": "SponsorBrands/mark-cinder-orchard"
+    },
+    {
+      "name": "Cinder Orchard canopy name",
+      "color": [
+        0.550000011920929,
+        0.550000011920929,
+        0.550000011920929,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574,
+      "artworkResource": "SponsorBrands/wordmark-cinder-orchard"
+    },
+    {
+      "name": "Ivory lighten",
+      "color": [
+        0.7699999809265137,
+        0.7699999809265137,
+        0.7300000190734863,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "Dark metal utility trim",
+      "color": [
+        0.04500000178813934,
+        0.050999999046325684,
+        0.057999998331069946,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3700000047683716,
+      "roughness": 0.5199999809265137
+    },
+    {
+      "name": "Black utility rubber",
+      "color": [
+        0.01600000075995922,
+        0.017000000923871994,
+        0.017999999225139618,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Deep blue cart and barrel paint",
+      "color": [
+        0.07699999958276749,
+        0.1599999964237213,
+        0.28999999165534973,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    },
+    {
+      "name": "Cart hardware",
+      "color": [
+        0.30000001192092896,
+        0.3400000035762787,
+        0.36000001430511475,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.47999998927116394
+    },
+    {
+      "name": "Deep blue utility trim",
+      "color": [
+        0.019999999552965164,
+        0.05999999865889549,
+        0.10499999672174454,
+        1.0
+      ],
+      "emission": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6499999761581421
+    }
+  ],
+  "portableToilet": {
+    "sourcePosition": {
+      "x": -106.5,
+      "y": -0.007997512817382812,
+      "z": -17.68
+    },
+    "forward": {
+      "x": -0.0,
+      "y": 0.0,
+      "z": 1.0
+    },
+    "size": {
+      "x": 1.17,
+      "y": 2.22,
+      "z": 1.16
+    }
+  }
+}

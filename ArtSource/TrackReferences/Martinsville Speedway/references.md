@@ -1,6 +1,8 @@
 # Martinsville Speedway references
 
-The catalog uses track ID 33 for the 0.526-mile asphalt and concrete oval in Martinsville, Virginia. The archived geometry notes in the track-builder workspace contain the original design, dimensions, and qualifying reference. The editable model is at `ArtSource/MartinsvilleSpeedway/MartinsvilleSpeedway.blend`. [Facility map](https://www.nascar.com/wp-content/uploads/sites/7/2024/04/02/Martinsville-2024.pdf)
+The 0.526-mile GIS v2 oval is the official Martinsville Speedway layout at track ID 48. The editor and race sessions load the baked racing and pit surfaces, grandstands, P6 lighting, fitted pit work and haulers, and runtime spectators. The catalog redirects saved IDs 2 and 33 to this layout. GIS source data, editable models, and verification reports are archived in the track-builder workspace under `Track Research/Martinsville Speedway/GIS Oval v2`.
+
+The notes below document the retired layout. Its editable source is retained at `ArtSource/MartinsvilleSpeedway/MartinsvilleSpeedway.blend`. [Facility map](https://www.nascar.com/wp-content/uploads/sites/7/2024/04/02/Martinsville-2024.pdf)
 
 ## November 21, 2026 oval verification
 

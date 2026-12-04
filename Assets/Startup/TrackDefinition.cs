@@ -451,6 +451,8 @@ public sealed class TrackCatalog
     private const int RetiredCharlotteTrackId = 6;
     private const int LegacyKansasTrackId = 25;
     private const int RetiredKansasTrackId = 32;
+    private const int LegacyMartinsvilleTrackId = 2;
+    private const int RetiredMartinsvilleTrackId = 33;
 
     public sealed class Entry
     {
@@ -472,12 +474,12 @@ public sealed class TrackCatalog
 
     internal static int CurrentTrackId(int id) => id switch
     {
-        2 => 33,  // Martinsville
         3 or 45 => 30, // Daytona
         RetiredCharlotteTrackId => 46, // Charlotte
         8 => 31,  // Texas
         20 => 40, // Talladega
         LegacyKansasTrackId or RetiredKansasTrackId => 47, // Kansas
+        LegacyMartinsvilleTrackId or RetiredMartinsvilleTrackId => 48, // Martinsville
         41 => 42, // Indianapolis Raceway Park
         43 => 44, // Ace Speedway
         _ => id
@@ -554,6 +556,8 @@ public sealed class TrackCatalog
             tracks.RemoveAll(entry => entry.Definition.id == RetiredCharlotteTrackId);
         if (ids.Contains(CurrentTrackId(RetiredKansasTrackId)))
             tracks.RemoveAll(entry => entry.Definition.id is LegacyKansasTrackId or RetiredKansasTrackId);
+        if (ids.Contains(CurrentTrackId(RetiredMartinsvilleTrackId)))
+            tracks.RemoveAll(entry => entry.Definition.id is LegacyMartinsvilleTrackId or RetiredMartinsvilleTrackId);
 
         bool settingsLoaded = true;
         if (tracks.Count > 0)

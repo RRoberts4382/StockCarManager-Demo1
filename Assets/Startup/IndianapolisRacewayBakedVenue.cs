@@ -58,6 +58,7 @@ public sealed partial class TrackPreview
     {
         public int index;
         public float poleX, poleY, poleZ, stallY, heightOffset;
+        public float forwardX, forwardZ;
     }
 
     private BakedPitWorkStall[] bakedPitWork;
@@ -74,7 +75,8 @@ public sealed partial class TrackPreview
 
         ClearBakedPitNumbers();
         bakedPitNumbers = CreateObject(bakedPitWorkPrefix + " assigned pit stall numbers", transform);
-        bool usesCharlottePitWork = definition.id == CharlottePrototypeTrackId;
+        bool usesMartinsvillePitWork = definition.id == MartinsvilleGisPrototypeTrackId;
+        bool usesAssignedNumberFill = definition.id == CharlottePrototypeTrackId || usesMartinsvillePitWork;
         int count = Mathf.Min(context.Cars.Count, practiceStallPositions.Length, renderedCarPaint.Length);
         var boxesByTeam = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < bakedPitWork.Length; i++)
@@ -118,25 +120,44 @@ public sealed partial class TrackPreview
             if (body != null)
                 body.color = car < 0 ? defaults[3] : (reverseBoxColors ? accent : primary);
             finishes[2].color = car < 0 ? defaults[2] : (body != null && reverseBoxColors ? primary : accent);
-            if (car < 0)
+            if (car < 0 && !usesMartinsvillePitWork)
                 continue;
 
-            float progress = Mathf.Clamp01((practiceStallDistances[car] - pitLengths[0]) / pitLengths[1]);
-            var travel = PitTangent(pitRoute[1], progress, pitHeights[1], pitHeights[2]);
+            Vector3 travel;
+            if (usesMartinsvillePitWork)
+            {
+                // The number support was fitted independently of the box in this exact stall frame.
+                travel = new Vector3(work.forwardX, 0f, work.forwardZ);
+            }
+            else
+            {
+                float progress = Mathf.Clamp01((practiceStallDistances[car] - pitLengths[0]) / pitLengths[1]);
+                travel = PitTangent(pitRoute[1], progress, pitHeights[1], pitHeights[2]);
+            }
+
             var pole = customLayout.ToTrackSpace(new Vector3(work.poleX, work.poleY, work.poleZ));
             stall.y = work.stallY + .02f;
+            if (car < 0)
+            {
+                // Prefix vacant stalls so their physical numbers stay distinct from car numbers.
+                string stallNumber = "S" + work.index.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                AddIowaPitStallSign(bakedPitNumbers.transform, stallNumber, stall, stall,
+                    travel, pole - stall, primary, accent, null, pole, heightOffset: work.heightOffset);
+                continue;
+            }
+
             var entry = context.Cars[car];
             var paint = entry.car?.PaintStyle;
             // The roof number is built before either side number and supplies the
             // rendered fallback when the paint scheme has no explicit outline.
             var number = cars[car].GetComponentInChildren<CarNumberEffects>(true);
             Color32 fill = paint?.NumberColor ?? (Color32)CarNumberFonts.ContrastColor(primary);
-            if (usesCharlottePitWork && number != null && number.TryGetComponent<TextMesh>(out var numberFace))
+            if (usesAssignedNumberFill && number != null && number.TryGetComponent<TextMesh>(out var numberFace))
                 fill = numberFace.color;
             Color32 outline = number != null ? number.ResolvedOutlineColor :
                 (paint?.NumberOutlineColor ?? (Color32)CarNumberFonts.ContrastColor(fill));
             AddIowaPitStallSign(bakedPitNumbers.transform, entry.DisplayCarNumber, stall, stall,
-                travel, pole - stall, usesCharlottePitWork ? (Color)fill : primary, accent, paint, pole,
+                travel, pole - stall, usesAssignedNumberFill ? (Color)fill : primary, accent, paint, pole,
                 outline, work.heightOffset);
         }
     }
@@ -349,10 +370,16 @@ public sealed partial class TrackPreview
 
         detailPlacement?.Place(transform, origin, planScale, PreviewLayer, roadMeshes);
         AddBakedWoodland(layout.woodland, origin, planScale);
-        if ((resource == IndianapolisBakedResource || resource == CharlottePrototypeBakedResource) &&
-            layout.pitWork is { Length: > 0 })
+        string pitWorkPrefix = resource switch
         {
-            bakedPitWorkPrefix = resource == CharlottePrototypeBakedResource ? "Charlotte" : "IRP";
+            IndianapolisBakedResource => "IRP",
+            CharlottePrototypeBakedResource => "Charlotte",
+            MartinsvilleGisBakedResource => "Martinsville",
+            _ => null
+        };
+        if (pitWorkPrefix != null && layout.pitWork is { Length: > 0 })
+        {
+            bakedPitWorkPrefix = pitWorkPrefix;
             bakedPitWork = layout.pitWork;
             bakedPitWorkPalette = palette;
             bakedPitWorkDefaults = new Color[bakedPitWork.Length][];

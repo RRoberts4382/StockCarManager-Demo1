@@ -1,0 +1,5802 @@
+{
+  "version": 1,
+  "trackId": 48,
+  "coordinateFrame": "Surveyed local X/Y/Z meters. Blender uses (x, -z, y).",
+  "source": "../../Placement plan/Martinsville lighting plan.json",
+  "trackSha256": "7a94e3464128fea4240d94a61f9a00daef3134bf576e4917c7e3a18081811494",
+  "layoutResourceSha256": "97cac89f823c57b3da49fd2de6f509293b0bf69ec66707fd44e08baa47488e08",
+  "grandstandPlanSha256": "ba026f00e5a71c135a2f01194d3bfebdbb8f9b479c6aca31606170773131a415",
+  "status": "Fixture and aim placement for the Blender venue preview. Photometric settings remain estimates.",
+  "fixture": {
+    "id": "techline-pole-p6",
+    "rows": 3,
+    "headsPerRow": 5,
+    "headPitchMeters": 0.8128,
+    "rowPitchMeters": 0.85344,
+    "fixtureDepthToLensMeters": 0.19,
+    "headRadiusMeters": 0.212,
+    "uprightSectionMeters": 0.1524,
+    "crossarmDepthMeters": 0.0508,
+    "crossarmHeightMeters": 0.1016,
+    "basePlateWidthMeters": 0.3048,
+    "basePlateThicknessMeters": 0.0254,
+    "foundationRadiusMeters": 0.36
+  },
+  "method": [
+    "All eighteen X/Z pole sites come from the georegistered drawing. Light heads follow the P6 front view.",
+    "Warm-ray azimuth bands guide each head. Individual emitters are distributed within the visible fans.",
+    "The fourth infield tower uses provisional angular limits derived from the overlapping source rays.",
+    "The aim point lies on the first nearby pavement section in its assigned angular band.",
+    "Mounting heights and fixture spacing are estimates from the supplied mast tags and drawing.",
+    "One frontstretch tower attaches to the suite at its source location. The two racks whose beams cross the suite have the minimum lift needed to clear the roof.",
+    "The west-center frontstretch rack is raised 6.446 m to clear the fitted seating rows."
+  ],
+  "checks": {
+    "poles": 18,
+    "heads": 270,
+    "pitHeads": 17,
+    "minimumFoundationToDrivingMeters": 15.4502
+  },
+  "poles": [
+    {
+      "id": "end-12",
+      "group": "Turn ends",
+      "zone": "Outside Turns 1–2",
+      "base": {
+        "x": 237.045,
+        "y": 0.0,
+        "z": -4.357
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 166.575,
+      "minimumFoundationToDrivingMeters": 58.9982,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 237.262713,
+            "y": 29.578896,
+            "z": -2.684596
+          },
+          "target": {
+            "x": 143.306085,
+            "y": 1.537563,
+            "z": 50.983413
+          },
+          "azimuthDegrees": 150.265,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 237.070309,
+            "y": 29.579409,
+            "z": -3.481693
+          },
+          "target": {
+            "x": 136.545142,
+            "y": 0.572141,
+            "z": 48.636734
+          },
+          "azimuthDegrees": 152.595,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.881798,
+            "y": 29.566279,
+            "z": -4.280637
+          },
+          "target": {
+            "x": 162.385879,
+            "y": 2.05016,
+            "z": 30.576172
+          },
+          "azimuthDegrees": 154.925,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.691225,
+            "y": 29.562805,
+            "z": -5.078389
+          },
+          "target": {
+            "x": 165.969618,
+            "y": 2.247241,
+            "z": 24.570385
+          },
+          "azimuthDegrees": 157.255,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.500669,
+            "y": 29.560369,
+            "z": -5.876056
+          },
+          "target": {
+            "x": 167.796341,
+            "y": 2.314636,
+            "z": 19.695331
+          },
+          "azimuthDegrees": 159.585,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 237.253829,
+            "y": 30.411837,
+            "z": -2.720765
+          },
+          "target": {
+            "x": 167.797131,
+            "y": 2.329948,
+            "z": 19.961059
+          },
+          "azimuthDegrees": 161.915,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 237.063695,
+            "y": 30.410041,
+            "z": -3.518445
+          },
+          "target": {
+            "x": 168.88761,
+            "y": 2.35649,
+            "z": 15.715623
+          },
+          "azimuthDegrees": 164.245,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.873715,
+            "y": 30.408656,
+            "z": -4.316115
+          },
+          "target": {
+            "x": 169.568996,
+            "y": 2.374768,
+            "z": 11.749168
+          },
+          "azimuthDegrees": 166.575,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.683886,
+            "y": 30.407655,
+            "z": -5.113781
+          },
+          "target": {
+            "x": 169.92,
+            "y": 2.391893,
+            "z": 7.978722
+          },
+          "azimuthDegrees": 168.905,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.494206,
+            "y": 30.407017,
+            "z": -5.911448
+          },
+          "target": {
+            "x": 169.967819,
+            "y": 2.402434,
+            "z": 4.345772
+          },
+          "azimuthDegrees": 171.235,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 237.248739,
+            "y": 31.258932,
+            "z": -2.756231
+          },
+          "target": {
+            "x": 169.98509,
+            "y": 2.403203,
+            "z": 4.830205
+          },
+          "azimuthDegrees": 173.565,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 237.059477,
+            "y": 31.258697,
+            "z": -3.553906
+          },
+          "target": {
+            "x": 169.802838,
+            "y": 2.406517,
+            "z": 1.27301
+          },
+          "azimuthDegrees": 175.895,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.870366,
+            "y": 31.258782,
+            "z": -4.351588
+          },
+          "target": {
+            "x": 169.380013,
+            "y": 2.405908,
+            "z": -2.260095
+          },
+          "azimuthDegrees": 178.225,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.681405,
+            "y": 31.259195,
+            "z": -5.149284
+          },
+          "target": {
+            "x": 168.709841,
+            "y": 2.402901,
+            "z": -5.807716
+          },
+          "azimuthDegrees": 180.555,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 236.4926,
+            "y": 31.259929,
+            "z": -5.946998
+          },
+          "target": {
+            "x": 167.792417,
+            "y": 2.398182,
+            "z": -9.409168
+          },
+          "azimuthDegrees": 182.885,
+          "sourceAimSectorDegrees": [
+            149.1,
+            184.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end-34",
+      "group": "Turn ends",
+      "zone": "Outside Turns 3–4",
+      "base": {
+        "x": -232.882,
+        "y": 0.0,
+        "z": 5.985
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 348.075,
+      "minimumFoundationToDrivingMeters": 52.3789,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -233.057213,
+            "y": 29.576228,
+            "z": 4.306469
+          },
+          "target": {
+            "x": -143.949197,
+            "y": 1.664628,
+            "z": -44.500983
+          },
+          "azimuthDegrees": 331.289,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.885581,
+            "y": 29.576801,
+            "z": 5.108458
+          },
+          "target": {
+            "x": -137.847357,
+            "y": 0.806044,
+            "z": -41.889191
+          },
+          "azimuthDegrees": 333.687,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.718186,
+            "y": 29.563409,
+            "z": 5.912357
+          },
+          "target": {
+            "x": -160.233594,
+            "y": 1.620188,
+            "z": -26.231099
+          },
+          "azimuthDegrees": 336.085,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.549177,
+            "y": 29.558066,
+            "z": 6.715257
+          },
+          "target": {
+            "x": -166.255813,
+            "y": 2.017672,
+            "z": -19.421118
+          },
+          "azimuthDegrees": 338.483,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.379862,
+            "y": 29.554839,
+            "z": 7.517891
+          },
+          "target": {
+            "x": -168.786436,
+            "y": 2.11842,
+            "z": -14.526927
+          },
+          "azimuthDegrees": 340.881,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -233.05017,
+            "y": 30.406327,
+            "z": 4.344094
+          },
+          "target": {
+            "x": -168.676738,
+            "y": 2.131018,
+            "z": -14.994582
+          },
+          "azimuthDegrees": 343.279,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.881229,
+            "y": 30.403991,
+            "z": 5.146663
+          },
+          "target": {
+            "x": -170.216103,
+            "y": 2.173135,
+            "z": -10.85327
+          },
+          "azimuthDegrees": 345.677,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.712416,
+            "y": 30.402163,
+            "z": 5.949186
+          },
+          "target": {
+            "x": -171.264172,
+            "y": 2.19795,
+            "z": -7.027995
+          },
+          "azimuthDegrees": 348.075,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.543746,
+            "y": 30.400757,
+            "z": 6.751677
+          },
+          "target": {
+            "x": -171.969543,
+            "y": 2.215309,
+            "z": -3.414314
+          },
+          "azimuthDegrees": 350.473,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.375223,
+            "y": 30.399724,
+            "z": 7.554146
+          },
+          "target": {
+            "x": -172.406906,
+            "y": 2.227347,
+            "z": 0.053872
+          },
+          "azimuthDegrees": 352.871,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -233.046963,
+            "y": 31.251704,
+            "z": 4.380336
+          },
+          "target": {
+            "x": -172.349049,
+            "y": 2.228141,
+            "z": -0.643006
+          },
+          "azimuthDegrees": 355.269,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.878864,
+            "y": 31.251093,
+            "z": 5.182771
+          },
+          "target": {
+            "x": -172.598697,
+            "y": 2.237178,
+            "z": 2.726894
+          },
+          "azimuthDegrees": 357.667,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.7109,
+            "y": 31.250829,
+            "z": 5.985194
+          },
+          "target": {
+            "x": -172.636938,
+            "y": 2.245623,
+            "z": 6.053346
+          },
+          "azimuthDegrees": 0.065,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.543077,
+            "y": 31.250892,
+            "z": 6.787613
+          },
+          "target": {
+            "x": -172.477902,
+            "y": 2.250764,
+            "z": 9.371254
+          },
+          "azimuthDegrees": 2.463,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -232.375398,
+            "y": 31.251282,
+            "z": 7.590035
+          },
+          "target": {
+            "x": -172.118185,
+            "y": 2.249671,
+            "z": 12.714586
+          },
+          "azimuthDegrees": 4.861,
+          "sourceAimSectorDegrees": [
+            330.09,
+            6.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-corner-12",
+      "group": "Corner approaches",
+      "zone": "Frontstretch at Turn 1",
+      "base": {
+        "x": 175.752,
+        "y": 0.0,
+        "z": -98.4
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 108.675,
+      "minimumFoundationToDrivingMeters": 56.8688,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 177.288213,
+            "y": 29.581278,
+            "z": -97.694997
+          },
+          "target": {
+            "x": 175.103714,
+            "y": 3.542801,
+            "z": 8.389992
+          },
+          "azimuthDegrees": 91.18,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 176.510179,
+            "y": 29.580433,
+            "z": -97.955806
+          },
+          "target": {
+            "x": 169.526109,
+            "y": 2.341082,
+            "z": 10.662751
+          },
+          "azimuthDegrees": 93.679,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 175.73219,
+            "y": 29.579446,
+            "z": -98.217003
+          },
+          "target": {
+            "x": 163.763885,
+            "y": 1.1147,
+            "z": 12.342496
+          },
+          "azimuthDegrees": 96.178,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 174.954835,
+            "y": 29.565751,
+            "z": -98.482312
+          },
+          "target": {
+            "x": 162.611382,
+            "y": 1.928442,
+            "z": -17.606661
+          },
+          "azimuthDegrees": 98.678,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 174.177396,
+            "y": 29.561343,
+            "z": -98.745445
+          },
+          "target": {
+            "x": 159.616453,
+            "y": 2.109335,
+            "z": -25.052063
+          },
+          "azimuthDegrees": 101.177,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 177.250011,
+            "y": 30.412595,
+            "z": -97.706879
+          },
+          "target": {
+            "x": 159.63723,
+            "y": 2.146721,
+            "z": -25.326427
+          },
+          "azimuthDegrees": 103.676,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 176.472841,
+            "y": 30.409617,
+            "z": -97.970245
+          },
+          "target": {
+            "x": 156.727469,
+            "y": 2.142969,
+            "z": -29.898334
+          },
+          "azimuthDegrees": 106.176,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 175.695802,
+            "y": 30.407225,
+            "z": -98.23373
+          },
+          "target": {
+            "x": 153.808004,
+            "y": 2.063243,
+            "z": -33.475989
+          },
+          "azimuthDegrees": 108.675,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 174.918896,
+            "y": 30.405267,
+            "z": -98.497367
+          },
+          "target": {
+            "x": 150.875307,
+            "y": 1.927952,
+            "z": -36.426835
+          },
+          "azimuthDegrees": 111.174,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 174.142128,
+            "y": 30.403649,
+            "z": -98.761173
+          },
+          "target": {
+            "x": 147.919939,
+            "y": 1.744951,
+            "z": -38.950685
+          },
+          "azimuthDegrees": 113.674,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 177.215549,
+            "y": 31.255666,
+            "z": -97.723905
+          },
+          "target": {
+            "x": 148.22595,
+            "y": 1.769231,
+            "z": -38.73911
+          },
+          "azimuthDegrees": 116.173,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 176.439075,
+            "y": 31.254543,
+            "z": -97.988092
+          },
+          "target": {
+            "x": 145.243471,
+            "y": 1.576494,
+            "z": -40.942778
+          },
+          "azimuthDegrees": 118.672,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 175.662735,
+            "y": 31.253703,
+            "z": -98.252441
+          },
+          "target": {
+            "x": 142.173248,
+            "y": 1.339085,
+            "z": -42.892962
+          },
+          "azimuthDegrees": 121.172,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 174.886488,
+            "y": 31.253279,
+            "z": -98.516896
+          },
+          "target": {
+            "x": 138.982711,
+            "y": 1.118095,
+            "z": -44.622379
+          },
+          "azimuthDegrees": 123.671,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 174.110323,
+            "y": 31.253272,
+            "z": -98.781458
+          },
+          "target": {
+            "x": 135.621002,
+            "y": 0.902341,
+            "z": -46.135297
+          },
+          "azimuthDegrees": 126.17,
+          "sourceAimSectorDegrees": [
+            89.93,
+            127.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-corner-12",
+      "group": "Corner approaches",
+      "zone": "Backstretch at Turn 2",
+      "base": {
+        "x": 182.123,
+        "y": 0.0,
+        "z": 104.558
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 227.64,
+      "minimumFoundationToDrivingMeters": 58.2995,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 180.763603,
+            "y": 29.572151,
+            "z": 105.563238
+          },
+          "target": {
+            "x": 96.250948,
+            "y": 0.505777,
+            "z": 57.446654
+          },
+          "azimuthDegrees": 209.655,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 181.369543,
+            "y": 29.567811,
+            "z": 105.009305
+          },
+          "target": {
+            "x": 105.609091,
+            "y": 0.450431,
+            "z": 57.256071
+          },
+          "azimuthDegrees": 212.224,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 181.976647,
+            "y": 29.560686,
+            "z": 104.456307
+          },
+          "target": {
+            "x": 117.052798,
+            "y": 0.338424,
+            "z": 59.344259
+          },
+          "azimuthDegrees": 214.793,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 182.582914,
+            "y": 29.557498,
+            "z": 103.90293
+          },
+          "target": {
+            "x": 123.279346,
+            "y": 0.445644,
+            "z": 58.623127
+          },
+          "azimuthDegrees": 217.363,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 183.18909,
+            "y": 29.555462,
+            "z": 103.349596
+          },
+          "target": {
+            "x": 128.255359,
+            "y": 0.647769,
+            "z": 57.365714
+          },
+          "azimuthDegrees": 219.932,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 180.792534,
+            "y": 30.406805,
+            "z": 105.53485
+          },
+          "target": {
+            "x": 128.235995,
+            "y": 0.647907,
+            "z": 57.373405
+          },
+          "azimuthDegrees": 222.501,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 181.39902,
+            "y": 30.405308,
+            "z": 104.981968
+          },
+          "target": {
+            "x": 132.641545,
+            "y": 0.888924,
+            "z": 56.104073
+          },
+          "azimuthDegrees": 225.071,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 182.005566,
+            "y": 30.404348,
+            "z": 104.429213
+          },
+          "target": {
+            "x": 136.606461,
+            "y": 1.157732,
+            "z": 54.641088
+          },
+          "azimuthDegrees": 227.64,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 182.612213,
+            "y": 30.403788,
+            "z": 103.876612
+          },
+          "target": {
+            "x": 140.205282,
+            "y": 1.388171,
+            "z": 52.96137
+          },
+          "azimuthDegrees": 230.209,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 183.218998,
+            "y": 30.40349,
+            "z": 103.324204
+          },
+          "target": {
+            "x": 143.594015,
+            "y": 1.584847,
+            "z": 51.160558
+          },
+          "azimuthDegrees": 232.779,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 180.823304,
+            "y": 31.255397,
+            "z": 105.510803
+          },
+          "target": {
+            "x": 143.347405,
+            "y": 1.562305,
+            "z": 51.291738
+          },
+          "azimuthDegrees": 235.348,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 181.430346,
+            "y": 31.255582,
+            "z": 104.958807
+          },
+          "target": {
+            "x": 146.560529,
+            "y": 1.763389,
+            "z": 49.334182
+          },
+          "azimuthDegrees": 237.917,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 182.037518,
+            "y": 31.256047,
+            "z": 104.406993
+          },
+          "target": {
+            "x": 149.632631,
+            "y": 1.917588,
+            "z": 47.162636
+          },
+          "azimuthDegrees": 240.487,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 182.644804,
+            "y": 31.256885,
+            "z": 103.855328
+          },
+          "target": {
+            "x": 152.581829,
+            "y": 2.048696,
+            "z": 44.710581
+          },
+          "azimuthDegrees": 243.056,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 183.25221,
+            "y": 31.258115,
+            "z": 103.303809
+          },
+          "target": {
+            "x": 155.418415,
+            "y": 2.133933,
+            "z": 41.872364
+          },
+          "azimuthDegrees": 245.625,
+          "sourceAimSectorDegrees": [
+            208.37,
+            246.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-corner-34",
+      "group": "Corner approaches",
+      "zone": "Frontstretch at Turn 4",
+      "base": {
+        "x": -167.903,
+        "y": 0.0,
+        "z": -64.502
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 17.72,
+      "minimumFoundationToDrivingMeters": 21.7926,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.225055,
+            "y": 29.582708,
+            "z": -66.025448
+          },
+          "target": {
+            "x": -43.671545,
+            "y": 0.003047,
+            "z": -49.144658
+          },
+          "azimuthDegrees": 7.78,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.475402,
+            "y": 29.573906,
+            "z": -65.247049
+          },
+          "target": {
+            "x": -66.282095,
+            "y": 0.007383,
+            "z": -48.85731
+          },
+          "azimuthDegrees": 9.2,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.726128,
+            "y": 29.565596,
+            "z": -64.468835
+          },
+          "target": {
+            "x": -82.055129,
+            "y": 0.036724,
+            "z": -48.404989
+          },
+          "azimuthDegrees": 10.62,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.977334,
+            "y": 29.55735,
+            "z": -63.690853
+          },
+          "target": {
+            "x": -94.221759,
+            "y": 0.060267,
+            "z": -47.959796
+          },
+          "azimuthDegrees": 12.04,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -168.229012,
+            "y": 29.549185,
+            "z": -62.913134
+          },
+          "target": {
+            "x": -103.966146,
+            "y": 0.08585,
+            "z": -47.532427
+          },
+          "azimuthDegrees": 13.46,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.239859,
+            "y": 30.404156,
+            "z": -66.005739
+          },
+          "target": {
+            "x": -99.900863,
+            "y": 0.069635,
+            "z": -48.113385
+          },
+          "azimuthDegrees": 14.88,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.491583,
+            "y": 30.39697,
+            "z": -65.228272
+          },
+          "target": {
+            "x": -107.667142,
+            "y": 0.114286,
+            "z": -47.734381
+          },
+          "azimuthDegrees": 16.3,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.743707,
+            "y": 30.389805,
+            "z": -64.451102
+          },
+          "target": {
+            "x": -114.429752,
+            "y": 0.202125,
+            "z": -47.415941
+          },
+          "azimuthDegrees": 17.72,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.996189,
+            "y": 30.382746,
+            "z": -63.674246
+          },
+          "target": {
+            "x": -120.329066,
+            "y": 0.319001,
+            "z": -47.130748
+          },
+          "azimuthDegrees": 19.14,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -168.248705,
+            "y": 30.376312,
+            "z": -62.897612
+          },
+          "target": {
+            "x": -125.255449,
+            "y": 0.471927,
+            "z": -46.771756
+          },
+          "azimuthDegrees": 20.56,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.258559,
+            "y": 31.233182,
+            "z": -65.990067
+          },
+          "target": {
+            "x": -121.176555,
+            "y": 0.363397,
+            "z": -47.390437
+          },
+          "azimuthDegrees": 21.98,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.510789,
+            "y": 31.227616,
+            "z": -65.213566
+          },
+          "target": {
+            "x": -125.46073,
+            "y": 0.501212,
+            "z": -47.016881
+          },
+          "azimuthDegrees": 23.4,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -167.763812,
+            "y": 31.221266,
+            "z": -64.437627
+          },
+          "target": {
+            "x": -129.908628,
+            "y": 0.713128,
+            "z": -46.930039
+          },
+          "azimuthDegrees": 24.82,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -168.016483,
+            "y": 31.215913,
+            "z": -63.661757
+          },
+          "target": {
+            "x": -133.505151,
+            "y": 0.925762,
+            "z": -46.650139
+          },
+          "azimuthDegrees": 26.24,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -168.268193,
+            "y": 31.212216,
+            "z": -62.885609
+          },
+          "target": {
+            "x": -136.049498,
+            "y": 1.071894,
+            "z": -45.999098
+          },
+          "azimuthDegrees": 27.66,
+          "sourceAimSectorDegrees": [
+            7.07,
+            28.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-corner-34",
+      "group": "Corner approaches",
+      "zone": "Backstretch at Turn 3",
+      "base": {
+        "x": -190.507,
+        "y": 0.0,
+        "z": 92.523
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 296.58,
+      "minimumFoundationToDrivingMeters": 50.5092,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -191.931705,
+            "y": 29.577505,
+            "z": 91.614391
+          },
+          "target": {
+            "x": -176.317844,
+            "y": 3.243694,
+            "z": -5.67772
+          },
+          "azimuthDegrees": 279.117,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -191.196973,
+            "y": 29.577047,
+            "z": 91.979634
+          },
+          "target": {
+            "x": -170.7144,
+            "y": 2.109894,
+            "z": -7.697688
+          },
+          "azimuthDegrees": 281.612,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -190.462335,
+            "y": 29.576401,
+            "z": 92.345267
+          },
+          "target": {
+            "x": -164.969952,
+            "y": 0.948579,
+            "z": -9.094205
+          },
+          "azimuthDegrees": 284.107,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -189.729237,
+            "y": 29.560207,
+            "z": 92.716069
+          },
+          "target": {
+            "x": -168.502519,
+            "y": 1.871472,
+            "z": 21.51851
+          },
+          "azimuthDegrees": 286.601,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -188.995571,
+            "y": 29.555422,
+            "z": 93.083885
+          },
+          "target": {
+            "x": -166.683187,
+            "y": 2.016886,
+            "z": 28.635012
+          },
+          "azimuthDegrees": 289.096,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -191.896273,
+            "y": 30.406802,
+            "z": 91.632598
+          },
+          "target": {
+            "x": -166.899391,
+            "y": 2.047166,
+            "z": 28.467622
+          },
+          "azimuthDegrees": 291.591,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -191.162916,
+            "y": 30.403521,
+            "z": 92.000529
+          },
+          "target": {
+            "x": -164.8798,
+            "y": 2.083996,
+            "z": 33.203512
+          },
+          "azimuthDegrees": 294.085,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -190.429703,
+            "y": 30.400899,
+            "z": 92.368507
+          },
+          "target": {
+            "x": -162.744904,
+            "y": 2.070061,
+            "z": 37.035005
+          },
+          "azimuthDegrees": 296.58,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -189.696635,
+            "y": 30.398782,
+            "z": 92.736563
+          },
+          "target": {
+            "x": -160.533893,
+            "y": 2.022628,
+            "z": 40.286898
+          },
+          "azimuthDegrees": 299.075,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -188.963705,
+            "y": 30.397101,
+            "z": 93.104709
+          },
+          "target": {
+            "x": -158.248138,
+            "y": 1.948088,
+            "z": 43.117337
+          },
+          "azimuthDegrees": 301.569,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -191.865406,
+            "y": 31.249178,
+            "z": 91.654557
+          },
+          "target": {
+            "x": -158.713217,
+            "y": 1.96285,
+            "z": 42.622645
+          },
+          "azimuthDegrees": 304.064,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -191.132815,
+            "y": 31.247986,
+            "z": 92.023005
+          },
+          "target": {
+            "x": -156.388152,
+            "y": 1.874491,
+            "z": 45.168699
+          },
+          "azimuthDegrees": 306.559,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -190.400354,
+            "y": 31.247135,
+            "z": 92.391554
+          },
+          "target": {
+            "x": -153.972603,
+            "y": 1.767387,
+            "z": 47.492546
+          },
+          "azimuthDegrees": 309.053,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -189.668028,
+            "y": 31.246577,
+            "z": 92.760219
+          },
+          "target": {
+            "x": -151.449295,
+            "y": 1.625687,
+            "z": 49.634654
+          },
+          "azimuthDegrees": 311.548,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -188.935807,
+            "y": 31.246372,
+            "z": 93.128978
+          },
+          "target": {
+            "x": -148.808785,
+            "y": 1.487005,
+            "z": 51.638107
+          },
+          "azimuthDegrees": 314.043,
+          "sourceAimSectorDegrees": [
+            277.87,
+            315.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-01",
+      "group": "Frontstretch row",
+      "zone": "Frontstretch near Turn 1",
+      "base": {
+        "x": 89.517,
+        "y": 0.0,
+        "z": -124.325
+      },
+      "mountingHeightMeters": 38.3235,
+      "mountingElevationMeters": 38.32354906875835,
+      "mountingHeightBasis": "Raised to clear the fitted suite roof",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 70.33,
+      "minimumFoundationToDrivingMeters": 67.1741,
+      "additionalBeamRoofClearanceLiftMeters": 13.9395,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 91.160171,
+            "y": 37.41818,
+            "z": -124.728087
+          },
+          "target": {
+            "x": 164.249802,
+            "y": 3.659355,
+            "z": -31.054123
+          },
+          "azimuthDegrees": 52.037,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 90.388059,
+            "y": 37.417852,
+            "z": -124.449597
+          },
+          "target": {
+            "x": 161.275291,
+            "y": 2.36841,
+            "z": -24.516998
+          },
+          "azimuthDegrees": 54.65,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.615697,
+            "y": 37.417282,
+            "z": -124.17148
+          },
+          "target": {
+            "x": 157.637883,
+            "y": 1.008823,
+            "z": -18.365039
+          },
+          "azimuthDegrees": 57.263,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.84017,
+            "y": 37.399578,
+            "z": -123.898813
+          },
+          "target": {
+            "x": 134.836724,
+            "y": 0.758646,
+            "z": -44.625018
+          },
+          "azimuthDegrees": 59.877,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.066792,
+            "y": 37.394597,
+            "z": -123.623183
+          },
+          "target": {
+            "x": 127.485652,
+            "y": 0.43346,
+            "z": -47.932514
+          },
+          "azimuthDegrees": 62.49,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 91.120705,
+            "y": 38.245695,
+            "z": -124.71497
+          },
+          "target": {
+            "x": 126.581375,
+            "y": 0.408231,
+            "z": -48.309857
+          },
+          "azimuthDegrees": 65.103,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 90.347607,
+            "y": 38.242919,
+            "z": -124.439396
+          },
+          "target": {
+            "x": 121.106085,
+            "y": 0.226387,
+            "z": -49.380293
+          },
+          "azimuthDegrees": 67.717,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.574648,
+            "y": 38.241278,
+            "z": -124.16373
+          },
+          "target": {
+            "x": 116.28386,
+            "y": 0.123611,
+            "z": -49.444541
+          },
+          "azimuthDegrees": 70.33,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.801658,
+            "y": 38.239827,
+            "z": -123.888352
+          },
+          "target": {
+            "x": 111.606024,
+            "y": 0.076937,
+            "z": -49.561628
+          },
+          "azimuthDegrees": 72.943,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.028638,
+            "y": 38.238519,
+            "z": -123.613278
+          },
+          "target": {
+            "x": 107.054332,
+            "y": 0.065403,
+            "z": -49.745071
+          },
+          "azimuthDegrees": 75.557,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 91.082445,
+            "y": 39.09071,
+            "z": -124.706495
+          },
+          "target": {
+            "x": 106.779671,
+            "y": 0.065209,
+            "z": -49.764165
+          },
+          "azimuthDegrees": 78.17,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 90.309414,
+            "y": 39.089853,
+            "z": -124.431929
+          },
+          "target": {
+            "x": 102.420954,
+            "y": 0.065,
+            "z": -49.790597
+          },
+          "azimuthDegrees": 80.783,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.536376,
+            "y": 39.089186,
+            "z": -124.157623
+          },
+          "target": {
+            "x": 98.148048,
+            "y": 0.065,
+            "z": -49.76702
+          },
+          "azimuthDegrees": 83.397,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.763335,
+            "y": 39.088686,
+            "z": -123.883584
+          },
+          "target": {
+            "x": 93.936632,
+            "y": 0.065,
+            "z": -49.715976
+          },
+          "azimuthDegrees": 86.01,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 87.990296,
+            "y": 39.088325,
+            "z": -123.609824
+          },
+          "target": {
+            "x": 89.767185,
+            "y": 0.065,
+            "z": -49.671329
+          },
+          "azimuthDegrees": 88.623,
+          "sourceAimSectorDegrees": [
+            50.73,
+            89.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-02",
+      "group": "Frontstretch row",
+      "zone": "Frontstretch center east",
+      "base": {
+        "x": 33.905,
+        "y": 31.678,
+        "z": -123.925
+      },
+      "mountingHeightMeters": 7.1419,
+      "mountingElevationMeters": 38.819890489463035,
+      "mountingHeightBasis": "Raised to clear the fitted suite roof",
+      "foundation": "Suite roof mount",
+      "faceAzimuthDegrees": 71.82,
+      "minimumFoundationToDrivingMeters": 67.1106,
+      "additionalBeamRoofClearanceLiftMeters": 2.6419,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 35.557716,
+            "y": 37.895825,
+            "z": -124.292941
+          },
+          "target": {
+            "x": 93.550079,
+            "y": 0.065,
+            "z": -49.701829
+          },
+          "azimuthDegrees": 52.136,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 34.777963,
+            "y": 37.893415,
+            "z": -124.035007
+          },
+          "target": {
+            "x": 86.954258,
+            "y": 0.065,
+            "z": -49.663285
+          },
+          "azimuthDegrees": 54.948,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.998064,
+            "y": 37.891173,
+            "z": -123.777445
+          },
+          "target": {
+            "x": 80.761968,
+            "y": 0.065,
+            "z": -49.632472
+          },
+          "azimuthDegrees": 57.76,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.218041,
+            "y": 37.8891,
+            "z": -123.520253
+          },
+          "target": {
+            "x": 74.913053,
+            "y": 0.065,
+            "z": -49.608006
+          },
+          "azimuthDegrees": 60.572,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 32.437913,
+            "y": 37.887207,
+            "z": -123.263421
+          },
+          "target": {
+            "x": 69.363407,
+            "y": 0.065,
+            "z": -49.576317
+          },
+          "azimuthDegrees": 63.384,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 35.518757,
+            "y": 38.738559,
+            "z": -124.275087
+          },
+          "target": {
+            "x": 68.473727,
+            "y": 0.065,
+            "z": -49.570292
+          },
+          "azimuthDegrees": 66.196,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 34.738474,
+            "y": 38.737011,
+            "z": -124.018973
+          },
+          "target": {
+            "x": 63.317104,
+            "y": 0.065,
+            "z": -49.538016
+          },
+          "azimuthDegrees": 69.008,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.958133,
+            "y": 38.735633,
+            "z": -123.763205
+          },
+          "target": {
+            "x": 58.344033,
+            "y": 0.065,
+            "z": -49.505718
+          },
+          "azimuthDegrees": 71.82,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.177745,
+            "y": 38.734422,
+            "z": -123.50778
+          },
+          "target": {
+            "x": 53.524428,
+            "y": 0.065,
+            "z": -49.478147
+          },
+          "azimuthDegrees": 74.632,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 32.397323,
+            "y": 38.733377,
+            "z": -123.252692
+          },
+          "target": {
+            "x": 48.834272,
+            "y": 0.065,
+            "z": -49.451839
+          },
+          "azimuthDegrees": 77.444,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 35.477975,
+            "y": 39.585592,
+            "z": -124.266095
+          },
+          "target": {
+            "x": 48.325642,
+            "y": 0.065,
+            "z": -49.450136
+          },
+          "azimuthDegrees": 80.256,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 34.697521,
+            "y": 39.584882,
+            "z": -124.011668
+          },
+          "target": {
+            "x": 43.765624,
+            "y": 0.065,
+            "z": -49.426196
+          },
+          "azimuthDegrees": 83.068,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.917061,
+            "y": 39.584336,
+            "z": -123.757565
+          },
+          "target": {
+            "x": 39.272795,
+            "y": 0.065,
+            "z": -49.405161
+          },
+          "azimuthDegrees": 85.88,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.136601,
+            "y": 39.583957,
+            "z": -123.50378
+          },
+          "target": {
+            "x": 34.82896,
+            "y": 0.065,
+            "z": -49.384392
+          },
+          "azimuthDegrees": 88.692,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 32.356151,
+            "y": 39.583743,
+            "z": -123.250312
+          },
+          "target": {
+            "x": 30.416234,
+            "y": 0.064967,
+            "z": -49.365007
+          },
+          "azimuthDegrees": 91.504,
+          "sourceAimSectorDegrees": [
+            50.73,
+            92.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-03",
+      "group": "Frontstretch row",
+      "zone": "Frontstretch center west",
+      "base": {
+        "x": -34.498,
+        "y": 0.0,
+        "z": -122.185
+      },
+      "mountingHeightMeters": 30.83,
+      "mountingElevationMeters": 30.83,
+      "mountingHeightBasis": "Raised to clear the fitted West and Petty seating",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 64.32,
+      "minimumFoundationToDrivingMeters": 65.8325,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 6.446,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -32.91326,
+            "y": 29.920984,
+            "z": -122.752761
+          },
+          "target": {
+            "x": 31.392615,
+            "y": 0.064973,
+            "z": -49.324338
+          },
+          "azimuthDegrees": 48.789,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.651534,
+            "y": 29.919075,
+            "z": -122.396469
+          },
+          "target": {
+            "x": 25.525665,
+            "y": 0.064969,
+            "z": -49.297847
+          },
+          "azimuthDegrees": 51.008,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.389942,
+            "y": 29.917241,
+            "z": -122.040416
+          },
+          "target": {
+            "x": 19.992458,
+            "y": 0.063663,
+            "z": -49.27538
+          },
+          "azimuthDegrees": 53.227,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.128472,
+            "y": 29.915483,
+            "z": -121.684602
+          },
+          "target": {
+            "x": 14.752425,
+            "y": 0.060936,
+            "z": -49.255587
+          },
+          "azimuthDegrees": 55.445,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.867113,
+            "y": 29.913802,
+            "z": -121.329029
+          },
+          "target": {
+            "x": 9.770581,
+            "y": 0.055363,
+            "z": -49.237664
+          },
+          "azimuthDegrees": 57.664,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -32.943303,
+            "y": 30.765416,
+            "z": -122.734881
+          },
+          "target": {
+            "x": 9.690372,
+            "y": 0.055363,
+            "z": -49.239185
+          },
+          "azimuthDegrees": 59.883,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.682132,
+            "y": 30.763903,
+            "z": -122.379793
+          },
+          "target": {
+            "x": 5.050758,
+            "y": 0.048454,
+            "z": -49.221977
+          },
+          "azimuthDegrees": 62.101,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.42104,
+            "y": 30.762476,
+            "z": -122.024945
+          },
+          "target": {
+            "x": 0.59378,
+            "y": 0.040957,
+            "z": -49.204485
+          },
+          "azimuthDegrees": 64.32,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.160017,
+            "y": 30.761135,
+            "z": -121.670336
+          },
+          "target": {
+            "x": -3.701408,
+            "y": 0.0327,
+            "z": -49.186759
+          },
+          "azimuthDegrees": 66.539,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.899055,
+            "y": 30.759885,
+            "z": -121.315964
+          },
+          "target": {
+            "x": -7.853236,
+            "y": 0.025823,
+            "z": -49.168923
+          },
+          "azimuthDegrees": 68.757,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -32.975579,
+            "y": 31.611969,
+            "z": -122.723015
+          },
+          "target": {
+            "x": -7.614857,
+            "y": 0.025823,
+            "z": -49.170231
+          },
+          "azimuthDegrees": 70.976,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.714709,
+            "y": 31.610907,
+            "z": -122.369112
+          },
+          "target": {
+            "x": -11.601309,
+            "y": 0.019794,
+            "z": -49.15063
+          },
+          "azimuthDegrees": 73.195,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.453875,
+            "y": 31.609938,
+            "z": -122.01544
+          },
+          "target": {
+            "x": -15.486794,
+            "y": 0.01505,
+            "z": -49.130166
+          },
+          "azimuthDegrees": 75.413,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.19307,
+            "y": 31.609061,
+            "z": -121.661999
+          },
+          "target": {
+            "x": -19.284157,
+            "y": 0.010802,
+            "z": -49.110932
+          },
+          "azimuthDegrees": 77.632,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.932287,
+            "y": 31.608278,
+            "z": -121.308785
+          },
+          "target": {
+            "x": -23.004197,
+            "y": 0.00783,
+            "z": -49.091119
+          },
+          "azimuthDegrees": 79.851,
+          "sourceAimSectorDegrees": [
+            47.68,
+            80.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-04",
+      "group": "Frontstretch row",
+      "zone": "Frontstretch near Turn 4",
+      "base": {
+        "x": -90.653,
+        "y": 0.0,
+        "z": -109.468
+      },
+      "mountingHeightMeters": 24.384,
+      "mountingElevationMeters": 24.384,
+      "mountingHeightBasis": "Approximate 80 ft from frontstand plan tags",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 79.16,
+      "minimumFoundationToDrivingMeters": 52.9513,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -88.933941,
+            "y": 23.478093,
+            "z": -109.638262
+          },
+          "target": {
+            "x": -34.141504,
+            "y": 0.003708,
+            "z": -49.032303
+          },
+          "azimuthDegrees": 47.884,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.743766,
+            "y": 23.47477,
+            "z": -109.477055
+          },
+          "target": {
+            "x": -43.070686,
+            "y": 0.003062,
+            "z": -48.975742
+          },
+          "azimuthDegrees": 52.352,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -90.554117,
+            "y": 23.471794,
+            "z": -109.316776
+          },
+          "target": {
+            "x": -51.064201,
+            "y": 0.002997,
+            "z": -48.923859
+          },
+          "azimuthDegrees": 56.82,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.364915,
+            "y": 23.469169,
+            "z": -109.157439
+          },
+          "target": {
+            "x": -58.347845,
+            "y": 0.003856,
+            "z": -48.8805
+          },
+          "azimuthDegrees": 61.288,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -92.176084,
+            "y": 23.466899,
+            "z": -108.999049
+          },
+          "target": {
+            "x": -65.086352,
+            "y": 0.006308,
+            "z": -48.845253
+          },
+          "azimuthDegrees": 65.756,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -88.996243,
+            "y": 24.317064,
+            "z": -109.60639
+          },
+          "target": {
+            "x": -67.146936,
+            "y": 0.008201,
+            "z": -48.837749
+          },
+          "azimuthDegrees": 70.224,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.807915,
+            "y": 24.315506,
+            "z": -109.449924
+          },
+          "target": {
+            "x": -73.209669,
+            "y": 0.017177,
+            "z": -48.810223
+          },
+          "azimuthDegrees": 74.692,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -90.619756,
+            "y": 24.314334,
+            "z": -109.294387
+          },
+          "target": {
+            "x": -79.03105,
+            "y": 0.028959,
+            "z": -48.773842
+          },
+          "azimuthDegrees": 79.16,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.431715,
+            "y": 24.3135,
+            "z": -109.139793
+          },
+          "target": {
+            "x": -84.690252,
+            "y": 0.042068,
+            "z": -48.771988
+          },
+          "azimuthDegrees": 83.628,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -92.243738,
+            "y": 24.312977,
+            "z": -108.986149
+          },
+          "target": {
+            "x": -90.243821,
+            "y": 0.053968,
+            "z": -48.826146
+          },
+          "azimuthDegrees": 88.096,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.064263,
+            "y": 25.164927,
+            "z": -109.598279
+          },
+          "target": {
+            "x": -91.784574,
+            "y": 0.056864,
+            "z": -48.850122
+          },
+          "azimuthDegrees": 92.564,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.876211,
+            "y": 25.165089,
+            "z": -109.446497
+          },
+          "target": {
+            "x": -97.338155,
+            "y": 0.063844,
+            "z": -48.953174
+          },
+          "azimuthDegrees": 97.032,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -90.688071,
+            "y": 25.165643,
+            "z": -109.295619
+          },
+          "target": {
+            "x": -102.940372,
+            "y": 0.083141,
+            "z": -49.073636
+          },
+          "azimuthDegrees": 101.5,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.499815,
+            "y": 25.166768,
+            "z": -109.145577
+          },
+          "target": {
+            "x": -108.685381,
+            "y": 0.134477,
+            "z": -49.085808
+          },
+          "azimuthDegrees": 105.968,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -92.311361,
+            "y": 25.168119,
+            "z": -108.996509
+          },
+          "target": {
+            "x": -114.518006,
+            "y": 0.245879,
+            "z": -49.399282
+          },
+          "azimuthDegrees": 110.436,
+          "sourceAimSectorDegrees": [
+            45.65,
+            112.67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-01",
+      "group": "Backstretch row",
+      "zone": "Backstretch near Turn 2",
+      "base": {
+        "x": 89.78,
+        "y": 0.0,
+        "z": 87.69
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 257.88,
+      "minimumFoundationToDrivingMeters": 20.8936,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.044658,
+            "y": 29.541312,
+            "z": 87.944572
+          },
+          "target": {
+            "x": 37.842062,
+            "y": 0.223671,
+            "z": 58.114326
+          },
+          "azimuthDegrees": 210.719,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.855878,
+            "y": 29.529031,
+            "z": 87.761491
+          },
+          "target": {
+            "x": 49.997517,
+            "y": 0.250109,
+            "z": 57.991805
+          },
+          "azimuthDegrees": 217.456,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.667686,
+            "y": 29.519033,
+            "z": 87.580805
+          },
+          "target": {
+            "x": 59.131228,
+            "y": 0.284077,
+            "z": 57.89231
+          },
+          "azimuthDegrees": 224.193,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 90.479616,
+            "y": 29.511026,
+            "z": 87.402237
+          },
+          "target": {
+            "x": 66.459425,
+            "y": 0.319312,
+            "z": 57.813055
+          },
+          "azimuthDegrees": 230.931,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 91.291394,
+            "y": 29.504718,
+            "z": 87.225503
+          },
+          "target": {
+            "x": 72.636641,
+            "y": 0.35397,
+            "z": 57.753058
+          },
+          "azimuthDegrees": 237.668,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.129531,
+            "y": 30.353139,
+            "z": 87.903746
+          },
+          "target": {
+            "x": 73.683717,
+            "y": 0.36152,
+            "z": 57.745805
+          },
+          "azimuthDegrees": 244.405,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.940672,
+            "y": 30.349538,
+            "z": 87.72994
+          },
+          "target": {
+            "x": 78.689385,
+            "y": 0.393134,
+            "z": 57.715465
+          },
+          "azimuthDegrees": 251.143,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.751497,
+            "y": 30.347068,
+            "z": 87.557272
+          },
+          "target": {
+            "x": 83.335977,
+            "y": 0.426227,
+            "z": 57.682427
+          },
+          "azimuthDegrees": 257.88,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 90.562086,
+            "y": 30.345587,
+            "z": 87.38565
+          },
+          "target": {
+            "x": 87.761009,
+            "y": 0.457539,
+            "z": 57.657363
+          },
+          "azimuthDegrees": 264.617,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 91.372528,
+            "y": 30.34508,
+            "z": 87.214948
+          },
+          "target": {
+            "x": 92.072518,
+            "y": 0.483568,
+            "z": 57.614295
+          },
+          "azimuthDegrees": 271.355,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 88.209503,
+            "y": 31.198787,
+            "z": 87.898599
+          },
+          "target": {
+            "x": 92.513221,
+            "y": 0.486107,
+            "z": 57.628809
+          },
+          "azimuthDegrees": 278.092,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.019979,
+            "y": 31.200178,
+            "z": 87.729736
+          },
+          "target": {
+            "x": 97.003608,
+            "y": 0.506278,
+            "z": 57.575432
+          },
+          "azimuthDegrees": 284.829,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 89.829689,
+            "y": 31.199923,
+            "z": 87.564286
+          },
+          "target": {
+            "x": 101.256012,
+            "y": 0.496896,
+            "z": 58.655563
+          },
+          "azimuthDegrees": 291.567,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 90.638848,
+            "y": 31.200073,
+            "z": 87.400198
+          },
+          "target": {
+            "x": 105.429242,
+            "y": 0.458052,
+            "z": 59.936047
+          },
+          "azimuthDegrees": 298.304,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 91.449921,
+            "y": 31.205315,
+            "z": 87.233821
+          },
+          "target": {
+            "x": 110.819554,
+            "y": 0.397389,
+            "z": 59.613547
+          },
+          "azimuthDegrees": 305.041,
+          "sourceAimSectorDegrees": [
+            207.35,
+            308.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-02",
+      "group": "Backstretch row",
+      "zone": "Backstretch center east",
+      "base": {
+        "x": 34.72,
+        "y": 0.0,
+        "z": 85.282
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 246.05,
+      "minimumFoundationToDrivingMeters": 17.6531,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.086827,
+            "y": 29.539057,
+            "z": 85.860188
+          },
+          "target": {
+            "x": -16.340392,
+            "y": 0.224182,
+            "z": 58.487037
+          },
+          "azimuthDegrees": 208.978,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.843087,
+            "y": 29.52773,
+            "z": 85.520563
+          },
+          "target": {
+            "x": -5.917641,
+            "y": 0.223425,
+            "z": 58.424064
+          },
+          "azimuthDegrees": 214.274,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 34.599801,
+            "y": 29.517999,
+            "z": 85.182669
+          },
+          "target": {
+            "x": 2.162639,
+            "y": 0.221347,
+            "z": 58.376909
+          },
+          "azimuthDegrees": 219.57,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 35.356611,
+            "y": 29.509747,
+            "z": 84.846341
+          },
+          "target": {
+            "x": 8.724695,
+            "y": 0.218438,
+            "z": 58.338705
+          },
+          "azimuthDegrees": 224.866,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 36.113262,
+            "y": 29.502834,
+            "z": 84.511384
+          },
+          "target": {
+            "x": 14.247949,
+            "y": 0.216264,
+            "z": 58.303185
+          },
+          "azimuthDegrees": 230.162,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.154364,
+            "y": 30.352747,
+            "z": 85.825677
+          },
+          "target": {
+            "x": 14.208526,
+            "y": 0.216264,
+            "z": 58.302555
+          },
+          "azimuthDegrees": 235.458,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.910416,
+            "y": 30.347997,
+            "z": 85.492709
+          },
+          "target": {
+            "x": 18.669288,
+            "y": 0.214686,
+            "z": 58.273259
+          },
+          "azimuthDegrees": 240.754,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 34.666092,
+            "y": 30.344116,
+            "z": 85.160635
+          },
+          "target": {
+            "x": 22.712742,
+            "y": 0.214108,
+            "z": 58.249795
+          },
+          "azimuthDegrees": 246.05,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 35.421382,
+            "y": 30.341012,
+            "z": 84.829312
+          },
+          "target": {
+            "x": 26.44,
+            "y": 0.214605,
+            "z": 58.224646
+          },
+          "azimuthDegrees": 251.346,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 36.176319,
+            "y": 30.338585,
+            "z": 84.498646
+          },
+          "target": {
+            "x": 29.931618,
+            "y": 0.215823,
+            "z": 58.200638
+          },
+          "azimuthDegrees": 256.642,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.216536,
+            "y": 31.192232,
+            "z": 85.816028
+          },
+          "target": {
+            "x": 29.305548,
+            "y": 0.215615,
+            "z": 58.20473
+          },
+          "azimuthDegrees": 261.938,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 33.971115,
+            "y": 31.190985,
+            "z": 85.48637
+          },
+          "target": {
+            "x": 32.651986,
+            "y": 0.217819,
+            "z": 58.182752
+          },
+          "azimuthDegrees": 267.234,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 34.725514,
+            "y": 31.190283,
+            "z": 85.157198
+          },
+          "target": {
+            "x": 35.918457,
+            "y": 0.221089,
+            "z": 58.158729
+          },
+          "azimuthDegrees": 272.53,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 35.479801,
+            "y": 31.190107,
+            "z": 84.828492
+          },
+          "target": {
+            "x": 39.148669,
+            "y": 0.22545,
+            "z": 58.135195
+          },
+          "azimuthDegrees": 277.826,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 36.234045,
+            "y": 31.190466,
+            "z": 84.500238
+          },
+          "target": {
+            "x": 42.385612,
+            "y": 0.231161,
+            "z": 58.111357
+          },
+          "azimuthDegrees": 283.122,
+          "sourceAimSectorDegrees": [
+            206.33,
+            285.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-03",
+      "group": "Backstretch row",
+      "zone": "Backstretch center west",
+      "base": {
+        "x": -34.798,
+        "y": 0.0,
+        "z": 84.803
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 264.74,
+      "minimumFoundationToDrivingMeters": 16.7679,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -36.561763,
+            "y": 29.534577,
+            "z": 84.870715
+          },
+          "target": {
+            "x": -82.601894,
+            "y": 0.329914,
+            "z": 59.053918
+          },
+          "azimuthDegrees": 209.281,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.732409,
+            "y": 29.51952,
+            "z": 84.782596
+          },
+          "target": {
+            "x": -69.880027,
+            "y": 0.285753,
+            "z": 58.859386
+          },
+          "azimuthDegrees": 217.204,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.902675,
+            "y": 29.507862,
+            "z": 84.697862
+          },
+          "target": {
+            "x": -60.693098,
+            "y": 0.262382,
+            "z": 58.793153
+          },
+          "azimuthDegrees": 225.127,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.073374,
+            "y": 29.499192,
+            "z": 84.615816
+          },
+          "target": {
+            "x": -53.537325,
+            "y": 0.247867,
+            "z": 58.739955
+          },
+          "azimuthDegrees": 233.049,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.244767,
+            "y": 29.492892,
+            "z": 84.535905
+          },
+          "target": {
+            "x": -47.584408,
+            "y": 0.239069,
+            "z": 58.696297
+          },
+          "azimuthDegrees": 240.972,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -36.46337,
+            "y": 30.340929,
+            "z": 84.831254
+          },
+          "target": {
+            "x": -46.553739,
+            "y": 0.237613,
+            "z": 58.688696
+          },
+          "azimuthDegrees": 248.895,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.636193,
+            "y": 30.338103,
+            "z": 84.75449
+          },
+          "target": {
+            "x": -41.749764,
+            "y": 0.233099,
+            "z": 58.65363
+          },
+          "azimuthDegrees": 256.817,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.809427,
+            "y": 30.336601,
+            "z": 84.678879
+          },
+          "target": {
+            "x": -37.208539,
+            "y": 0.2296,
+            "z": 58.619445
+          },
+          "azimuthDegrees": 264.74,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.982848,
+            "y": 30.336301,
+            "z": 84.60432
+          },
+          "target": {
+            "x": -32.772936,
+            "y": 0.227261,
+            "z": 58.587936
+          },
+          "azimuthDegrees": 272.663,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.156223,
+            "y": 30.337194,
+            "z": 84.53078
+          },
+          "target": {
+            "x": -28.30186,
+            "y": 0.225786,
+            "z": 58.554948
+          },
+          "azimuthDegrees": 280.585,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -36.376531,
+            "y": 31.191864,
+            "z": 84.831868
+          },
+          "target": {
+            "x": -27.578685,
+            "y": 0.225577,
+            "z": 58.550073
+          },
+          "azimuthDegrees": 288.508,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -35.549245,
+            "y": 31.195442,
+            "z": 84.760565
+          },
+          "target": {
+            "x": -22.502715,
+            "y": 0.224662,
+            "z": 58.513782
+          },
+          "azimuthDegrees": 296.431,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -34.721251,
+            "y": 31.200768,
+            "z": 84.690715
+          },
+          "target": {
+            "x": -16.801831,
+            "y": 0.224247,
+            "z": 58.474282
+          },
+          "azimuthDegrees": 304.353,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.892442,
+            "y": 31.20831,
+            "z": 84.622695
+          },
+          "target": {
+            "x": -10.076222,
+            "y": 0.223875,
+            "z": 58.426976
+          },
+          "azimuthDegrees": 312.276,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -33.062899,
+            "y": 31.218698,
+            "z": 84.557031
+          },
+          "target": {
+            "x": -1.633188,
+            "y": 0.222435,
+            "z": 58.369545
+          },
+          "azimuthDegrees": 320.199,
+          "sourceAimSectorDegrees": [
+            205.32,
+            324.16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-04",
+      "group": "Backstretch row",
+      "zone": "Backstretch near Turn 3",
+      "base": {
+        "x": -90.412,
+        "y": 0.0,
+        "z": 84.085
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 273.65,
+      "minimumFoundationToDrivingMeters": 15.4502,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -92.186344,
+            "y": 29.549583,
+            "z": 83.8975
+          },
+          "target": {
+            "x": -147.608314,
+            "y": 1.490107,
+            "z": 53.273474
+          },
+          "azimuthDegrees": 208.923,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.341139,
+            "y": 29.510041,
+            "z": 83.940509
+          },
+          "target": {
+            "x": -120.967925,
+            "y": 0.252087,
+            "z": 60.651635
+          },
+          "azimuthDegrees": 218.17,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -90.50317,
+            "y": 29.492596,
+            "z": 83.985795
+          },
+          "target": {
+            "x": -110.363074,
+            "y": 0.310608,
+            "z": 62.375699
+          },
+          "azimuthDegrees": 227.417,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.671611,
+            "y": 29.486845,
+            "z": 84.029169
+          },
+          "target": {
+            "x": -104.417971,
+            "y": 0.371095,
+            "z": 61.611258
+          },
+          "azimuthDegrees": 236.663,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -88.842413,
+            "y": 29.487203,
+            "z": 84.070586
+          },
+          "target": {
+            "x": -99.853916,
+            "y": 0.377465,
+            "z": 59.442531
+          },
+          "azimuthDegrees": 245.91,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -92.065737,
+            "y": 30.334937,
+            "z": 83.862901
+          },
+          "target": {
+            "x": -98.557362,
+            "y": 0.377404,
+            "z": 59.368114
+          },
+          "azimuthDegrees": 255.157,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.235,
+            "y": 30.333925,
+            "z": 83.912336
+          },
+          "target": {
+            "x": -93.665347,
+            "y": 0.372828,
+            "z": 59.110888
+          },
+          "azimuthDegrees": 264.403,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -90.404259,
+            "y": 30.334002,
+            "z": 83.963655
+          },
+          "target": {
+            "x": -88.81482,
+            "y": 0.355547,
+            "z": 59.047236
+          },
+          "azimuthDegrees": 273.65,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.573277,
+            "y": 30.335642,
+            "z": 84.016326
+          },
+          "target": {
+            "x": -83.843133,
+            "y": 0.334482,
+            "z": 58.990512
+          },
+          "azimuthDegrees": 282.897,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -88.741682,
+            "y": 30.339031,
+            "z": 84.070495
+          },
+          "target": {
+            "x": -78.515095,
+            "y": 0.314973,
+            "z": 58.939991
+          },
+          "azimuthDegrees": 292.143,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.966297,
+            "y": 31.195407,
+            "z": 83.870057
+          },
+          "target": {
+            "x": -76.748664,
+            "y": 0.307809,
+            "z": 58.929785
+          },
+          "azimuthDegrees": 301.39,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -91.132832,
+            "y": 31.203568,
+            "z": 83.928015
+          },
+          "target": {
+            "x": -69.631193,
+            "y": 0.285753,
+            "z": 58.874088
+          },
+          "azimuthDegrees": 310.637,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -90.298096,
+            "y": 31.215478,
+            "z": 83.989027
+          },
+          "target": {
+            "x": -60.408949,
+            "y": 0.261465,
+            "z": 58.805166
+          },
+          "azimuthDegrees": 319.883,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -89.4627,
+            "y": 31.232469,
+            "z": 84.054162
+          },
+          "target": {
+            "x": -47.057069,
+            "y": 0.238574,
+            "z": 58.705062
+          },
+          "azimuthDegrees": 329.13,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -88.628436,
+            "y": 31.255926,
+            "z": 84.124564
+          },
+          "target": {
+            "x": -24.070592,
+            "y": 0.224878,
+            "z": 58.533888
+          },
+          "azimuthDegrees": 338.377,
+          "sourceAimSectorDegrees": [
+            204.3,
+            343.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infield-01",
+      "group": "Infield row",
+      "zone": "Infield toward Turns 1–2",
+      "base": {
+        "x": 120.815,
+        "y": 0.0,
+        "z": -0.115
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 88.85,
+      "minimumFoundationToDrivingMeters": 21.3111,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 122.483805,
+            "y": 29.510494,
+            "z": -0.003634
+          },
+          "target": {
+            "x": 133.529642,
+            "y": 0.06,
+            "z": 36.532967
+          },
+          "azimuthDegrees": 73.179,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 121.628124,
+            "y": 29.498776,
+            "z": -0.271923
+          },
+          "target": {
+            "x": 121.740391,
+            "y": 0.06,
+            "z": -32.665548
+          },
+          "azimuthDegrees": 270.199,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 120.847554,
+            "y": 29.512935,
+            "z": 0.03376
+          },
+          "target": {
+            "x": 129.285958,
+            "y": 0.06,
+            "z": 38.594288
+          },
+          "azimuthDegrees": 77.656,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 120.01391,
+            "y": 29.498597,
+            "z": -0.238659
+          },
+          "target": {
+            "x": 122.670232,
+            "y": 0.06,
+            "z": -32.439982
+          },
+          "azimuthDegrees": 274.716,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 119.210391,
+            "y": 29.511215,
+            "z": 0.067187
+          },
+          "target": {
+            "x": 124.486447,
+            "y": 0.06,
+            "z": 38.254887
+          },
+          "azimuthDegrees": 82.134,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 122.466384,
+            "y": 30.381943,
+            "z": -0.308259
+          },
+          "target": {
+            "x": 130.383135,
+            "y": 0.652056,
+            "z": -49.010776
+          },
+          "azimuthDegrees": 279.233,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 121.637652,
+            "y": 30.394037,
+            "z": 0.037832
+          },
+          "target": {
+            "x": 125.115674,
+            "y": 0.542724,
+            "z": 58.774403
+          },
+          "azimuthDegrees": 86.611,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 120.853752,
+            "y": 30.382436,
+            "z": -0.273366
+          },
+          "target": {
+            "x": 132.616715,
+            "y": 0.767368,
+            "z": -48.34463
+          },
+          "azimuthDegrees": 283.75,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 119.999138,
+            "y": 30.394638,
+            "z": 0.071027
+          },
+          "target": {
+            "x": 118.864403,
+            "y": 0.362841,
+            "z": 59.779602
+          },
+          "azimuthDegrees": 91.089,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 119.240993,
+            "y": 30.383305,
+            "z": -0.237686
+          },
+          "target": {
+            "x": 134.864214,
+            "y": 0.915537,
+            "z": -47.568973
+          },
+          "azimuthDegrees": 288.267,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 122.42387,
+            "y": 31.246825,
+            "z": 0.020686
+          },
+          "target": {
+            "x": 116.573023,
+            "y": 0.351805,
+            "z": 60.056354
+          },
+          "azimuthDegrees": 95.566,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 121.690279,
+            "y": 31.233767,
+            "z": -0.280448
+          },
+          "target": {
+            "x": 140.495355,
+            "y": 1.312231,
+            "z": -45.050323
+          },
+          "azimuthDegrees": 292.784,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 120.785359,
+            "y": 31.24851,
+            "z": 0.052357
+          },
+          "target": {
+            "x": 110.023515,
+            "y": 0.412831,
+            "z": 60.814457
+          },
+          "azimuthDegrees": 100.044,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 120.076911,
+            "y": 31.235032,
+            "z": -0.243112
+          },
+          "target": {
+            "x": 142.617921,
+            "y": 1.479276,
+            "z": -43.912847
+          },
+          "azimuthDegrees": 297.301,
+          "sourceAimSectorDegrees": [
+            267.94,
+            299.56
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 119.147062,
+            "y": 31.248907,
+            "z": 0.082349
+          },
+          "target": {
+            "x": 103.617038,
+            "y": 0.479562,
+            "z": 60.040749
+          },
+          "azimuthDegrees": 104.521,
+          "sourceAimSectorDegrees": [
+            70.94,
+            106.76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infield-02",
+      "group": "Infield row",
+      "zone": "Infield center east",
+      "base": {
+        "x": 39.067,
+        "y": 0.0,
+        "z": 2.415
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 125.46,
+      "minimumFoundationToDrivingMeters": 30.9797,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 40.335402,
+            "y": 29.542091,
+            "z": 3.518891
+          },
+          "target": {
+            "x": 21.002217,
+            "y": 0.214177,
+            "z": 59.357679
+          },
+          "azimuthDegrees": 109.098,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 39.754745,
+            "y": 29.509421,
+            "z": 2.739164
+          },
+          "target": {
+            "x": 46.216613,
+            "y": 0.06,
+            "z": -34.310213
+          },
+          "azimuthDegrees": 279.894,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 38.997747,
+            "y": 29.545409,
+            "z": 2.572221
+          },
+          "target": {
+            "x": 13.968881,
+            "y": 0.216264,
+            "z": 59.394105
+          },
+          "azimuthDegrees": 113.773,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": 38.451155,
+            "y": 29.510116,
+            "z": 1.800615
+          },
+          "target": {
+            "x": 50.134983,
+            "y": 0.06,
+            "z": -34.328551
+          },
+          "azimuthDegrees": 287.921,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 37.660259,
+            "y": 29.549156,
+            "z": 1.6245
+          },
+          "target": {
+            "x": 6.340616,
+            "y": 0.219589,
+            "z": 59.434365
+          },
+          "azimuthDegrees": 118.448,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 40.465257,
+            "y": 30.394182,
+            "z": 3.20564
+          },
+          "target": {
+            "x": 66.678469,
+            "y": 0.065,
+            "z": -50.663781
+          },
+          "azimuthDegrees": 295.948,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 39.634295,
+            "y": 30.402318,
+            "z": 3.031752
+          },
+          "target": {
+            "x": 2.82249,
+            "y": 0.221074,
+            "z": 59.452502
+          },
+          "azimuthDegrees": 123.123,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 39.162913,
+            "y": 30.398499,
+            "z": 2.272669
+          },
+          "target": {
+            "x": 74.860526,
+            "y": 0.065,
+            "z": -50.701062
+          },
+          "azimuthDegrees": 303.975,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 38.297418,
+            "y": 30.407122,
+            "z": 2.082118
+          },
+          "target": {
+            "x": -6.241868,
+            "y": 0.223425,
+            "z": 59.506994
+          },
+          "azimuthDegrees": 127.797,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 37.859603,
+            "y": 30.404558,
+            "z": 1.342348
+          },
+          "target": {
+            "x": 84.786699,
+            "y": 0.065,
+            "z": -50.771552
+          },
+          "azimuthDegrees": 312.002,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 40.272315,
+            "y": 31.261597,
+            "z": 3.487806
+          },
+          "target": {
+            "x": -11.038535,
+            "y": 0.223917,
+            "z": 59.537759
+          },
+          "azimuthDegrees": 132.472,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 39.865438,
+            "y": 31.26692,
+            "z": 2.772203
+          },
+          "target": {
+            "x": 103.842942,
+            "y": 0.065,
+            "z": -50.855596
+          },
+          "azimuthDegrees": 320.029,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 38.936359,
+            "y": 31.267531,
+            "z": 2.536198
+          },
+          "target": {
+            "x": -22.595047,
+            "y": 0.224662,
+            "z": 59.619721
+          },
+          "azimuthDegrees": 137.148,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 38.558515,
+            "y": 31.275531,
+            "z": 1.847724
+          },
+          "target": {
+            "x": 120.914526,
+            "y": 0.217582,
+            "z": -49.501313
+          },
+          "azimuthDegrees": 328.056,
+          "sourceAimSectorDegrees": [
+            275.88,
+            332.07
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": 37.601081,
+            "y": 31.273892,
+            "z": 1.583455
+          },
+          "target": {
+            "x": -36.34199,
+            "y": 0.229113,
+            "z": 59.723911
+          },
+          "azimuthDegrees": 141.822,
+          "sourceAimSectorDegrees": [
+            106.76,
+            144.16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infield-03",
+      "group": "Infield row",
+      "zone": "Infield center west",
+      "base": {
+        "x": -65.485,
+        "y": 0.0,
+        "z": 4.778
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 124.475,
+      "minimumFoundationToDrivingMeters": 32.7069,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -64.198041,
+            "y": 29.529673,
+            "z": 5.852725
+          },
+          "target": {
+            "x": -80.361991,
+            "y": 0.06,
+            "z": 52.864536
+          },
+          "azimuthDegrees": 108.974,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -64.767225,
+            "y": 29.51559,
+            "z": 5.091426
+          },
+          "target": {
+            "x": -52.099399,
+            "y": 0.06,
+            "z": -33.836677
+          },
+          "azimuthDegrees": 288.026,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -65.550245,
+            "y": 29.531076,
+            "z": 4.928751
+          },
+          "target": {
+            "x": -85.688105,
+            "y": 0.06,
+            "z": 51.457635
+          },
+          "azimuthDegrees": 113.403,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -66.090655,
+            "y": 29.517099,
+            "z": 4.176596
+          },
+          "target": {
+            "x": -48.761166,
+            "y": 0.06,
+            "z": -33.854523
+          },
+          "azimuthDegrees": 294.497,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -66.901547,
+            "y": 29.530175,
+            "z": 4.002631
+          },
+          "target": {
+            "x": -90.275183,
+            "y": 0.06,
+            "z": 48.274959
+          },
+          "azimuthDegrees": 117.832,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -64.05635,
+            "y": 30.399457,
+            "z": 5.550612
+          },
+          "target": {
+            "x": -30.639644,
+            "y": 0.004174,
+            "z": -50.133291
+          },
+          "azimuthDegrees": 300.969,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -64.907018,
+            "y": 30.400324,
+            "z": 5.383943
+          },
+          "target": {
+            "x": -99.599739,
+            "y": 0.377448,
+            "z": 60.345991
+          },
+          "azimuthDegrees": 122.261,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -65.379288,
+            "y": 30.403431,
+            "z": 4.639934
+          },
+          "target": {
+            "x": -23.414203,
+            "y": 0.007541,
+            "z": -50.168775
+          },
+          "azimuthDegrees": 307.44,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -66.259336,
+            "y": 30.404937,
+            "z": 4.457882
+          },
+          "target": {
+            "x": -108.041972,
+            "y": 0.330601,
+            "z": 60.535288
+          },
+          "azimuthDegrees": 126.689,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -66.703,
+            "y": 30.408549,
+            "z": 3.731004
+          },
+          "target": {
+            "x": -14.766032,
+            "y": 0.016036,
+            "z": -50.21795
+          },
+          "azimuthDegrees": 313.911,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -64.259822,
+            "y": 31.258878,
+            "z": 5.829821
+          },
+          "target": {
+            "x": -112.002364,
+            "y": 0.28388,
+            "z": 60.523187
+          },
+          "azimuthDegrees": 131.118,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -64.677196,
+            "y": 31.269243,
+            "z": 5.124053
+          },
+          "target": {
+            "x": 2.326118,
+            "y": 0.043775,
+            "z": -50.339684
+          },
+          "azimuthDegrees": 320.383,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -65.61192,
+            "y": 31.266461,
+            "z": 4.90252
+          },
+          "target": {
+            "x": -124.179354,
+            "y": 0.359006,
+            "z": 62.362465
+          },
+          "azimuthDegrees": 135.547,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -66.003191,
+            "y": 31.276835,
+            "z": 4.218748
+          },
+          "target": {
+            "x": 17.738042,
+            "y": 0.062643,
+            "z": -50.466732
+          },
+          "azimuthDegrees": 326.854,
+          "sourceAimSectorDegrees": [
+            284.79,
+            330.09
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -66.962448,
+            "y": 31.270745,
+            "z": 3.973182
+          },
+          "target": {
+            "x": -133.871243,
+            "y": 0.728773,
+            "z": 60.164851
+          },
+          "azimuthDegrees": 139.976,
+          "sourceAimSectorDegrees": [
+            106.76,
+            142.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infield-04",
+      "group": "Infield row",
+      "zone": "Infield toward Turns 3–4",
+      "base": {
+        "x": -118.875,
+        "y": 0.0,
+        "z": 5.137
+      },
+      "mountingHeightMeters": 30.48,
+      "mountingElevationMeters": 30.48,
+      "mountingHeightBasis": "Approximate 100 ft from the remaining plan tags and fallback by group",
+      "foundation": "Venue grade",
+      "faceAzimuthDegrees": 154.5,
+      "minimumFoundationToDrivingMeters": 27.6246,
+      "additionalBeamRoofClearanceLiftMeters": 0.0,
+      "additionalBeamGrandstandClearanceLiftMeters": 0.0,
+      "heads": [
+        {
+          "row": 1,
+          "column": 1,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -118.269978,
+            "y": 29.508499,
+            "z": 6.719009
+          },
+          "target": {
+            "x": -141.920456,
+            "y": 0.06,
+            "z": 35.345653
+          },
+          "azimuthDegrees": 129.562,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -118.666181,
+            "y": 29.506512,
+            "z": 5.828443
+          },
+          "target": {
+            "x": -153.276523,
+            "y": 0.06,
+            "z": -4.517544
+          },
+          "azimuthDegrees": 196.643,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -118.983217,
+            "y": 29.508322,
+            "z": 5.239023
+          },
+          "target": {
+            "x": -145.935808,
+            "y": 0.06,
+            "z": 30.648964
+          },
+          "azimuthDegrees": 136.688,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -119.360104,
+            "y": 29.504645,
+            "z": 4.348957
+          },
+          "target": {
+            "x": -152.009441,
+            "y": 0.06,
+            "z": -8.794909
+          },
+          "azimuthDegrees": 201.929,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "lightingGroup": "pit",
+          "origin": {
+            "x": -119.694416,
+            "y": 29.50761,
+            "z": 3.757234
+          },
+          "target": {
+            "x": -149.297137,
+            "y": 0.06,
+            "z": 25.413235
+          },
+          "azimuthDegrees": 143.812,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -118.326543,
+            "y": 30.3956,
+            "z": 6.526395
+          },
+          "target": {
+            "x": -168.459188,
+            "y": 2.445211,
+            "z": -19.254088
+          },
+          "azimuthDegrees": 207.214,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -118.673254,
+            "y": 30.394187,
+            "z": 5.952967
+          },
+          "target": {
+            "x": -166.93209,
+            "y": 2.445624,
+            "z": 32.772135
+          },
+          "azimuthDegrees": 150.938,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -119.017945,
+            "y": 30.394129,
+            "z": 5.045934
+          },
+          "target": {
+            "x": -165.57905,
+            "y": 2.42337,
+            "z": -24.616761
+          },
+          "azimuthDegrees": 212.5,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -119.382072,
+            "y": 30.393994,
+            "z": 4.466673
+          },
+          "target": {
+            "x": -170.361166,
+            "y": 2.494231,
+            "z": 24.998905
+          },
+          "azimuthDegrees": 158.062,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -119.708052,
+            "y": 30.392318,
+            "z": 3.56648
+          },
+          "target": {
+            "x": -162.259802,
+            "y": 2.384322,
+            "z": -29.423051
+          },
+          "azimuthDegrees": 217.786,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -118.338076,
+            "y": 31.245675,
+            "z": 6.647325
+          },
+          "target": {
+            "x": -171.687516,
+            "y": 2.505376,
+            "z": 20.755307
+          },
+          "azimuthDegrees": 165.188,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -118.648447,
+            "y": 31.246378,
+            "z": 5.755292
+          },
+          "target": {
+            "x": -159.625238,
+            "y": 2.328497,
+            "z": -32.551801
+          },
+          "azimuthDegrees": 223.071,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -119.041711,
+            "y": 31.245117,
+            "z": 5.159503
+          },
+          "target": {
+            "x": -173.295423,
+            "y": 2.501688,
+            "z": 12.48284
+          },
+          "azimuthDegrees": 172.312,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -119.336385,
+            "y": 31.244216,
+            "z": 4.278021
+          },
+          "target": {
+            "x": -155.610935,
+            "y": 2.207796,
+            "z": -36.517485
+          },
+          "azimuthDegrees": 228.357,
+          "sourceAimSectorDegrees": [
+            194.0,
+            231.0
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "lightingGroup": "track",
+          "origin": {
+            "x": -119.74252,
+            "y": 31.244108,
+            "z": 3.671404
+          },
+          "target": {
+            "x": -173.72924,
+            "y": 2.482781,
+            "z": 4.201434
+          },
+          "azimuthDegrees": 179.438,
+          "sourceAimSectorDegrees": [
+            126.0,
+            183.0
+          ]
+        }
+      ]
+    }
+  ]
+}

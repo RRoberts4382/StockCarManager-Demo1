@@ -11,7 +11,7 @@
     { "date": "03/20", "trackId": 26, "laps": 267, "startTime": "15:00" },
     { "date": "04/03", "trackId": 4, "laps": 367, "startTime": "15:00" },
     { "date": "04/10", "trackId": 27, "laps": 500, "startTime": "15:00" },
-    { "date": "04/17", "trackId": 33, "laps": 500, "startTime": "15:00" },
+    { "date": "04/17", "trackId": 48, "laps": 500, "startTime": "15:00" },
     { "date": "04/24", "trackId": 40, "laps": 188, "startTime": "15:00" },
     { "date": "05/01", "trackId": 31, "laps": 267, "startTime": "15:00" },
     { "date": "05/15", "trackId": 36, "laps": 400, "startTime": "15:00" },
@@ -35,7 +35,7 @@
     { "date": "10/16", "trackId": 46, "laps": 400, "startTime": "15:00" },
     { "date": "10/23", "trackId": 9, "laps": 312, "startTime": "15:00" },
     { "date": "10/30", "trackId": 40, "laps": 188, "startTime": "15:00" },
-    { "date": "11/06", "trackId": 33, "laps": 500, "startTime": "15:00" },
+    { "date": "11/06", "trackId": 48, "laps": 500, "startTime": "15:00" },
     { "date": "11/13", "trackId": 10, "laps": 267, "startTime": "15:00" }
   ],
   "manufacturers": [
