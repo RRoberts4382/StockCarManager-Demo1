@@ -143,7 +143,7 @@
                     <ui:VisualElement class="schedule-event-footer">
                         <ui:VisualElement name="scheduleSelectedCar" style="display: none;" />
                         <ui:VisualElement class="schedule-event-actions">
-                            <ui:Button name="scheduleTestSessionButton" text="Test Session" class="settings-button schedule-action-button" tooltip="Run a solo test session on the selected track with your car." />
+                            <ui:Button name="scheduleTestSessionButton" text="Test Session" class="settings-button schedule-action-button" tooltip="Choose practice or a test race with your assigned car." />
                             <ui:VisualElement class="schedule-action-spacer" picking-mode="Ignore" />
                             <ui:Button name="simulateSeasonButton" text="Simulate Season" class="settings-button schedule-action-button" tooltip="Temporary testing: generate random results for all remaining events without running race simulations, then move to the day after the last race." />
                             <ui:Button name="simulateEventButton" text="Simulate Event" class="settings-button schedule-action-button" tooltip="Simulate the selected race event." />

@@ -864,14 +864,9 @@ public sealed partial class StartupMenu : MonoBehaviour
     {
         var definition = track.Definition;
         bool testRace = kind == RaceSessionKind.Race;
-        if (testRace && definition.IsPracticeOnly)
+        if (testRace && TestRaceUnavailableReason(definition) is string reason)
         {
-            ShowDevelopmentTrackPicker("Choose Start Practice for this track.");
-            return;
-        }
-        if (testRace && definition.pitRoad?.enabled != true)
-        {
-            ShowDevelopmentTrackPicker("A test race requires a pit road with an entry and exit.");
+            ShowDevelopmentTrackPicker(reason);
             return;
         }
 
@@ -906,6 +901,13 @@ public sealed partial class StartupMenu : MonoBehaviour
         ? JsonUtility.FromJson<Driver>(JsonUtility.ToJson(driver))
         : Driver.Create(new System.Random(trackId), null);
 
+    private static string TestRaceUnavailableReason(TrackDefinition track)
+    {
+        if (track.IsPracticeOnly)
+            return "Choose Start Practice for this track.";
+        return track.pitRoad?.enabled == true ? null : "A test race requires a pit road with an entry and exit.";
+    }
+
     private void BeginTestSession(TrackCatalog.Entry track, Career career, TeamCar car, RaceSessionKind kind,
         bool fromSchedule = false, bool widenRivalSetups = true)
     {
@@ -915,12 +917,16 @@ public sealed partial class StartupMenu : MonoBehaviour
             definition.id == TrackPreview.RichmondGisPrototypeTrackId ||
             definition.pitRoad?.perpendicularStalls?.enabled == true;
         int fieldSize = usesStallCapacity ? definition.SessionFieldSize(TrackPreview.CarCount) : TrackPreview.CarCount;
-        var entries = fromSchedule ? TrackPreview.CreateSoloTimingEntries(car, career)
+        var entries = fromSchedule && !testRace ? TrackPreview.CreateSoloTimingEntries(car, career)
             : TrackPreview.CreateTimingEntries(car, career, fieldSize);
         if (definition.pitRoad?.Frontstretch != null &&
             !IndependentPitTeamAssignment.TryAssign(definition.pitRoad, entries, out _))
         {
-            ShowDevelopmentTrackPicker("The practice teams do not fit the two pit roads.");
+            const string message = "The test field does not fit the two pit roads.";
+            if (fromSchedule)
+                garageScreen.Q<Label>("scheduleStatus").text = message;
+            else
+                ShowDevelopmentTrackPicker(message);
             return;
         }
         var session = testRace
@@ -5906,6 +5912,59 @@ public sealed partial class StartupMenu : MonoBehaviour
         if (track == null || enteredCar == null)
             return;
 
+        string unavailable = TestRaceUnavailableReason(track.Definition);
+
+        var overlay = new VisualElement { name = "scheduleTestSessionDialog" };
+        SettingsFormStyle.Apply(overlay);
+        overlay.AddToClassList("settings-confirmation-overlay");
+        var dialog = CareerSetup.CreateDialog(overlay, "Test Session");
+        dialog.style.width = 420;
+        dialog.Add(SettingsFormStyle.Label(track.Definition.name, "settings-note"));
+        if (unavailable != null)
+            dialog.Add(SettingsFormStyle.Label(unavailable, "settings-note"));
+
+        var actions = new VisualElement();
+        actions.AddToClassList("settings-footer");
+        actions.style.flexWrap = Wrap.Wrap;
+        actions.style.borderTopColor = (Color)new Color32(0, 155, 221, 255);
+        var practice = SettingsFormStyle.Button("Start Practice", () => Start(RaceSessionKind.Practice), primary: true);
+        practice.tooltip = "Drive the selected track in a solo practice with your assigned car.";
+        var testRace = SettingsFormStyle.Button("Start Test Race", () => Start(RaceSessionKind.Race));
+        testRace.tooltip = unavailable ?? $"Race your assigned car at {track.Definition.name} with a randomized starting grid.";
+        testRace.SetEnabled(unavailable == null);
+        var cancel = SettingsFormStyle.Button("Cancel", Close);
+        cancel.tooltip = "Return to the schedule without starting a session.";
+        actions.Add(practice);
+        actions.Add(testRace);
+        actions.Add(cancel);
+        dialog.Add(actions);
+        overlay.RegisterCallback<KeyDownEvent>(evt =>
+        {
+            if (evt.keyCode != KeyCode.Escape)
+                return;
+            Close();
+            evt.StopPropagation();
+        }, TrickleDown.TrickleDown);
+        garageScreen.SetEnabled(false);
+        garageScreen.parent.Add(overlay);
+        practice.Focus();
+
+        void Close()
+        {
+            overlay.RemoveFromHierarchy();
+            garageScreen.SetEnabled(true);
+            scheduleTestSessionButton.Focus();
+        }
+
+        void Start(RaceSessionKind kind)
+        {
+            Close();
+            StartScheduleTestSession(track, enteredCar, kind);
+        }
+    }
+
+    private void StartScheduleTestSession(TrackCatalog.Entry track, TeamCar enteredCar, RaceSessionKind kind)
+    {
         // Session wear, setup changes, and results belong to the test copy.
         var car = JsonUtility.FromJson<TeamCar>(JsonUtility.ToJson(enteredCar));
         var testCareer = new Career
@@ -5919,7 +5978,17 @@ public sealed partial class StartupMenu : MonoBehaviour
             cars = new List<TeamCar> { car },
             drivers = new List<Driver> { CreateTestDriver(track.Definition.id) }
         };
-        BeginTestSession(track, testCareer, car, RaceSessionKind.Practice, fromSchedule: true);
+        if (kind == RaceSessionKind.Race)
+        {
+            testCareer.rivalCars = activeCareer.rivalCars?.Select(rival =>
+                JsonUtility.FromJson<TeamCar>(JsonUtility.ToJson(rival))).ToList()
+                ?? new List<TeamCar>();
+            testCareer.rivalEmployees = activeCareer.rivalEmployees?.Select(team =>
+                JsonUtility.FromJson<TeamEmployees>(JsonUtility.ToJson(team))).ToList();
+            if (testCareer.rivalCars.Count < TrackPreview.CarCount - 1)
+                testCareer.InitializeCars(new System.Random(track.Definition.id));
+        }
+        BeginTestSession(track, testCareer, car, kind, fromSchedule: true);
     }
 
     private static string RaceDate(ScheduledRace race) =>
@@ -8218,7 +8287,7 @@ public sealed partial class StartupMenu : MonoBehaviour
             trackPreview.SetMarblesEnabled(PlayerPrefs.GetInt(MarblesPreference, 1) != 0);
             trackPreview.SetLooseCarSkidMarksEnabled(PlayerPrefs.GetInt(LooseCarSkidMarksPreference, 1) != 0);
             trackPreview.SetRubberBuildupEnabled(PlayerPrefs.GetInt(RubberBuildupPreference, 1) != 0);
-            if (developmentPracticeFromSchedule)
+            if (developmentPracticeFromSchedule && session.kind == RaceSessionKind.Practice)
                 trackPreview.InitializeSolo(track.Definition, ActiveSponsorNames(), playerCar, night);
             else
                 trackPreview.Initialize(track.Definition, carNumber, ActiveSponsorNames(), playerCar ?? EventCar(activeRace), night,

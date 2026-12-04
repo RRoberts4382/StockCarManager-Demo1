@@ -19,7 +19,8 @@ public sealed partial class TrackPreview
         public int RosterSeed;
     }
 
-    private void AddTrackFacingRvBanner(string venue, IowaParkingSpace space, Bounds rearPanel, int rosterSeed)
+    private void AddTrackFacingRvBanner(string venue, IowaParkingSpace space, Bounds rearPanel, int rosterSeed,
+        string fabricName = "RV rear banner")
     {
         float station = TrackUtilityGeometry.ClosestMainDistance(customLayout, lapLength, space.Center);
         Vector3 trackward = customLayout.Sample(station, out _, out _) - space.Center;
@@ -42,7 +43,7 @@ public sealed partial class TrackPreview
         float width = rearPanel.size.x - .07f;
         // The rear bounds include the window's outward projection.
         Vector3 center = new Vector3(rearPanel.center.x, rearPanel.max.y - height * .5f, rearPanel.center.z - .009f);
-        var banner = CreateObject("RV rear banner", ovalRvBannerGroup).transform;
+        var banner = CreateObject(fabricName, ovalRvBannerGroup).transform;
         banner.SetLocalPositionAndRotation(space.Center + space.Heading * center, space.Heading);
         var fabric = CreateObject("Fabric", banner);
         fabric.transform.localScale = new Vector3(width, height, 1f);

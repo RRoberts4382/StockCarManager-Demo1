@@ -187,7 +187,7 @@ public sealed partial class TrackPreview
         Vector3 noseForward = pitFace[1] - pitFace[0];
         noseForward.y = 0f;
         Vector3 downhillRim = -solid[0] * .44f;
-        AddRichmondImpactBarrels("Richmond Turn 4 pit divider", nose, noseForward.normalized, -solid[0],
+        AddImpactBarrels("Richmond Turn 4 pit divider", nose, noseForward.normalized, -solid[0],
             centerInset: 0f, baseHeight: point => RichmondDividerApronHeight(point + downhillRim) - .025f);
 
         float ThroughWallInset(float station)
@@ -389,7 +389,7 @@ public sealed partial class TrackPreview
             if (joinsPitEntry)
             {
                 Vector3 nose = wall[0] + sides[0] * (wallThickness * .5f);
-                AddRichmondImpactBarrels("Richmond Turn 4", nose, (wall[1] - wall[0]).normalized, sides[0],
+                AddImpactBarrels("Richmond Turn 4", nose, (wall[1] - wall[0]).normalized, sides[0],
                     centerInset: .38f, baseHeight: _ => LevelOvalGroundElevation - RichmondGisGrassSurfaceClearance - .003f);
             }
             AddDaytonaCatchFence(fence, wallHeight, inside, steel, loop: false, capOffset: .24f,
@@ -397,7 +397,7 @@ public sealed partial class TrackPreview
         }
     }
 
-    private void AddRichmondImpactBarrels(string name, Vector3 nose, Vector3 forward, Vector3 inward,
+    private void AddImpactBarrels(string name, Vector3 nose, Vector3 forward, Vector3 inward,
         float centerInset, Func<Vector3, float> baseHeight)
     {
         const float radius = .44f;
